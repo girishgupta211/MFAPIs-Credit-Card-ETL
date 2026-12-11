@@ -1,2 +1,3 @@
-# Install on the ETL host with crontab. .env contains an exported DATABASE_URL.
-15 2 * * 1 cd /opt/mfapis && set -a && . ./.env && set +a && flock -n /opt/mfapis/run.lock .venv/bin/python main.py --output artifacts >> etl.log 2>&1
+# Install on the persistent ETL host with crontab.
+# .env defines DATABASE_URL (persistent PostgreSQL) and ARCHIVE_S3_BUCKET / ARCHIVE_DIR.
+15 2 * * 1 cd /opt/mfapis && set -a && . ./.env && set +a && flock -n /opt/mfapis/run.lock sh -c '.venv/bin/python -m pipeline.coverage && pg_dump -Fc --no-owner --no-acl "$DATABASE_URL" > /var/backups/mfapis/catalog-$(date -u +\%Y\%m\%d).dump' >> etl.log 2>&1

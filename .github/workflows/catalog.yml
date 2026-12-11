@@ -11,7 +11,7 @@ jobs:
         env:
           POSTGRES_PASSWORD: test
         ports: ['5432:5432']
-        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       DATABASE_URL: postgresql://postgres:test@localhost/postgres
     steps:
@@ -20,13 +20,19 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - run: TEST_POSTGRES=1 python -m unittest discover -s tests
-      - name: Replay the sample twice in a separate database
+      - name: Run full test suite against PostgreSQL
+        run: TEST_POSTGRES=1 python -m unittest discover -s tests -v
+      - name: Replay the sample twice in a separate database and verify backup restore
         run: |
           psql "$DATABASE_URL" -c 'CREATE DATABASE mfapis_sample'
           export DATABASE_URL=postgresql://postgres:test@localhost/mfapis_sample
           python main.py --sample
           python main.py --sample
+          mkdir -p backup
+          docker exec "${{ job.services.postgres.id }}" pg_dump -U postgres -Fc --no-owner --no-acl mfapis_sample > backup/sample.dump
+          psql "postgresql://postgres:test@localhost/postgres" -c 'CREATE DATABASE mfapis_restore_check'
+          docker exec -i "${{ job.services.postgres.id }}" pg_restore -U postgres --exit-on-error --no-owner --no-acl -d mfapis_restore_check < backup/sample.dump
+          test "$(psql -At "$DATABASE_URL" -c 'SELECT count(*) FROM mf_cards')" = "$(psql -At postgresql://postgres:test@localhost/mfapis_restore_check -c 'SELECT count(*) FROM mf_cards')"
       - name: Collect official product pages into a fresh database
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         timeout-minutes: 45

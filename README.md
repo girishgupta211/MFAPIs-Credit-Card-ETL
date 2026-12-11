@@ -1,26 +1,25 @@
 # MFAPIs credit card ETL
 
-The catalog tracks 66 identified products at the ten issuers in the assignment. Each product has an official page in `config/products.json`. A mapped product is distinct from a successful live extraction. The original HDFC, ICICI, Axis, SBI and IDFC modules remain available. The new entry point uses one configurable product-page collector and issuer-specific rules for HSBC income bands and SBI cashback terms.
+The catalog tracks 66 official credit card products across ten Indian issuers in `config/products.json`. A mapped product entry is distinct from a successful live extraction. `main.py` runs one configurable product-page collector (`pipeline/catalog.py`, `pipeline/evidence.py`, `pipeline/enrichment.py`) backed by per-issuer extraction rules behind `extractors.catalog_rules.rules_for(issuer)`.
 
 ## Install and run
 
-Use Python 3.11+ and PostgreSQL 15+. Create a database and a role with permission to create tables. From the repository root:
+Use Python 3.11+ and PostgreSQL 15+. Dependencies are pinned in `requirements.txt` (compiled from `requirements.in`). Create a persistent PostgreSQL database and configure `.env`:
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-# Edit .env to identify your database and credentials.
-set -a
-. ./.env
-set +a
+# Edit .env with your persistent DATABASE_URL and optional ARCHIVE_S3_BUCKET.
 python main.py
 ```
 
-The same command performs the initial and incremental loads. SQL migrations run on startup. The new UUID catalog uses the mf_ prefix and leaves legacy integer tables intact. Populate it from the mapped sources. Existing legacy database rows are not imported. PostgreSQL views expose master records, employment-specific eligibility, rewards, benefits and offers. Indian rupee amounts exclude taxes when qualified by the source text. An absent field means unknown. Empty lists mean no supported rule was extracted.
+`main.py` loads `.env` automatically and performs both initial and incremental runs. Versioned SQL migrations in `migrations/` are tracked in `schema_migrations` and executed once per database in a transaction without splitting procedural SQL on semicolons. PostgreSQL views in `migrations/002_views.postgres.sql` expose `mf_credit_card_master` (including `fee_options`, `completeness`, `pending_review`, `last_fetched_at`, and `last_verified_at`), `mf_eligibility`, `mf_employment_rules`, `mf_rewards`, `mf_benefits`, and `mf_merchant_offers`. Indian rupee amounts exclude taxes when qualified by the source text. Missing fields remain `null` (unknown) rather than zero.
 
-## Reproduce the sample
+## Reproduce the offline sample
+
+Keep demonstration fixtures in a separate SQLite or rehearsal database—`samples/observations.json` is never imported by production coverage runs:
 
 ```sh
 python main.py --sample --sqlite demo.sqlite --output demo
@@ -28,27 +27,42 @@ python main.py --sample --sqlite demo.sqlite --output demo
 python -m unittest discover -s tests -v
 ```
 
-Use a separate database for demonstration and live data. The sample contains mapped evidence excerpts collected from official pages, plus two rows from SBI's cashback revision PDF. These are excerpts, not downloaded source files. The checked-in sample API export and both execution reports are in `samples/replay/`. The first run inserted 52 records. The repeat saw 52 unchanged. Of 52 records, 18 contain a joining fee and two contain an annual fee. One has employment-specific income requirements and one has two cashback rules. Most product details still need enrichment. No popularity ranking or full terms audit was performed.
+The checked-in sample export and execution reports are in `samples/replay/`. The first run inserts 52 records and the repeat run reports 52 unchanged (21 with joining fees, 5 with annual fees, 1 with employment-specific income bands, and 1 with two statement-cycle cashback rules). Sample observations older than 90 days are flagged by design.
 
-## Scheduling, monitoring and review
+## Persistent refresh, archiving, and review workflow
 
-On a persistent Linux host use the provided weekly crontab in `deploy/mfapis.cron`. Adjust its absolute path. Keep PostgreSQL and the archive on persistent volumes. Back up both together. Live collection checks robots.txt, retries transient HTTP failures, archives HTML/PDF by SHA-256 and records per-source outcomes. Failed fetches leave existing data intact. Inspect run reports, mf_runs and mf_history for failures, conflicts and stale observations. Each product is committed separately and PostgreSQL writers serialize by card ID. Review records have a candidate payload, exact evidence, URL, timestamp and version. The confidence field is a coarse completeness heuristic across four field groups.
+Run weekly refreshes against **one persistent PostgreSQL database**—either via `deploy/mfapis.cron` on a Linux host or via `.github/workflows/weekly.yml` pointed at `secrets.DATABASE_URL` (Mondays at 02:15 IST). Each weekly run executes against the shared database so manual review approvals persist across runs, and writes a verified `pg_dump` artifact strictly as an off-site backup rather than overwriting database state on the next run.
+
+Raw HTML and PDF responses are archived by SHA-256 locally and, when `ARCHIVE_S3_BUCKET` is set (AWS S3, Cloudflare R2, GCS S3-interop, or MinIO), uploaded to durable object storage with the `s3://...` URI recorded in `mf_history.archive_path`.
+
+Changes are split into two tiers:
+- **Descriptive fields** (`benefits`, `merchant_offers`, `reward_notes`, `eligibility_notes`, `application_links`, `terms_links`, `terms`, `fee_schedule`, and wording-only provenance): auto-applied immediately with an `updated` history entry.
+- **Critical fields** (`joining_fee`, `annual_fee`, `fee_options`, salary/income/age thresholds, `employment_type`, `eligibility_rules`, and structured `rewards` rates/caps): held for manual review while keeping verified stored values intact.
+
+`mf_cards` tracks `last_fetched_at` (page retrieved and parsed), `last_verified_at` (stored critical values confirmed), `pending_review` (an open flagged candidate exists), and `completeness` (fraction of the four core fact groups populated). Repeated observations of the same pending change update `last_seen_at` on the existing open `mf_history` row instead of creating duplicate review items; newer differing candidates or page reverts mark older open items `superseded`.
 
 ```sql
-SELECT observation_id,source_url,issues,candidate
-FROM mf_history WHERE verification_status='flagged';
-SELECT card_name,last_verified_at FROM mf_cards
-WHERE last_verified_at < now() - interval '90 days';
+SELECT observation_id, card_name, source_url, last_seen_at, issues, archive_path
+FROM mf_history
+WHERE verification_status = 'flagged';
+
+SELECT card_name, pending_review, last_fetched_at, last_verified_at
+FROM mf_cards
+WHERE last_fetched_at < now() - interval '90 days' OR pending_review = TRUE;
 ```
 
-Compare the candidate with archived source material. Use the observation UUID with `python main.py --review UUID --decision approve` or `--decision reject`. Approval requires the same baseline version and a change-only flag. For blocking validation errors, fix the mapping or parser and rerun. Preserve distinct eligibility bands and statement-cycle caps. Review product-specific exclusions in linked terms before using partial records for financial decisions.
+Approve or reject a pending observation against the persistent database (and pass `--set FIELD=VALUE` when resolving conflicting fees or approving a conflicted first observation at `base_version = 0`):
 
-## Verification and maintenance
+```sh
+python main.py --review <OBSERVATION_UUID> --decision approve
+python main.py --review <OBSERVATION_UUID> --decision approve --set joining_fee=499 --set annual_fee=499
+python main.py --review <OBSERVATION_UUID> --decision reject
+```
 
-The acceptance workflow installs parser dependencies, starts temporary PostgreSQL, runs HTML/PDF and review tests, and replays the sample twice. Push and manual runs also attempt live retrieval against a fresh database and upload execution artifacts. Issuer access restrictions and changed layouts can produce failed or flagged results. A successful sample replay does not establish current source availability. For a renamed product, reconcile the catalog key before loading. Review changed redirects and fee conditions against the official product page. Sample data older than 90 days is flagged by design.
+## Combined coverage and official-document fallbacks
 
-## Combined coverage report
+Run `python -m pipeline.coverage` to collect all 66 live product pages in `config/products.json`. When a primary product URL fails or yields no parsable facts and has no accepted record yet, `pipeline.coverage` refetches any configured official secondary document (`fallback_source`, `terms_url`, or `fee_schedule` in `config/products.json`) live, archives its current bytes and SHA-256 hash, and labels resulting records `official_document_fallback` while preserving the primary URL's failure count in `live_counts`. Because fallback documents are refetched live on each run rather than read from static sample fixtures, they carry current timestamps and do not expire after 90 days.
 
-Run `python -m pipeline.coverage` to collect all live pages. For failed URLs or pages with no parsable facts and no accepted record, this command imports a dated official-source excerpt only when it contains captured facts. The export labels these rows `mapped_partial`. The live report still counts the original fetch failure. Stale excerpts go to review. The GitHub coverage job checks for at least 50 loaded cards across ten issuers in the combined export. Inspect `live/quality.json` for live-only coverage and `live/combined/quality.json` for the combined breakdown. Archived raw documents, machine-readable data, and both reports are downloadable from the run artifact. 
+## Verification
 
-The Weekly issuer refresh workflow runs Mondays at 02:15 India time on main. Each refresh restores the last successful PostgreSQL checkpoint and verifies the new dump by restoring it to another database. A missing prior artifact stops the run. Checkpoints are retained for 90 days. The weekly-execution artifact includes card records, field counts, review events and raw documents. Product application and terms links are collected from issuer-hosted anchors. Reward and eligibility notes retain original wording when a numeric rule cannot be normalized safely.
+`.github/workflows/catalog.yml` installs pinned dependencies, runs all 21 unit tests against PostgreSQL 16 (`TEST_POSTGRES=1`)—covering parser validation, issuer rule fixtures, four-week deduplicated flagging, critical/descriptive split, first-observation override approval, semicolon-safe migrations, `mf_credit_card_master` views, durable S3 archiving, and live official-document fallback—replays the sample twice, verifies `pg_dump`/`pg_restore`, and executes live collection on push or manual dispatch.

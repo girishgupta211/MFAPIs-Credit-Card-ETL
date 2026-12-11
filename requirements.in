@@ -1,0 +1,6 @@
+beautifulsoup4
+boto3
+pdfplumber
+psycopg[binary]
+python-dotenv
+requests

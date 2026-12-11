@@ -128,7 +128,11 @@
     "issuer": "HSBC",
     "card_name": "Live+ Card",
     "source_url": "https://www.hsbc.bank.in/credit-cards/products/live-plus/",
-    "terms_url": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/credit-cards/live-plus-credit-card-services-guide.pdf"
+    "terms_url": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/credit-cards/live-plus-credit-card-services-guide.pdf",
+    "fallback_source": {
+      "source_url": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/credit-cards/live-plus-credit-card-services-guide.pdf",
+      "source_type": "pdf"
+    }
   },
   {
     "issuer": "HSBC",
@@ -310,19 +314,31 @@
     "card_name": "Cashback SBI Card",
     "source_url": "https://www.sbicard.com/en/personal/credit-cards/cashback-sbi-card.html",
     "terms_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-revised.pdf",
-    "fee_schedule": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933"
+    "fee_schedule": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933",
+    "fallback_source": {
+      "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-revised.pdf",
+      "source_type": "pdf"
+    }
   },
   {
     "issuer": "SBI Card",
     "card_name": "SimplyCLICK SBI Card",
     "source_url": "https://www.sbicard.com/en/personal/credit-cards/simplyclick-sbi-card.html",
-    "fee_schedule": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933"
+    "fee_schedule": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933",
+    "fallback_source": {
+      "source_url": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933",
+      "source_type": "html"
+    }
   },
   {
     "issuer": "SBI Card",
     "card_name": "SimplySAVE SBI Card",
     "source_url": "https://www.sbicard.com/en/personal/credit-cards/simplysave-sbi-card.html",
-    "fee_schedule": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933"
+    "fee_schedule": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933",
+    "fallback_source": {
+      "source_url": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933",
+      "source_type": "html"
+    }
   },
   {
     "issuer": "American Express",

@@ -3,12 +3,33 @@ on:
   schedule:
     - cron: '45 20 * * 0'
   workflow_dispatch:
+    inputs:
+      review_observation:
+        description: 'Optional flagged observation UUID to review against persistent DATABASE_URL'
+        required: false
+        type: string
+      review_decision:
+        description: 'Review decision when review_observation is provided'
+        required: false
+        type: choice
+        options:
+          - ''
+          - approve
+          - reject
+      review_set:
+        description: 'Optional comma-separated FIELD=VALUE overrides for conflict resolution'
+        required: false
+        type: string
   push:
     branches: [main]
-    paths: ['.github/workflows/weekly.yml', 'pipeline/**', 'extractors/catalog_rules.py', 'config/products.json']
+    paths:
+      - '.github/workflows/weekly.yml'
+      - 'pipeline/**'
+      - 'extractors/**'
+      - 'migrations/**'
+      - 'config/products.json'
 permissions:
   contents: read
-  actions: read
 concurrency:
   group: weekly-issuer-refresh
   cancel-in-progress: false
@@ -17,43 +38,66 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     services:
-      postgres:
+      restore_verify:
         image: postgres:16
         env:
-          POSTGRES_PASSWORD: test
-        ports: ['5432:5432']
+          POSTGRES_PASSWORD: verify
+        ports: ['5433:5432']
         options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
-      DATABASE_URL: postgresql://postgres:test@localhost/postgres
-      GH_TOKEN: ${{ github.token }}
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      ARCHIVE_S3_BUCKET: ${{ secrets.ARCHIVE_S3_BUCKET }}
+      ARCHIVE_S3_PREFIX: ${{ vars.ARCHIVE_S3_PREFIX || 'raw' }}
+      ARCHIVE_S3_ENDPOINT_URL: ${{ secrets.ARCHIVE_S3_ENDPOINT_URL }}
+      ARCHIVE_S3_REGION: ${{ vars.ARCHIVE_S3_REGION || 'auto' }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - name: Restore last successful main-branch checkpoint
+      - name: Verify persistent PostgreSQL connection is configured
         run: |
-          previous=$(gh run list --workflow weekly.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
-          if [ -n "$previous" ]; then
-            gh run download "$previous" -n postgres-checkpoint -D checkpoint
-            docker exec -i "${{ job.services.postgres.id }}" pg_restore -U postgres --exit-on-error --no-owner --no-acl -d postgres < checkpoint/catalog.dump
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::DATABASE_URL secret is required so weekly refreshes and manual reviews share one persistent PostgreSQL database."
+            exit 1
           fi
-      - run: python -m pipeline.coverage
-      - name: Check database backup by restoring it
+      - name: Apply optional review decision on persistent database
+        if: ${{ inputs.review_observation != '' }}
+        env:
+          REVIEW_OBS: ${{ inputs.review_observation }}
+          REVIEW_DECISION: ${{ inputs.review_decision }}
+          REVIEW_SET: ${{ inputs.review_set }}
         run: |
-          mkdir -p checkpoint
-          docker exec "${{ job.services.postgres.id }}" pg_dump -U postgres -Fc postgres > checkpoint/catalog.dump
-          psql "$DATABASE_URL" -c 'CREATE DATABASE restore_test'
-          docker exec -i "${{ job.services.postgres.id }}" pg_restore -U postgres --exit-on-error --no-owner --no-acl -d restore_test < checkpoint/catalog.dump
-          test "$(psql -At "$DATABASE_URL" -c 'select count(*) from mf_history')" = "$(psql -At postgresql://postgres:test@localhost/restore_test -c 'select count(*) from mf_history')"
+          args=(--review "$REVIEW_OBS" --decision "$REVIEW_DECISION")
+          if [ -n "$REVIEW_SET" ]; then
+            IFS=',' read -ra pairs <<< "$REVIEW_SET"
+            for pair in "${pairs[@]}"; do
+              args+=(--set "$pair")
+            done
+          fi
+          python main.py "${args[@]}"
+      - name: Run weekly live refresh against persistent database
+        if: ${{ inputs.review_observation == '' }}
+        run: python -m pipeline.coverage
+      - name: Dump persistent database for backup only and verify restore
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-client-16
+          mkdir -p backup
+          pg_dump -Fc --no-owner --no-acl "$DATABASE_URL" > backup/catalog.dump
+          psql "postgresql://postgres:verify@localhost:5433/postgres" -c 'CREATE DATABASE restore_verify'
+          pg_restore --exit-on-error --no-owner --no-acl -d "postgresql://postgres:verify@localhost:5433/restore_verify" backup/catalog.dump
+          test "$(psql -At "$DATABASE_URL" -c 'SELECT count(*) FROM mf_cards')" = "$(psql -At postgresql://postgres:verify@localhost:5433/restore_verify -c 'SELECT count(*) FROM mf_cards')"
+          test "$(psql -At "$DATABASE_URL" -c 'SELECT count(*) FROM mf_history')" = "$(psql -At postgresql://postgres:verify@localhost:5433/restore_verify -c 'SELECT count(*) FROM mf_history')"
       - uses: actions/upload-artifact@v4
         with:
-          name: postgres-checkpoint
-          path: checkpoint/catalog.dump
+          name: postgres-backup
+          path: backup/catalog.dump
           retention-days: 90
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && inputs.review_observation == ''
         with:
           name: weekly-execution
           path: live/
