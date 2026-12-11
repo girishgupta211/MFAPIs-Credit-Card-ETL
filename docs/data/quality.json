@@ -1,0 +1,56 @@
+{
+  "catalog_urls_checked": 516,
+  "record_count": 307,
+  "issuer_counts": {
+    "AU Small Finance Bank": 11,
+    "American Express": 3,
+    "Axis Bank": 51,
+    "HDFC Bank": 67,
+    "HSBC": 9,
+    "ICICI Bank": 37,
+    "IDFC FIRST Bank": 18,
+    "IndusInd Bank": 34,
+    "Kotak Mahindra Bank": 25,
+    "SBI Card": 52
+  },
+  "populated_fields": {
+    "addon_card_fee": 51,
+    "annual_fee": 161,
+    "annual_fee_waiver_spend": 85,
+    "application_links": 144,
+    "benefits": 233,
+    "card_category": 80,
+    "card_network": 176,
+    "domestic_lounge_visits": 55,
+    "eligibility_notes": 66,
+    "eligibility_rules": 17,
+    "fee_schedule": 52,
+    "forex_markup_pct": 113,
+    "fuel_surcharge_waiver_pct": 122,
+    "interest_rate_annual_pct": 10,
+    "interest_rate_monthly_pct": 14,
+    "international_lounge_visits": 32,
+    "joining_fee": 168,
+    "merchant_offers": 88,
+    "milestone_benefits": 32,
+    "reward_exclusions": 65,
+    "reward_notes": 203,
+    "reward_point_value_inr": 46,
+    "rewards": 104,
+    "terms": 2,
+    "terms_links": 124,
+    "upi_enabled": 84,
+    "welcome_benefits": 65
+  },
+  "statuses": {
+    "partial": 307
+  },
+  "live_counts": {
+    "failed": 32,
+    "flagged": 177,
+    "inserted": 307
+  },
+  "fallback_counts": {
+    "flagged": 41
+  }
+}

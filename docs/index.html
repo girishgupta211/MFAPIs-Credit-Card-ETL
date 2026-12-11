@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>India Credit Cards — Discover &amp; Compare</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --surface-hover: #ececef;
+      --ink: #1d1d1f;
+      --ink-secondary: #6e6e73;
+      --ink-tertiary: #86868b;
+      --hairline: rgba(0, 0, 0, 0.08);
+      --hairline-strong: rgba(0, 0, 0, 0.14);
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --accent-soft: rgba(0, 113, 227, 0.09);
+      --green: #1d7a38;
+      --green-soft: rgba(29, 122, 56, 0.1);
+      --amber: #9a6700;
+      --amber-soft: rgba(154, 103, 0, 0.1);
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.14);
+      --max-w: 1180px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.47;
+      font-size: 15px;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    /* Top Nav — translucent Apple glass */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .nav-tab {
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .nav-tab.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .nav-meta {
+      font-size: 12px;
+      color: var(--ink-tertiary);
+      white-space: nowrap;
+    }
+
+    /* Container */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px 96px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 56px 0 36px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+    }
+    .hero p {
+      margin: 0 auto 28px;
+      font-size: 17px;
+      color: var(--ink-secondary);
+      max-width: 560px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Search */
+    .search-wrap {
+      position: relative;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .search-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 48px 0 46px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      font-size: 15px;
+      color: var(--ink);
+      outline: none;
+      transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-input:focus {
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-tertiary);
+      pointer-events: none;
+    }
+    .search-kbd {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      color: var(--ink-tertiary);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 6px;
+      padding: 2px 6px;
+      background: #ffffff;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 20px 0 26px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 28px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .pill {
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--surface);
+      color: var(--ink-secondary);
+      transition: all 0.16s ease;
+    }
+    .pill:hover { background: var(--surface-hover); color: var(--ink); }
+    .pill.active { background: var(--ink); color: #ffffff; }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .select-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .select {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+    .select:focus { border-color: var(--accent); }
+    .result-count {
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    /* Card Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--hairline-strong);
+    }
+
+    /* Minimalist Apple-card visual header */
+    .card-visual {
+      height: 112px;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .card-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 55%);
+      pointer-events: none;
+    }
+    .card-visual-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.88;
+      position: relative;
+      z-index: 1;
+    }
+    .card-visual-chip {
+      width: 28px;
+      height: 20px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.15);
+    }
+    .card-visual-name {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      position: relative;
+      z-index: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 12px 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .metric-label {
+      font-size: 11px;
+      color: var(--ink-tertiary);
+      margin-bottom: 2px;
+    }
+    .metric-value {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .metric-value.free { color: var(--green); }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 24px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink-secondary);
+    }
+    .tag.upi { background: var(--green-soft); color: var(--green); }
+    .tag.accent { background: var(--accent-soft); color: var(--accent); }
+
+    .card-highlight {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 38px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.16s ease;
+    }
+    .btn-primary:hover { background: var(--accent-hover); text-decoration: none; }
+    .btn-ghost {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      border: 1px solid var(--hairline-strong);
+      transition: all 0.16s ease;
+    }
+    .btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
+    .btn-ghost.selected {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    /* Pagination */
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 36px;
+    }
+
+    /* Floating Compare Dock */
+    .compare-dock {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: rgba(29, 29, 31, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: #ffffff;
+      padding: 10px 14px 10px 20px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow-lg);
+      max-width: calc(100vw - 32px);
+    }
+    .compare-dock.visible { display: flex; }
+    .dock-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .dock-chip {
+      font-size: 12px;
+      background: rgba(255,255,255,0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dock-chip button { color: rgba(255,255,255,0.7); font-size: 14px; line-height: 1; }
+    .dock-chip button:hover { color: #ffffff; }
+
+    /* Detail View */
+    .detail-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent);
+      margin: 28px 0 20px;
+    }
+    .detail-hero {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 36px;
+      align-items: center;
+      padding: 32px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      margin-bottom: 32px;
+    }
+    .detail-card-art {
+      height: 196px;
+      border-radius: 18px;
+      padding: 22px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .detail-card-art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 60%);
+      pointer-events: none;
+    }
+    .detail-title {
+      margin: 6px 0 10px;
+      font-size: clamp(26px, 3.6vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .detail-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .kpi-box {
+      background: #ffffff;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .kpi-box .label { font-size: 12px; color: var(--ink-tertiary); margin-bottom: 6px; }
+    .kpi-box .val { font-size: 22px; font-weight: 700; letter-spacing: -0.025em; }
+    .kpi-box .sub { font-size: 12px; color: var(--ink-secondary); margin-top: 4px; }
+
+    .detail-sections {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .panel {
+      background: #ffffff;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+    .panel.full { grid-column: 1 / -1; }
+    .panel h3 {
+      margin: 0 0 16px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .clean-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .clean-list li {
+      padding: 10px 14px;
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .empty-note { font-size: 13.5px; color: var(--ink-tertiary); margin: 0; }
+
+    details.evidence-box {
+      margin-top: 28px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      background: var(--surface);
+    }
+    details.evidence-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .evidence-pre {
+      margin-top: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      background: #ffffff;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      border: 1px solid var(--hairline);
+    }
+
+    /* Compare View */
+    .compare-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 36px 0 24px;
+    }
+    .compare-header h2 {
+      margin: 0 0 6px;
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -0.03em;
+    }
+    .compare-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+    }
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+    table.compare-table th, table.compare-table td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--hairline);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+    table.compare-table thead th {
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+    }
+    table.compare-table th.row-label {
+      width: 210px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      background: #fafafa;
+    }
+    .best-cell {
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 600;
+    }
+    .compare-select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline-strong);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .loader {
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--ink-secondary);
+    }
+
+    @media (max-width: 820px) {
+      .detail-hero { grid-template-columns: 1fr; padding: 22px; }
+      .detail-sections { grid-template-columns: 1fr; }
+      .nav-meta { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#discover" class="brand" onclick="navigate('discover')">
+        <span class="brand-dot"></span>
+        <span>India Credit Cards</span>
+      </a>
+      <nav class="nav-tabs" aria-label="Primary">
+        <button class="nav-tab active" id="tab-discover" onclick="navigate('discover')">Discover</button>
+        <button class="nav-tab" id="tab-compare" onclick="navigate('compare')">Compare <span id="tab-compare-count"></span></button>
+      </nav>
+      <div class="nav-meta" id="nav-stats">Loading catalog…</div>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <div class="loader">Loading official Indian credit card data…</div>
+  </main>
+
+  <div class="compare-dock" id="compare-dock" role="region" aria-label="Comparison tray">
+    <div class="dock-chips" id="dock-chips"></div>
+    <button class="btn-primary" onclick="navigate('compare')">Compare</button>
+  </div>
+
+  <script>
+    const ISSUER_GRADIENTS = {
+      "HDFC Bank": "linear-gradient(135deg, #0b2545 0%, #1d4e89 100%)",
+      "ICICI Bank": "linear-gradient(135deg, #6d1f16 0%, #c85a17 100%)",
+      "SBI Card": "linear-gradient(135deg, #0d2b6b 0%, #1c64d1 100%)",
+      "Axis Bank": "linear-gradient(135deg, #5c0f30 0%, #97144d 100%)",
+      "Kotak Mahindra Bank": "linear-gradient(135deg, #7a1018 0%, #c81d25 100%)",
+      "IndusInd Bank": "linear-gradient(135deg, #4b1224 0%, #832232 100%)",
+      "IDFC FIRST Bank": "linear-gradient(135deg, #4a0e1b 0%, #9b1d26 100%)",
+      "AU Small Finance Bank": "linear-gradient(135deg, #3b174f 0%, #6f2c91 100%)",
+      "HSBC": "linear-gradient(135deg, #1c1c1e 0%, #a6192e 100%)",
+      "American Express": "linear-gradient(135deg, #0f3d56 0%, #26789c 100%)",
+      "RBL Bank": "linear-gradient(135deg, #1b2845 0%, #274060 100%)",
+      "Federal Bank": "linear-gradient(135deg, #0a2e5c 0%, #1f5aa6 100%)",
+      "IDBI Bank": "linear-gradient(135deg, #0d4b3e 0%, #1f7a63 100%)",
+    };
+
+    const state = {
+      cards: [],
+      filtered: [],
+      view: "discover",
+      detailId: null,
+      compareIds: [],
+      diffOnly: false,
+      pageSize: 36,
+      filters: {
+        q: "",
+        category: "all",
+        issuer: "all",
+        network: "all",
+        maxFee: "all",
+        sort: "completeness",
+      },
+    };
+
+    const fmtINR = (v) => {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return "—";
+      const n = Number(v);
+      if (n === 0) return "₹0 (Free)";
+      return "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 0 });
+    };
+
+    const fmtPct = (v) => (v === null || v === undefined ? "—" : `${Number(v)}%`);
+    const esc = (s) =>
+      String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    const gradientFor = (issuer) =>
+      ISSUER_GRADIENTS[issuer] || "linear-gradient(135deg, #1d1d1f 0%, #434347 100%)";
+
+    async function loadData() {
+      const candidates = ["./data/cards.json", "../data/cards.json", "../live/combined/cards.json", "../samples/replay/cards.json"];
+      for (const path of candidates) {
+        try {
+          const res = await fetch(path, { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && data.length) {
+              state.cards = data;
+              break;
+            }
+          }
+        } catch (_) {}
+      }
+      if (!state.cards.length) {
+        document.getElementById("app").innerHTML = `
+          <div class="loader">
+            <h2>Load cards.json</h2>
+            <p>Serve this folder over HTTP (e.g. <code>python3 -m http.server</code>) or select <code>data/cards.json</code> locally:</p>
+            <input type="file" accept="application/json" onchange="loadLocalFile(event)" />
+          </div>`;
+        return;
+      }
+      const issuers = new Set(state.cards.map((c) => c.issuer)).size;
+      document.getElementById("nav-stats").textContent = `${state.cards.length} cards · ${issuers} issuers`;
+      syncFromHash();
+      render();
+    }
+
+    function loadLocalFile(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.cards = JSON.parse(reader.result);
+        const issuers = new Set(state.cards.map((c) => c.issuer)).size;
+        document.getElementById("nav-stats").textContent = `${state.cards.length} cards · ${issuers} issuers`;
+        render();
+      };
+      reader.readAsText(file);
+    }
+
+    function syncFromHash() {
+      const h = location.hash || "#discover";
+      if (h.startsWith("#card/")) {
+        state.view = "detail";
+        state.detailId = decodeURIComponent(h.slice(6));
+      } else if (h.startsWith("#compare")) {
+        state.view = "compare";
+      } else {
+        state.view = "discover";
+      }
+    }
+
+    function navigate(view, id = null) {
+      state.view = view;
+      if (view === "detail" && id) {
+        state.detailId = id;
+        location.hash = `#card/${encodeURIComponent(id)}`;
+      } else if (view === "compare") {
+        location.hash = "#compare";
+      } else {
+        location.hash = "#discover";
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
+    }
+
+    function toggleCompare(cardId) {
+      const idx = state.compareIds.indexOf(cardId);
+      if (idx >= 0) {
+        state.compareIds.splice(idx, 1);
+      } else if (state.compareIds.length < 4) {
+        state.compareIds.push(cardId);
+      } else {
+        alert("You can compare up to 4 cards side by side.");
+        return;
+      }
+      renderDock();
+      if (state.view === "discover" || state.view === "detail") {
+        render();
+      }
+    }
+
+    function setCompareSlot(slotIndex, cardId) {
+      if (!cardId) {
+        state.compareIds.splice(slotIndex, 1);
+      } else {
+        state.compareIds[slotIndex] = cardId;
+        state.compareIds = [...new Set(state.compareIds)].slice(0, 4);
+      }
+      render();
+    }
+
+    function applyFilters() {
+      const f = state.filters;
+      const q = f.q.trim().toLowerCase();
+      let list = state.cards.filter((c) => {
+        if (f.issuer !== "all" && c.issuer !== f.issuer) return false;
+        if (f.network !== "all" && !(c.card_network || []).includes(f.network)) return false;
+        if (f.category === "ltf") {
+          if (c.joining_fee !== 0 && c.annual_fee !== 0) return false;
+        } else if (f.category === "upi") {
+          if (!c.upi_enabled && !(c.card_network || []).includes("RuPay")) return false;
+        } else if (f.category !== "all") {
+          if (!(c.card_category || []).includes(f.category)) return false;
+        }
+        if (f.maxFee !== "all") {
+          const cap = Number(f.maxFee);
+          const fee = c.annual_fee ?? c.joining_fee;
+          if (fee === null || fee === undefined || Number(fee) > cap) return false;
+        }
+        if (q) {
+          const blob = [
+            c.card_name,
+            c.issuer,
+            ...(c.card_network || []),
+            ...(c.card_category || []),
+            ...(c.reward_notes || []).slice(0, 3),
+            ...(c.benefits || []).slice(0, 3).map((b) => b.benefit_description),
+          ]
+            .join(" ")
+            .toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (f.sort === "fee_asc") {
+          const fa = a.annual_fee ?? a.joining_fee ?? 1e9;
+          const fb = b.annual_fee ?? b.joining_fee ?? 1e9;
+          return fa - fb || a.card_name.localeCompare(b.card_name);
+        }
+        if (f.sort === "lounge_desc") {
+          const la = (a.domestic_lounge_visits || 0) + (a.international_lounge_visits || 0);
+          const lb = (b.domestic_lounge_visits || 0) + (b.international_lounge_visits || 0);
+          return lb - la || (b.completeness || 0) - (a.completeness || 0);
+        }
+        if (f.sort === "name") return a.card_name.localeCompare(b.card_name);
+        // Default: richest data first
+        const scoreA = (a.completeness || 0) * 10 + (a.annual_fee != null ? 2 : 0) + (a.rewards?.length ? 2 : 0) + (a.annual_fee_waiver_spend ? 1 : 0);
+        const scoreB = (b.completeness || 0) * 10 + (b.annual_fee != null ? 2 : 0) + (b.rewards?.length ? 2 : 0) + (b.annual_fee_waiver_spend ? 1 : 0);
+        return scoreB - scoreA || a.card_name.localeCompare(b.card_name);
+      });
+
+      state.filtered = list;
+    }
+
+    function renderDock() {
+      const dock = document.getElementById("compare-dock");
+      const chips = document.getElementById("dock-chips");
+      const badge = document.getElementById("tab-compare-count");
+      badge.textContent = state.compareIds.length ? `(${state.compareIds.length})` : "";
+      if (!state.compareIds.length || state.view === "compare") {
+        dock.classList.remove("visible");
+        return;
+      }
+      dock.classList.add("visible");
+      chips.innerHTML = state.compareIds
+        .map((id) => {
+          const c = state.cards.find((x) => x.card_id === id);
+          if (!c) return "";
+          return `<span class="dock-chip">${esc(c.card_name)} <button aria-label="Remove" onclick="toggleCompare('${esc(id)}')">&times;</button></span>`;
+        })
+        .join("");
+    }
+
+    function renderDiscover() {
+      applyFilters();
+      const issuers = [...new Set(state.cards.map((c) => c.issuer))].sort();
+      const categories = [
+        ["all", "All Cards"],
+        ["ltf", "Lifetime Free"],
+        ["upi", "RuPay / UPI"],
+        ["travel", "Travel"],
+        ["cashback", "Cashback"],
+        ["shopping", "Shopping"],
+        ["fuel", "Fuel"],
+        ["dining", "Dining"],
+        ["business", "Business"],
+      ];
+      const visible = state.filtered.slice(0, state.pageSize);
+
+      const cardsHtml = visible.length
+        ? visible
+            .map((c) => {
+              const selected = state.compareIds.includes(c.card_id);
+              const networks = (c.card_network || []).join(" · ") || "Card";
+              const loungeText =
+                c.domestic_lounge_visits || c.international_lounge_visits
+                  ? `${c.domestic_lounge_visits || 0} Dom${c.international_lounge_visits ? ` · ${c.international_lounge_visits} Intl` : ""}`
+                  : "—";
+              const thirdLabel = c.forex_markup_pct != null ? "Forex Markup" : c.annual_fee_waiver_spend != null ? "Fee Waiver" : "Lounges";
+              const thirdVal =
+                c.forex_markup_pct != null
+                  ? fmtPct(c.forex_markup_pct)
+                  : c.annual_fee_waiver_spend != null
+                  ? fmtINR(c.annual_fee_waiver_spend)
+                  : loungeText;
+
+              const highlight =
+                c.rewards?.[0]?.evidence ||
+                c.welcome_benefits?.[0] ||
+                c.benefits?.[0]?.benefit_description ||
+                c.reward_notes?.[0] ||
+                "Verified directly from the official issuer product page.";
+
+              const tags = [];
+              if (c.upi_enabled) tags.push(`<span class="tag upi">UPI Enabled</span>`);
+              (c.card_network || []).slice(0, 2).forEach((n) => tags.push(`<span class="tag">${esc(n)}</span>`));
+              (c.card_category || []).slice(0, 2).forEach((cat) => tags.push(`<span class="tag accent">${esc(cat)}</span>`));
+
+              return `
+              <article class="card">
+                <div class="card-visual" style="background:${gradientFor(c.issuer)}" onclick="navigate('detail','${esc(c.card_id)}')">
+                  <div class="card-visual-top">
+                    <span>${esc(c.issuer)}</span>
+                    <span class="card-visual-chip"></span>
+                  </div>
+                  <div class="card-visual-name">${esc(c.card_name)}</div>
+                </div>
+                <div class="card-metrics">
+                  <div>
+                    <div class="metric-label">Joining Fee</div>
+                    <div class="metric-value ${c.joining_fee === 0 ? "free" : ""}">${fmtINR(c.joining_fee)}</div>
+                  </div>
+                  <div>
+                    <div class="metric-label">Annual Fee</div>
+                    <div class="metric-value ${c.annual_fee === 0 ? "free" : ""}">${fmtINR(c.annual_fee)}</div>
+                  </div>
+                  <div>
+                    <div class="metric-label">${thirdLabel}</div>
+                    <div class="metric-value">${thirdVal}</div>
+                  </div>
+                </div>
+                <div class="card-tags">${tags.join("") || `<span class="tag">${esc(networks)}</span>`}</div>
+                <div class="card-highlight">${esc(highlight)}</div>
+                <div class="card-actions">
+                  <button class="btn-primary" onclick="navigate('detail','${esc(c.card_id)}')">View Details</button>
+                  <button class="btn-ghost ${selected ? "selected" : ""}" onclick="toggleCompare('${esc(c.card_id)}')">
+                    ${selected ? "✓ Comparing" : "+ Compare"}
+                  </button>
+                </div>
+              </article>`;
+            })
+            .join("")
+        : `<div class="loader">No cards match your filters. Try clearing your search or category.</div>`;
+
+      return `
+        <section class="hero">
+          <div class="hero-eyebrow">Official Issuer Evidence</div>
+          <h1>Find the right credit card.<br/>Without the noise.</h1>
+          <p>Compare fees, waivers, forex markup, lounge access, rewards, and eligibility—verified directly from Indian bank websites.</p>
+          <div class="search-wrap">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input id="search-input" class="search-input" type="search" placeholder="Search cards, banks, lounge, cashback, RuPay…" value="${esc(state.filters.q)}" oninput="onSearch(this.value)" />
+            <span class="search-kbd">/</span>
+          </div>
+        </section>
+
+        <section class="filters">
+          <div class="pill-row">
+            ${categories
+              .map(
+                ([key, label]) =>
+                  `<button class="pill ${state.filters.category === key ? "active" : ""}" onclick="setFilter('category','${key}')">${label}</button>`
+              )
+              .join("")}
+          </div>
+          <div class="controls-row">
+            <div class="select-group">
+              <select class="select" aria-label="Issuer" onchange="setFilter('issuer', this.value)">
+                <option value="all">All Issuers (${issuers.length})</option>
+                ${issuers
+                  .map((i) => `<option value="${esc(i)}" ${state.filters.issuer === i ? "selected" : ""}>${esc(i)}</option>`)
+                  .join("")}
+              </select>
+              <select class="select" aria-label="Network" onchange="setFilter('network', this.value)">
+                <option value="all">All Networks</option>
+                ${["Visa", "Mastercard", "RuPay", "American Express", "Diners Club"]
+                  .map((n) => `<option value="${n}" ${state.filters.network === n ? "selected" : ""}>${n}</option>`)
+                  .join("")}
+              </select>
+              <select class="select" aria-label="Max Annual Fee" onchange="setFilter('maxFee', this.value)">
+                <option value="all" ${state.filters.maxFee === "all" ? "selected" : ""}>Any Annual Fee</option>
+                <option value="0" ${state.filters.maxFee === "0" ? "selected" : ""}>Free (₹0)</option>
+                <option value="500" ${state.filters.maxFee === "500" ? "selected" : ""}>Up to ₹500</option>
+                <option value="1500" ${state.filters.maxFee === "1500" ? "selected" : ""}>Up to ₹1,500</option>
+                <option value="5000" ${state.filters.maxFee === "5000" ? "selected" : ""}>Up to ₹5,000</option>
+              </select>
+              <select class="select" aria-label="Sort by" onchange="setFilter('sort', this.value)">
+                <option value="completeness" ${state.filters.sort === "completeness" ? "selected" : ""}>Sort: Best Documented</option>
+                <option value="fee_asc" ${state.filters.sort === "fee_asc" ? "selected" : ""}>Sort: Lowest Fee</option>
+                <option value="lounge_desc" ${state.filters.sort === "lounge_desc" ? "selected" : ""}>Sort: Most Lounge Visits</option>
+                <option value="name" ${state.filters.sort === "name" ? "selected" : ""}>Sort: A–Z</option>
+              </select>
+            </div>
+            <div class="result-count">Showing ${visible.length} of ${state.filtered.length} cards</div>
+          </div>
+        </section>
+
+        <section class="grid">${cardsHtml}</section>
+
+        ${
+          state.filtered.length > state.pageSize
+            ? `<div class="load-more-wrap"><button class="btn-ghost" onclick="loadMore()">Load more cards (${state.filtered.length - state.pageSize} remaining)</button></div>`
+            : ""
+        }
+      `;
+    }
+
+    function renderDetail() {
+      const c = state.cards.find((x) => x.card_id === state.detailId) || state.cards[0];
+      if (!c) return `<div class="loader">Card not found.</div>`;
+      const selected = state.compareIds.includes(c.card_id);
+      const applyUrl = c.application_links?.[0] || c.official_url || c.source_url;
+      const termsUrl = c.terms?.source_url || c.terms_links?.[0];
+
+      const rewardRows = (c.rewards || []).map((r) => {
+        const cap = r.statement_cycle_cap
+          ? ` · Cycle cap ${fmtINR(r.statement_cycle_cap)}`
+          : r.monthly_cap
+          ? ` · Monthly cap ${fmtINR(r.monthly_cap)}`
+          : "";
+        return `<li><strong>${r.rate_is_maximum ? "Up to " : ""}${r.reward_rate} ${esc(r.reward_unit)}</strong>${r.spend_category ? ` on ${esc(r.spend_category)}` : ""}${cap}<br/><span style="color:var(--ink-secondary);font-size:12px">${esc(r.evidence || "")}</span></li>`;
+      });
+
+      const eligRows = (c.eligibility_rules || []).map((e) => {
+        const parts = [`<strong>${esc(e.employment_type || "Applicant")}</strong>`];
+        if (e.minimum_monthly_salary) parts.push(`Min monthly salary: ${fmtINR(e.minimum_monthly_salary)}`);
+        if (e.minimum_annual_income) parts.push(`Min annual income: ${fmtINR(e.minimum_annual_income)}`);
+        if (e.minimum_age || e.maximum_age) parts.push(`Age: ${e.minimum_age || "—"}–${e.maximum_age || "—"} yrs`);
+        return `<li>${parts.join(" · ")}</li>`;
+      });
+      if (!eligRows.length && (c.minimum_monthly_salary || c.minimum_annual_income || c.minimum_age)) {
+        const parts = [];
+        if (c.minimum_monthly_salary) parts.push(`Min monthly salary: ${fmtINR(c.minimum_monthly_salary)}`);
+        if (c.minimum_annual_income) parts.push(`Min annual income: ${fmtINR(c.minimum_annual_income)}`);
+        if (c.minimum_age || c.maximum_age) parts.push(`Age: ${c.minimum_age || "—"}–${c.maximum_age || "—"} yrs`);
+        eligRows.push(`<li>${parts.join(" · ")}</li>`);
+      }
+
+      const charges = [
+        ["Fee Waiver Spend", fmtINR(c.annual_fee_waiver_spend)],
+        ["Forex Markup", fmtPct(c.forex_markup_pct)],
+        ["Interest Rate (Monthly)", fmtPct(c.interest_rate_monthly_pct)],
+        ["Interest Rate (Annual APR)", fmtPct(c.interest_rate_annual_pct)],
+        ["Fuel Surcharge Waiver", c.fuel_surcharge_waiver_pct != null ? `${c.fuel_surcharge_waiver_pct}%${c.fuel_surcharge_waiver_cap ? ` (up to ${fmtINR(c.fuel_surcharge_waiver_cap)})` : ""}` : "—"],
+        ["Add-on Card Fee", fmtINR(c.addon_card_fee)],
+        ["Reward Point Value", c.reward_point_value_inr != null ? `₹${c.reward_point_value_inr} / point` : "—"],
+        ["Cash Advance Fee", c.cash_advance_fee || "—"],
+        ["Late Payment Fee", c.late_payment_fee || "—"],
+      ];
+
+      return `
+        <button class="detail-back" onclick="navigate('discover')">← Back to all cards</button>
+
+        <section class="detail-hero">
+          <div class="detail-card-art" style="background:${gradientFor(c.issuer)}">
+            <div class="card-visual-top">
+              <span>${esc(c.issuer)}</span>
+              <span class="card-visual-chip"></span>
+            </div>
+            <div>
+              <div style="font-size:12px;opacity:.8;margin-bottom:4px">${esc((c.card_network || []).join(" · ") || "Credit Card")}</div>
+              <div style="font-size:21px;font-weight:700;letter-spacing:-0.02em;line-height:1.15">${esc(c.card_name)}</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card-tags" style="margin-bottom:8px">
+              ${c.upi_enabled ? `<span class="tag upi">UPI on Credit Card</span>` : ""}
+              ${(c.card_network || []).map((n) => `<span class="tag">${esc(n)}</span>`).join("")}
+              ${(c.card_category || []).map((cat) => `<span class="tag accent">${esc(cat)}</span>`).join("")}
+              <span class="tag">Completeness ${Math.round((c.completeness || 0) * 100)}%</span>
+            </div>
+            <h1 class="detail-title">${esc(c.card_name)}</h1>
+            <div style="color:var(--ink-secondary);font-size:15px">Issued by <strong>${esc(c.issuer)}</strong> · Official verified product record (v${c.version || 1})</div>
+            <div class="detail-cta-row">
+              <a class="btn-primary" href="${esc(applyUrl)}" target="_blank" rel="noopener noreferrer">Official Page / Apply ↗</a>
+              ${termsUrl ? `<a class="btn-ghost" href="${esc(termsUrl)}" target="_blank" rel="noopener noreferrer">Terms &amp; MITC ↗</a>` : ""}
+              <button class="btn-ghost ${selected ? "selected" : ""}" onclick="toggleCompare('${esc(c.card_id)}')">
+                ${selected ? "✓ Added to Compare" : "+ Add to Compare"}
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="kpi-grid">
+          <div class="kpi-box">
+            <div class="label">Joining Fee</div>
+            <div class="val">${fmtINR(c.joining_fee)}</div>
+            <div class="sub">${c.fee_options?.length ? "Multiple fee variants" : "Excl. GST where stated"}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="label">Annual / Renewal Fee</div>
+            <div class="val">${fmtINR(c.annual_fee)}</div>
+            <div class="sub">${c.annual_fee_waiver_spend ? `Waived on ${fmtINR(c.annual_fee_waiver_spend)} spend` : "Check waiver terms"}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="label">Forex Markup</div>
+            <div class="val">${fmtPct(c.forex_markup_pct)}</div>
+            <div class="sub">International spend fee</div>
+          </div>
+          <div class="kpi-box">
+            <div class="label">Airport Lounges</div>
+            <div class="val">${c.domestic_lounge_visits ?? "—"} / ${c.international_lounge_visits ?? "—"}</div>
+            <div class="sub">Domestic / International visits</div>
+          </div>
+          <div class="kpi-box">
+            <div class="label">Interest Rate (APR)</div>
+            <div class="val">${c.interest_rate_monthly_pct != null ? `${c.interest_rate_monthly_pct}% / mo` : "—"}</div>
+            <div class="sub">${c.interest_rate_annual_pct != null ? `${c.interest_rate_annual_pct}% p.a.` : "Revolving finance charge"}</div>
+          </div>
+        </section>
+
+        <section class="detail-sections">
+          <div class="panel">
+            <h3>Fees, Waivers &amp; Charges</h3>
+            <ul class="clean-list">
+              ${charges.map(([k, v]) => `<li><strong>${k}:</strong> ${esc(v)}</li>`).join("")}
+              ${(c.fee_options || []).map((opt) => `<li><strong>Fee Variant:</strong> ${esc(opt)}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h3>Rewards &amp; Exclusions</h3>
+            ${rewardRows.length ? `<ul class="clean-list" style="margin-bottom:14px">${rewardRows.join("")}</ul>` : ""}
+            ${c.reward_exclusions?.length ? `<p style="font-size:13px;margin:0 0 12px"><strong>Excluded Categories:</strong> ${c.reward_exclusions.map((e) => `<span class="tag">${esc(e)}</span>`).join(" ")}</p>` : ""}
+            ${c.reward_notes?.length ? `<ul class="clean-list">${c.reward_notes.slice(0, 6).map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : !rewardRows.length ? `<p class="empty-note">No structured reward rules extracted from the product page.</p>` : ""}
+          </div>
+
+          <div class="panel">
+            <h3>Eligibility Criteria</h3>
+            ${eligRows.length ? `<ul class="clean-list" style="margin-bottom:12px">${eligRows.join("")}</ul>` : ""}
+            ${c.eligibility_notes?.length ? `<ul class="clean-list">${c.eligibility_notes.slice(0, 6).map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : !eligRows.length ? `<p class="empty-note">Not explicitly published on the product summary page.</p>` : ""}
+          </div>
+
+          <div class="panel">
+            <h3>Welcome &amp; Milestone Perks</h3>
+            ${
+              c.welcome_benefits?.length || c.milestone_benefits?.length
+                ? `<ul class="clean-list">
+                    ${(c.welcome_benefits || []).slice(0, 4).map((w) => `<li><strong>Welcome:</strong> ${esc(w)}</li>`).join("")}
+                    ${(c.milestone_benefits || []).slice(0, 4).map((m) => `<li><strong>Milestone:</strong> ${esc(m)}</li>`).join("")}
+                  </ul>`
+                : `<p class="empty-note">No explicit welcome or milestone tier extracted.</p>`
+            }
+          </div>
+
+          <div class="panel">
+            <h3>Key Benefits</h3>
+            ${
+              c.benefits?.length
+                ? `<ul class="clean-list">${c.benefits.slice(0, 8).map((b) => `<li><strong>${esc(b.benefit_type)}:</strong> ${esc(b.benefit_description)}</li>`).join("")}</ul>`
+                : `<p class="empty-note">No structured benefits extracted.</p>`
+            }
+          </div>
+
+          <div class="panel">
+            <h3>Merchant Offers</h3>
+            ${
+              c.merchant_offers?.length
+                ? `<ul class="clean-list">${c.merchant_offers.slice(0, 8).map((o) => `<li>${esc(o.description)}</li>`).join("")}</ul>`
+                : `<p class="empty-note">No active partner offers extracted.</p>`
+            }
+          </div>
+        </section>
+
+        <details class="evidence-box">
+          <summary>Source Evidence &amp; Verification Provenance (${esc(c.data_status || "partial")} · Last fetched ${esc((c.last_fetched_at || "").slice(0, 10))})</summary>
+          <p style="font-size:13px;color:var(--ink-secondary);margin:10px 0 0">
+            Official URL: <a href="${esc(c.official_url || c.source_url)}" target="_blank" rel="noopener noreferrer">${esc(c.official_url || c.source_url)}</a>
+          </p>
+          <pre class="evidence-pre">${esc(JSON.stringify(c.evidence || {}, null, 2))}</pre>
+        </details>
+      `;
+    }
+
+    function renderCompare() {
+      // Default to first 3 richly populated cards if user hasn't picked any yet
+      if (!state.compareIds.length && state.cards.length >= 2) {
+        const sorted = [...state.cards].sort((a, b) => (b.completeness || 0) - (a.completeness || 0));
+        state.compareIds = sorted.slice(0, 3).map((c) => c.card_id);
+      }
+      const selected = state.compareIds.map((id) => state.cards.find((c) => c.card_id === id)).filter(Boolean);
+      const slotCount = Math.min(4, Math.max(3, selected.length + (selected.length < 4 ? 1 : 0)));
+      const optionsHtml = (currentId) =>
+        `<option value="">+ Select a card…</option>` +
+        state.cards
+          .map(
+            (c) =>
+              `<option value="${esc(c.card_id)}" ${c.card_id === currentId ? "selected" : ""}>${esc(c.issuer)} — ${esc(c.card_name)}</option>`
+          )
+          .join("");
+
+      const rows = [
+        { label: "Issuer", get: (c) => c.issuer },
+        { label: "Network & UPI", get: (c) => [(c.card_network || []).join(", "), c.upi_enabled ? "UPI Enabled" : ""].filter(Boolean).join(" · ") || "—" },
+        { label: "Category", get: (c) => (c.card_category || []).join(", ") || "—" },
+        { label: "Joining Fee", get: (c) => fmtINR(c.joining_fee), num: (c) => c.joining_fee, prefer: "min" },
+        { label: "Annual Fee", get: (c) => fmtINR(c.annual_fee), num: (c) => c.annual_fee, prefer: "min" },
+        { label: "Annual Fee Waiver", get: (c) => fmtINR(c.annual_fee_waiver_spend), num: (c) => c.annual_fee_waiver_spend, prefer: "min" },
+        { label: "Forex Markup", get: (c) => fmtPct(c.forex_markup_pct), num: (c) => c.forex_markup_pct, prefer: "min" },
+        { label: "Interest Rate (APR)", get: (c) => (c.interest_rate_monthly_pct != null ? `${c.interest_rate_monthly_pct}%/mo${c.interest_rate_annual_pct ? ` (${c.interest_rate_annual_pct}% p.a.)` : ""}` : "—") },
+        { label: "Domestic Lounges", get: (c) => (c.domestic_lounge_visits != null ? `${c.domestic_lounge_visits} visits` : "—"), num: (c) => c.domestic_lounge_visits, prefer: "max" },
+        { label: "International Lounges", get: (c) => (c.international_lounge_visits != null ? `${c.international_lounge_visits} visits` : "—"), num: (c) => c.international_lounge_visits, prefer: "max" },
+        { label: "Fuel Surcharge Waiver", get: (c) => (c.fuel_surcharge_waiver_pct != null ? `${c.fuel_surcharge_waiver_pct}%${c.fuel_surcharge_waiver_cap ? ` (cap ${fmtINR(c.fuel_surcharge_waiver_cap)})` : ""}` : "—") },
+        { label: "Reward Point Value", get: (c) => (c.reward_point_value_inr != null ? `₹${c.reward_point_value_inr}` : "—"), num: (c) => c.reward_point_value_inr, prefer: "max" },
+        { label: "Structured Rewards", get: (c) => (c.rewards?.length ? c.rewards.slice(0, 3).map((r) => `${r.reward_rate} ${r.reward_unit}${r.spend_category ? ` (${r.spend_category})` : ""}`).join(" • ") : "—") },
+        { label: "Income Eligibility", get: (c) => {
+            if (c.eligibility_rules?.length) {
+              return c.eligibility_rules.map((e) => `${e.employment_type}: ${fmtINR(e.minimum_monthly_salary || e.minimum_annual_income)}`).join(" • ");
+            }
+            return c.minimum_monthly_salary ? `${fmtINR(c.minimum_monthly_salary)}/mo` : c.minimum_annual_income ? `${fmtINR(c.minimum_annual_income)}/yr` : "—";
+          }
+        },
+        { label: "Welcome Benefits", get: (c) => c.welcome_benefits?.[0] || "—" },
+        { label: "Milestone Benefits", get: (c) => c.milestone_benefits?.[0] || "—" },
+        { label: "Reward Exclusions", get: (c) => (c.reward_exclusions || []).join(", ") || "—" },
+        { label: "Add-on Card Fee", get: (c) => fmtINR(c.addon_card_fee) },
+        { label: "Official Link", raw: true, get: (c) => `<a href="${esc(c.application_links?.[0] || c.official_url || c.source_url)}" target="_blank" rel="noopener noreferrer">View Official Page ↗</a>` },
+      ];
+
+      const bodyRows = rows
+        .map((row) => {
+          const vals = Array.from({ length: slotCount }, (_, i) => (selected[i] ? row.get(selected[i]) : "—"));
+          if (state.diffOnly) {
+            const activeVals = selected.map((c) => row.get(c));
+            if (new Set(activeVals).size <= 1) return "";
+          }
+          let bestVal = null;
+          if (row.num && selected.length >= 2) {
+            const nums = selected.map(row.num).filter((n) => n !== null && n !== undefined);
+            if (nums.length >= 2) {
+              bestVal = row.prefer === "min" ? Math.min(...nums) : Math.max(...nums);
+            }
+          }
+          return `<tr>
+            <th class="row-label">${row.label}</th>
+            ${vals
+              .map((v, i) => {
+                const card = selected[i];
+                const isBest = card && row.num && bestVal !== null && row.num(card) === bestVal;
+                return `<td class="${isBest ? "best-cell" : ""}">${row.raw ? v : esc(v)}</td>`;
+              })
+              .join("")}
+          </tr>`;
+        })
+        .join("");
+
+      return `
+        <section class="compare-header">
+          <div>
+            <h2>Compare credit cards.</h2>
+            <div style="color:var(--ink-secondary)">Evaluate up to four cards side by side across fees, waivers, forex, lounges, rewards, and eligibility.</div>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer">
+            <input type="checkbox" ${state.diffOnly ? "checked" : ""} onchange="state.diffOnly=this.checked;render()" />
+            Show only differences
+          </label>
+        </section>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th class="row-label">Attribute</th>
+                ${Array.from({ length: slotCount }, (_, i) => {
+                  const card = selected[i];
+                  return `<th>
+                    <select class="compare-select" aria-label="Card ${i + 1}" onchange="setCompareSlot(${i}, this.value)">
+                      ${optionsHtml(card?.card_id || "")}
+                    </select>
+                    ${card ? `<div style="margin-top:8px"><button style="font-size:12px;color:var(--accent)" onclick="navigate('detail','${esc(card.card_id)}')">Open full details →</button></div>` : ""}
+                  </th>`;
+                }).join("")}
+              </tr>
+            </thead>
+            <tbody>${bodyRows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function onSearch(val) {
+      state.filters.q = val;
+      state.pageSize = 36;
+      render();
+      const input = document.getElementById("search-input");
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function setFilter(key, value) {
+      state.filters[key] = value;
+      state.pageSize = 36;
+      render();
+    }
+
+    function loadMore() {
+      state.pageSize += 36;
+      render();
+    }
+
+    function render() {
+      document.getElementById("tab-discover").classList.toggle("active", state.view !== "compare");
+      document.getElementById("tab-compare").classList.toggle("active", state.view === "compare");
+      const app = document.getElementById("app");
+      if (state.view === "detail") {
+        app.innerHTML = renderDetail();
+      } else if (state.view === "compare") {
+        app.innerHTML = renderCompare();
+      } else {
+        app.innerHTML = renderDiscover();
+      }
+      renderDock();
+    }
+
+    window.addEventListener("hashchange", () => {
+      syncFromHash();
+      render();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement?.tagName !== "INPUT" && state.view === "discover") {
+        e.preventDefault();
+        document.getElementById("search-input")?.focus();
+      }
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
