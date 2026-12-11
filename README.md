@@ -1,6 +1,15 @@
 # MFAPIs credit card ETL
 
-The catalog tracks 66 official credit card products across ten Indian issuers in `config/products.json`. A mapped product entry is distinct from a successful live extraction. `main.py` runs one configurable product-page collector (`pipeline/catalog.py`, `pipeline/evidence.py`, `pipeline/enrichment.py`) backed by per-issuer extraction rules behind `extractors.catalog_rules.rules_for(issuer)`.
+The catalog tracks official Indian credit card products across 22 configured issuers in `config/issuers.json` (currently 516 discovered & curated products in `config/products.json`). A mapped product entry is distinct from a successful live extraction. `main.py` runs one configurable product-page collector (`pipeline/catalog.py`, `pipeline/evidence.py`, `pipeline/enrichment.py`, `pipeline/decision_fields.py`) backed by per-issuer extraction rules behind `extractors.catalog_rules.rules_for(issuer)`.
+
+## Auto-discover all Indian credit cards
+
+Run `python -m pipeline.discovery` to crawl official `robots.txt`-permitted XML sitemaps and issuer listing pages across all 22 issuers in `config/issuers.json`, merging newly discovered card URLs into `config/products.json` while preserving existing curated metadata (`terms_url`, `fee_schedule`, `fallback_source`):
+
+```sh
+python -m pipeline.discovery
+python -m pipeline.discovery --issuer "HDFC Bank" --dry-run
+```
 
 ## Install and run
 
@@ -15,7 +24,7 @@ cp .env.example .env
 python main.py
 ```
 
-`main.py` loads `.env` automatically and performs both initial and incremental runs. Versioned SQL migrations in `migrations/` are tracked in `schema_migrations` and executed once per database in a transaction without splitting procedural SQL on semicolons. PostgreSQL views in `migrations/002_views.postgres.sql` expose `mf_credit_card_master` (including `fee_options`, `completeness`, `pending_review`, `last_fetched_at`, and `last_verified_at`), `mf_eligibility`, `mf_employment_rules`, `mf_rewards`, `mf_benefits`, and `mf_merchant_offers`. Indian rupee amounts exclude taxes when qualified by the source text. Missing fields remain `null` (unknown) rather than zero.
+`main.py` loads `.env` automatically and performs both initial and incremental runs. Versioned SQL migrations in `migrations/` are tracked in `schema_migrations` and executed once per database in a transaction without splitting procedural SQL on semicolons. PostgreSQL views in `migrations/002_views.postgres.sql` expose `mf_credit_card_master`, `mf_card_decision_profile` (joining issuer, card network/category, UPI capability, joining/annual fees, fee waiver spend, forex markup, monthly/annual APR, fuel surcharge waiver, add-on/cash-advance/late fees, reward point value, domestic/international lounge visits, eligibility, welcome/milestone benefits, exclusions, and links), `mf_eligibility`, `mf_employment_rules`, `mf_rewards`, `mf_benefits`, and `mf_merchant_offers`. Indian rupee amounts exclude taxes when qualified by the source text. Missing fields remain `null` (unknown) rather than zero.
 
 ## Reproduce the offline sample
 
@@ -65,4 +74,4 @@ Run `python -m pipeline.coverage` to collect all 66 live product pages in `confi
 
 ## Verification
 
-`.github/workflows/catalog.yml` installs pinned dependencies, runs all 21 unit tests against PostgreSQL 16 (`TEST_POSTGRES=1`)—covering parser validation, issuer rule fixtures, four-week deduplicated flagging, critical/descriptive split, first-observation override approval, semicolon-safe migrations, `mf_credit_card_master` views, durable S3 archiving, and live official-document fallback—replays the sample twice, verifies `pg_dump`/`pg_restore`, and executes live collection on push or manual dispatch.
+`.github/workflows/catalog.yml` installs pinned dependencies, runs all 26 unit tests against PostgreSQL 16 (`TEST_POSTGRES=1`)—covering parser validation, applicant decision fields, issuer auto-discovery, issuer rule fixtures, four-week deduplicated flagging, critical/descriptive split, first-observation override approval, semicolon-safe migrations, `mf_credit_card_master` views, durable S3 archiving, and live official-document fallback—replays the sample twice, verifies `pg_dump`/`pg_restore`, and executes live collection on push or manual dispatch.

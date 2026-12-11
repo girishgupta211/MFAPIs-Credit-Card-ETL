@@ -2,6 +2,8 @@
 import re
 from urllib.parse import urljoin, urlsplit
 
+from pipeline.decision_fields import extract_decision_fields
+
 MONEY = r"(?:₹|INR|Rs\.?)\s*([0-9][0-9,]*(?:\.\d{1,2})?)"
 LABEL = r"(joining|annual(?: renewal)?|renewal) fees?"
 LABELED = re.compile(
@@ -14,7 +16,7 @@ LABELED = re.compile(
 )
 
 
-def enrich(payload, lines, source):
+def enrich(payload, lines, source, card_name=""):
     issues = []
     for idx, raw in enumerate(lines):
         line = " ".join(raw.split()).strip(" *")
@@ -124,6 +126,7 @@ def enrich(payload, lines, source):
             offer = dict(description=line, source_url=source)
             if offer not in payload["merchant_offers"]:
                 payload["merchant_offers"].append(offer)
+    extract_decision_fields(payload, lines, source_url=source, card_name=card_name)
     return sorted(set(issues))
 
 

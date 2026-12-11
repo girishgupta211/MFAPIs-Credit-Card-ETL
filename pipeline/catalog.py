@@ -20,6 +20,14 @@ ROOT = Path(__file__).resolve().parents[1]
 SCALAR_CRITICAL_FIELDS = (
     "joining_fee",
     "annual_fee",
+    "annual_fee_waiver_spend",
+    "forex_markup_pct",
+    "interest_rate_monthly_pct",
+    "interest_rate_annual_pct",
+    "fuel_surcharge_waiver_pct",
+    "fuel_surcharge_waiver_cap",
+    "addon_card_fee",
+    "reward_point_value_inr",
     "minimum_monthly_salary",
     "minimum_annual_income",
     "minimum_age",
@@ -33,6 +41,16 @@ CRITICAL_FIELDS = (
     "rewards",
 )
 DESCRIPTIVE_FIELDS = (
+    "card_network",
+    "card_category",
+    "upi_enabled",
+    "domestic_lounge_visits",
+    "international_lounge_visits",
+    "welcome_benefits",
+    "milestone_benefits",
+    "reward_exclusions",
+    "cash_advance_fee",
+    "late_payment_fee",
     "benefits",
     "merchant_offers",
     "reward_notes",
@@ -44,7 +62,20 @@ DESCRIPTIVE_FIELDS = (
     "evidence",
     "field_sources",
 )
-NUMERIC_FIELDS = {"joining_fee", "annual_fee", "minimum_monthly_salary", "minimum_annual_income"}
+NUMERIC_FIELDS = {
+    "joining_fee",
+    "annual_fee",
+    "annual_fee_waiver_spend",
+    "forex_markup_pct",
+    "interest_rate_monthly_pct",
+    "interest_rate_annual_pct",
+    "fuel_surcharge_waiver_pct",
+    "fuel_surcharge_waiver_cap",
+    "addon_card_fee",
+    "reward_point_value_inr",
+    "minimum_monthly_salary",
+    "minimum_annual_income",
+}
 AGE_FIELDS = {"minimum_age", "maximum_age"}
 STATUS_BY_KIND = {
     "mapped_excerpt": "mapped_partial",
@@ -878,7 +909,7 @@ def execute(store, products, output, sample=False, collector=None, source_kind=N
                         payload["evidence"].setdefault(field, []).append(row["row"])
                         payload.setdefault("field_sources", {})[field] = row["source_url"]
             if not sample:
-                warnings.extend(enrich(payload, lines, source["source_url"]))
+                warnings.extend(enrich(payload, lines, source["source_url"], card_name=source["card_name"]))
                 payload.update(collector.links)
                 if source.get("expected_hash") and source["expected_hash"] != digest:
                     payload["fallback_source_updated"] = dict(
@@ -996,9 +1027,24 @@ def export_snapshot(store, output, run_counts):
     populated = Counter()
     field_gaps = []
     tracked = (
+        "card_network",
+        "card_category",
+        "upi_enabled",
         "joining_fee",
         "annual_fee",
+        "annual_fee_waiver_spend",
         "fee_options",
+        "forex_markup_pct",
+        "interest_rate_monthly_pct",
+        "interest_rate_annual_pct",
+        "fuel_surcharge_waiver_pct",
+        "addon_card_fee",
+        "reward_point_value_inr",
+        "domestic_lounge_visits",
+        "international_lounge_visits",
+        "welcome_benefits",
+        "milestone_benefits",
+        "reward_exclusions",
         "minimum_monthly_salary",
         "minimum_annual_income",
         "eligibility_rules",

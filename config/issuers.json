@@ -1,0 +1,314 @@
+[
+  {
+    "issuer": "HDFC Bank",
+    "domains": ["hdfc.bank.in", "hdfcbank.com"],
+    "sitemaps": ["https://www.hdfc.bank.in/sitemap.xml"],
+    "listing_urls": [
+      "https://www.hdfc.bank.in/credit-cards",
+      "https://www.hdfc.bank.in/business-credit-cards"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?hdfc\\.bank\\.in/(?:business-)?credit-cards/[a-z0-9-]+/?$"
+    ],
+    "exclude_patterns": [
+      "/(?:apply|eligibility|fees|charges|offers|rewards|emi|faq|compare|login|netbanking|status|block|pin|statement|calculator|types-of|best-|how-to|blog|contact|support|terms|mitc)(?:/|$|-)"
+    ]
+  },
+  {
+    "issuer": "ICICI Bank",
+    "domains": ["icici.bank.in", "icicibank.com"],
+    "sitemaps": ["https://www.icici.bank.in/sitemap.xml"],
+    "listing_urls": [
+      "https://www.icici.bank.in/personal-banking/cards/credit-card"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?icici\\.bank\\.in/personal-banking/cards/credit-card/[a-z0-9-]+(?:/[a-z0-9-]+)?/?$"
+    ],
+    "exclude_patterns": [
+      "/(?:apply|eligibility|fees|charges|offers|rewards|emi|faq|compare|login|status|block|pin|statement|calculator|features|benefits|how-to|terms|mitc|all-credit-cards|credit-card-)(?:/|$)"
+    ]
+  },
+  {
+    "issuer": "SBI Card",
+    "domains": ["sbicard.com"],
+    "sitemaps": ["https://www.sbicard.com/sitemap.xml"],
+    "listing_urls": [
+      "https://www.sbicard.com/en/personal/credit-cards.page"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?sbicard\\.com/en/personal/credit-cards/(?:[a-z0-9-]+/)?[a-z0-9-]+\\.(?:html|page)$"
+    ],
+    "exclude_patterns": [
+      "/(?:rewards|travel|shopping|lifestyle|banking-partnership|miscellaneous|compare|apply|offers|faq|terms|mitc)\\.(?:html|page)$"
+    ],
+    "default_fee_schedule": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933"
+  },
+  {
+    "issuer": "Axis Bank",
+    "domains": ["axis.bank.in", "axisbank.com"],
+    "sitemaps": ["https://www.axis.bank.in/sitemap.xml"],
+    "listing_urls": [
+      "https://www.axis.bank.in/cards/credit-card"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?axis\\.bank\\.in/cards/credit-card/[a-z0-9-]+/?$"
+    ],
+    "exclude_patterns": [
+      "/(?:apply|eligibility|fees|charges|offers|rewards|emi|faq|compare|login|status|block|pin|statement|calculator|features|terms|mitc|explore|all-)(?:/|$)"
+    ]
+  },
+  {
+    "issuer": "Kotak Mahindra Bank",
+    "domains": ["kotak.bank.in", "kotak.com"],
+    "sitemaps": ["https://www.kotak.bank.in/sitemap.xml"],
+    "listing_urls": [
+      "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?kotak\\.bank\\.in/en/personal-banking/cards/credit-cards/[a-z0-9-]+\\.html$"
+    ],
+    "exclude_patterns": [
+      "/(?:apply|eligibility|fees|charges|offers|rewards|emi|faq|compare|login|status|block|pin|statement|calculator|terms|mitc|credit-card-)"
+    ]
+  },
+  {
+    "issuer": "IndusInd Bank",
+    "domains": ["indusind.bank.in", "indusind.com"],
+    "sitemaps": ["https://www.indusind.bank.in/sitemap.xml"],
+    "listing_urls": [
+      "https://www.indusind.bank.in/in/en/personal/cards/credit-card.html"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?indusind\\.bank\\.in/in/en/personal/cards/credit-card/[a-z0-9-]+\\.html$"
+    ],
+    "exclude_patterns": [
+      "/(?:apply|eligibility|fees|charges|offers|rewards|emi|faq|compare|login|status|block|pin|statement|calculator|terms|mitc|all-)"
+    ]
+  },
+  {
+    "issuer": "IDFC FIRST Bank",
+    "domains": ["idfcfirst.bank.in", "idfcfirstbank.com"],
+    "sitemaps": ["https://www.idfcfirst.bank.in/sitemap.xml"],
+    "listing_urls": [
+      "https://www.idfcfirst.bank.in/credit-card"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?idfcfirst\\.bank\\.in/credit-card/(?:metal-credit-card/)?[a-z0-9-]+/?$"
+    ],
+    "exclude_patterns": [
+      "/(?:apply|eligibility|fees|charges|offers|rewards|emi|faq|compare|login|status|block|pin|statement|calculator|terms|mitc|metal-credit-card/?$|rupay-credit-card/?$|lifetime-free-credit-card/?$|credit-card-)"
+    ]
+  },
+  {
+    "issuer": "AU Small Finance Bank",
+    "domains": ["au.bank.in", "aubank.in"],
+    "sitemaps": ["https://www.au.bank.in/sitemap.xml"],
+    "listing_urls": [
+      "https://www.au.bank.in/personal-banking/credit-cards",
+      "https://www.au.bank.in/premium-banking/credit-cards"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?au\\.bank\\.in/(?:personal|premium)-banking/credit-cards/[a-z0-9-]+/?$"
+    ],
+    "exclude_patterns": [
+      "/(?:apply|eligibility|fees|charges|offers|rewards|emi|faq|compare|login|status|block|pin|statement|calculator|terms|mitc)(?:/|$)"
+    ]
+  },
+  {
+    "issuer": "HSBC",
+    "domains": ["hsbc.bank.in", "hsbc.co.in"],
+    "sitemaps": ["https://www.hsbc.bank.in/sitemap.xml"],
+    "listing_urls": [
+      "https://www.hsbc.bank.in/credit-cards/"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?hsbc\\.bank\\.in/credit-cards/products/[a-z0-9-]+/?$"
+    ],
+    "exclude_patterns": [
+      "/(?:compare|apply|offers|rewards|faq|terms|mitc)(?:/|$)"
+    ]
+  },
+  {
+    "issuer": "American Express",
+    "domains": ["americanexpress.com"],
+    "sitemaps": ["https://www.americanexpress.com/in/sitemap.xml"],
+    "listing_urls": [
+      "https://www.americanexpress.com/in/credit-cards/all-cards/"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?americanexpress\\.com/in/(?:credit-cards|charge-cards)/[a-z0-9-]+/?$"
+    ],
+    "exclude_patterns": [
+      "/(?:all-cards|compare|apply|offers|rewards|faq|terms|mitc|travel-cards|cashback-cards|membership-rewards-cards)(?:/|$)"
+    ]
+  },
+  {
+    "issuer": "RBL Bank",
+    "domains": ["rblbank.com", "rbl.bank.in"],
+    "sitemaps": ["https://www.rblbank.com/sitemap.xml"],
+    "listing_urls": [
+      "https://www.rblbank.com/personal-banking/cards/credit-cards"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?rblbank\\.com/(?:personal-banking/cards/)?credit-cards/[a-z0-9-]+(?:/[a-z0-9-]+)?/?$"
+    ],
+    "exclude_patterns": [
+      "/(?:apply|eligibility|fees|charges|offers|rewards|emi|faq|compare|login|status|block|pin|statement|calculator|terms|mitc|types)(?:/|$)"
+    ]
+  },
+  {
+    "issuer": "YES Bank",
+    "domains": ["yesbank.in", "yes.bank.in"],
+    "sitemaps": ["https://www.yesbank.in/sitemap.xml"],
+    "listing_urls": [
+      "https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?yesbank\\.in/personal-banking/yes-individual/cards/credit-cards/[a-z0-9-]+(?:/[a-z0-9-]+)?/?$"
+    ],
+    "exclude_patterns": [
+      "/(?:apply|eligibility|fees|charges|offers|rewards|emi|faq|compare|login|status|block|pin|statement|calculator|terms|mitc)(?:/|$)"
+    ]
+  },
+  {
+    "issuer": "Standard Chartered",
+    "domains": ["sc.com"],
+    "sitemaps": ["https://www.sc.com/in/sitemap.xml"],
+    "listing_urls": [
+      "https://www.sc.com/in/credit-cards/"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?sc\\.com/in/credit-cards/[a-z0-9-]+/?$"
+    ],
+    "exclude_patterns": [
+      "/(?:apply|eligibility|fees|charges|offers|rewards|emi|faq|compare|login|status|block|pin|statement|calculator|terms|mitc|all-cards|credit-card-)(?:/|$)"
+    ]
+  },
+  {
+    "issuer": "BOBCARD",
+    "domains": ["bobcard.co.in"],
+    "sitemaps": ["https://www.bobcard.co.in/sitemap.xml"],
+    "listing_urls": [
+      "https://www.bobcard.co.in/credit-cards"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?bobcard\\.co\\.in/credit-card-detail/[a-z0-9-]+/?$",
+      "^https://(?:www\\.)?bobcard\\.co\\.in/credit-cards/[a-z0-9-]+/?$"
+    ],
+    "exclude_patterns": [
+      "/(?:apply|eligibility|fees|charges|offers|rewards|emi|faq|compare|login|status|block|pin|statement|calculator|terms|mitc)(?:/|$)"
+    ]
+  },
+  {
+    "issuer": "Federal Bank",
+    "domains": ["federalbank.co.in", "federal.bank.in"],
+    "sitemaps": ["https://www.federalbank.co.in/sitemap.xml"],
+    "listing_urls": [
+      "https://www.federalbank.co.in/credit-cards"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?federalbank\\.co\\.in/[a-z0-9-]*credit-card[a-z0-9-]*/?$"
+    ],
+    "exclude_patterns": [
+      "/(?:credit-cards|apply|eligibility|fees|charges|offers|rewards|emi|faq|compare|login|status|block|pin|statement|calculator|terms|mitc)(?:/|$)"
+    ]
+  },
+  {
+    "issuer": "Canara Bank",
+    "domains": ["canarabank.com"],
+    "sitemaps": ["https://canarabank.com/sitemap.xml"],
+    "listing_urls": [
+      "https://canarabank.com/pages/credit-cards"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?canarabank\\.com/(?:pages/)?[a-z0-9-]*credit-card[a-z0-9-]*/?$"
+    ],
+    "exclude_patterns": [
+      "/(?:credit-cards|apply|faq|terms|mitc)(?:/|$)"
+    ]
+  },
+  {
+    "issuer": "Punjab National Bank",
+    "domains": ["pnbcard.in", "pnbindia.in"],
+    "sitemaps": ["https://www.pnbcard.in/sitemap.xml"],
+    "listing_urls": [
+      "https://www.pnbcard.in/credit-cards.html"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?pnbcard\\.in/[a-z0-9-]+\\.html$"
+    ],
+    "exclude_patterns": [
+      "/(?:index|credit-cards|contact|faq|offers|login|apply|terms|mitc|about|privacy|disclaimer)\\.html$"
+    ]
+  },
+  {
+    "issuer": "Union Bank of India",
+    "domains": ["unionbankofindia.co.in"],
+    "sitemaps": ["https://www.unionbankofindia.co.in/sitemap.xml"],
+    "listing_urls": [
+      "https://www.unionbankofindia.co.in/english/credit-card.aspx"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?unionbankofindia\\.co\\.in/english/[a-z0-9-]*credit-card[a-z0-9-]*\\.aspx$"
+    ],
+    "exclude_patterns": [
+      "/credit-card\\.aspx$"
+    ]
+  },
+  {
+    "issuer": "IDBI Bank",
+    "domains": ["idbibank.in"],
+    "sitemaps": ["https://www.idbibank.in/sitemap.xml"],
+    "listing_urls": [
+      "https://www.idbibank.in/credit-cards.aspx"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?idbibank\\.in/[a-z0-9-]*credit-card[a-z0-9-]*\\.aspx$"
+    ],
+    "exclude_patterns": [
+      "/credit-cards\\.aspx$"
+    ]
+  },
+  {
+    "issuer": "Indian Bank",
+    "domains": ["indianbank.in"],
+    "sitemaps": ["https://www.indianbank.in/sitemap.xml"],
+    "listing_urls": [
+      "https://www.indianbank.in/departments/credit-cards/"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?indianbank\\.in/departments/[a-z0-9-]*credit-card[a-z0-9-]*/?$"
+    ],
+    "exclude_patterns": [
+      "/departments/credit-cards/?$"
+    ]
+  },
+  {
+    "issuer": "South Indian Bank",
+    "domains": ["southindianbank.com"],
+    "sitemaps": ["https://www.southindianbank.com/sitemap.xml"],
+    "listing_urls": [
+      "https://www.southindianbank.com/content/personal-banking/credit-cards/3400"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?southindianbank\\.com/content/personal-banking/[a-z0-9-]*credit-card[a-z0-9-]*(?:/\\d+)?/?$"
+    ],
+    "exclude_patterns": [
+      "/credit-cards/3400/?$"
+    ]
+  },
+  {
+    "issuer": "DBS Bank India",
+    "domains": ["dbs.com"],
+    "sitemaps": ["https://www.dbs.com/in/sitemap.xml"],
+    "listing_urls": [
+      "https://www.dbs.com/in/treasures/cards/credit-cards/default.page"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?dbs\\.com/in/(?:treasures|personal)/cards/credit-cards/[a-z0-9-]+\\.page$"
+    ],
+    "exclude_patterns": [
+      "/default\\.page$"
+    ]
+  }
+]

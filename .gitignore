@@ -27,5 +27,6 @@ output.txt
 
 
 artifacts/
+live/
 *.sqlite
 run.lock
