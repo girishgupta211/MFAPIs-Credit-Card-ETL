@@ -70,6 +70,93 @@
     ]
   },
   {
+    "card_id": "38e91b4e-8149-5f21-bfca-32e1e250ebc8",
+    "issuer": "American Express",
+    "card_name": "Platinum Reserve Credit Card",
+    "official_url": "https://www.americanexpress.com/in/credit-cards/platinum-reserve-credit-card/",
+    "source_url": "https://www.americanexpress.com/in/credit-cards/platinum-reserve-credit-card/",
+    "extracted_at": "2026-12-12T07:09:26.257428+00:00",
+    "last_fetched_at": "2026-12-12T07:09:26.257428+00:00",
+    "last_verified_at": "2026-12-12T07:09:26.257428+00:00",
+    "data_status": "partial",
+    "completeness": 0.5,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": null,
+    "annual_fee_waiver_spend": 10000.0,
+    "application_links": [],
+    "benefits": [
+      {
+        "benefit_description": "Rs. 50 spent except for spend on Fuel, Insurance, Utilities, Cash Transactions and EMI conversion at Point of Sale",
+        "benefit_type": "fuel",
+        "conditions": "Rs. 50 spent except for spend on Fuel, Insurance, Utilities, Cash Transactions and EMI conversion at Point of Sale",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Redeem your Points for over 500 options across travel, dining, accessories and more.",
+        "benefit_type": "dining",
+        "conditions": "Redeem your Points for over 500 options across travel, dining, accessories and more.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "2. You will not earn Membership Rewards Points on your American Express Card for all your spending on fuel, insurance and utility (electricity, water and gas bills) payments. Fuel includes petrol, diesel, CNG from Oil Marketing Companies (OMCs). Utility services includes providers of household/domestic electricity, gas and water. These providers can be government departments and agencies including local, state, municipal organizations, public housing societies and apartment associations.",
+        "benefit_type": "fuel",
+        "conditions": "2. You will not earn Membership Rewards Points on your American Express Card for all your spending on fuel, insurance and utility (electricity, water and gas bills) payments. Fuel includes petrol, diesel, CNG from Oil Marketing Companies (OMCs). Utility services includes providers of household/domestic electricity, gas and water. These providers can be government departments and agencies including local, state, municipal organizations, public housing societies and apartment associations.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Effective March 15, 2020, you will not earn Membership Rewards Points on any EMI option selected from a merchant’s website e.g. online shopping with Amazon or Flipkart etc. and on any EMI option selected at Merchant’s terminal e.g. a Chip and PIN transaction at Croma retail store etc. At the same time, you will continue to earn Membership Rewards® Points on all EMI transactions through American Express® SafeKey and on all EMI conversions done post purchase.",
+        "benefit_type": "shopping",
+        "conditions": "Effective March 15, 2020, you will not earn Membership Rewards Points on any EMI option selected from a merchant’s website e.g. online shopping with Amazon or Flipkart etc. and on any EMI option selected at Merchant’s terminal e.g. a Chip and PIN transaction at Croma retail store etc. At the same time, you will continue to earn Membership Rewards® Points on all EMI transactions through American Express® SafeKey and on all EMI conversions done post purchase.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "5. 0% Convenience fee on fuel purchase at HPCL for transactions less than Rs. 5,000 and 1% Convenience fee on fuel purchases per transaction is applicable for all transactions of Rs. 5,000 and above",
+        "benefit_type": "fuel",
+        "conditions": "5. 0% Convenience fee on fuel purchase at HPCL for transactions less than Rs. 5,000 and 1% Convenience fee on fuel purchases per transaction is applicable for all transactions of Rs. 5,000 and above",
+        "frequency": null
+      }
+    ],
+    "card_network": [
+      "American Express"
+    ],
+    "eligibility_notes": [
+      "I am over 18 years of age",
+      "I have a personal annual income of Rs. 6 Lacs and above (for both Salaried, Self Employed"
+    ],
+    "employment_type": null,
+    "evidence": {
+      "annual_fee_waiver_spend": [
+        "The Annual Membership Renewal fee of Rs.10,000 will be 100% waived off if total spends on American Express Platinum Reserve"
+      ]
+    },
+    "joining_fee": null,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "milestone_benefits": [
+      "9. Enrolment in the monthly milestone benefit will be temporarily unavailable from 11 to 18 November 2026."
+    ],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_exclusions": [
+      "emi",
+      "fuel",
+      "government",
+      "insurance",
+      "utility"
+    ],
+    "rewards": [],
+    "terms_links": [
+      "https://www.americanexpress.com/content/dam/amex/in/legal/mitc/Reserve_Partner_T_C_Feb_19.pdf",
+      "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/BMS-and-FK-Terms-and-Conditions.pdf"
+    ],
+    "welcome_benefits": [
+      "Get a Welcome Gift of 11,000 Bonus Membership Rewards Points.",
+      "1. Welcome Gift is available only in the 1"
+    ]
+  },
+  {
     "card_id": "902ec696-503a-5b40-a7bf-3f1d4fa1b23f",
     "issuer": "American Express",
     "card_name": "Platinum Travel Credit Card",
@@ -217,6 +304,62 @@
       "Rs. 500 cashback as a Welcome Gift on eligible spends",
       "Get cashback of Rs. 500 as a Welcome Gift on spending Rs. 10,000",
       "Welcome Gift is available only in the 1st year on payment of the annual fee and on spending INR 10,000 within 90 days of Cardmembership."
+    ]
+  },
+  {
+    "card_id": "1f57f922-ff4e-5e29-a5ce-7299a5acdea3",
+    "issuer": "American Express",
+    "card_name": "The Platinum Card",
+    "official_url": "https://www.americanexpress.com/in/charge-cards/platinum-card/",
+    "source_url": "https://www.americanexpress.com/in/charge-cards/platinum-card/",
+    "extracted_at": "2026-12-12T07:09:26.425235+00:00",
+    "last_fetched_at": "2026-12-12T07:09:26.425235+00:00",
+    "last_verified_at": "2026-12-12T07:09:26.425235+00:00",
+    "data_status": "partial",
+    "completeness": 0.5,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": 66000.0,
+    "application_links": [],
+    "benefits": [
+      {
+        "benefit_description": "Choose to Pay with points or redeem your points for over 500 options across travel, dining, accessories and more",
+        "benefit_type": "dining",
+        "conditions": "Choose to Pay with points or redeem your points for over 500 options across travel, dining, accessories and more",
+        "frequency": null
+      }
+    ],
+    "card_network": [
+      "American Express"
+    ],
+    "eligibility_notes": [
+      "I am over 18 years of age",
+      "I am Employed and have a Personal Annual Income of INR 25 lakhs and above or Self Employed with a Personal Annual Income of INR 15 lakhs and above."
+    ],
+    "employment_type": null,
+    "evidence": {
+      "annual_fee": [
+        "Annual Fee: INR 66,000 plus applicable taxes",
+        "Annual fee INR 66,000 plus applicable taxes"
+      ]
+    },
+    "joining_fee": null,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_notes": [
+      "Get 3X Membership Reward points on everything, every time you spend abroad.",
+      "Also earn 1 Membership Reward points for every INR 40 spent with your Card"
+    ],
+    "rewards": [],
+    "terms_links": [
+      "https://www.americanexpress.com/in/legal/most-important-terms-conditions-agreements.html"
+    ],
+    "welcome_benefits": [
+      "Welcome gift worth up to INR 60,000",
+      ". You will receive the welcome gift on completion of INR 50,000 spends on basic card and payment of annual fee. The cardmember will have option to choose from vouchers of their choice from catalogue"
     ]
   },
   {
@@ -10679,6 +10822,61 @@
     ]
   },
   {
+    "card_id": "5c8d2ca9-59c6-5859-94cc-d84c15133753",
+    "issuer": "HDFC Bank",
+    "card_name": "Marriott Bonvoy HDFC Bank Credit Card",
+    "official_url": "https://www.hdfc.bank.in/credit-cards/marriott-bonvoy-credit-card",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/marriott-bonvoy-credit-card",
+    "extracted_at": "2026-12-12T07:09:26.033149+00:00",
+    "last_fetched_at": "2026-12-12T07:09:26.033149+00:00",
+    "last_verified_at": "2026-12-12T07:09:26.033149+00:00",
+    "data_status": "partial",
+    "completeness": 0.5,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": 3000.0,
+    "application_links": [
+      "https://applyonline.hdfc.bank.in/cards/credit-cards.html?CHANNELSOURCE=MRTB&DEDUPE=N&LGcode=MKTG",
+      "https://applyonline.hdfc.bank.in/cards/credit-cards.html?icid=website_organic_herobanner_marriottbonvoycreditcard:banner:applynow#nbb"
+    ],
+    "benefits": [
+      {
+        "benefit_description": "Earn 4 Marriott Bonvoy Points per Rs. 150 spent on Travel, Dining & Entertainment",
+        "benefit_type": "dining",
+        "conditions": "Earn 4 Marriott Bonvoy Points per Rs. 150 spent on Travel, Dining & Entertainment",
+        "frequency": null
+      }
+    ],
+    "employment_type": null,
+    "evidence": {
+      "annual_fee": [
+        "Joining/ Renewal Membership Fee of ₹3,000 + Applicable Taxes",
+        "Joining/ Annual Fee – Rs. 3,000/- + Applicable Taxes"
+      ],
+      "joining_fee": [
+        "Joining/ Renewal Membership Fee of ₹3,000 + Applicable Taxes",
+        "Joining/ Annual Fee – Rs. 3,000/- + Applicable Taxes"
+      ],
+      "upi_enabled": [
+        "How to make UPI Payments with Credit Card"
+      ]
+    },
+    "joining_fee": 3000.0,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_notes": [
+      "With the Marriott Bonvoy Credit Card, You can earn accelerated reward points on Marriott hotels, get Marriott Bonvoy Silver elite status and upto 4 Free Night awards in a year​"
+    ],
+    "rewards": [],
+    "terms_links": [
+      "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf"
+    ],
+    "upi_enabled": true
+  },
+  {
     "card_id": "2780621d-1798-5958-b92b-64a66c430e9a",
     "issuer": "HDFC Bank",
     "card_name": "Maruti Suzuki Nexa Allmiles Credit Card",
@@ -12170,6 +12368,114 @@
     ]
   },
   {
+    "card_id": "6336e965-1dac-5d45-a9aa-509b36715217",
+    "issuer": "HDFC Bank",
+    "card_name": "Regalia Gold Credit Card",
+    "official_url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+    "extracted_at": "2026-12-12T07:09:23.377630+00:00",
+    "last_fetched_at": "2026-12-12T07:09:23.377630+00:00",
+    "last_verified_at": "2026-12-12T07:09:23.377630+00:00",
+    "data_status": "partial",
+    "completeness": 0.5,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": 2500.0,
+    "annual_fee_waiver_spend": 400000.0,
+    "application_links": [
+      "https://applyonline.hdfc.bank.in/cards/credit-cards.html?CHANNELSOURCE=RGCC&LGCode=MKTG",
+      "https://applyonline.hdfc.bank.in/cards/credit-cards.html?CHANNELSOURCE=RGCC&LGCode=MKTG&mc_id=website_organic_regalia_gold_CC_Cat_pg_apply_online&icid=website_organic_regalia_gold_CC_Cat_pg_apply_online#nbb"
+    ],
+    "benefits": [
+      {
+        "benefit_description": "12 Complimentary domestic lounge visits within India",
+        "benefit_type": "lounge",
+        "conditions": "12 Complimentary domestic lounge visits within India",
+        "frequency": null
+      },
+      {
+        "benefit_description": "6 Complimentary domestic lounge visits outside India",
+        "benefit_type": "lounge",
+        "conditions": "6 Complimentary domestic lounge visits outside India",
+        "frequency": null
+      },
+      {
+        "benefit_description": "3 Lounge visits within India per calendar quarter on spends of ₹60,000 or more in the preceding calendar quarter using the HDFC Bank Regalia Gold Credit Card. Track your lounge benefit eligibility on",
+        "benefit_type": "lounge",
+        "conditions": "3 Lounge visits within India per calendar quarter on spends of ₹60,000 or more in the preceding calendar quarter using the HDFC Bank Regalia Gold Credit Card. Track your lounge benefit eligibility on",
+        "frequency": null
+      },
+      {
+        "benefit_description": "6 Complimentary Lounge Access per calendar year outside India using Priority Pass",
+        "benefit_type": "lounge",
+        "conditions": "6 Complimentary Lounge Access per calendar year outside India using Priority Pass",
+        "frequency": null
+      }
+    ],
+    "domestic_lounge_visits": 12,
+    "employment_type": null,
+    "evidence": {
+      "annual_fee": [
+        "Joining/ Renewal Membership Fee of Rs. 2500 + Applicable Taxes."
+      ],
+      "annual_fee_waiver_spend": [
+        "Fee waiver on annual spends of ₹ 4,00,000",
+        "No, a joining or membership fee of ₹2,500 + taxes needs to be paid when you apply for the Regalia Gold. However, against these fees paid, you receive a welcome benefit of ₹2,500 in terms of a gift voucher. You can also get a renewal fee waiver by spending ₹4 lakh annually."
+      ],
+      "domestic_lounge_visits": [
+        "12 Complimentary domestic lounge visits within India",
+        "6 Complimentary domestic lounge visits outside India"
+      ],
+      "forex_markup_pct": [
+        "2% on all your foreign currency spends."
+      ],
+      "joining_fee": [
+        "Joining/ Renewal Membership Fee of Rs. 2500 + Applicable Taxes."
+      ],
+      "upi_enabled": [
+        "How to make UPI Payments with Credit Card"
+      ]
+    },
+    "forex_markup_pct": 2.0,
+    "joining_fee": 2500.0,
+    "maximum_age": null,
+    "merchant_offers": [
+      {
+        "description": "and get up to 10% discount on partner restaurant restaurants via Swiggy Dineout on paying with HDFC Bank Regalia Gold Credit Card.",
+        "source_url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card"
+      }
+    ],
+    "milestone_benefits": [
+      "Milestone Benefit - Get a ₹2,000/-worth MakeMyTrip, Cleartrip/ Yatra/ EaseMyTrip when you complete ₹1,50,000/- of international spends within one year of activating the program."
+    ],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_notes": [
+      "5X Reward Points on spends at Myntra, Nykaa, Reliance Digital and more!",
+      "5 Reward Points on every Rs. 200 spent (On retail spends)",
+      "Redeem upto maximum of 70% on the travel bookings (Flights, hotels and experiences) using Reward Points.",
+      "The maximum reward points that can be earned in a statement cycle for Regalia Gold is 50,000.",
+      "Reward Points Redemption against each category can be redeemed at 1 Reward point Equivalent to",
+      "Welcome Benefit - 500 Bonus Reward Points on 1st International transaction. This feature is available once in the first year. The same would not be given upon Renewal.",
+      "Cashback Benefit - 1% Cashback on all International transactions (upto Rs. 1,000/- per statement cycle)",
+      "₹1,000 CashBack across 200+ brands on your Credit Card via",
+      "1 Reward point Equivalent to |",
+      "Upto 70% of the booking value can be redeemed through reward points on Flights, Hotels and Experiences. The remaining amount must be paid through credit card.",
+      "Redemption of Reward Points against statement balance (cashback redemption) will be capped at 50,000 Reward Points per month.",
+      "Reward redemption is capped at 50,000 Reward Points per month for flights and hotel bookings on SmartBuy."
+    ],
+    "rewards": [],
+    "terms_links": [
+      "https://www.hdfc.bank.in/credit-cards/services/personal-mitc.html"
+    ],
+    "upi_enabled": true,
+    "welcome_benefits": [
+      "Welcome Benefit - 500 Bonus Reward Points on 1st International transaction. This feature is available once in the first year. The same would not be given upon Renewal.",
+      "No, a joining or membership fee of ₹2,500 + taxes needs to be paid when you apply for the Regalia Gold. However, against these fees paid, you receive a welcome benefit of ₹2,500 in terms of a gift voucher. You can also get a renewal fee waiver by spending ₹4 lakh annually."
+    ]
+  },
+  {
     "card_id": "2e1a3e35-6d02-51e2-93dd-2e5945e57bc5",
     "issuer": "HDFC Bank",
     "card_name": "Retailio Credit Card",
@@ -12908,6 +13214,450 @@
     "upi_enabled": true,
     "welcome_benefits": [
       "Enjoy 1000 Reward Points as welcome benefit."
+    ]
+  },
+  {
+    "card_id": "75202876-03b8-565a-a40e-fbc50c32f232",
+    "issuer": "HDFC Bank",
+    "card_name": "Swiggy BLCK HDFC Bank Credit Card",
+    "official_url": "https://www.hdfc.bank.in/credit-cards/swiggy-blck-hdfc-bank-credit-card",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/swiggy-blck-hdfc-bank-credit-card",
+    "extracted_at": "2026-12-12T07:09:23.898387+00:00",
+    "last_fetched_at": "2026-12-12T07:09:23.898387+00:00",
+    "last_verified_at": "2026-12-12T07:09:23.898387+00:00",
+    "data_status": "partial",
+    "completeness": 0.75,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": null,
+    "annual_fee_waiver_spend": 75000.0,
+    "application_links": [
+      "https://applyonline.hdfc.bank.in/cards/credit-cards.html?CHANNELSOURCE=SWCC#nbb"
+    ],
+    "benefits": [
+      {
+        "benefit_description": "10% Cashback on Swiggy (Food Ordering, Grocery and Dining Out) | 10,000 | 12,000",
+        "benefit_type": "dining",
+        "conditions": "10% Cashback on Swiggy (Food Ordering, Grocery and Dining Out) | 10,000 | 12,000",
+        "frequency": null
+      },
+      {
+        "benefit_description": "5% Cashback on E-shopping (Amazon, Book My Show, Ajio, Nykaa and More) | 8,000 | 4,800",
+        "benefit_type": "shopping",
+        "conditions": "5% Cashback on E-shopping (Amazon, Book My Show, Ajio, Nykaa and More) | 8,000 | 4,800",
+        "frequency": null
+      }
+    ],
+    "card_category": [
+      "dining"
+    ],
+    "card_network": [
+      "Mastercard"
+    ],
+    "employment_type": null,
+    "evidence": {
+      "annual_fee_waiver_spend": [
+        "Joining fee waived on spends of ₹75,000 in 90 days of card issuance",
+        "₹2,00,000 or more in a year, before your Credit Card renewal date and get your renewal fee waived off",
+        "Spend ₹2,00,000 or more in a year before your renewal date to get your next year’s renewal fee waived."
+      ],
+      "joining_fee": [
+        "Joining Fee of ₹1,000 will be waived on spending ₹75,000 in the first 90 days. (Applicable for first Year only)."
+      ]
+    },
+    "joining_fee": 1000.0,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_notes": [
+      "10% CashBack on spends across Swiggy app transactions.",
+      "5% CashBack on select online spends.",
+      "10% CashBack* on Swiggy application (Food ordering, Instamart & Dineout ). For more details,",
+      "5% CashBack* on online spends across select online Merchants. For the list of eligible Merchants and MCCs,",
+      "1% CashBack* on other categories. For more details,",
+      "To earn 10% CashBack using Swiggy BLCK HDFC Bank Credit Card, the cardholder should make a minimum transaction of ₹249 using the card.",
+      "To earn 5% and 1% CashBack using Swiggy BLCK HDFC Bank Credit Card, the cardholder should make a minimum transaction of ₹100 using the card.",
+      "10% Cashback on Swiggy (Food Ordering, Grocery and Dining Out) | 10,000 | 12,000",
+      "5% Cashback on E-shopping (Amazon, Book My Show, Ajio, Nykaa and More) | 8,000 | 4,800",
+      "You earn 10% CashBack on eligible Swiggy app spends, 5% CashBack on select online merchants and categories and 1% CashBack on all other categories, as per applicable terms and merchant eligibility."
+    ],
+    "rewards": [
+      {
+        "evidence": "10% CashBack on spends across Swiggy app transactions.",
+        "exclusions": null,
+        "monthly_cap": null,
+        "reward_rate": 10.0,
+        "reward_type": "cashback",
+        "reward_unit": "percent",
+        "spend_category": "spends across Swiggy app transactions"
+      },
+      {
+        "evidence": "5% CashBack on select online spends.",
+        "exclusions": null,
+        "monthly_cap": null,
+        "reward_rate": 5.0,
+        "reward_type": "cashback",
+        "reward_unit": "percent",
+        "spend_category": "select online spends"
+      },
+      {
+        "evidence": "10% Cashback on Swiggy (Food Ordering, Grocery and Dining Out) | 10,000 | 12,000",
+        "exclusions": null,
+        "monthly_cap": null,
+        "reward_rate": 10.0,
+        "reward_type": "cashback",
+        "reward_unit": "percent",
+        "spend_category": "Swiggy (Food Ordering, Grocery and Dining Out) | 10,000 | 12,000"
+      },
+      {
+        "evidence": "5% Cashback on E-shopping (Amazon, Book My Show, Ajio, Nykaa and More) | 8,000 | 4,800",
+        "exclusions": null,
+        "monthly_cap": null,
+        "reward_rate": 5.0,
+        "reward_type": "cashback",
+        "reward_unit": "percent",
+        "spend_category": "E-shopping (Amazon, Book My Show, Ajio, Nykaa and More) | 8,000 | 4,800"
+      }
+    ],
+    "terms_links": [
+      "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf"
+    ],
+    "welcome_benefits": [
+      "Complimentary Swiggy BLCK membership for 3 months as a welcome benefit.",
+      "You receive a complimentary 3-month Swiggy BLCK membership as a welcome benefit after activating your card."
+    ]
+  },
+  {
+    "card_id": "44b4f803-54c0-5443-9bba-6b210898ddb7",
+    "issuer": "HDFC Bank",
+    "card_name": "Swiggy HDFC Bank Credit Card",
+    "official_url": "https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card",
+    "extracted_at": "2026-12-12T07:09:24.411919+00:00",
+    "last_fetched_at": "2026-12-12T07:09:24.411919+00:00",
+    "last_verified_at": "2026-12-12T07:09:24.411919+00:00",
+    "data_status": "partial",
+    "completeness": 0.75,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": 500.0,
+    "annual_fee_waiver_spend": 200000.0,
+    "application_links": [
+      "https://applyonline.hdfc.bank.in/cards/credit-cards.html?CHANNELSOURCE=SWCC&LGCode=MKTG&mc_id=website_organic_swiggy_CC_Cat_pg_apply_online&icid=website_organic_swiggy_CC_Cat_pg_apply_online#nbb"
+    ],
+    "benefits": [
+      {
+        "benefit_description": "1% CashBack* on other category spends, except for fuel, rent, EMI, wallet, jewellery and Government related transactions.",
+        "benefit_type": "fuel",
+        "conditions": "1% CashBack* on other category spends, except for fuel, rent, EMI, wallet, jewellery and Government related transactions.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "| 5% Cashback on E-shopping spends* | 30000 | 18000",
+        "benefit_type": "shopping",
+        "conditions": "| 5% Cashback on E-shopping spends* | 30000 | 18000",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Over and above this, you can also enjoy 1% CashBack* on other categories up to ₹500 per billing cycle except on Fuel, Rent, EMI, Wallet, Jewelry and Govt. related spends. For more details on key benefits, please refer to Swiggy HDFC Bank Credit Card T&C For information on welcome benefit please refer to Q.4 .",
+        "benefit_type": "fuel",
+        "conditions": "Over and above this, you can also enjoy 1% CashBack* on other categories up to ₹500 per billing cycle except on Fuel, Rent, EMI, Wallet, Jewelry and Govt. related spends. For more details on key benefits, please refer to Swiggy HDFC Bank Credit Card T&C For information on welcome benefit please refer to Q.4 .",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Swiggy HDFC Bank Credit is a best-in-class product which offers accelerated benefits on Swiggy App and online shopping. Additionally, get a cashback on usage of the card on all other offline spends as well. On activation of the card, get a Swiggy one membership as welcome benefit for 3 months. The card is designed specifically for Swiggy users and customers who have an affinity towards online shopping. HDFC Bank is offering this card in partnership with Swiggy.",
+        "benefit_type": "shopping",
+        "conditions": "Swiggy HDFC Bank Credit is a best-in-class product which offers accelerated benefits on Swiggy App and online shopping. Additionally, get a cashback on usage of the card on all other offline spends as well. On activation of the card, get a Swiggy one membership as welcome benefit for 3 months. The card is designed specifically for Swiggy users and customers who have an affinity towards online shopping. HDFC Bank is offering this card in partnership with Swiggy.",
+        "frequency": null
+      }
+    ],
+    "card_category": [
+      "dining"
+    ],
+    "employment_type": null,
+    "evidence": {
+      "annual_fee": [
+        "Joining Fee / Renewal Membership Fee – ₹500 /- + Applicable Charges"
+      ],
+      "annual_fee_waiver_spend": [
+        "Spend ₹2,00,000 or more in a year, before your Credit Card renewal date and get your renewal fee waived off",
+        "Exclusions for Spends of ₹ 2,00,000 and above for eligibility of renewal year fee waiver are as follows:"
+      ],
+      "joining_fee": [
+        "Joining Fee / Renewal Membership Fee – ₹500 /- + Applicable Charges"
+      ],
+      "upi_enabled": [
+        "How to make UPI Payments with Credit Card"
+      ]
+    },
+    "joining_fee": 500.0,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_notes": [
+      "10% cashback on Swiggy food order",
+      "5% Cashback on online spends",
+      "1% Cashback on all other categories",
+      "10% CashBack* on spends across Swiggy App on Food orders, Instamart, Dineout.",
+      "5% CashBack* on online spends across multiple apps and website.",
+      "1% CashBack* on other category spends, except for fuel, rent, EMI, wallet, jewellery and Government related transactions.",
+      "Cashback earned on Swiggy HDFC Bank Credit Card will be in the form of Statement Credit post 21st Jun ’24. Cashback for the previous month will be adjusted in the subsequent month’s statement balance",
+      "CashBack is not applicable on transactions less than ₹100",
+      "Cashback & Key Milestones | 10% Cashback on Swiggy Food ordering* | 15000 | 18000",
+      "| 5% Cashback on E-shopping spends* | 30000 | 18000",
+      "| 1% Cashback on all other categories* | 50000 | 6000"
+    ],
+    "rewards": [
+      {
+        "evidence": "10% cashback on Swiggy food order",
+        "exclusions": null,
+        "monthly_cap": null,
+        "reward_rate": 10.0,
+        "reward_type": "cashback",
+        "reward_unit": "percent",
+        "spend_category": "Swiggy food order"
+      },
+      {
+        "evidence": "5% Cashback on online spends",
+        "exclusions": null,
+        "monthly_cap": null,
+        "reward_rate": 5.0,
+        "reward_type": "cashback",
+        "reward_unit": "percent",
+        "spend_category": "online spends"
+      },
+      {
+        "evidence": "1% Cashback on all other categories",
+        "exclusions": null,
+        "monthly_cap": null,
+        "reward_rate": 1.0,
+        "reward_type": "cashback",
+        "reward_unit": "percent",
+        "spend_category": "all other categories"
+      }
+    ],
+    "terms_links": [
+      "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/combined-mitc-02-sept-2026-swiggy.pdf"
+    ],
+    "upi_enabled": true,
+    "welcome_benefits": [
+      "Over and above this, you can also enjoy 1% CashBack* on other categories up to ₹500 per billing cycle except on Fuel, Rent, EMI, Wallet, Jewelry and Govt. related spends. For more details on key benefits, please refer to Swiggy HDFC Bank Credit Card T&C For information on welcome benefit please refer to Q.4 .",
+      "Swiggy HDFC Bank Credit is a best-in-class product which offers accelerated benefits on Swiggy App and online shopping. Additionally, get a cashback on usage of the card on all other offline spends as well. On activation of the card, get a Swiggy one membership as welcome benefit for 3 months. The card is designed specifically for Swiggy users and customers who have an affinity towards online shopping. HDFC Bank is offering this card in partnership with Swiggy."
+    ]
+  },
+  {
+    "card_id": "8418e602-c2ac-54ec-ad6d-e06d8d13e67c",
+    "issuer": "HDFC Bank",
+    "card_name": "Tata Neu Infinity HDFC Bank Credit Card",
+    "official_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+    "extracted_at": "2026-12-12T07:09:24.941164+00:00",
+    "last_fetched_at": "2026-12-12T07:09:24.941164+00:00",
+    "last_verified_at": "2026-12-12T07:09:24.941164+00:00",
+    "data_status": "partial",
+    "completeness": 0.5,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": 1499.0,
+    "annual_fee_waiver_spend": 300000.0,
+    "application_links": [
+      "https://applyonline.hdfc.bank.in/cards/credit-cards.html?CHANNELSOURCE=TDCC&LGcode=MKTG",
+      "https://applyonline.hdfc.bank.in/cards/credit-cards.html?CHANNELSOURCE=TDCC"
+    ],
+    "benefits": [
+      {
+        "benefit_description": "2 Complimentary Domestic Lounge Voucher per calendar quarter (up to 8 per calendar year) can be availed on spends of Rs 50,000 or more in a calendar quarter.",
+        "benefit_type": "lounge",
+        "conditions": "2 Complimentary Domestic Lounge Voucher per calendar quarter (up to 8 per calendar year) can be availed on spends of Rs 50,000 or more in a calendar quarter.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "4 Complimentary Lounge Access per calendar year (1 per Quarter), outside India.",
+        "benefit_type": "lounge",
+        "conditions": "4 Complimentary Lounge Access per calendar year (1 per Quarter), outside India.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "W.e.f 10-Jun-2025, Domestic Lounge Access benefit will be Milestone based and can be availed as a Lounge Voucher on spends of Rs 50,000 or more in a calendar quarter. Please note, you can access 2 Complimentary Domestic Lounge Vouchers per calendar quarter (up to 8 per calendar year).",
+        "benefit_type": "lounge",
+        "conditions": "W.e.f 10-Jun-2025, Domestic Lounge Access benefit will be Milestone based and can be availed as a Lounge Voucher on spends of Rs 50,000 or more in a calendar quarter. Please note, you can access 2 Complimentary Domestic Lounge Vouchers per calendar quarter (up to 8 per calendar year).",
+        "frequency": null
+      },
+      {
+        "benefit_description": "and login using your Bank registered mobile number and claim your lounge voucher within 120 days of qualification. Once you have claimed the voucher, you can use the voucher in the eligible lounge list within 180 days of issuance of the voucher, for more details",
+        "benefit_type": "lounge",
+        "conditions": "and login using your Bank registered mobile number and claim your lounge voucher within 120 days of qualification. Once you have claimed the voucher, you can use the voucher in the eligible lounge list within 180 days of issuance of the voucher, for more details",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Using Priority Pass, you and your add on member can together avail up to 4 Complimentary Lounge Access per calendar year (1 per Quarter), outside India.",
+        "benefit_type": "lounge",
+        "conditions": "Using Priority Pass, you and your add on member can together avail up to 4 Complimentary Lounge Access per calendar year (1 per Quarter), outside India.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "4 Complimentary Lounge Access per calendar year (1 per Quarter), outside India. Customers will be charged a transaction fee of $3.25 on their Credit card towards complimentary lounge access, same shall be reversed. Visit exceeding the complimentary quota will be allowed at the discretion of lounge and will also be chargeable by the lounge.",
+        "benefit_type": "lounge",
+        "conditions": "4 Complimentary Lounge Access per calendar year (1 per Quarter), outside India. Customers will be charged a transaction fee of $3.25 on their Credit card towards complimentary lounge access, same shall be reversed. Visit exceeding the complimentary quota will be allowed at the discretion of lounge and will also be chargeable by the lounge.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "1% fuel surcharge waiver at all fuel stations across India",
+        "benefit_type": "fuel",
+        "conditions": "1% fuel surcharge waiver at all fuel stations across India",
+        "frequency": null
+      },
+      {
+        "benefit_description": "1% Fuel Surcharge Waiver",
+        "benefit_type": "fuel",
+        "conditions": "1% Fuel Surcharge Waiver",
+        "frequency": null
+      }
+    ],
+    "card_network": [
+      "RuPay",
+      "Visa"
+    ],
+    "domestic_lounge_visits": 2,
+    "employment_type": null,
+    "evidence": {
+      "annual_fee": [
+        "Joining/Renewal Membership Fee – ₹1,499/- + Applicable Taxes"
+      ],
+      "annual_fee_waiver_spend": [
+        "Spend ₹3,00,000 or more in a year, before your Credit Card renewal date and get your renewal fee waived off."
+      ],
+      "domestic_lounge_visits": [
+        "2 Complimentary Domestic Lounge Voucher per calendar quarter (up to 8 per calendar year) can be availed on spends of Rs 50,000 or more in a calendar quarter.",
+        "W.e.f 10-Jun-2025, Domestic Lounge Access benefit will be Milestone based and can be availed as a Lounge Voucher on spends of Rs 50,000 or more in a calendar quarter. Please note, you can access 2 Complimentary Domestic Lounge Vouchers per calendar quarter (up to 8 per calendar year)."
+      ],
+      "fuel_surcharge_waiver_pct": [
+        "1% fuel surcharge waiver at all fuel stations across India",
+        "1% Fuel Surcharge Waiver"
+      ],
+      "joining_fee": [
+        "Joining/Renewal Membership Fee – ₹1,499/- + Applicable Taxes"
+      ],
+      "upi_enabled": [
+        "- Earn additional 1% back as NeuCoins on any eligible UPI payments by using Tata Neu UPI ID. Additional NeuCoins on Tata Neu UPI payments will be posted directly to your Tata Neu Account, for more details:",
+        "- Total NeuCoins earned on all UPI payments will be capped to 500 NeuCoins per calendar month",
+        "How to make UPI Payments with Credit Card"
+      ]
+    },
+    "fuel_surcharge_waiver_pct": 1.0,
+    "joining_fee": 1499.0,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_exclusions": [
+      "education"
+    ],
+    "rewards": [],
+    "terms_links": [],
+    "upi_enabled": true,
+    "welcome_benefits": [
+      "For eligible customers, option to claim the Welcome Benefit will be available inside Tata Neu App for 180 days from statement date of the eligible transaction. The validity of the NeuCoins given against Welcome Benefit will be 365 days from the claim date.",
+      "3- Tata NeuCoins earned during special promotions or as Welcome Benefit will continue to follow the terms, and the expiry communicated at the time of issuance."
+    ]
+  },
+  {
+    "card_id": "316f579f-a7c5-5d7d-8d7d-960e9b193046",
+    "issuer": "HDFC Bank",
+    "card_name": "Tata Neu Plus HDFC Bank Credit Card",
+    "official_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card",
+    "extracted_at": "2026-12-12T07:09:25.497933+00:00",
+    "last_fetched_at": "2026-12-12T07:09:25.497933+00:00",
+    "last_verified_at": "2026-12-12T07:09:25.497933+00:00",
+    "data_status": "partial",
+    "completeness": 0.5,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": 499.0,
+    "annual_fee_waiver_spend": 100000.0,
+    "application_links": [
+      "https://applyonline.hdfc.bank.in/cards/credit-cards?channelsource=TDCC&utm_LTF=Y&mc_id=tataneuplus_cc_prodpg_banner_ltfapplynow&icid=tataneuplus_cc_prodpg_banner_ltfapplynow",
+      "https://applyonline.hdfc.bank.in/cards/credit-cards.html?CHANNELSOURCE=TDCC&Lgcode=MKTG&mc_id=tataneuplus_cc_prodpg_saveupbanner_applynow&icid=tataneuplus_cc_prodpg_saveupbanner_applynow",
+      "https://applyonline.hdfc.bank.in/cards/credit-cards.html?CHANNELSOURCE=TDCC&Lgcode=MKTG&mc_id=tataneuplus_cc_prodpg_applysteps_applynow&icid=tataneuplus_cc_prodpg_applysteps_applynow",
+      "https://applyonline.hdfc.bank.in/cards/credit-cards?channelsource=TDCC&utm_LTF=Y&mc_id=tataneuplus_cc_prodpg_stickycta_ltfapplynow&icid=tataneuplus_cc_prodpg_stickycta_ltfapplynow"
+    ],
+    "benefits": [
+      {
+        "benefit_description": "Domestic Lounge Access benefit is Milestone based and can be availed as a Lounge Voucher on spends of Rs 50,000 or more in a calendar quarter. Please note, you can access 1 Complimentary Domestic Lounge Voucher per calendar quarter (up to 4 per calendar year).",
+        "benefit_type": "lounge",
+        "conditions": "Domestic Lounge Access benefit is Milestone based and can be availed as a Lounge Voucher on spends of Rs 50,000 or more in a calendar quarter. Please note, you can access 1 Complimentary Domestic Lounge Voucher per calendar quarter (up to 4 per calendar year).",
+        "frequency": null
+      },
+      {
+        "benefit_description": "W.e.f 10-Jun-2025, Domestic Lounge Access benefit will be Milestone based and can be availed as a Lounge Voucher on spends of Rs 50,000 or more in a calendar quarter. Please note, you can access 1 Complimentary Domestic Lounge Vouchers per calendar quarter (up to 4 per calendar year).",
+        "benefit_type": "lounge",
+        "conditions": "W.e.f 10-Jun-2025, Domestic Lounge Access benefit will be Milestone based and can be availed as a Lounge Voucher on spends of Rs 50,000 or more in a calendar quarter. Please note, you can access 1 Complimentary Domestic Lounge Vouchers per calendar quarter (up to 4 per calendar year).",
+        "frequency": null
+      },
+      {
+        "benefit_description": "and login using your Bank registered mobile number to claim your lounge voucher within 120 days of qualification.Once you have claimed the voucher, you can use the voucher in the eligible lounge list within 180 days of issuance of the voucher, for more details",
+        "benefit_type": "lounge",
+        "conditions": "and login using your Bank registered mobile number to claim your lounge voucher within 120 days of qualification.Once you have claimed the voucher, you can use the voucher in the eligible lounge list within 180 days of issuance of the voucher, for more details",
+        "frequency": null
+      },
+      {
+        "benefit_description": "1% fuel surcharge waiver at all fuel stations across India",
+        "benefit_type": "fuel",
+        "conditions": "1% fuel surcharge waiver at all fuel stations across India",
+        "frequency": null
+      }
+    ],
+    "card_network": [
+      "RuPay",
+      "Visa"
+    ],
+    "domestic_lounge_visits": 1,
+    "employment_type": null,
+    "evidence": {
+      "annual_fee": [
+        "Joining/Renewal Membership Fee – ₹499/- + Applicable Taxes"
+      ],
+      "annual_fee_waiver_spend": [
+        "Spend ₹1,00,000 or more in a year, before your Credit Card renewal date and get your renewal fee waived off."
+      ],
+      "domestic_lounge_visits": [
+        "Domestic Lounge Access benefit is Milestone based and can be availed as a Lounge Voucher on spends of Rs 50,000 or more in a calendar quarter. Please note, you can access 1 Complimentary Domestic Lounge Voucher per calendar quarter (up to 4 per calendar year).",
+        "W.e.f 10-Jun-2025, Domestic Lounge Access benefit will be Milestone based and can be availed as a Lounge Voucher on spends of Rs 50,000 or more in a calendar quarter. Please note, you can access 1 Complimentary Domestic Lounge Vouchers per calendar quarter (up to 4 per calendar year)."
+      ],
+      "fuel_surcharge_waiver_pct": [
+        "1% fuel surcharge waiver at all fuel stations across India"
+      ],
+      "joining_fee": [
+        "Joining/Renewal Membership Fee – ₹499/- + Applicable Taxes"
+      ],
+      "upi_enabled": [
+        "- Earn additional 0.75% back as NeuCoins on any eligible UPI payments by using Tata Neu UPI ID. Additional NeuCoins on Tata Neu UPI payments will be posted directly to your Tata Neu Account, for more details:",
+        "- Total NeuCoins earned on all UPI payments will be capped to 500 NeuCoins per calendar month.",
+        "How to make UPI Payments with Credit Card"
+      ]
+    },
+    "fuel_surcharge_waiver_pct": 1.0,
+    "joining_fee": 499.0,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_exclusions": [
+      "education"
+    ],
+    "rewards": [],
+    "terms_links": [],
+    "upi_enabled": true,
+    "welcome_benefits": [
+      "Note: For eligible customers, option to claim the Welcome Benefit will be available inside Tata Neu App for 180 days from statement date of the eligible transaction. The validity of the NeuCoins given against Welcome Benefit will be 365 days from the claim date.",
+      "3- Tata NeuCoins earned during special promotions or as Welcome Benefit will continue to follow the terms, and the expiry communicated at the time of issuance."
     ]
   },
   {

@@ -158,13 +158,13 @@
   },
   {
     "issuer": "YES Bank",
-    "domains": ["yesbank.in", "yes.bank.in"],
-    "sitemaps": ["https://www.yesbank.in/sitemap.xml"],
+    "domains": ["yes.bank.in", "yesbank.in"],
+    "sitemaps": ["https://www.yes.bank.in/sitemap.xml"],
     "listing_urls": [
-      "https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards"
+      "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards"
     ],
     "include_patterns": [
-      "^https://(?:www\\.)?yesbank\\.in/personal-banking/yes-individual/cards/credit-cards/[a-z0-9-]+(?:/[a-z0-9-]+)?/?$"
+      "^https://(?:www\\.)?yes\\.(?:bank\\.in|yesbank\\.in)/personal-banking/yes-individual/cards/credit-cards/[a-z0-9-]+(?:/[a-z0-9-]+)?/?$"
     ],
     "exclude_patterns": [
       "/(?:apply|eligibility|fees|charges|offers|rewards|emi|faq|compare|login|status|block|pin|statement|calculator|terms|mitc)(?:/|$)"
@@ -172,16 +172,30 @@
   },
   {
     "issuer": "Standard Chartered",
-    "domains": ["sc.com"],
-    "sitemaps": ["https://www.sc.com/in/sitemap.xml"],
+    "domains": ["sc.bank.in", "sc.com"],
+    "sitemaps": ["https://www.sc.bank.in/sitemap.xml"],
     "listing_urls": [
-      "https://www.sc.com/in/credit-cards/"
+      "https://www.sc.bank.in/credit-cards/"
     ],
     "include_patterns": [
-      "^https://(?:www\\.)?sc\\.com/in/credit-cards/[a-z0-9-]+/?$"
+      "^https://(?:www\\.)?sc\\.bank\\.in/credit-cards/[a-z0-9-]+/?$"
     ],
     "exclude_patterns": [
       "/(?:apply|eligibility|fees|charges|offers|rewards|emi|faq|compare|login|status|block|pin|statement|calculator|terms|mitc|all-cards|credit-card-)(?:/|$)"
+    ]
+  },
+  {
+    "issuer": "Equitas Small Finance Bank",
+    "domains": ["equitas.bank.in", "equitasbank.com"],
+    "sitemaps": ["https://equitas.bank.in/sitemap.xml"],
+    "listing_urls": [
+      "https://equitas.bank.in/personal-banking/cards/credit-cards"
+    ],
+    "include_patterns": [
+      "^https://(?:www\\.)?equitas\\.bank\\.in/(?:personal-banking/cards/)?credit-cards/[a-z0-9-]+/?$"
+    ],
+    "exclude_patterns": [
+      "/(?:apply|eligibility|fees|charges|offers|rewards|emi|faq|compare|login|terms|mitc)(?:/|$)"
     ]
   },
   {

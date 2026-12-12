@@ -11,6 +11,11 @@
   },
   {
     "issuer": "American Express",
+    "card_name": "Platinum Reserve Credit Card",
+    "source_url": "https://www.americanexpress.com/in/credit-cards/platinum-reserve-credit-card/"
+  },
+  {
+    "issuer": "American Express",
     "card_name": "Platinum Travel Credit Card",
     "source_url": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/"
   },
@@ -18,6 +23,11 @@
     "issuer": "American Express",
     "card_name": "SmartEarn Credit Card",
     "source_url": "https://www.americanexpress.com/in/credit-cards/smart-earn-credit-card/"
+  },
+  {
+    "issuer": "American Express",
+    "card_name": "The Platinum Card",
+    "source_url": "https://www.americanexpress.com/in/charge-cards/platinum-card/"
   },
   {
     "issuer": "AU Small Finance Bank",
@@ -465,6 +475,26 @@
     "source_url": "https://www.axis.bank.in/cards/credit-card/travel-credit-card"
   },
   {
+    "issuer": "BOBCARD",
+    "card_name": "Eterna Credit Card",
+    "source_url": "https://www.bobcard.co.in/credit-card-detail/eterna"
+  },
+  {
+    "issuer": "BOBCARD",
+    "card_name": "Etihad Guest BOBCARD Premium",
+    "source_url": "https://www.bobcard.co.in/credit-card-detail/etihad-guest-bobcard-premium"
+  },
+  {
+    "issuer": "Equitas Small Finance Bank",
+    "card_name": "PowerMiles Credit Card",
+    "source_url": "https://equitas.bank.in/personal-banking/cards/credit-cards/powermiles-credit-card"
+  },
+  {
+    "issuer": "Equitas Small Finance Bank",
+    "card_name": "Selfe Credit Card",
+    "source_url": "https://equitas.bank.in/personal-banking/cards/credit-cards/selfe-credit-card"
+  },
+  {
     "issuer": "Federal Bank",
     "card_name": "Celesta Credit Card",
     "source_url": "https://www.federalbank.co.in/celesta-credit-card"
@@ -498,6 +528,11 @@
     "issuer": "Federal Bank",
     "card_name": "Imperio Credit Card",
     "source_url": "https://www.federalbank.co.in/imperio-credit-card"
+  },
+  {
+    "issuer": "Federal Bank",
+    "card_name": "Scapia Federal Bank Credit Card",
+    "source_url": "https://www.federal.bank.in/personal/cards/credit-cards/scapia-credit-card"
   },
   {
     "issuer": "Federal Bank",
@@ -731,7 +766,7 @@
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "INFINIA Metal Edition By Invite Only",
+    "card_name": "Infinia Metal Edition Credit Card",
     "source_url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card"
   },
   {
@@ -771,7 +806,7 @@
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "Marriott Bonvoy HDFC Bank Credit Card Unmatched Luxury. Ready for You.",
+    "card_name": "Marriott Bonvoy HDFC Bank Credit Card",
     "source_url": "https://www.hdfc.bank.in/credit-cards/marriott-bonvoy-credit-card"
   },
   {
@@ -901,7 +936,7 @@
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "Regalia Gold Credit Card Best lifestyle & travel credit card",
+    "card_name": "Regalia Gold Credit Card",
     "source_url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card"
   },
   {
@@ -946,12 +981,12 @@
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "Swiggy BLCK HDFC Bank Credit Card Final Convenience, served daily",
+    "card_name": "Swiggy BLCK HDFC Bank Credit Card",
     "source_url": "https://www.hdfc.bank.in/credit-cards/swiggy-blck-hdfc-bank-credit-card"
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "Swiggy HDFC Bank Credit Card Delightful Rewards. Ready For You",
+    "card_name": "Swiggy HDFC Bank Credit Card",
     "source_url": "https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card"
   },
   {
@@ -961,12 +996,12 @@
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "Tata Neu Infinity HDFC Bank Credit Card Extraordinary Rewards. Ready for You.",
+    "card_name": "Tata Neu Infinity HDFC Bank Credit Card",
     "source_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card"
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "Tata Neu Plus HDFC Bank Credit Card Extraordinary Rewards. Ready for You.",
+    "card_name": "Tata Neu Plus HDFC Bank Credit Card",
     "source_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card"
   },
   {
@@ -1238,6 +1273,11 @@
     "issuer": "ICICI Bank",
     "card_name": "Emeralde Credit Card",
     "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-credit-card"
+  },
+  {
+    "issuer": "ICICI Bank",
+    "card_name": "Emeralde Private Metal Credit Card",
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-private-metal-credit-card"
   },
   {
     "issuer": "ICICI Bank",
@@ -2690,5 +2730,20 @@
     "card_name": "Yatra SBI Card",
     "source_url": "https://www.sbicard.com/en/personal/credit-cards/travel/yatra-sbi-card.page",
     "fee_schedule": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933"
+  },
+  {
+    "issuer": "Standard Chartered",
+    "card_name": "Ultimate Credit Card",
+    "source_url": "https://www.sc.bank.in/credit-cards/ultimate-card/",
+    "terms_url": "https://av.sc.bank.in/content/docs/in-ultimate-credit-card-tnc.pdf",
+    "fallback_source": {
+      "source_url": "https://av.sc.bank.in/content/docs/in-ultimate-credit-card-tnc.pdf",
+      "source_type": "pdf"
+    }
+  },
+  {
+    "issuer": "YES Bank",
+    "card_name": "Marquee Credit Card",
+    "source_url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/marquee-credit-card"
   }
 ]
