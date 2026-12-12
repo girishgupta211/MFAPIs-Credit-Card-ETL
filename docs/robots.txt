@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://girishgupta211.github.io/MFAPIs-Credit-Card-ETL/sitemap.xml

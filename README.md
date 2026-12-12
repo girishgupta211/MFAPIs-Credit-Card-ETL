@@ -72,6 +72,26 @@ python main.py --review <OBSERVATION_UUID> --decision reject
 
 Run `python -m pipeline.coverage` to collect all 66 live product pages in `config/products.json`. When a primary product URL fails or yields no parsable facts and has no accepted record yet, `pipeline.coverage` refetches any configured official secondary document (`fallback_source`, `terms_url`, or `fee_schedule` in `config/products.json`) live, archives its current bytes and SHA-256 hash, and labels resulting records `official_document_fallback` while preserving the primary URL's failure count in `live_counts`. Because fallback documents are refetched live on each run rather than read from static sample fixtures, they carry current timestamps and do not expire after 90 days.
 
+## Discovery web app, calculator, API, and programmatic SEO
+
+- **Interactive web app (`docs/index.html`):** Apple-minimalist static site supporting **Discover**, **Net Annual Value (₹) Calculator** with CIBIL-safe eligibility pre-check and **Best 2–3 Card Wallet Optimizer**, **4-Card Side-by-Side Comparison**, **Card Detail View** with source evidence and GitHub Issue reporting, and **Devaluations & Changes**. Deploy directly via GitHub Pages (`main` → `/docs`).
+- **MITC / KFS PDF deep extractor (`pipeline/mitc_parser.py`):** Set `MFAPIS_FETCH_MITC=1` during collection to parse linked RBI Key Fact Statement & MITC PDFs (`lounge_spend_requirement`, `overlimit_fee`, `reward_redemption_fee`, APR, forex, exclusions).
+- **Devaluation & change tracker (`pipeline/changelog.py`):**
+  ```sh
+  python -m pipeline.changelog --cards data/cards.json --output docs/data/changelog.json
+  python -m pipeline.changelog --old previous_cards.json --new data/cards.json --output docs/data/changelog.json
+  ```
+- **Read-only REST JSON API (`api/server.py`):**
+  ```sh
+  python -m api.server --port 8080
+  # Endpoints: /api/v1/health, /api/v1/cards, /api/v1/cards/<id>, /api/v1/compare, /api/v1/changelog, /api/v1/recommend
+  ```
+- **Programmatic SEO generator (`pipeline/seo_generator.py`):**
+  ```sh
+  python -m pipeline.seo_generator --input data/cards.json --output docs --base-url https://girishgupta211.github.io/MFAPIs-Credit-Card-ETL
+  ```
+  Generates static indexable `/cards/<slug>`, `/best/<category>`, `/compare/<a>-vs-<b>` pages with schema.org `FinancialProduct` JSON-LD, `docs/sitemap.xml`, and `docs/robots.txt`.
+
 ## Verification
 
-`.github/workflows/catalog.yml` installs pinned dependencies, runs all 26 unit tests against PostgreSQL 16 (`TEST_POSTGRES=1`)—covering parser validation, applicant decision fields, issuer auto-discovery, issuer rule fixtures, four-week deduplicated flagging, critical/descriptive split, first-observation override approval, semicolon-safe migrations, `mf_credit_card_master` views, durable S3 archiving, and live official-document fallback—replays the sample twice, verifies `pg_dump`/`pg_restore`, and executes live collection on push or manual dispatch.
+`.github/workflows/catalog.yml` installs pinned dependencies, runs all 44 unit tests against PostgreSQL 16 (`TEST_POSTGRES=1`)—covering parser validation, MITC/KFS PDF extraction, applicant decision fields, issuer auto-discovery, devaluation changelog & REST API, programmatic SEO generation, issuer rule fixtures, four-week deduplicated flagging, critical/descriptive split, first-observation override approval, semicolon-safe migrations, `mf_credit_card_master` views, durable S3 archiving, and live official-document fallback—replays the sample twice, verifies `pg_dump`/`pg_restore`, and executes live collection on push or manual dispatch.

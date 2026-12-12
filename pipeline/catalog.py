@@ -14,6 +14,7 @@ from dotenv import load_dotenv
 from extractors.catalog_rules import rules_for
 from pipeline.enrichment import enrich
 from pipeline.evidence import Collector, parse
+from pipeline.mitc_parser import enrich_from_terms_links
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -51,6 +52,10 @@ DESCRIPTIVE_FIELDS = (
     "reward_exclusions",
     "cash_advance_fee",
     "late_payment_fee",
+    "overlimit_fee",
+    "lounge_spend_requirement",
+    "reward_redemption_fee",
+    "mitc_documents",
     "benefits",
     "merchant_offers",
     "reward_notes",
@@ -911,6 +916,8 @@ def execute(store, products, output, sample=False, collector=None, source_kind=N
             if not sample:
                 warnings.extend(enrich(payload, lines, source["source_url"], card_name=source["card_name"]))
                 payload.update(collector.links)
+                if os.getenv("MFAPIS_FETCH_MITC") == "1" and payload.get("terms_links"):
+                    warnings.extend(enrich_from_terms_links(payload, collector))
                 if source.get("expected_hash") and source["expected_hash"] != digest:
                     payload["fallback_source_updated"] = dict(
                         previous_hash=source["expected_hash"],

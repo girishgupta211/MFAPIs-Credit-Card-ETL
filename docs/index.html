@@ -21,6 +21,8 @@
       --green-soft: rgba(29, 122, 56, 0.1);
       --amber: #9a6700;
       --amber-soft: rgba(154, 103, 0, 0.1);
+      --red: #c9342b;
+      --red-soft: rgba(201, 52, 43, 0.1);
       --radius-sm: 10px;
       --radius-md: 18px;
       --radius-lg: 24px;
@@ -640,10 +642,474 @@
       color: var(--ink-secondary);
     }
 
+    /* Calculator View */
+    .section-head {
+      padding: 40px 0 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 15px;
+      max-width: 620px;
+    }
+    .calc-controls-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 22px;
+      margin-bottom: 28px;
+    }
+    .calc-panel {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 1px solid var(--hairline);
+    }
+    .calc-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .calc-panel-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+    .calc-panel-sub {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+    .spend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+    .field-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .field-prefix {
+      position: absolute;
+      left: 12px;
+      font-size: 13px;
+      color: var(--ink-tertiary);
+      pointer-events: none;
+    }
+    .field-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline-strong);
+      background: #ffffff;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.16s, box-shadow 0.16s;
+    }
+    .field-input.has-prefix { padding-left: 26px; }
+    .field-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .preset-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: #ffffff;
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink-secondary);
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .calc-summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .lounge-settings {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .lounge-mini-inputs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    /* Wallet Optimizer Panel */
+    .optimizer-section {
+      margin-bottom: 32px;
+    }
+    .optimizer-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .optimizer-head h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .optimizer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .optimizer-card {
+      background: #ffffff;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .optimizer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .optimizer-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .optimizer-net {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .optimizer-delta {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--green-soft);
+      color: var(--green);
+      white-space: nowrap;
+    }
+    .optimizer-delta.neutral {
+      background: var(--surface);
+      color: var(--ink-secondary);
+    }
+    .optimizer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .optimizer-stack-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .optimizer-stack-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .optimizer-stack-cats {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    /* Ranked Single-Card Results */
+    .calc-rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .calc-rank-card {
+      background: #ffffff;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .calc-rank-card:hover {
+      border-color: var(--hairline-strong);
+      box-shadow: var(--shadow-md);
+    }
+    .calc-rank-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .calc-rank-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 240px;
+      flex: 1;
+    }
+    .calc-rank-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .calc-rank-num.top {
+      background: var(--ink);
+      color: #ffffff;
+    }
+    .calc-card-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .calc-card-title:hover { color: var(--accent); }
+    .calc-card-meta {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 3px;
+    }
+    .calc-rank-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .calc-net-block {
+      text-align: right;
+    }
+    .calc-net-label {
+      font-size: 11px;
+      color: var(--ink-tertiary);
+    }
+    .calc-net-val {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--green);
+    }
+    .calc-net-val.neg { color: var(--red); }
+    .calc-net-val.zero { color: var(--ink-secondary); }
+    .pill-status {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .pill-status.eligible { background: var(--green-soft); color: var(--green); }
+    .pill-status.check { background: var(--amber-soft); color: var(--amber); }
+    .pill-status.unknown { background: var(--surface); color: var(--ink-secondary); }
+    .pill-status.deval { background: var(--red-soft); color: var(--red); }
+    .pill-status.term { background: var(--accent-soft); color: var(--accent); }
+
+    details.math-breakdown {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+    }
+    details.math-breakdown summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    details.math-breakdown summary::-webkit-details-marker { display: none; }
+    .math-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .math-table th, .math-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--hairline);
+      text-align: left;
+    }
+    .math-table th {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-tertiary);
+      background: var(--surface);
+    }
+    .math-table td.num, .math-table th.num {
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .math-table tr.total-row td {
+      font-weight: 700;
+      border-top: 1px solid var(--hairline-strong);
+      border-bottom: none;
+      background: var(--surface);
+    }
+
+    /* Changes View */
+    .changes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .change-card {
+      background: #ffffff;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .change-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .change-diff {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 13.5px;
+    }
+    .change-old {
+      color: var(--ink-secondary);
+      text-decoration: line-through;
+    }
+    .change-new {
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .baseline-card {
+      text-align: center;
+      padding: 56px 28px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--hairline);
+      margin-top: 20px;
+    }
+    .baseline-card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .baseline-card p {
+      margin: 0 auto;
+      max-width: 520px;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+    }
+
+    @media (max-width: 900px) {
+      .calc-controls-grid { grid-template-columns: 1fr; }
+      .optimizer-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 820px) {
       .detail-hero { grid-template-columns: 1fr; padding: 22px; }
       .detail-sections { grid-template-columns: 1fr; }
       .nav-meta { display: none; }
+      .spend-grid { grid-template-columns: 1fr; }
+      .nav-tab { padding: 6px 11px; font-size: 12.5px; }
     }
   </style>
 </head>
@@ -656,7 +1122,9 @@
       </a>
       <nav class="nav-tabs" aria-label="Primary">
         <button class="nav-tab active" id="tab-discover" onclick="navigate('discover')">Discover</button>
+        <button class="nav-tab" id="tab-calculator" onclick="navigate('calculator')">Calculator</button>
         <button class="nav-tab" id="tab-compare" onclick="navigate('compare')">Compare <span id="tab-compare-count"></span></button>
+        <button class="nav-tab" id="tab-changes" onclick="navigate('changes')">Changes</button>
       </nav>
       <div class="nav-meta" id="nav-stats">Loading catalog…</div>
     </div>
@@ -688,6 +1156,59 @@
       "IDBI Bank": "linear-gradient(135deg, #0d4b3e 0%, #1f7a63 100%)",
     };
 
+    const SPEND_CATEGORIES = [
+      {
+        key: "online_shopping",
+        label: "Online Shopping",
+        placeholder: "Amazon, Flipkart, Myntra",
+        keywords: ["online", "shopping", "amazon", "flipkart", "myntra", "e-commerce", "ecommerce", "nykaa", "ajio", "tatacliq"],
+        excludeKeys: [],
+      },
+      {
+        key: "upi",
+        label: "UPI / RuPay",
+        placeholder: "Scan & pay merchants",
+        keywords: ["upi", "rupay", "scan", "merchant"],
+        excludeKeys: [],
+        requiresUpi: true,
+      },
+      {
+        key: "dining",
+        label: "Dining & Food Delivery",
+        placeholder: "Swiggy, Zomato, restaurants",
+        keywords: ["dining", "food", "swiggy", "zomato", "restaurant", "eateries", "grocery", "groceries"],
+        excludeKeys: [],
+      },
+      {
+        key: "travel",
+        label: "Travel & Flights",
+        placeholder: "Flights, hotels, IRCTC",
+        keywords: ["travel", "flight", "hotel", "airline", "makemytrip", "irctc", "railway", "yatra", "cleartrip", "smartbuy", "indigo", "air india"],
+        excludeKeys: [],
+      },
+      {
+        key: "fuel",
+        label: "Fuel",
+        placeholder: "Petrol, diesel stations",
+        keywords: ["fuel", "petrol", "diesel", "hpcl", "bpcl", "iocl", "indianoil", "bharat petroleum"],
+        excludeKeys: ["fuel"],
+      },
+      {
+        key: "utilities",
+        label: "Utilities & Bills",
+        placeholder: "Electricity, broadband, recharge",
+        keywords: ["utilit", "electricity", "telecom", "broadband", "recharge", "bbps", "bill", "gas", "water"],
+        excludeKeys: ["utilit", "utility", "utilities", "telecom"],
+      },
+      {
+        key: "international",
+        label: "International / Forex",
+        placeholder: "Foreign currency spends",
+        keywords: ["international", "forex", "foreign", "overseas", "global"],
+        excludeKeys: [],
+      },
+    ];
+
     const state = {
       cards: [],
       filtered: [],
@@ -704,6 +1225,34 @@
         maxFee: "all",
         sort: "completeness",
       },
+      calc: {
+        spends: {
+          online_shopping: 10000,
+          upi: 8000,
+          dining: 5000,
+          travel: 4000,
+          fuel: 4000,
+          utilities: 5000,
+          international: 0,
+        },
+        profile: {
+          monthlyIncome: 75000,
+          employmentType: "salaried",
+          age: 28,
+        },
+        hideIneligible: false,
+        includeLounges: true,
+        domesticLoungeVal: 750,
+        intlLoungeVal: 1500,
+        showLimit: 25,
+      },
+      changelog: {
+        loaded: false,
+        loading: false,
+        items: [],
+        generatedAt: null,
+        filter: "all",
+      },
     };
 
     const fmtINR = (v) => {
@@ -711,6 +1260,20 @@
       const n = Number(v);
       if (n === 0) return "₹0 (Free)";
       return "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 0 });
+    };
+
+    const fmtPlainINR = (v) => {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return "—";
+      const n = Math.round(Number(v));
+      const sign = n < 0 ? "−" : "";
+      return sign + "₹" + Math.abs(n).toLocaleString("en-IN");
+    };
+
+    const fmtSignedINR = (v) => {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return "—";
+      const n = Math.round(Number(v));
+      const sign = n > 0 ? "+" : n < 0 ? "−" : "";
+      return sign + "₹" + Math.abs(n).toLocaleString("en-IN");
     };
 
     const fmtPct = (v) => (v === null || v === undefined ? "—" : `${Number(v)}%`);
@@ -773,6 +1336,10 @@
         state.detailId = decodeURIComponent(h.slice(6));
       } else if (h.startsWith("#compare")) {
         state.view = "compare";
+      } else if (h.startsWith("#calculator")) {
+        state.view = "calculator";
+      } else if (h.startsWith("#changes")) {
+        state.view = "changes";
       } else {
         state.view = "discover";
       }
@@ -785,6 +1352,10 @@
         location.hash = `#card/${encodeURIComponent(id)}`;
       } else if (view === "compare") {
         location.hash = "#compare";
+      } else if (view === "calculator") {
+        location.hash = "#calculator";
+      } else if (view === "changes") {
+        location.hash = "#changes";
       } else {
         location.hash = "#discover";
       }
@@ -805,6 +1376,8 @@
       renderDock();
       if (state.view === "discover" || state.view === "detail") {
         render();
+      } else if (state.view === "calculator") {
+        updateCalcResults();
       }
     }
 
@@ -1080,6 +1653,24 @@
         ["Cash Advance Fee", c.cash_advance_fee || "—"],
         ["Late Payment Fee", c.late_payment_fee || "—"],
       ];
+      if (c.lounge_spend_requirement) charges.push(["Lounge Spend Requirement", c.lounge_spend_requirement]);
+      if (c.overlimit_fee) charges.push(["Overlimit Fee", c.overlimit_fee]);
+      if (c.reward_redemption_fee) charges.push(["Reward Redemption Fee", c.reward_redemption_fee]);
+
+      const issueTitle = `[Outdated Terms] ${c.issuer} — ${c.card_name}`;
+      const issueBody = [
+        `**Card ID:** \`${c.card_id}\``,
+        `**Issuer:** ${c.issuer}`,
+        `**Card Name:** ${c.card_name}`,
+        `**Official URL:** ${c.official_url || c.source_url || "N/A"}`,
+        `**Last Fetched:** ${(c.last_fetched_at || "Unknown").slice(0, 10)}`,
+        "",
+        "### What changed or is outdated?",
+        "- Field(s) affected (e.g., annual fee, lounge visits, reward cap, MITC):",
+        "- Updated official value:",
+        "- Official bank / MITC link as evidence:",
+      ].join("\n");
+      const reportIssueUrl = `https://github.com/girishgupta211/MFAPIs-Credit-Card-ETL/issues/new?title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(issueBody)}`;
 
       return `
         <button class="detail-back" onclick="navigate('discover')">← Back to all cards</button>
@@ -1111,6 +1702,7 @@
               <button class="btn-ghost ${selected ? "selected" : ""}" onclick="toggleCompare('${esc(c.card_id)}')">
                 ${selected ? "✓ Added to Compare" : "+ Add to Compare"}
               </button>
+              <a class="btn-ghost" href="${esc(reportIssueUrl)}" target="_blank" rel="noopener noreferrer">Report outdated terms</a>
             </div>
           </div>
         </section>
@@ -1134,7 +1726,7 @@
           <div class="kpi-box">
             <div class="label">Airport Lounges</div>
             <div class="val">${c.domestic_lounge_visits ?? "—"} / ${c.international_lounge_visits ?? "—"}</div>
-            <div class="sub">Domestic / International visits</div>
+            <div class="sub">${c.lounge_spend_requirement ? esc(c.lounge_spend_requirement) : "Domestic / International visits"}</div>
           </div>
           <div class="kpi-box">
             <div class="label">Interest Rate (APR)</div>
@@ -1312,6 +1904,846 @@
       `;
     }
 
+    /* =========================
+       Calculator & Wallet Engine
+       ========================= */
+    function parseRuleRate(rule, card) {
+      const rateNum = Number(rule.reward_rate);
+      if (!Number.isFinite(rateNum) || rateNum <= 0) return null;
+      const unit = String(rule.reward_unit || "").toLowerCase();
+      if (unit === "percent" || unit === "%" || (rule.reward_type === "cashback" && unit.includes("percent"))) {
+        const pct = rateNum / 100;
+        if (pct > 0.5) return null;
+        return { pct, pointVal: null, pointValEstimated: false, isPoints: false };
+      }
+      const m = unit.match(/per\s+(?:inr|rs\.?|₹)\s*(\d+(?:\.\d+)?)/i);
+      if (m) {
+        const perInr = parseFloat(m[1]);
+        if (!perInr || perInr <= 0) return null;
+        const pointVal = card.reward_point_value_inr != null ? Number(card.reward_point_value_inr) : 0.25;
+        const pointValEstimated = card.reward_point_value_inr == null;
+        const pct = (rateNum * pointVal) / perInr;
+        if (pct > 0.5) return null;
+        return { pct, pointVal, pointValEstimated, isPoints: true };
+      }
+      return null;
+    }
+
+    function isGeneralRule(rule) {
+      const cat = String(rule.spend_category || "").toLowerCase().trim();
+      const ev = String(rule.evidence || "").toLowerCase();
+      const narrowPromo = /\b(movie|ticket|box office|bookmyshow|pvr|inox|fuel|flight|hotel|dining|swiggy|zomato|amazon|flipkart|utility|utilities|upi|international|forex|telecom|railway|irctc|samsung|best price|freecharge)\b/i;
+      const broad = /\b(all spend|all retail|all eligible|all transaction|other spend|other retail|all other|all merchant|online and offline|online & offline|everyday|regular spend|general spend)\b/i;
+      if (!cat) {
+        if (broad.test(ev)) return true;
+        return !narrowPromo.test(ev);
+      }
+      if (broad.test(cat)) return true;
+      return false;
+    }
+
+    function ruleMatchesCategory(rule, catDef) {
+      const haystack = `${rule.spend_category || ""} ${rule.evidence || ""}`.toLowerCase();
+      if (catDef.key === "online_shopping" && /\b(movie|ticket|box office|bookmyshow|pvr|inox)\b/i.test(haystack)) {
+        return false;
+      }
+      return catDef.keywords.some((kw) => haystack.includes(kw));
+    }
+
+    function isCategoryExcluded(card, catDef) {
+      if (!catDef.excludeKeys || !catDef.excludeKeys.length) return false;
+      const excls = (card.reward_exclusions || []).map((e) => String(e).toLowerCase());
+      return excls.some((e) => catDef.excludeKeys.some((k) => e.includes(k)));
+    }
+
+    function computeCategoryReward(card, catDef, monthlySpend) {
+      if (!monthlySpend || monthlySpend <= 0) {
+        return { annualReward: 0, ratePct: 0, note: "No spend", estimatedPtVal: false, capped: false };
+      }
+      if (catDef.requiresUpi && !card.upi_enabled && !(card.card_network || []).includes("RuPay")) {
+        return { annualReward: 0, ratePct: 0, note: "Requires RuPay / UPI card", estimatedPtVal: false, capped: false };
+      }
+
+      const rules = card.rewards || [];
+      let bestSpecific = null;
+      let bestGeneral = null;
+
+      for (const r of rules) {
+        const parsed = parseRuleRate(r, card);
+        if (!parsed) continue;
+        const matched = ruleMatchesCategory(r, catDef);
+        const general = isGeneralRule(r);
+        if (matched && (!bestSpecific || parsed.pct > bestSpecific.parsed.pct)) {
+          bestSpecific = { rule: r, parsed };
+        }
+        if (general && (!bestGeneral || parsed.pct > bestGeneral.parsed.pct)) {
+          bestGeneral = { rule: r, parsed };
+        }
+      }
+
+      if (!bestSpecific && isCategoryExcluded(card, catDef)) {
+        return { annualReward: 0, ratePct: 0, note: "Excluded by card terms", estimatedPtVal: false, capped: false };
+      }
+
+      const chosen = bestSpecific || bestGeneral;
+      if (!chosen) {
+        return { annualReward: 0, ratePct: 0, note: "No published reward rule", estimatedPtVal: false, capped: false };
+      }
+
+      const { rule, parsed } = chosen;
+      let monthlyEarn = monthlySpend * parsed.pct;
+      let capped = false;
+      const capRaw = rule.monthly_cap ?? rule.statement_cycle_cap;
+      let capNote = "";
+      if (capRaw != null && Number(capRaw) > 0) {
+        const capInr = parsed.isPoints ? Number(capRaw) * parsed.pointVal : Number(capRaw);
+        if (monthlyEarn > capInr) {
+          monthlyEarn = capInr;
+          capped = true;
+        }
+        capNote = ` (cap ${fmtPlainINR(capInr)}/mo)`;
+      }
+
+      const rateDisplay = `${(parsed.pct * 100).toFixed(2)}%`;
+      const ptBadge = parsed.pointValEstimated ? " · ₹0.25/pt est." : "";
+      const matchTag = bestSpecific ? "Category match" : "Base rate";
+      return {
+        annualReward: monthlyEarn * 12,
+        ratePct: parsed.pct,
+        note: `${matchTag}: ${rateDisplay}${capNote}${ptBadge}`,
+        estimatedPtVal: parsed.pointValEstimated,
+        capped,
+      };
+    }
+
+    function checkEligibility(card, profile) {
+      const emp = (profile.employmentType || "salaried").toLowerCase();
+      const monthlyIncome = Number(profile.monthlyIncome) || 0;
+      const annualIncome = monthlyIncome * 12;
+      const age = Number(profile.age) || 0;
+
+      const rules = card.eligibility_rules || [];
+      let matchedRules = rules.filter((r) => {
+        const rt = String(r.employment_type || "").toLowerCase();
+        if (!rt) return false;
+        return emp === "salaried" ? rt.includes("salaried") : rt.includes("self");
+      });
+      if (!matchedRules.length) matchedRules = rules;
+
+      let minMonthly = card.minimum_monthly_salary != null ? Number(card.minimum_monthly_salary) : null;
+      let minAnnual = card.minimum_annual_income != null ? Number(card.minimum_annual_income) : null;
+      let minAge = card.minimum_age != null ? Number(card.minimum_age) : null;
+      let maxAge = card.maximum_age != null ? Number(card.maximum_age) : null;
+
+      if (matchedRules.length) {
+        const mSalaries = matchedRules.map((r) => r.minimum_monthly_salary).filter((x) => x != null).map(Number);
+        const aIncomes = matchedRules.map((r) => r.minimum_annual_income).filter((x) => x != null).map(Number);
+        const minAges = matchedRules.map((r) => r.minimum_age).filter((x) => x != null).map(Number);
+        const maxAges = matchedRules.map((r) => r.maximum_age).filter((x) => x != null).map(Number);
+        if (mSalaries.length) minMonthly = Math.min(...mSalaries);
+        if (aIncomes.length) minAnnual = Math.min(...aIncomes);
+        if (minAges.length) minAge = Math.min(...minAges);
+        if (maxAges.length) maxAge = Math.max(...maxAges);
+      }
+
+      const hasAnyCriteria = minMonthly != null || minAnnual != null || minAge != null || maxAge != null;
+      if (!hasAnyCriteria) {
+        return { status: "unknown", label: "Not Published", detail: "Income & age criteria not published on summary page" };
+      }
+
+      const issues = [];
+      if (monthlyIncome > 0) {
+        if (minMonthly != null && monthlyIncome < minMonthly) {
+          issues.push(`Min salary ${fmtPlainINR(minMonthly)}/mo`);
+        } else if (minMonthly == null && minAnnual != null && annualIncome < minAnnual) {
+          issues.push(`Min income ${fmtPlainINR(minAnnual)}/yr`);
+        }
+      }
+      if (age > 0) {
+        if (minAge != null && age < minAge) issues.push(`Min age ${minAge} yrs`);
+        if (maxAge != null && age > maxAge) issues.push(`Max age ${maxAge} yrs`);
+      }
+
+      if (issues.length) {
+        return { status: "check", label: "Check Income/Age", detail: issues.join(" · ") };
+      }
+      return { status: "eligible", label: "Eligible", detail: "Meets published income & age criteria" };
+    }
+
+    function evaluateCardForUser(card, calc) {
+      const spends = calc.spends;
+      let totalMonthlySpend = 0;
+      let totalAnnualRewards = 0;
+      let usedEstimatedPointVal = false;
+      const categoryBreakdown = {};
+
+      for (const cat of SPEND_CATEGORIES) {
+        const mSpend = Math.max(0, Number(spends[cat.key]) || 0);
+        totalMonthlySpend += mSpend;
+        const res = computeCategoryReward(card, cat, mSpend);
+        totalAnnualRewards += res.annualReward;
+        if (res.estimatedPtVal) usedEstimatedPointVal = true;
+        categoryBreakdown[cat.key] = {
+          label: cat.label,
+          monthlySpend: mSpend,
+          annualSpend: mSpend * 12,
+          ...res,
+        };
+      }
+
+      const totalAnnualSpend = totalMonthlySpend * 12;
+
+      // Lounge valuation
+      const domVisits = Math.max(0, Number(card.domestic_lounge_visits) || 0);
+      const intlVisits = Math.max(0, Number(card.international_lounge_visits) || 0);
+      const domRate = Math.max(0, Number(calc.domesticLoungeVal) || 0);
+      const intlRate = Math.max(0, Number(calc.intlLoungeVal) || 0);
+      const loungeValue = calc.includeLounges ? domVisits * domRate + intlVisits * intlRate : 0;
+
+      // Fuel surcharge waiver savings
+      const fuelMonthly = Math.max(0, Number(spends.fuel) || 0);
+      let fuelWaiverSavings = 0;
+      if (fuelMonthly > 0 && card.fuel_surcharge_waiver_pct != null && Number(card.fuel_surcharge_waiver_pct) > 0) {
+        let mWaiver = fuelMonthly * (Number(card.fuel_surcharge_waiver_pct) / 100);
+        if (card.fuel_surcharge_waiver_cap != null && Number(card.fuel_surcharge_waiver_cap) > 0) {
+          mWaiver = Math.min(mWaiver, Number(card.fuel_surcharge_waiver_cap));
+        }
+        fuelWaiverSavings = mWaiver * 12;
+      }
+
+      // Annual fee & spend-based waiver
+      const rawFee = card.annual_fee != null ? Number(card.annual_fee) : card.joining_fee != null ? Number(card.joining_fee) : null;
+      const waiverSpend = card.annual_fee_waiver_spend != null ? Number(card.annual_fee_waiver_spend) : null;
+      let effectiveAnnualFee = 0;
+      let feeWaived = false;
+      let feeNote = "Annual fee not published";
+      if (rawFee != null) {
+        if (rawFee === 0) {
+          effectiveAnnualFee = 0;
+          feeNote = "Lifetime / ₹0 annual fee";
+        } else if (waiverSpend != null && totalAnnualSpend >= waiverSpend) {
+          effectiveAnnualFee = 0;
+          feeWaived = true;
+          feeNote = `Waived (spend ≥ ${fmtPlainINR(waiverSpend)}/yr)`;
+        } else {
+          effectiveAnnualFee = rawFee;
+          feeNote = waiverSpend != null ? `Charged (waiver needs ${fmtPlainINR(waiverSpend)}/yr)` : "Annual renewal fee";
+        }
+      }
+
+      // Forex markup cost
+      const intlMonthly = Math.max(0, Number(spends.international) || 0);
+      let forexCost = 0;
+      let forexPct = card.forex_markup_pct != null ? Number(card.forex_markup_pct) : 3.5;
+      const forexEstimated = card.forex_markup_pct == null;
+      if (intlMonthly > 0) {
+        forexCost = intlMonthly * 12 * (forexPct / 100);
+      }
+
+      const netValue = totalAnnualRewards + loungeValue + fuelWaiverSavings - effectiveAnnualFee - forexCost;
+      const eligibility = checkEligibility(card, calc.profile);
+
+      return {
+        card,
+        totalAnnualSpend,
+        totalAnnualRewards,
+        loungeValue,
+        domVisits,
+        intlVisits,
+        fuelWaiverSavings,
+        rawFee,
+        effectiveAnnualFee,
+        feeWaived,
+        feeNote,
+        forexCost,
+        forexPct,
+        forexEstimated,
+        usedEstimatedPointVal,
+        netValue,
+        eligibility,
+        categoryBreakdown,
+      };
+    }
+
+    function evaluateCombo(evals, calc) {
+      const assignments = {}; // card_id -> { ev, categories: [], assignedAnnualSpend, catReturn }
+      for (const ev of evals) {
+        assignments[ev.card.card_id] = { ev, categories: [], assignedAnnualSpend: 0, catReturn: 0 };
+      }
+
+      let totalCatReturn = 0;
+      for (const cat of SPEND_CATEGORIES) {
+        const mSpend = Math.max(0, Number(calc.spends[cat.key]) || 0);
+        if (mSpend <= 0) continue;
+
+        let bestEv = evals[0];
+        let bestReturn = -Infinity;
+        for (const ev of evals) {
+          let r = ev.categoryBreakdown[cat.key].annualReward;
+          if (cat.key === "fuel") r += ev.fuelWaiverSavings;
+          if (cat.key === "international") r -= ev.forexCost;
+          if (r > bestReturn) {
+            bestReturn = r;
+            bestEv = ev;
+          }
+        }
+        const slot = assignments[bestEv.card.card_id];
+        slot.categories.push(cat.label);
+        slot.assignedAnnualSpend += mSpend * 12;
+        slot.catReturn += bestReturn;
+        totalCatReturn += bestReturn;
+      }
+
+      let totalLounge = 0;
+      let totalFees = 0;
+      const members = [];
+      for (const ev of evals) {
+        const slot = assignments[ev.card.card_id];
+        totalLounge += ev.loungeValue;
+        const rawFee = ev.rawFee ?? 0;
+        const waiverSpend = ev.card.annual_fee_waiver_spend != null ? Number(ev.card.annual_fee_waiver_spend) : null;
+        const waived = rawFee > 0 && waiverSpend != null && slot.assignedAnnualSpend >= waiverSpend;
+        const fee = waived ? 0 : rawFee;
+        totalFees += fee;
+        members.push({
+          card: ev.card,
+          categories: slot.categories,
+          assignedAnnualSpend: slot.assignedAnnualSpend,
+          fee,
+          waived,
+          loungeValue: ev.loungeValue,
+          catReturn: slot.catReturn,
+        });
+      }
+
+      return {
+        members,
+        netValue: totalCatReturn + totalLounge - totalFees,
+        totalFees,
+        totalLounge,
+        totalCatReturn,
+      };
+    }
+
+    function findBestWallets(rankedEvals, calc) {
+      if (rankedEvals.length < 2) return { best2: null, best3: null };
+
+      // Build compact high-potential candidate pool (typically 18-28 cards)
+      const poolMap = new Map();
+      const add = (ev) => {
+        if (ev && !poolMap.has(ev.card.card_id)) poolMap.set(ev.card.card_id, ev);
+      };
+
+      rankedEvals.slice(0, 10).forEach(add);
+      for (const cat of SPEND_CATEGORIES) {
+        if ((Number(calc.spends[cat.key]) || 0) <= 0) continue;
+        const byCat = [...rankedEvals]
+          .sort((a, b) => {
+            const valA = a.categoryBreakdown[cat.key].annualReward + (cat.key === "fuel" ? a.fuelWaiverSavings : 0) - (cat.key === "international" ? a.forexCost : 0);
+            const valB = b.categoryBreakdown[cat.key].annualReward + (cat.key === "fuel" ? b.fuelWaiverSavings : 0) - (cat.key === "international" ? b.forexCost : 0);
+            return valB - valA;
+          })
+          .slice(0, 3);
+        byCat.forEach(add);
+      }
+      if (calc.includeLounges) {
+        [...rankedEvals].sort((a, b) => b.loungeValue - a.loungeValue).slice(0, 2).forEach(add);
+      }
+
+      const pool = [...poolMap.values()].slice(0, 26);
+      let best2 = null;
+      let best3 = null;
+
+      for (let i = 0; i < pool.length; i++) {
+        for (let j = i + 1; j < pool.length; j++) {
+          const res2 = evaluateCombo([pool[i], pool[j]], calc);
+          if (!best2 || res2.netValue > best2.netValue) best2 = res2;
+        }
+      }
+
+      const pool3 = pool.slice(0, 18);
+      for (let i = 0; i < pool3.length; i++) {
+        for (let j = i + 1; j < pool3.length; j++) {
+          for (let k = j + 1; k < pool3.length; k++) {
+            const res3 = evaluateCombo([pool3[i], pool3[j], pool3[k]], calc);
+            if (!best3 || res3.netValue > best3.netValue) best3 = res3;
+          }
+        }
+      }
+
+      return { best2, best3 };
+    }
+
+    function compareStack(ids) {
+      state.compareIds = ids.slice(0, 4);
+      navigate("compare");
+    }
+
+    function applySpendPreset(name) {
+      const presets = {
+        everyday: { online_shopping: 10000, upi: 8000, dining: 5000, travel: 4000, fuel: 4000, utilities: 5000, international: 0 },
+        traveler: { online_shopping: 12000, upi: 6000, dining: 8000, travel: 25000, fuel: 3000, utilities: 4000, international: 15000 },
+        upi: { online_shopping: 6000, upi: 20000, dining: 4000, travel: 2000, fuel: 5000, utilities: 8000, international: 0 },
+        reset: { online_shopping: 0, upi: 0, dining: 0, travel: 0, fuel: 0, utilities: 0, international: 0 },
+      };
+      if (!presets[name]) return;
+      state.calc.spends = { ...presets[name] };
+      render();
+    }
+
+    function onCalcSpendChange(key, val) {
+      state.calc.spends[key] = Math.max(0, Number(val) || 0);
+      updateCalcResults();
+    }
+
+    function onCalcProfileChange(key, val) {
+      state.calc.profile[key] = key === "employmentType" ? val : Math.max(0, Number(val) || 0);
+      updateCalcResults();
+    }
+
+    function onCalcOptionChange(key, val) {
+      state.calc[key] = val;
+      updateCalcResults();
+    }
+
+    function renderOptimizerCard(title, combo, bestSingleNet) {
+      if (!combo) return "";
+      const delta = combo.netValue - bestSingleNet;
+      const ids = combo.members.map((m) => m.card.card_id);
+      return `
+        <div class="optimizer-card">
+          <div class="optimizer-top">
+            <div>
+              <div class="optimizer-eyebrow">${title}</div>
+              <div class="optimizer-net">${fmtSignedINR(combo.netValue)}<span style="font-size:13px;font-weight:500;color:var(--ink-secondary)"> / yr</span></div>
+            </div>
+            <span class="optimizer-delta ${delta <= 0 ? "neutral" : ""}">
+              ${delta > 0 ? `${fmtSignedINR(delta)}/yr vs. best single card` : "Same as best single card"}
+            </span>
+          </div>
+          <div class="optimizer-stack">
+            ${combo.members
+              .map(
+                (m) => `
+              <div class="optimizer-stack-item">
+                <div class="optimizer-stack-name">
+                  <a href="#card/${encodeURIComponent(m.card.card_id)}" onclick="event.preventDefault();navigate('detail','${esc(m.card.card_id)}')" style="color:var(--ink)">${esc(m.card.card_name)}</a>
+                  <span style="font-size:12px;color:var(--ink-secondary);font-weight:500">${m.fee === 0 ? (m.waived ? "Fee waived" : "₹0 fee") : `${fmtPlainINR(m.fee)} fee`}</span>
+                </div>
+                <div class="optimizer-stack-cats">
+                  ${m.categories.length ? `Use for: <strong>${esc(m.categories.join(", "))}</strong>` : m.loungeValue > 0 ? "Use for: <strong>Airport Lounge Access</strong>" : "Backup / secondary card"}
+                </div>
+              </div>`
+              )
+              .join("")}
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:4px">
+            <span style="font-size:12px;color:var(--ink-secondary)">Combined net fees: ${fmtPlainINR(combo.totalFees)}</span>
+            <button class="btn-ghost" style="padding:6px 12px;font-size:12px" onclick='compareStack(${JSON.stringify(ids)})'>Compare stack →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCalcResultsHtml() {
+      const calc = state.calc;
+      let evaluated = state.cards.map((c) => evaluateCardForUser(c, calc));
+      const totalCount = evaluated.length;
+      if (calc.hideIneligible) {
+        evaluated = evaluated.filter((e) => e.eligibility.status !== "check");
+      }
+      evaluated.sort((a, b) => b.netValue - a.netValue || (b.card.completeness || 0) - (a.card.completeness || 0));
+
+      const totalMonthly = SPEND_CATEGORIES.reduce((acc, c) => acc + (Number(calc.spends[c.key]) || 0), 0);
+      const totalAnnual = totalMonthly * 12;
+
+      const bestSingle = evaluated[0];
+      const { best2, best3 } = findBestWallets(evaluated, calc);
+
+      const optimizerHtml =
+        bestSingle && (best2 || best3)
+          ? `
+        <section class="optimizer-section">
+          <div class="optimizer-head">
+            <h3>Best 2–3 Card Wallet Optimizer</h3>
+            <span style="font-size:13px;color:var(--ink-secondary)">Assigns each spend category to the highest-earning card in the stack, net of combined annual fees.</span>
+          </div>
+          <div class="optimizer-grid">
+            ${renderOptimizerCard("Best 2-Card Wallet", best2, bestSingle.netValue)}
+            ${renderOptimizerCard("Best 3-Card Wallet", best3, bestSingle.netValue)}
+          </div>
+        </section>`
+          : "";
+
+      const visible = evaluated.slice(0, calc.showLimit);
+      const rankHtml = visible.length
+        ? visible
+            .map((ev, idx) => {
+              const c = ev.card;
+              const selected = state.compareIds.includes(c.card_id);
+              const eligClass = ev.eligibility.status === "eligible" ? "eligible" : ev.eligibility.status === "check" ? "check" : "unknown";
+              const netClass = ev.netValue < 0 ? "neg" : ev.netValue === 0 ? "zero" : "";
+
+              const catRows = SPEND_CATEGORIES.filter((cat) => ev.categoryBreakdown[cat.key].monthlySpend > 0)
+                .map((cat) => {
+                  const b = ev.categoryBreakdown[cat.key];
+                  return `<tr>
+                    <td>${esc(b.label)}</td>
+                    <td class="num">${fmtPlainINR(b.annualSpend)}/yr</td>
+                    <td style="color:var(--ink-secondary)">${esc(b.note)}</td>
+                    <td class="num" style="color:var(--green)">+${fmtPlainINR(b.annualReward)}</td>
+                  </tr>`;
+                })
+                .join("");
+
+              return `
+              <article class="calc-rank-card">
+                <div class="calc-rank-top">
+                  <div class="calc-rank-left">
+                    <div class="calc-rank-num ${idx < 3 ? "top" : ""}">${idx + 1}</div>
+                    <div>
+                      <div class="calc-card-title" onclick="navigate('detail','${esc(c.card_id)}')">${esc(c.card_name)}</div>
+                      <div class="calc-card-meta">
+                        <span>${esc(c.issuer)}</span>
+                        <span>·</span>
+                        <span>Annual Fee: ${ev.feeWaived ? "₹0 (Waived)" : fmtINR(c.annual_fee)}</span>
+                        <span class="pill-status ${eligClass}" title="${esc(ev.eligibility.detail)}">${esc(ev.eligibility.label)}</span>
+                        ${ev.usedEstimatedPointVal ? `<span class="tag" title="Bank did not publish point redemption value; estimated at ₹0.25/pt">₹0.25/pt est.</span>` : ""}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="calc-rank-right">
+                    <div class="calc-net-block">
+                      <div class="calc-net-label">Net Annual Benefit</div>
+                      <div class="calc-net-val ${netClass}">${fmtSignedINR(ev.netValue)}</div>
+                    </div>
+                    <button class="btn-ghost ${selected ? "selected" : ""}" style="padding:7px 12px;font-size:12.5px" onclick="toggleCompare('${esc(c.card_id)}')">
+                      ${selected ? "✓ Comparing" : "+ Compare"}
+                    </button>
+                  </div>
+                </div>
+
+                <details class="math-breakdown">
+                  <summary>See exact ₹ math ▾</summary>
+                  <table class="math-table">
+                    <thead>
+                      <tr>
+                        <th>Component</th>
+                        <th class="num">Annual Basis</th>
+                        <th>Rule / Assumption</th>
+                        <th class="num">Annual Impact</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${catRows || `<tr><td colspan="4" style="color:var(--ink-tertiary)">Enter monthly spends above to see category rewards.</td></tr>`}
+                      ${
+                        calc.includeLounges && ev.loungeValue > 0
+                          ? `<tr>
+                              <td>Airport Lounges</td>
+                              <td class="num">${ev.domVisits} dom · ${ev.intlVisits} intl</td>
+                              <td style="color:var(--ink-secondary)">₹${calc.domesticLoungeVal}/dom · ₹${calc.intlLoungeVal}/intl${c.lounge_spend_requirement ? ` · ${esc(c.lounge_spend_requirement)}` : ""}</td>
+                              <td class="num" style="color:var(--green)">+${fmtPlainINR(ev.loungeValue)}</td>
+                            </tr>`
+                          : ""
+                      }
+                      ${
+                        ev.fuelWaiverSavings > 0
+                          ? `<tr>
+                              <td>Fuel Surcharge Waiver</td>
+                              <td class="num">${fmtPlainINR((calc.spends.fuel || 0) * 12)}/yr</td>
+                              <td style="color:var(--ink-secondary)">${c.fuel_surcharge_waiver_pct}% waiver${c.fuel_surcharge_waiver_cap ? ` (cap ${fmtPlainINR(c.fuel_surcharge_waiver_cap)}/mo)` : ""}</td>
+                              <td class="num" style="color:var(--green)">+${fmtPlainINR(ev.fuelWaiverSavings)}</td>
+                            </tr>`
+                          : ""
+                      }
+                      <tr>
+                        <td>Annual Fee</td>
+                        <td class="num">${ev.rawFee != null ? fmtPlainINR(ev.rawFee) : "—"}</td>
+                        <td style="color:var(--ink-secondary)">${esc(ev.feeNote)}</td>
+                        <td class="num" style="color:${ev.effectiveAnnualFee > 0 ? "var(--red)" : "var(--green)"}">${ev.effectiveAnnualFee > 0 ? `−${fmtPlainINR(ev.effectiveAnnualFee)}` : "₹0"}</td>
+                      </tr>
+                      ${
+                        ev.forexCost > 0
+                          ? `<tr>
+                              <td>Forex Markup Cost</td>
+                              <td class="num">${fmtPlainINR((calc.spends.international || 0) * 12)}/yr</td>
+                              <td style="color:var(--ink-secondary)">${ev.forexPct}% markup${ev.forexEstimated ? " (3.5% baseline est. — not published)" : " (published)"}</td>
+                              <td class="num" style="color:var(--red)">−${fmtPlainINR(ev.forexCost)}</td>
+                            </tr>`
+                          : ""
+                      }
+                      <tr class="total-row">
+                        <td colspan="3">Net Annual Value (${esc(ev.eligibility.label)} · ${esc(ev.eligibility.detail)})</td>
+                        <td class="num">${fmtSignedINR(ev.netValue)}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </details>
+              </article>`;
+            })
+            .join("")
+        : `<div class="loader">No cards match your current eligibility filter. Try unchecking "Hide cards I may not qualify for".</div>`;
+
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px;font-size:13px;color:var(--ink-secondary)">
+          <div>Total modeled spend: <strong style="color:var(--ink)">${fmtPlainINR(totalMonthly)}/mo</strong> (${fmtPlainINR(totalAnnual)}/yr)</div>
+          <div>Showing top ${visible.length} of ${evaluated.length} cards${calc.hideIneligible && evaluated.length < totalCount ? ` (${totalCount - evaluated.length} hidden by eligibility)` : ""}</div>
+        </div>
+        ${optimizerHtml}
+        <div class="optimizer-head">
+          <h3>Single-Card Ranking</h3>
+          <span style="font-size:13px;color:var(--ink-secondary)">Sorted by transparent Net Annual Value (₹)</span>
+        </div>
+        <section class="calc-rank-list">${rankHtml}</section>
+        ${
+          evaluated.length > calc.showLimit
+            ? `<div class="load-more-wrap"><button class="btn-ghost" onclick="state.calc.showLimit+=25;updateCalcResults()">Show more ranked cards (${evaluated.length - calc.showLimit} remaining)</button></div>`
+            : ""
+        }
+      `;
+    }
+
+    function updateCalcResults() {
+      const target = document.getElementById("calc-results");
+      if (target) target.innerHTML = renderCalcResultsHtml();
+    }
+
+    function renderCalculator() {
+      const calc = state.calc;
+      return `
+        <section class="section-head">
+          <div>
+            <div class="hero-eyebrow" style="text-align:left">Transparent ₹ Math</div>
+            <h2>Net Annual Value Calculator.</h2>
+            <p>Enter your monthly Indian spends and profile to compute exact annual rewards, fee waivers, forex cost, lounge value, and the optimal 2–3 card wallet.</p>
+          </div>
+          <div class="preset-row">
+            <button class="preset-btn" onclick="applySpendPreset('everyday')">Everyday</button>
+            <button class="preset-btn" onclick="applySpendPreset('traveler')">Frequent Flyer</button>
+            <button class="preset-btn" onclick="applySpendPreset('upi')">UPI &amp; Bills</button>
+            <button class="preset-btn" onclick="applySpendPreset('reset')">Reset</button>
+          </div>
+        </section>
+
+        <section class="calc-controls-grid">
+          <div class="calc-panel">
+            <div class="calc-panel-header">
+              <h3 class="calc-panel-title">Monthly Spend (₹ / month)</h3>
+              <span class="calc-panel-sub">Annualized × 12 with monthly caps &amp; exclusions</span>
+            </div>
+            <div class="spend-grid">
+              ${SPEND_CATEGORIES.map(
+                (cat) => `
+                <label class="field">
+                  <span class="field-label">${esc(cat.label)}</span>
+                  <div class="field-input-wrap">
+                    <span class="field-prefix">₹</span>
+                    <input class="field-input has-prefix" type="number" min="0" step="500"
+                      value="${calc.spends[cat.key] || 0}"
+                      placeholder="${esc(cat.placeholder)}"
+                      oninput="onCalcSpendChange('${cat.key}', this.value)" />
+                  </div>
+                </label>`
+              ).join("")}
+            </div>
+          </div>
+
+          <div class="calc-panel">
+            <div class="calc-panel-header">
+              <h3 class="calc-panel-title">CIBIL-Safe Eligibility Pre-Check</h3>
+              <span class="calc-panel-sub">100% local · Zero bureau impact</span>
+            </div>
+            <div class="spend-grid">
+              <label class="field">
+                <span class="field-label">Monthly Income (₹)</span>
+                <div class="field-input-wrap">
+                  <span class="field-prefix">₹</span>
+                  <input class="field-input has-prefix" type="number" min="0" step="5000"
+                    value="${calc.profile.monthlyIncome}"
+                    oninput="onCalcProfileChange('monthlyIncome', this.value)" />
+                </div>
+              </label>
+              <label class="field">
+                <span class="field-label">Age (years)</span>
+                <input class="field-input" type="number" min="18" max="85"
+                  value="${calc.profile.age}"
+                  oninput="onCalcProfileChange('age', this.value)" />
+              </label>
+              <label class="field" style="grid-column: 1 / -1">
+                <span class="field-label">Employment Type</span>
+                <select class="field-input" onchange="onCalcProfileChange('employmentType', this.value)">
+                  <option value="salaried" ${calc.profile.employmentType === "salaried" ? "selected" : ""}>Salaried</option>
+                  <option value="self-employed" ${calc.profile.employmentType === "self-employed" ? "selected" : ""}>Self-Employed</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="lounge-settings">
+              <label class="toggle-row">
+                <input type="checkbox" ${calc.hideIneligible ? "checked" : ""} onchange="onCalcOptionChange('hideIneligible', this.checked)" />
+                <span>Hide cards I may not qualify for</span>
+              </label>
+              <label class="toggle-row">
+                <input type="checkbox" ${calc.includeLounges ? "checked" : ""} onchange="onCalcOptionChange('includeLounges', this.checked)" />
+                <span>Include estimated airport lounge value</span>
+              </label>
+              <div class="lounge-mini-inputs">
+                <label class="field">
+                  <span class="field-label">Domestic / visit (₹)</span>
+                  <input class="field-input" type="number" min="0" step="50"
+                    value="${calc.domesticLoungeVal}"
+                    oninput="onCalcOptionChange('domesticLoungeVal', Math.max(0, Number(this.value) || 0))" />
+                </label>
+                <label class="field">
+                  <span class="field-label">International / visit (₹)</span>
+                  <input class="field-input" type="number" min="0" step="100"
+                    value="${calc.intlLoungeVal}"
+                    oninput="onCalcOptionChange('intlLoungeVal', Math.max(0, Number(this.value) || 0))" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div id="calc-results">${renderCalcResultsHtml()}</div>
+      `;
+    }
+
+    /* =========================
+       Changes / Devaluation Feed
+       ========================= */
+    function normalizeChangeKind(item) {
+      const raw = String(item.change_type || item.classification || item.severity || item.impact || item.type || "").toLowerCase();
+      if (raw.includes("deval") || raw.includes("worse") || raw.includes("negative") || raw.includes("downgrade")) return "devaluation";
+      if (raw.includes("improv") || raw.includes("better") || raw.includes("positive") || raw.includes("upgrade")) return "improvement";
+      return "term_change";
+    }
+
+    async function loadChangelog() {
+      if (state.changelog.loaded || state.changelog.loading) return;
+      state.changelog.loading = true;
+      const candidates = ["./data/changelog.json", "../docs/data/changelog.json", "../data/changelog.json"];
+      for (const path of candidates) {
+        try {
+          const res = await fetch(path, { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data)) {
+              state.changelog.items = data;
+              state.changelog.loaded = true;
+              break;
+            } else if (data && typeof data === "object") {
+              state.changelog.items = Array.isArray(data.changes)
+                ? data.changes
+                : Array.isArray(data.events)
+                ? data.events
+                : Array.isArray(data.items)
+                ? data.items
+                : [];
+              state.changelog.generatedAt = data.generated_at || data.updated_at || null;
+              state.changelog.loaded = true;
+              break;
+            }
+          }
+        } catch (_) {}
+      }
+      state.changelog.loaded = true;
+      state.changelog.loading = false;
+      if (state.view === "changes") render();
+    }
+
+    function setChangeFilter(val) {
+      state.changelog.filter = val;
+      render();
+    }
+
+    function renderChanges() {
+      if (!state.changelog.loaded) {
+        loadChangelog();
+        return `<div class="loader">Loading verified term changes &amp; devaluations…</div>`;
+      }
+
+      const items = state.changelog.items || [];
+      const f = state.changelog.filter;
+      const filtered = items.filter((it) => {
+        const kind = normalizeChangeKind(it);
+        if (f === "devaluation") return kind === "devaluation";
+        if (f === "improvement") return kind === "improvement";
+        return true;
+      });
+
+      const devalCount = items.filter((it) => normalizeChangeKind(it) === "devaluation").length;
+      const impCount = items.filter((it) => normalizeChangeKind(it) === "improvement").length;
+
+      const bodyHtml = !items.length
+        ? `
+          <div class="baseline-card">
+            <h3>Baseline verified — no term changes logged yet.</h3>
+            <p>All ${state.cards.length} tracked Indian credit cards are currently at their verified baseline snapshot. Future ETL runs will automatically surface verified devaluations, fee hikes, lounge cuts, and reward improvements here with official evidence links.</p>
+          </div>`
+        : !filtered.length
+        ? `<div class="baseline-card"><h3>No matching changes.</h3><p>Try switching the filter pill above to see all logged changes.</p></div>`
+        : `
+          <section class="changes-list">
+            ${filtered
+              .map((it) => {
+                const kind = normalizeChangeKind(it);
+                const pillClass = kind === "devaluation" ? "deval" : kind === "improvement" ? "eligible" : "term";
+                const pillLabel = kind === "devaluation" ? "Devaluation" : kind === "improvement" ? "Improvement" : "Term Change";
+                const cardMatch = it.card_id ? state.cards.find((c) => c.card_id === it.card_id) : null;
+                const cardTitle = it.card_name || cardMatch?.card_name || it.card_id || "Credit Card";
+                const issuer = it.issuer || cardMatch?.issuer || "";
+                const fieldLabel = it.field_label || it.field || it.attribute || "Policy / Term";
+                const oldVal = it.old_value ?? it.before ?? it.previous ?? "—";
+                const newVal = it.new_value ?? it.after ?? it.current ?? "—";
+                const dateStr = String(it.detected_at || it.date || it.timestamp || "").slice(0, 10);
+                const evidenceUrl = it.evidence_url || it.source_url || cardMatch?.official_url || cardMatch?.source_url;
+                const summary = it.summary || it.note || it.evidence || "";
+
+                return `
+                <article class="change-card">
+                  <div class="change-top">
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                      <span class="pill-status ${pillClass}">${pillLabel}</span>
+                      ${
+                        cardMatch
+                          ? `<a href="#card/${encodeURIComponent(cardMatch.card_id)}" onclick="event.preventDefault();navigate('detail','${esc(cardMatch.card_id)}')" style="font-size:16px;font-weight:600;color:var(--ink)">${esc(cardTitle)}</a>`
+                          : `<strong style="font-size:16px">${esc(cardTitle)}</strong>`
+                      }
+                      ${issuer ? `<span style="font-size:13px;color:var(--ink-secondary)">· ${esc(issuer)}</span>` : ""}
+                    </div>
+                    ${dateStr ? `<span style="font-size:12px;color:var(--ink-tertiary)">${esc(dateStr)}</span>` : ""}
+                  </div>
+                  <div class="change-diff">
+                    <strong>${esc(fieldLabel)}:</strong>
+                    <span class="change-old">${esc(typeof oldVal === "object" ? JSON.stringify(oldVal) : oldVal)}</span>
+                    <span>→</span>
+                    <span class="change-new">${esc(typeof newVal === "object" ? JSON.stringify(newVal) : newVal)}</span>
+                  </div>
+                  ${summary ? `<div style="font-size:13px;color:var(--ink-secondary)">${esc(summary)}</div>` : ""}
+                  ${evidenceUrl ? `<div><a href="${esc(evidenceUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:12.5px">View official source evidence ↗</a></div>` : ""}
+                </article>`;
+              })
+              .join("")}
+          </section>`;
+
+      return `
+        <section class="section-head">
+          <div>
+            <div class="hero-eyebrow" style="text-align:left">Evidence-Backed Diff Log</div>
+            <h2>Devaluations &amp; Term Changes.</h2>
+            <p>Verified changes to annual fees, lounge access, reward rates, caps, and MITC terms detected across official Indian bank pages.${state.changelog.generatedAt ? ` Last checked ${esc(String(state.changelog.generatedAt).slice(0, 10))}.` : ""}</p>
+          </div>
+          <div class="pill-row" style="justify-content:flex-start">
+            <button class="pill ${f === "all" ? "active" : ""}" onclick="setChangeFilter('all')">All (${items.length})</button>
+            <button class="pill ${f === "devaluation" ? "active" : ""}" onclick="setChangeFilter('devaluation')">Devaluations (${devalCount})</button>
+            <button class="pill ${f === "improvement" ? "active" : ""}" onclick="setChangeFilter('improvement')">Improvements (${impCount})</button>
+          </div>
+        </section>
+        ${bodyHtml}
+      `;
+    }
+
     function onSearch(val) {
       state.filters.q = val;
       state.pageSize = 36;
@@ -1335,13 +2767,19 @@
     }
 
     function render() {
-      document.getElementById("tab-discover").classList.toggle("active", state.view !== "compare");
+      document.getElementById("tab-discover").classList.toggle("active", state.view === "discover" || state.view === "detail");
+      document.getElementById("tab-calculator").classList.toggle("active", state.view === "calculator");
       document.getElementById("tab-compare").classList.toggle("active", state.view === "compare");
+      document.getElementById("tab-changes").classList.toggle("active", state.view === "changes");
       const app = document.getElementById("app");
       if (state.view === "detail") {
         app.innerHTML = renderDetail();
       } else if (state.view === "compare") {
         app.innerHTML = renderCompare();
+      } else if (state.view === "calculator") {
+        app.innerHTML = renderCalculator();
+      } else if (state.view === "changes") {
+        app.innerHTML = renderChanges();
       } else {
         app.innerHTML = renderDiscover();
       }
