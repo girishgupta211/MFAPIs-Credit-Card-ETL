@@ -2,7 +2,7 @@
 
 An **evidence-first, auditable ETL pipeline, PostgreSQL catalog, REST API, and Apple Liquid Glass discovery platform** for Indian credit cards. Every extracted financial value keeps its exact official source line, source URL, and SHA-256 archived raw HTML/PDF digest. Missing values remain `null` (never guessed as `0`).
 
-> **Live Catalog Snapshot:** **408** verified Indian credit cards across **11** active live issuers (**23** issuers configured in `config/issuers.json` / **519** clean mapped product URLs), **51+** official RBI MITC/KFS PDFs parsed live, **192** airport lounge cards & **9** verified loyalty transfer partners (`docs/data/transfers.json`), **6** auto-generated editorial insights, **432** programmatic SEO URLs, an installable Light/Dark Liquid Glass PWA with **Global Spotlight Search (`⌘K`)**, a built-in **ETL Scheduler & Self-Healing System**, and **198** automated tests.
+> **Live Catalog Snapshot:** **435** verified Indian credit cards across **18** active live issuers (**23+** issuers configured / **528** clean mapped product URLs), **51+** official RBI MITC/KFS PDFs parsed live, **202** airport lounge cards & **9** verified loyalty transfer partners (`docs/data/transfers.json`), **6** auto-generated editorial insights, **459** programmatic SEO URLs, an installable Light/Dark Liquid Glass PWA with **Global Spotlight Search (`⌘K`)**, a built-in **ETL Scheduler & Self-Healing System**, and **200** automated tests.
 
 ---
 

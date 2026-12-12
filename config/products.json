@@ -91,7 +91,12 @@
   },
   {
     "issuer": "AU Small Finance Bank",
-    "card_name": "Kosmo Credit Card Earn out-of-the-World Rewards",
+    "card_name": "Kiwi AU Bank RuPay Credit Card",
+    "source_url": "https://gokiwi.in/cards/aubank/"
+  },
+  {
+    "issuer": "AU Small Finance Bank",
+    "card_name": "Kosmo Credit Card",
     "source_url": "https://www.au.bank.in/personal-banking/credit-cards/kosmo-credit-card"
   },
   {
@@ -121,23 +126,8 @@
   },
   {
     "issuer": "AU Small Finance Bank",
-    "card_name": "SMARTLoan",
-    "source_url": "https://www.au.bank.in/personal-banking/credit-cards/smartloan-new"
-  },
-  {
-    "issuer": "AU Small Finance Bank",
     "card_name": "Spont Credit Card",
     "source_url": "https://www.au.bank.in/personal-banking/credit-cards/au-spont-credit-card"
-  },
-  {
-    "issuer": "AU Small Finance Bank",
-    "card_name": "Swipe Up Credit Card Upgrade Platform",
-    "source_url": "https://www.au.bank.in/personal-banking/credit-cards/swipe-up-credit-card-upgrade-platform"
-  },
-  {
-    "issuer": "AU Small Finance Bank",
-    "card_name": "Swipeup Program Credit Card",
-    "source_url": "https://www.au.bank.in/personal-banking/credit-cards/swipeup-program"
   },
   {
     "issuer": "AU Small Finance Bank",
@@ -158,11 +148,6 @@
     "issuer": "AU Small Finance Bank",
     "card_name": "Xpress EMI",
     "source_url": "https://www.au.bank.in/personal-banking/credit-cards/convert-to-emi"
-  },
-  {
-    "issuer": "AU Small Finance Bank",
-    "card_name": "Xpress Loan",
-    "source_url": "https://www.au.bank.in/personal-banking/credit-cards/xpress-loan"
   },
   {
     "issuer": "AU Small Finance Bank",
@@ -436,6 +421,37 @@
     "source_url": "https://www.bobcard.co.in/credit-card-detail/etihad-guest-bobcard-premium"
   },
   {
+    "issuer": "Canara Bank",
+    "card_name": "Canara Bank Credit Cards",
+    "source_url": "https://www.canarabank.bank.in/credit-cards",
+    "terms_url": "https://www.canarabank.bank.in/documents/d/guest/credit-card-mitc-english-1-"
+  },
+  {
+    "issuer": "CSB Bank",
+    "card_name": "Jupiter Edge CSB Bank RuPay Credit Card",
+    "source_url": "https://jupiter.money/edge-csb-rupay-credit-card/"
+  },
+  {
+    "issuer": "CSB Bank",
+    "card_name": "Jupiter Edge+ CSB Bank RuPay Credit Card",
+    "source_url": "https://jupiter.money/edge-plus-upi-rupay-credit-card/"
+  },
+  {
+    "issuer": "DBS Bank India",
+    "card_name": "Bajaj Finserv DBS Bank SuperCard",
+    "source_url": "https://www.dbs.bank.in/in/credit-cards/supercard.html"
+  },
+  {
+    "issuer": "DBS Bank India",
+    "card_name": "DBS Spark Credit Card",
+    "source_url": "https://www.dbs.bank.in/in/credit-cards/spark.html"
+  },
+  {
+    "issuer": "DBS Bank India",
+    "card_name": "DBS Vantage Credit Card",
+    "source_url": "https://www.dbs.bank.in/digibank/in/credit-cards/vantage"
+  },
+  {
     "issuer": "Equitas Small Finance Bank",
     "card_name": "PowerMiles Credit Card",
     "source_url": "https://equitas.bank.in/personal-banking/cards/credit-cards/powermiles-credit-card"
@@ -459,6 +475,11 @@
     "issuer": "Federal Bank",
     "card_name": "Imperio Credit Card",
     "source_url": "https://www.federalbank.co.in/imperio-credit-card"
+  },
+  {
+    "issuer": "Federal Bank",
+    "card_name": "Jupiter Edge Federal Bank Visa Credit Card",
+    "source_url": "https://jupiter.money/edge-visa-credit-card/"
   },
   {
     "issuer": "Federal Bank",
@@ -723,11 +744,6 @@
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "Other Credit Card Services",
-    "source_url": "https://www.hdfc.bank.in/credit-cards/services"
-  },
-  {
-    "issuer": "HDFC Bank",
     "card_name": "Paytm Credit Card",
     "source_url": "https://www.hdfc.bank.in/credit-cards/paytm-credit-card"
   },
@@ -778,7 +794,7 @@
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "PIXEL Go Credit Card Not Your Usual Credit Card",
+    "card_name": "PIXEL Go Credit Card",
     "source_url": "https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card"
   },
   {
@@ -788,7 +804,7 @@
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "PIXEL TIMES Credit Card Made to Entertain",
+    "card_name": "PIXEL TIMES Credit Card",
     "source_url": "https://www.hdfc.bank.in/credit-cards/pixel-times-credit-card"
   },
   {
@@ -1289,11 +1305,6 @@
   },
   {
     "issuer": "IDBI Bank",
-    "card_name": "IDBI Bank - LICCSL 'Elat' Credit Card",
-    "source_url": "https://www.idbi.bank.in/Eclat-credit-card.aspx"
-  },
-  {
-    "issuer": "IDBI Bank",
     "card_name": "IDBI Bank - LICCSL 'Lumine' Credit Card",
     "source_url": "https://www.idbi.bank.in/Lumine-credit-card.aspx"
   },
@@ -1301,6 +1312,11 @@
     "issuer": "IDBI Bank",
     "card_name": "Imperium Platinum Credit Card",
     "source_url": "https://www.idbi.bank.in/Imperium-credit-card.aspx"
+  },
+  {
+    "issuer": "IDBI Bank",
+    "card_name": "LICCSL Eclat Credit Card",
+    "source_url": "https://www.idbi.bank.in/Eclat-credit-card.aspx"
   },
   {
     "issuer": "IDBI Bank",
@@ -1349,7 +1365,7 @@
   },
   {
     "issuer": "IDFC FIRST Bank",
-    "card_name": "FIRST Corporate Lifetime free​ Travel",
+    "card_name": "FIRST Corporate Credit Card",
     "source_url": "https://www.idfcfirst.bank.in/credit-card/corporate-credit-card"
   },
   {
@@ -1369,7 +1385,7 @@
   },
   {
     "issuer": "IDFC FIRST Bank",
-    "card_name": "FIRST Private Invite Only",
+    "card_name": "FIRST Private Credit Card",
     "source_url": "https://www.idfcfirst.bank.in/credit-card/FIRSTPrivateCreditCard"
   },
   {
@@ -1409,7 +1425,7 @@
   },
   {
     "issuer": "IDFC FIRST Bank",
-    "card_name": "Hello Cashback Cashback UPI-ready Assured",
+    "card_name": "Hello Cashback Credit Card",
     "source_url": "https://www.idfcfirst.bank.in/credit-card/hello-cashback-credit-card"
   },
   {
@@ -1801,6 +1817,16 @@
     "issuer": "Kotak Mahindra Bank",
     "card_name": "Zen Signature Credit Card",
     "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/zen-signature-credit-card.html"
+  },
+  {
+    "issuer": "OneCard",
+    "card_name": "One Credit Card",
+    "source_url": "https://www.getonecard.app/credit-card/"
+  },
+  {
+    "issuer": "Punjab National Bank",
+    "card_name": "Kiwi Credit Card",
+    "source_url": "https://gokiwi.in/cards/pnb/"
   },
   {
     "issuer": "RBL Bank",
@@ -2303,12 +2329,6 @@
   },
   {
     "issuer": "SBI Card",
-    "card_name": "Help Me Find A Card",
-    "source_url": "https://www.sbicard.com/en/personal/credit-cards/simplyfier.page",
-    "fee_schedule": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933"
-  },
-  {
-    "issuer": "SBI Card",
     "card_name": "IndiGo SBI Card",
     "source_url": "https://www.sbicard.com/en/personal/credit-cards/indigo-sbi-card.html",
     "fee_schedule": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933"
@@ -2700,6 +2720,11 @@
     "fee_schedule": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933"
   },
   {
+    "issuer": "SBM Bank India",
+    "card_name": "SBM Secured Credit Card",
+    "source_url": "https://www.sbm.bank.in/personal-banking/cards/secured-credit-card"
+  },
+  {
     "issuer": "Standard Chartered",
     "card_name": "Ultimate Credit Card",
     "source_url": "https://www.sc.bank.in/credit-cards/ultimate-card/",
@@ -2710,9 +2735,19 @@
     }
   },
   {
+    "issuer": "Utkarsh Small Finance Bank",
+    "card_name": "super.money SuperCard UPI Credit Card",
+    "source_url": "https://super.money/"
+  },
+  {
     "issuer": "YES Bank",
     "card_name": "Marquee Credit Card",
     "source_url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/marquee-credit-card",
     "terms_url": "https://www.yes.bank.in/sites/web/content/published/api/v1.1/assets/CONTAA57595B2EF245259C4C623B1F7D33B3/native/ybl_mitc_pdf.pdf"
+  },
+  {
+    "issuer": "YES Bank",
+    "card_name": "YES Bank Kiwi Credit Card",
+    "source_url": "https://gokiwi.in/cards/yesbank/"
   }
 ]

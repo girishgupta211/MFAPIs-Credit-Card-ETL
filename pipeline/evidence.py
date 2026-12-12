@@ -210,7 +210,9 @@ class Collector:
             self.rules[root] = None
             response = self.session.get(root + "/robots.txt", timeout=(6, 20), allow_redirects=False)
             rules = RobotFileParser()
-            if response.status_code != 404:
+            loc = (response.headers.get("Location") or "").lower()
+            is_soft_404 = response.is_redirect and ("404" in loc)
+            if response.status_code != 404 and not is_soft_404:
                 if response.status_code != 200:
                     raise ValueError("robots policy unavailable")
                 rules.parse(response.text.splitlines())

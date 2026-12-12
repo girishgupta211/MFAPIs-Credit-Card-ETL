@@ -330,11 +330,78 @@ class HdfcBankRules(IssuerRules):
                             if w not in {"conflicting joining_fee", "conflicting annual_fee"}
                         ]
                         break
+            if "membership period requires review" in issues:
+                mem_rx = re.compile(
+                    r"^membership\s+fees?\s*[:|–-]?\s*(?:(?:₹|INR|Rs\.?)\s*([\d,]+(?:\.\d{1,2})?)|(nil|zero))",
+                    re.I,
+                )
+                has_annual_context = any(
+                    re.search(r"\b(?:annual|renewal|joining)\b", ln, re.I) for ln in lines
+                )
+                mem_vals = []
+                for line in lines:
+                    norm = " ".join(line.strip(" *-").split())
+                    m = mem_rx.match(norm)
+                    if m:
+                        val = 0.0 if m[2] else float(m[1].replace(",", ""))
+                        mem_vals.append((val, norm))
+                uniq_vals = {v for v, _ in mem_vals}
+                if has_annual_context and len(uniq_vals) == 1:
+                    val, evidence_line = mem_vals[0]
+                    for field in ("joining_fee", "annual_fee"):
+                        if payload.get(field) is None:
+                            payload[field] = val
+                            payload["evidence"].setdefault(field, []).append(evidence_line)
+                    issues = [w for w in issues if w != "membership period requires review"]
+        return sorted(set(issues))
+
+
+class AmexRules(IssuerRules):
+    """American Express India First-Year vs Second-Year-Onwards fee phrasing."""
+
+    def apply(
+        self,
+        payload,
+        lines,
+        *,
+        source=None,
+        warnings=None,
+        terms_lines=None,
+        terms_url=None,
+        fee_schedule=None,
+        sample=False,
+    ):
+        issues = super().apply(
+            payload,
+            lines,
+            source=source,
+            warnings=warnings,
+            terms_lines=terms_lines,
+            terms_url=terms_url,
+            fee_schedule=fee_schedule,
+            sample=sample,
+        )
+        if not sample:
+            first_yr = re.compile(r"first\s+year\s+fee\s*[:|–-]?\s*" + MONEY, re.I)
+            second_yr = re.compile(r"second\s+year\s+onwards\s*[:|–-]?\s*" + MONEY, re.I)
+            for raw in lines:
+                line = " ".join(raw.split())
+                if len(line) > 300:
+                    continue
+                m1 = first_yr.search(line)
+                if m1 and payload.get("joining_fee") is None:
+                    payload["joining_fee"] = float(m1[1].replace(",", ""))
+                    payload["evidence"].setdefault("joining_fee", []).append(line)
+                m2 = second_yr.search(line)
+                if m2 and payload.get("annual_fee") is None:
+                    payload["annual_fee"] = float(m2[1].replace(",", ""))
+                    payload["evidence"].setdefault("annual_fee", []).append(line)
         return sorted(set(issues))
 
 
 DEFAULT_RULES = IssuerRules()
 ISSUER_RULES = {
+    "American Express": AmexRules(),
     "AU Small Finance Bank": AuBankRules(),
     "HDFC Bank": HdfcBankRules(),
     "HSBC": HsbcRules(),

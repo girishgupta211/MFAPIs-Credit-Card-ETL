@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-12T16:57:02.305993+00:00",
-  "source": "sprint_coverage_refresh",
+  "generated_at": "2026-12-12T17:25:08.060637+00:00",
+  "source": "wave2_issuer_expansion",
   "summary": {
     "total_events": 0,
     "devaluations": 0,
     "improvements": 0,
     "neutral": 0,
-    "cards_count": 408,
-    "issuers_count": 11
+    "cards_count": 435,
+    "issuers_count": 18
   },
   "events": []
 }

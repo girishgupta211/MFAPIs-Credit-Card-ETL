@@ -1,5 +1,53 @@
 [
   {
+    "card_id": "9dfc3590-395d-53f9-8b7a-31e61ad40efb",
+    "issuer": "American Express",
+    "card_name": "American Express Gold Card",
+    "official_url": "https://www.americanexpress.com/in/charge-cards/gold-card/",
+    "source_url": "https://www.americanexpress.com/in/charge-cards/gold-card/",
+    "extracted_at": "2026-12-12T17:24:08.876700+00:00",
+    "last_fetched_at": "2026-12-12T17:24:08.876700+00:00",
+    "last_verified_at": "2026-12-12T17:24:08.876700+00:00",
+    "data_status": "partial",
+    "completeness": 0.25,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": 4500.0,
+    "application_links": [],
+    "benefits": [],
+    "card_network": [
+      "American Express"
+    ],
+    "eligibility_notes": [
+      "I am over 18 years of age",
+      "I have a Personal Annual Income of INR 6 Lakhs and above."
+    ],
+    "employment_type": null,
+    "evidence": {
+      "annual_fee": [
+        "First Year Fee: Rs. 1,000 plus applicable taxes (Second Year onwards Rs. 4,500 plus applicable taxes)"
+      ],
+      "joining_fee": [
+        "First Year Fee: Rs. 1,000 plus applicable taxes (Second Year onwards Rs. 4,500 plus applicable taxes)"
+      ]
+    },
+    "joining_fee": 1000.0,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_notes": [
+      "Earn 5X Membership Reward points on every purchase through"
+    ],
+    "rewards": [],
+    "terms_links": [],
+    "welcome_benefits": [
+      "Welcome Gift of 4,000 Bonus Membership Rewards® Points",
+      "6. Welcome Gift is available only in the 1st year on payment of the annual fee and on spending INR 10,000 within 90 days of Cardmembership."
+    ]
+  },
+  {
     "card_id": "2172247d-b7d4-5a1b-b0b2-7a345a102c78",
     "issuer": "American Express",
     "card_name": "Membership Rewards Credit Card",
@@ -1844,6 +1892,129 @@
       "Effective from 22nd December’2024, Education & Government, BBPS and International transactions are excluded from Reward Points spends calculation.",
       "Capping of 10,000 Reward Points per statement cycle."
     ],
+    "rewards": [],
+    "terms_links": [
+      "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf"
+    ],
+    "upi_enabled": true
+  },
+  {
+    "card_id": "bb28a813-6867-5119-996b-8f46e80ee457",
+    "issuer": "AU Small Finance Bank",
+    "card_name": "Kiwi AU Bank RuPay Credit Card",
+    "official_url": "https://gokiwi.in/cards/aubank/",
+    "source_url": "https://gokiwi.in/cards/aubank/",
+    "extracted_at": "2026-12-12T17:24:08.929511+00:00",
+    "last_fetched_at": "2026-12-12T17:24:08.929511+00:00",
+    "last_verified_at": "2026-12-12T17:24:08.929511+00:00",
+    "data_status": "partial",
+    "completeness": 0.25,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": null,
+    "application_links": [],
+    "benefits": [],
+    "card_network": [
+      "RuPay"
+    ],
+    "employment_type": null,
+    "evidence": {
+      "upi_enabled": [
+        "Save on UPI payments.",
+        "Save on UPI payments. Pay",
+        "on UPI scan & pay"
+      ]
+    },
+    "joining_fee": null,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_notes": [
+      "1.5% Cashback",
+      "0.5% Cashback",
+      "5% Cashback",
+      "2% Cashback"
+    ],
+    "rewards": [],
+    "terms_links": [],
+    "upi_enabled": true
+  },
+  {
+    "card_id": "82db8210-2bbc-51ee-bb8c-5711dffe601c",
+    "issuer": "AU Small Finance Bank",
+    "card_name": "Kosmo Credit Card",
+    "official_url": "https://www.au.bank.in/personal-banking/credit-cards/kosmo-credit-card",
+    "source_url": "https://www.au.bank.in/personal-banking/credit-cards/kosmo-credit-card",
+    "extracted_at": "2026-12-12T17:24:09.501312+00:00",
+    "last_fetched_at": "2026-12-12T17:24:09.501312+00:00",
+    "last_verified_at": "2026-12-12T17:24:09.501312+00:00",
+    "data_status": "partial",
+    "completeness": 0.5,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": null,
+    "application_links": [],
+    "benefits": [
+      {
+        "benefit_description": "Enjoy 1% Fuel Surcharge Waiver (up to ₹100) for transactions between ₹400 and ₹5,000 at all fuel stations across the country.",
+        "benefit_type": "fuel",
+        "conditions": "Enjoy 1% Fuel Surcharge Waiver (up to ₹100) for transactions between ₹400 and ₹5,000 at all fuel stations across the country.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Maximum Fuel Surcharge Waiver is ₹100 per statement cycle",
+        "benefit_type": "fuel",
+        "conditions": "Maximum Fuel Surcharge Waiver is ₹100 per statement cycle",
+        "frequency": null
+      },
+      {
+        "benefit_description": "1% Fuel Surcharge Waiver for fuel transactions done between ₹400 and ₹5,000, across all fuel stations in the country (Maximum ₹250 per statement cycle).",
+        "benefit_type": "fuel",
+        "conditions": "1% Fuel Surcharge Waiver for fuel transactions done between ₹400 and ₹5,000, across all fuel stations in the country (Maximum ₹250 per statement cycle).",
+        "frequency": null
+      }
+    ],
+    "card_network": [
+      "RuPay",
+      "Visa"
+    ],
+    "employment_type": null,
+    "evidence": {
+      "fuel_surcharge_waiver_cap": [
+        "Enjoy 1% Fuel Surcharge Waiver (up to ₹100) for transactions between ₹400 and ₹5,000 at all fuel stations across the country.",
+        "1% Fuel Surcharge Waiver for fuel transactions done between ₹400 and ₹5,000, across all fuel stations in the country (Maximum ₹250 per statement cycle)."
+      ],
+      "fuel_surcharge_waiver_pct": [
+        "Enjoy 1% Fuel Surcharge Waiver (up to ₹100) for transactions between ₹400 and ₹5,000 at all fuel stations across the country.",
+        "1% Fuel Surcharge Waiver for fuel transactions done between ₹400 and ₹5,000, across all fuel stations in the country (Maximum ₹250 per statement cycle)."
+      ],
+      "upi_enabled": [
+        "Earn Kiwi rewards on every UPI Scan & Pay",
+        "Earn Kiwi rewards on every UPI Scan C Pay",
+        "Collect Kiwi rewards for your credit card spends made through UPI Scan & Pay using Kiwi mobile application, and on Ecom, POS & Contactless transactions.",
+        "How can I make UPI Payments through AU KOSMO Credit Card?",
+        "Your Credit Card” option. Alternatively, you can also link your AU KOSMO Credit Card to other UPI apps by following the steps below:",
+        "Will I be able to register my AU KOSMO Credit Card on UPI if my mobile number on UPI application is not linked with AU KOSMO Credit Card?",
+        "No. You must create a separate UPI PIN for your Credit Card to use for UPI transactions. This can be created when linking your RuPay Credit Card to any UPI app.",
+        "When my AU KOSMO Credit Card gets renewed or replaced, do I need to link it on UPI again?",
+        "Yes, you will need to re-link your AU KOSMO Credit Card with UPI apps if the card has been renewed or replaced."
+      ]
+    },
+    "fuel_surcharge_waiver_cap": 100.0,
+    "fuel_surcharge_waiver_pct": 1.0,
+    "joining_fee": null,
+    "maximum_age": null,
+    "merchant_offers": [
+      {
+        "description": "Elevate your travel experiences with MakeMyTrip: Avail 2 Complimentary domestic flights seats booking (max value of up to ₹350) and Flat 15% off on select domestic hotels as MyCash.",
+        "source_url": "https://www.au.bank.in/personal-banking/credit-cards/kosmo-credit-card"
+      }
+    ],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
     "rewards": [],
     "terms_links": [
       "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf"
@@ -8296,6 +8467,379 @@
     "terms_links": []
   },
   {
+    "card_id": "169e1f71-6c48-510f-b9a5-6f10628e6852",
+    "issuer": "CSB Bank",
+    "card_name": "Jupiter Edge CSB Bank RuPay Credit Card",
+    "official_url": "https://jupiter.money/edge-csb-rupay-credit-card/",
+    "source_url": "https://jupiter.money/edge-csb-rupay-credit-card/",
+    "extracted_at": "2026-12-12T17:24:08.973494+00:00",
+    "last_fetched_at": "2026-12-12T17:24:08.973494+00:00",
+    "last_verified_at": "2026-12-12T17:24:08.973494+00:00",
+    "data_status": "partial",
+    "completeness": 0.25,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": null,
+    "application_links": [],
+    "benefits": [],
+    "card_network": [
+      "RuPay"
+    ],
+    "employment_type": null,
+    "evidence": {
+      "upi_enabled": [
+        "Jupiter RuPay Credit Card | CSB Bank Edge UPI Credit Card",
+        "Scan & Pay any QR to make UPI payments with your Edge CSB Bank RuPay Credit Card",
+        "How can I start using UPI on my RuPay Credit Card?",
+        "Install the Jupiter app and apply for the Edge CSB Bank RuPay Credit Card. Fill in the necessary details. Once approved, you can start using the card to make UPI payments on your RuPay Credit Card.",
+        "How to use the Edge CSB Bank RuPay Credit Card for UPI payments?",
+        "Can I send money to friends using a Credit Card on UPI?",
+        "Is it safe to use my RuPay Credit Card on UPI?",
+        "It is absolutely safe to use your RuPay Credit Card on UPI.",
+        "How can I pay a retail merchant offline with UPI on Credit Card?",
+        "Edge RuPay Credit Card allows you to make UPI payments with a Credit Card. You can scan any QR code and pay with your credit card.",
+        "How can I link my Edge CSB Bank Credit Card to UPI?",
+        "Will I earn rewards on UPI Spends using the Edge CSB Bank RuPay Credit Card?",
+        "How do I generate UPI PIN for my Edge CSB Bank RuPay Credit Card?"
+      ]
+    },
+    "joining_fee": null,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "rewards": [],
+    "terms_links": [],
+    "upi_enabled": true
+  },
+  {
+    "card_id": "cee797d8-f625-5828-9201-78a530b57e92",
+    "issuer": "CSB Bank",
+    "card_name": "Jupiter Edge+ CSB Bank RuPay Credit Card",
+    "official_url": "https://jupiter.money/edge-plus-upi-rupay-credit-card/",
+    "source_url": "https://jupiter.money/edge-plus-upi-rupay-credit-card/",
+    "extracted_at": "2026-12-12T17:24:09.533125+00:00",
+    "last_fetched_at": "2026-12-12T17:24:09.533125+00:00",
+    "last_verified_at": "2026-12-12T17:24:09.533125+00:00",
+    "data_status": "partial",
+    "completeness": 0.5,
+    "pending_review": false,
+    "version": 1,
+    "addon_card_fee": 0.0,
+    "annual_fee": null,
+    "application_links": [
+      "https://web.jupiter.money/rupay-csb/web-ob/landing?utm_source=website_cashback_lp_top&utm_medium=website_cashback_lp_apply&utm_campaign=website_cashback_lp_apply_now",
+      "https://web.jupiter.money/rupay-csb/web-ob/landing?utm_source=website_cashback_lp_final_cta&utm_medium=website_cashback_lp_apply&utm_campaign=website_cashback_lp_apply_now"
+    ],
+    "benefits": [
+      {
+        "benefit_description": "1% fuel surcharge waiver for every drive above ₹400",
+        "benefit_type": "fuel",
+        "conditions": "1% fuel surcharge waiver for every drive above ₹400",
+        "frequency": null
+      },
+      {
+        "benefit_description": "“Now I never have to switch between cards to get the best deal. I always get 10% cashback on shopping.”",
+        "benefit_type": "shopping",
+        "conditions": "“Now I never have to switch between cards to get the best deal. I always get 10% cashback on shopping.”",
+        "frequency": null
+      },
+      {
+        "benefit_description": "8 Best RuPay Fuel Credit Cards in India 2026",
+        "benefit_type": "fuel",
+        "conditions": "8 Best RuPay Fuel Credit Cards in India 2026",
+        "frequency": null
+      },
+      {
+        "benefit_description": "15 Best Airport Lounge Access Credit Cards in India",
+        "benefit_type": "lounge",
+        "conditions": "15 Best Airport Lounge Access Credit Cards in India",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Spend ₹15,000 or more in a statement cycle and your shopping on partner brands earns 50% Jewels (up to ₹2,000 a month), 5% Jewels on Jupiter flights and hotels, and 5% Jewels on every other eligible spend.",
+        "benefit_type": "shopping",
+        "conditions": "Spend ₹15,000 or more in a statement cycle and your shopping on partner brands earns 50% Jewels (up to ₹2,000 a month), 5% Jewels on Jupiter flights and hotels, and 5% Jewels on every other eligible spend.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "While we aim to reward as many transactions as possible, standard industry exclusions usually apply to all best cash back credit cards. Exclusions include ATM cash withdrawals, rental payments, wallet loads, and insurance premiums. Fuel spends don’t earn cashback, but the Edge+ card offers a 1% fuel surcharge waiver. The latest list of eligible and excluded categories is in the “Terms and Conditions” section of your Jupiter app.",
+        "benefit_type": "fuel",
+        "conditions": "While we aim to reward as many transactions as possible, standard industry exclusions usually apply to all best cash back credit cards. Exclusions include ATM cash withdrawals, rental payments, wallet loads, and insurance premiums. Fuel spends don’t earn cashback, but the Edge+ card offers a 1% fuel surcharge waiver. The latest list of eligible and excluded categories is in the “Terms and Conditions” section of your Jupiter app.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "You can earn 25% Jewels on Jupiter Flights and 5% Jewels on all eligible spends. For accelerated categories, you can earn up to ₹2,000 monthly on shopping (10% rate), ₹1,000 on travel (5% rate).",
+        "benefit_type": "shopping",
+        "conditions": "You can earn 25% Jewels on Jupiter Flights and 5% Jewels on all eligible spends. For accelerated categories, you can earn up to ₹2,000 monthly on shopping (10% rate), ₹1,000 on travel (5% rate).",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Yes. Both cards draw on the same credit limit and are billed together. Use RuPay for UPI payments and get 50% Jewels on our shopping partner brands, and Mastercard for international spends and travel bookings. If you close your RuPay card, your Mastercard add-on closes with it.",
+        "benefit_type": "shopping",
+        "conditions": "Yes. Both cards draw on the same credit limit and are billed together. Use RuPay for UPI payments and get 50% Jewels on our shopping partner brands, and Mastercard for international spends and travel bookings. If you close your RuPay card, your Mastercard add-on closes with it.",
+        "frequency": null
+      }
+    ],
+    "card_network": [
+      "RuPay",
+      "Mastercard"
+    ],
+    "employment_type": null,
+    "evidence": {
+      "addon_card_fee": [
+        "free add-on card"
+      ],
+      "forex_markup_pct": [
+        "Zero forex fee",
+        "Zero forex markup on international transactions"
+      ],
+      "fuel_surcharge_waiver_pct": [
+        "1% fuel surcharge waiver for every drive above ₹400",
+        "While we aim to reward as many transactions as possible, standard industry exclusions usually apply to all best cash back credit cards. Exclusions include ATM cash withdrawals, rental payments, wallet loads, and insurance premiums. Fuel spends don’t earn cashback, but the Edge+ card offers a 1% fuel surcharge waiver. The latest list of eligible and excluded categories is in the “Terms and Conditions” section of your Jupiter app."
+      ],
+      "joining_fee": [
+        "Joining Fee ₹0"
+      ],
+      "upi_enabled": [
+        "Jupiter Edge+ RuPay Credit Card for UPI Rewards",
+        "Yes. Both cards draw on the same credit limit and are billed together. Use RuPay for UPI payments and get 50% Jewels on our shopping partner brands, and Mastercard for international spends and travel bookings. If you close your RuPay card, your Mastercard add-on closes with it."
+      ]
+    },
+    "forex_markup_pct": 0.0,
+    "fuel_surcharge_waiver_pct": 1.0,
+    "joining_fee": 0.0,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_exclusions": [
+      "fuel",
+      "insurance",
+      "wallet"
+    ],
+    "reward_notes": [
+      "“Now I never have to switch between cards to get the best deal. I always get 10% cashback on shopping.”",
+      "Cashback is credited instantly as Jewels on both cards. You can redeem 5 Jewels for ₹1 as cash, Digital Gold, or to pay your bills."
+    ],
+    "rewards": [],
+    "terms_links": [],
+    "upi_enabled": true
+  },
+  {
+    "card_id": "2251753d-7f24-5c14-9760-158c41cd7ef0",
+    "issuer": "DBS Bank India",
+    "card_name": "Bajaj Finserv DBS Bank SuperCard",
+    "official_url": "https://www.dbs.bank.in/in/credit-cards/supercard.html",
+    "source_url": "https://www.dbs.bank.in/in/credit-cards/supercard.html",
+    "extracted_at": "2026-12-12T17:24:08.789130+00:00",
+    "last_fetched_at": "2026-12-12T17:24:08.789130+00:00",
+    "last_verified_at": "2026-12-12T17:24:08.789130+00:00",
+    "data_status": "partial",
+    "completeness": 0.25,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": null,
+    "application_links": [],
+    "benefits": [],
+    "employment_type": null,
+    "evidence": {
+      "upi_enabled": [
+        "accepts payments via 50+ banks and you can seamlessly pay via debit card/netbanking/UPI. Payments made via bill desk are credited instantly."
+      ]
+    },
+    "joining_fee": null,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "rewards": [],
+    "terms_links": [],
+    "upi_enabled": true,
+    "welcome_benefits": [
+      "20,000 Welcome Bonus",
+      "Cash Points are rewards you earn on every spend made via your SuperCard. The Super Life makes earning Cash Points super rewarding, yet super easy. Get welcome bonus, assured Cash Points on every spend, multiplied returns on your Cash Points and accelerated rewards!",
+      "welcome bonus Cash Points on making your first transaction within 60 days of card issuance"
+    ]
+  },
+  {
+    "card_id": "cd72720f-166a-56f0-93a7-48eb581f9cde",
+    "issuer": "DBS Bank India",
+    "card_name": "DBS Spark Credit Card",
+    "official_url": "https://www.dbs.bank.in/in/credit-cards/spark.html",
+    "source_url": "https://www.dbs.bank.in/in/credit-cards/spark.html",
+    "extracted_at": "2026-12-12T17:24:08.888279+00:00",
+    "last_fetched_at": "2026-12-12T17:24:08.888279+00:00",
+    "last_verified_at": "2026-12-12T17:24:08.888279+00:00",
+    "data_status": "partial",
+    "completeness": 0.5,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": null,
+    "application_links": [
+      "https://dbilcreditcards.dbs.bank.in/COSPortal/?evt=sparkcard"
+    ],
+    "benefits": [
+      {
+        "benefit_description": "Up to 2 complimentary lounge access per quarter at select domestic airports",
+        "benefit_type": "lounge",
+        "conditions": "Up to 2 complimentary lounge access per quarter at select domestic airports",
+        "frequency": null
+      },
+      {
+        "benefit_description": "1% fuel surcharge waiver (up to ₹250)",
+        "benefit_type": "fuel",
+        "conditions": "1% fuel surcharge waiver (up to ₹250)",
+        "frequency": null
+      },
+      {
+        "benefit_description": "1 complimentary lounge access",
+        "benefit_type": "lounge",
+        "conditions": "1 complimentary lounge access",
+        "frequency": null
+      },
+      {
+        "benefit_description": "1% fuel surcharge waiver",
+        "benefit_type": "fuel",
+        "conditions": "1% fuel surcharge waiver",
+        "frequency": null
+      },
+      {
+        "benefit_description": "₹20,000 on Utility, Dining & Grocery",
+        "benefit_type": "dining",
+        "conditions": "₹20,000 on Utility, Dining & Grocery",
+        "frequency": null
+      },
+      {
+        "benefit_description": "2 complimentary lounge access",
+        "benefit_type": "lounge",
+        "conditions": "2 complimentary lounge access",
+        "frequency": null
+      }
+    ],
+    "employment_type": null,
+    "evidence": {
+      "fuel_surcharge_waiver_cap": [
+        "1% fuel surcharge waiver (up to ₹250)"
+      ],
+      "fuel_surcharge_waiver_pct": [
+        "1% fuel surcharge waiver (up to ₹250)",
+        "1% fuel surcharge waiver"
+      ]
+    },
+    "fuel_surcharge_waiver_cap": 250.0,
+    "fuel_surcharge_waiver_pct": 1.0,
+    "joining_fee": null,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "rewards": [],
+    "terms_links": [],
+    "welcome_benefits": [
+      "Enjoy Welcome Bonus Of Up To 7,500* Cash Points",
+      "Avail your welcome bonus within 30 days of card setup and payment of joining fee",
+      "Welcome bonus of 2,500 Cash Points",
+      "A welcome bonus of 5,000 Cash Points",
+      "A welcome bonus of 7,500 Cash Points"
+    ]
+  },
+  {
+    "card_id": "0c124c24-ac18-5d3f-908d-80caeb4c6ceb",
+    "issuer": "DBS Bank India",
+    "card_name": "DBS Vantage Credit Card",
+    "official_url": "https://www.dbs.bank.in/digibank/in/credit-cards/vantage",
+    "source_url": "https://www.dbs.bank.in/digibank/in/credit-cards/vantage",
+    "extracted_at": "2026-12-12T17:24:10.001214+00:00",
+    "last_fetched_at": "2026-12-12T17:24:10.001214+00:00",
+    "last_verified_at": "2026-12-12T17:24:10.001214+00:00",
+    "data_status": "partial",
+    "completeness": 0.5,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": null,
+    "application_links": [],
+    "benefits": [
+      {
+        "benefit_description": "DBS Bank Credit Cards are designed to not only complement your lifestyle but also enhance it. To that end, our cards come curated with over 150 100 offers* across dining, movies, travel, shopping, daily essentials and much more.",
+        "benefit_type": "dining",
+        "conditions": "DBS Bank Credit Cards are designed to not only complement your lifestyle but also enhance it. To that end, our cards come curated with over 150 100 offers* across dining, movies, travel, shopping, daily essentials and much more.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "DBS Bank Credit Cards are designed to not only complement your lifestyle but also enhance it. To that end, our cards come curated with over 150 100 offers* across dining, movies, travel, shopping, daily essentials and much more.",
+        "benefit_type": "shopping",
+        "conditions": "DBS Bank Credit Cards are designed to not only complement your lifestyle but also enhance it. To that end, our cards come curated with over 150 100 offers* across dining, movies, travel, shopping, daily essentials and much more.",
+        "frequency": null
+      }
+    ],
+    "employment_type": null,
+    "evidence": {
+      "forex_markup_pct": [
+        "Forex markup | 0% Forex markup on international spends"
+      ]
+    },
+    "forex_markup_pct": 0.0,
+    "joining_fee": null,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_notes": [
+      "Duty free savings | 10% cashback* up to ₹1,500 per month on spends at duty-free stores at domestic & international airports*."
+    ],
+    "rewards": [],
+    "terms_links": [
+      "https://www.dbs.bank.in/digibank/in/credit-cards/dbs-delights-terms-and-conditions.page",
+      "https://www.dbs.bank.in/in/digibank-en/terms-and-conditions.page"
+    ],
+    "welcome_benefits": [
+      "Welcome Bonus | Enjoy a welcome bonus of 10,000 Vantage Points* on making your first transaction within 30 days of card setup and payment of joining fee*."
+    ]
+  },
+  {
+    "card_id": "a1e9cb2b-cbcc-5936-80ec-d4d7682a8d59",
+    "issuer": "Federal Bank",
+    "card_name": "Jupiter Edge Federal Bank Visa Credit Card",
+    "official_url": "https://jupiter.money/edge-visa-credit-card/",
+    "source_url": "https://jupiter.money/edge-visa-credit-card/",
+    "extracted_at": "2026-12-12T17:24:11.185235+00:00",
+    "last_fetched_at": "2026-12-12T17:24:11.185235+00:00",
+    "last_verified_at": "2026-12-12T17:24:11.185235+00:00",
+    "data_status": "partial",
+    "completeness": 0.25,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": null,
+    "annual_fee_waiver_spend": 120000.0,
+    "application_links": [],
+    "benefits": [],
+    "card_network": [
+      "Visa"
+    ],
+    "employment_type": null,
+    "evidence": {
+      "annual_fee_waiver_spend": [
+        "Edge Federal Bank Visa Credit Card’s annual fee of ₹999 is waived off on eligible spends of ₹1.2 lacs in the preceding year"
+      ]
+    },
+    "joining_fee": null,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "rewards": [],
+    "terms_links": [
+      "https://jupiter.money/edge-card-mitc/"
+    ]
+  },
+  {
     "card_id": "5489c9db-5241-5d65-9914-83ccc0c87c48",
     "issuer": "HDFC Bank",
     "card_name": "6e Rewards IndiGo Credit Card",
@@ -10994,6 +11538,170 @@
         "content_hash": "19e82c18217e2d1f4de720889ad7275df5b33b5cc222a6b542baca2a047f972e",
         "archive_path": "/config/Desktop/antigravity-multi-model-lab/MFAPIs-Credit-Card-ETL/live/raw/19e82c18217e2d1f4de720889ad7275df5b33b5cc222a6b542baca2a047f972e.pdf"
       }
+    ]
+  },
+  {
+    "card_id": "4d017091-a239-5604-aa49-21dd25c8b34a",
+    "issuer": "HDFC Bank",
+    "card_name": "Diners Club Privilege Credit Card",
+    "official_url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card",
+    "extracted_at": "2026-12-12T17:24:12.686865+00:00",
+    "last_fetched_at": "2026-12-12T17:24:12.686865+00:00",
+    "last_verified_at": "2026-12-12T17:24:12.686865+00:00",
+    "data_status": "partial",
+    "completeness": 0.75,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": 1000.0,
+    "annual_fee_waiver_spend": 300000.0,
+    "application_links": [
+      "https://applyonline.hdfc.bank.in/cards/credit-cards.html?CHANNELSOURCE=DINE&LGcode=MKTG",
+      "https://applyonline.hdfc.bank.in/cards/credit-cards.html?CHANNELSOURCE=DINE&LGcode=MKTG&mc_id=website_dc_privilege&icid=website_dc_privilege#nbb",
+      "https://applyonline.hdfc.bank.in/cards/credit-cards.html#nbb"
+    ],
+    "benefits": [
+      {
+        "benefit_description": "Update- Starting 01 July 2026, customer will be able to avail 3 Airport Lounge Access Vouchers in a calendar quarter on Rs. 60,000 eligible spends in previous calendar quarter.",
+        "benefit_type": "lounge",
+        "conditions": "Update- Starting 01 July 2026, customer will be able to avail 3 Airport Lounge Access Vouchers in a calendar quarter on Rs. 60,000 eligible spends in previous calendar quarter.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "3 vouchers will consist of 2 Domestic Lounge Vouchers & 1 International Lounge Voucher. Please",
+        "benefit_type": "lounge",
+        "conditions": "3 vouchers will consist of 2 Domestic Lounge Vouchers & 1 International Lounge Voucher. Please",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Enjoy 2 domestic and 1 international lounge visits per calendar quarter by spending Rs. 60,000 in the previous quarter.",
+        "benefit_type": "lounge",
+        "conditions": "Enjoy 2 domestic and 1 international lounge visits per calendar quarter by spending Rs. 60,000 in the previous quarter.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Starting 01 July 2026, customer will be able to avail 3 Airport Lounge Access Vouchers in a calendar quarter on Rs. 60,000 eligible spends in previous calendar quarter.",
+        "benefit_type": "lounge",
+        "conditions": "Starting 01 July 2026, customer will be able to avail 3 Airport Lounge Access Vouchers in a calendar quarter on Rs. 60,000 eligible spends in previous calendar quarter.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "The Diners Club Privilege Credit Card offers several exclusive benefits. Cardholders enjoy a range of privileges, including 'Buy 1 Get 1 Free' on entertainment through BookMyShow, 5X reward points on popular dining platforms, and quarterly vouchers as milestone benefits on spends, along with two complimentary airport lounge accesses every quarter, enhancing the travel experience, and so much more!",
+        "benefit_type": "lounge",
+        "conditions": "The Diners Club Privilege Credit Card offers several exclusive benefits. Cardholders enjoy a range of privileges, including 'Buy 1 Get 1 Free' on entertainment through BookMyShow, 5X reward points on popular dining platforms, and quarterly vouchers as milestone benefits on spends, along with two complimentary airport lounge accesses every quarter, enhancing the travel experience, and so much more!",
+        "frequency": null
+      },
+      {
+        "benefit_description": "The Diners Club Privilege Credit Card offers several exclusive benefits. Cardholders enjoy a range of privileges, including 'Buy 1 Get 1 Free' on entertainment through BookMyShow, 5X reward points on popular dining platforms, and quarterly vouchers as milestone benefits on spends, along with two complimentary airport lounge accesses every quarter, enhancing the travel experience, and so much more!",
+        "benefit_type": "dining",
+        "conditions": "The Diners Club Privilege Credit Card offers several exclusive benefits. Cardholders enjoy a range of privileges, including 'Buy 1 Get 1 Free' on entertainment through BookMyShow, 5X reward points on popular dining platforms, and quarterly vouchers as milestone benefits on spends, along with two complimentary airport lounge accesses every quarter, enhancing the travel experience, and so much more!",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Enjoy exclusive dining privileges and up to 20% discounts at partner restaurants via the Good Food Trail programme.",
+        "benefit_type": "dining",
+        "conditions": "Enjoy exclusive dining privileges and up to 20% discounts at partner restaurants via the Good Food Trail programme.",
+        "frequency": null
+      }
+    ],
+    "card_network": [
+      "Diners Club"
+    ],
+    "domestic_lounge_visits": 2,
+    "employment_type": null,
+    "evidence": {
+      "annual_fee": [
+        "Joining/Renewal Membership Fee – ₹1,000/- + Applicable Taxes"
+      ],
+      "annual_fee_waiver_spend": [
+        "Spend ₹3,00,000 or more in a year, before your Credit Card renewal date and get your renewal fee waived off.",
+        "Renewal Fee Waiver: Spend ₹3,00,000 or more in a year before renewal and enjoy a fee waiver, rewarding your spending."
+      ],
+      "domestic_lounge_visits": [
+        "3 vouchers will consist of 2 Domestic Lounge Vouchers & 1 International Lounge Voucher. Please"
+      ],
+      "forex_markup_pct": [
+        "Foreign Currency Markup: Nominal 3.5% on all your foreign currency spends."
+      ],
+      "international_lounge_visits": [
+        "3 vouchers will consist of 2 Domestic Lounge Vouchers & 1 International Lounge Voucher. Please",
+        "Enjoy 2 domestic and 1 international lounge visits per calendar quarter by spending Rs. 60,000 in the previous quarter."
+      ],
+      "joining_fee": [
+        "Joining/Renewal Membership Fee – ₹1,000/- + Applicable Taxes"
+      ],
+      "reward_point_value_inr": [
+        "Flights and hotel bookings via Smartbuy at a value of 1 RP = Rs 0.5",
+        "Cashback at a value of 1 RP = Rs 0.20."
+      ],
+      "upi_enabled": [
+        "How to make UPI Payments with Credit Card"
+      ]
+    },
+    "forex_markup_pct": 3.5,
+    "international_lounge_visits": 1,
+    "joining_fee": 1000.0,
+    "maximum_age": null,
+    "merchant_offers": [
+      {
+        "description": "'Buy 1 Get 1 Free' on movie/non-movie weekend tickets via BookMyShow. Offer is applicable for shows on Friday, Saturday and Sunday (irrespective of booking day). Maximum discount is Rs. 250/ticket, up to 2 free tickets every calendar month.",
+        "source_url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card"
+      }
+    ],
+    "milestone_benefits": [
+      "Milestone Benefit – Get Rs. 2,000 worth Make My Trip/Clear Trip/Yatra/Ease My Trip voucher on Rs.1,50,000 in a year International spends after activating GVP."
+    ],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_notes": [
+      "5x Reward Points On Swiggy & Zomato",
+      "5X Reward Points on online food orders on Swiggy, Zomato, 4 points for every ₹200 spent elsewhere, and up to 10X points on spends via SmartBuy.",
+      "5X Reward Points on online food orders on Swiggy and Zomato, additional 4X RP capped at 2500 Reward points per calendar month",
+      "4 Reward Points for every ₹ 200 spent",
+      "Welcome Benefit – 500 Bonus Reward Points on 1st International transaction.",
+      "Cashback Benefit - 1% Cashback on International transactions (up to Rs.1,000/- per statement cycle).",
+      "Earn 4 Reward Points on every Rs.200 retail* spends",
+      "Earn 20 Reward Points on every Rs. 200 spent on Swiggy and Zomato online food delivery orders",
+      "Earn up to 10X Reward Points on Spends Via Smartbuy",
+      "Cashback at a value of 1 RP = Rs 0.20.",
+      "1 Reward Point Equivalent to",
+      "Cashback | up to ₹0.20",
+      "Maximise the 10X Reward Points by using the card to find offers and discounts on the SmartBuy platform."
+    ],
+    "reward_point_value_inr": 0.5,
+    "rewards": [
+      {
+        "evidence": "Earn 4 Reward Points on every Rs.200 retail* spends",
+        "exclusions": null,
+        "monthly_cap": null,
+        "rate_is_maximum": false,
+        "reward_rate": 4.0,
+        "reward_type": "points",
+        "reward_unit": "points per INR 200",
+        "source_url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card",
+        "spend_category": null
+      },
+      {
+        "evidence": "Earn 20 Reward Points on every Rs. 200 spent on Swiggy and Zomato online food delivery orders",
+        "exclusions": null,
+        "monthly_cap": null,
+        "rate_is_maximum": false,
+        "reward_rate": 20.0,
+        "reward_type": "points",
+        "reward_unit": "points per INR 200",
+        "source_url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card",
+        "spend_category": null
+      }
+    ],
+    "terms_links": [
+      "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf"
+    ],
+    "upi_enabled": true,
+    "welcome_benefits": [
+      "Complimentary Annual Memberships of Swiggy One & Times Prime as Welcome Benefit on Rs. 75,000 spends in first 90 days of card issuance",
+      "Welcome Benefit – 500 Bonus Reward Points on 1st International transaction.",
+      "While the HDFC Bank Diners Club Privilege Credit Card comes with a lot of benefits, it is not free. Cardholders typically incur an annual fee/renewal membership of ₹1000+ GST, giving access to the exclusive features and rewards associated with this Credit Card. The annual fee is compensated by a range of benefits such as welcome bonus, milestone benefits and reward points."
     ]
   },
   {
@@ -15204,6 +15912,351 @@
     ]
   },
   {
+    "card_id": "9b79df4c-8d0c-5336-ac87-b0e9a571bddc",
+    "issuer": "HDFC Bank",
+    "card_name": "Pine Labs Credit Card",
+    "official_url": "https://www.hdfc.bank.in/credit-cards/pine-labs-credit-card",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/pine-labs-credit-card",
+    "extracted_at": "2026-12-12T17:24:12.723543+00:00",
+    "last_fetched_at": "2026-12-12T17:24:12.723543+00:00",
+    "last_verified_at": "2026-12-12T17:24:12.723543+00:00",
+    "data_status": "partial",
+    "completeness": 0.75,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": 499.0,
+    "annual_fee_waiver_spend": 45000.0,
+    "application_links": [],
+    "benefits": [
+      {
+        "benefit_description": "Earn 4 Reward Points per ₹150 spent on e-commerce, excluding EMI, fuel, and wallet load transactions.",
+        "benefit_type": "fuel",
+        "conditions": "Earn 4 Reward Points per ₹150 spent on e-commerce, excluding EMI, fuel, and wallet load transactions.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "2 Reward Points (for every Rs.150 spent) for all POS spends (except EMI spends,fuel and wallet load transactions)",
+        "benefit_type": "fuel",
+        "conditions": "2 Reward Points (for every Rs.150 spent) for all POS spends (except EMI spends,fuel and wallet load transactions)",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Excludes wallet loads, fuel, and Pine Labs, capped at ₹1,500/month.",
+        "benefit_type": "fuel",
+        "conditions": "Excludes wallet loads, fuel, and Pine Labs, capped at ₹1,500/month.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "1% fuel surcharge waiver on minimum transaction of ₹400. Maximum waiver of ₹250 per statement cycle.",
+        "benefit_type": "fuel",
+        "conditions": "1% fuel surcharge waiver on minimum transaction of ₹400. Maximum waiver of ₹250 per statement cycle.",
+        "frequency": null
+      }
+    ],
+    "employment_type": null,
+    "evidence": {
+      "annual_fee": [
+        "Membership Fee: ₹499 + GST"
+      ],
+      "annual_fee_waiver_spend": [
+        "First Year Fee waived upon spending ₹45,000 (Non-EMI Spends) within the first 90 days",
+        "Renewal Fee waived upon spending ₹50,000 (Non-EMI Spends) in the 12 months period."
+      ],
+      "fuel_surcharge_waiver_pct": [
+        "1% fuel surcharge waiver on minimum transaction of ₹400. Maximum waiver of ₹250 per statement cycle."
+      ],
+      "joining_fee": [
+        "Membership Fee: ₹499 + GST"
+      ],
+      "upi_enabled": [
+        "Points + Pay - A maximum of 70% can be paid using Reward Points and the other 30% to be made by payment modes (Cash/Cards/UPI etc.)",
+        "How to make UPI Payments with Credit Card"
+      ]
+    },
+    "fuel_surcharge_waiver_pct": 1.0,
+    "joining_fee": 499.0,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_exclusions": [
+      "education",
+      "emi",
+      "fuel",
+      "wallet"
+    ],
+    "reward_notes": [
+      "Earn 4 Reward Points per ₹150 spent on e-commerce, excluding EMI, fuel, and wallet load transactions.",
+      "Get 5% CashBack on business essentials like Utility, Telecom, IRCTC, Govt, and tax payments (₹250 monthly cap).",
+      "2 Reward Points (for every Rs.150 spent) for all POS spends (except EMI spends,fuel and wallet load transactions)",
+      "Enjoy 3% CashBack on all non-EMI spends till 30th September 2022.",
+      "2,500 Bonus Reward Points on yearly spends of ₹1.8 Lakh (Non-EMI Spends)",
+      "Earn 1% CashBack (up to ₹500 a month) till September 30th, 2022",
+      "CashBack | 0.2",
+      "Redemption of Reward Points to CashBack and Travel will be capped at 50,000 points per month per customer",
+      "Accrual of Reward Points on Grocery Spends will be capped at 1000 points per month per customer",
+      "Points + Pay - A maximum of 70% can be paid using Reward Points and the other 30% to be made by payment modes (Cash/Cards/UPI etc.)"
+    ],
+    "rewards": [
+      {
+        "evidence": "Earn 4 Reward Points per ₹150 spent on e-commerce, excluding EMI, fuel, and wallet load transactions.",
+        "exclusions": null,
+        "monthly_cap": null,
+        "rate_is_maximum": false,
+        "reward_rate": 4.0,
+        "reward_type": "points",
+        "reward_unit": "points per INR 150",
+        "source_url": "https://www.hdfc.bank.in/credit-cards/pine-labs-credit-card",
+        "spend_category": null
+      }
+    ],
+    "terms_links": [
+      "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/cc-mitc.pdf"
+    ],
+    "upi_enabled": true
+  },
+  {
+    "card_id": "043453e0-426e-59bb-96a8-af9a0f8a51d0",
+    "issuer": "HDFC Bank",
+    "card_name": "Pine Labs HDFC Bank Pro Credit Card",
+    "official_url": "https://www.hdfc.bank.in/credit-cards/pine-labs-pro-credit-card",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/pine-labs-pro-credit-card",
+    "extracted_at": "2026-12-12T17:24:11.713046+00:00",
+    "last_fetched_at": "2026-12-12T17:24:11.713046+00:00",
+    "last_verified_at": "2026-12-12T17:24:11.713046+00:00",
+    "data_status": "partial",
+    "completeness": 0.75,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": 1000.0,
+    "annual_fee_waiver_spend": 100000.0,
+    "application_links": [],
+    "benefits": [
+      {
+        "benefit_description": "4 Reward Points (for every ₹150 spent) for all E-com and POS Spends (except EMI spends, fuel and wallet load transactions)",
+        "benefit_type": "fuel",
+        "conditions": "4 Reward Points (for every ₹150 spent) for all E-com and POS Spends (except EMI spends, fuel and wallet load transactions)",
+        "frequency": null
+      },
+      {
+        "benefit_description": "1% Fuel Surcharge waived off on fuel transactions. (Minimum transaction of ₹400, Maximum CashBack of ₹250 per statement cycle)",
+        "benefit_type": "fuel",
+        "conditions": "1% Fuel Surcharge waived off on fuel transactions. (Minimum transaction of ₹400, Maximum CashBack of ₹250 per statement cycle)",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Avail 3% CashBack on all spends (Non-EMI Spends) till 30th September 2022 (capped at ₹1500 per month) (except wallet load, fuel spends and spends made on Pine Labs Vendor Payment platform)",
+        "benefit_type": "fuel",
+        "conditions": "Avail 3% CashBack on all spends (Non-EMI Spends) till 30th September 2022 (capped at ₹1500 per month) (except wallet load, fuel spends and spends made on Pine Labs Vendor Payment platform)",
+        "frequency": null
+      },
+      {
+        "benefit_description": "to know more about VISA lounge program (A transaction fee of ₹2 will be charged to your credit card for the lounge access).",
+        "benefit_type": "lounge",
+        "conditions": "to know more about VISA lounge program (A transaction fee of ₹2 will be charged to your credit card for the lounge access).",
+        "frequency": null
+      }
+    ],
+    "card_network": [
+      "Visa"
+    ],
+    "employment_type": null,
+    "evidence": {
+      "annual_fee": [
+        "Annual fee of ₹1000 is levied after 90 days of Card issuance. The first-year fee is waived off upon spending ₹75,000 (non-EMI spends) within the first 90 days."
+      ],
+      "annual_fee_waiver_spend": [
+        "Renewal Fee waived upon spending ₹1,00,000 (Non-EMI Spends) in the 12-month period.",
+        "First-year fee waived upon spending ₹75,000 (Non-EMI) within 90 days.",
+        "Renewal fee waived upon spending ₹1 lakh (Non-EMI) within 12 months."
+      ],
+      "joining_fee": [
+        "Membership fees: ₹1,000 plus GST."
+      ],
+      "upi_enabled": [
+        "Points + Pay - A maximum of 70% can be paid using Reward Points and the other 30% to be made by payment modes (Cash/Cards/UPI etc.)",
+        "How to make UPI Payments with Credit Card"
+      ]
+    },
+    "joining_fee": 1000.0,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_exclusions": [
+      "education"
+    ],
+    "reward_notes": [
+      "4 Reward Points (for every ₹150 spent) for all E-com and POS Spends (except EMI spends, fuel and wallet load transactions)",
+      "5% CashBack on business essentials like Utility, Telecom, IRCTC, Govt. and tax payments (capped at ₹250 per month)",
+      "1% Fuel Surcharge waived off on fuel transactions. (Minimum transaction of ₹400, Maximum CashBack of ₹250 per statement cycle)",
+      "Avail 3% CashBack on all spends (Non-EMI Spends) till 30th September 2022 (capped at ₹1500 per month) (except wallet load, fuel spends and spends made on Pine Labs Vendor Payment platform)",
+      "Earn 10,000 Bonus Reward Points on yearly spends of ₹5 Lakh (Non-EMI Spends). Earn total 15,000 Bonus Reward Points (additional 5,000 Bonus Reward Points) on yearly spend of ₹8 Lakh (Non-EMI Spends)",
+      "1% flat interest on supplier payments done through Pine Labs’ outward payment platform. Customers earn 1% CashBack (up to ₹500 a month) till Sep 30, 2022. CashBack can be redeemed for vouchers using Pine Labs outward pay out platform at",
+      "CashBack | 0.2",
+      "Redemption of Reward Points to Cashback and Travel will be capped at 50,000 points per month per customer",
+      "Accrual of Reward Points on Grocery Spends will be capped at 1000 points per month per customer",
+      "Points + Pay - A maximum of 70% can be paid using Reward Points and the other 30% to be made by payment modes (Cash/Cards/UPI etc.)"
+    ],
+    "rewards": [
+      {
+        "evidence": "5% CashBack on business essentials like Utility, Telecom, IRCTC, Govt. and tax payments (capped at ₹250 per month)",
+        "exclusions": null,
+        "monthly_cap": null,
+        "reward_rate": 5.0,
+        "reward_type": "cashback",
+        "reward_unit": "percent",
+        "spend_category": "business essentials like Utility, Telecom, IRCTC, Govt. and tax payments (capped at ₹250 per month)"
+      }
+    ],
+    "terms_links": [
+      "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/pine-labs-pro-credit-card/pdfs/key-fact-sheet.pdf",
+      "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/cc-mitc.pdf"
+    ],
+    "upi_enabled": true
+  },
+  {
+    "card_id": "812e58f0-aff0-58aa-9d25-a3c37d60b6a5",
+    "issuer": "HDFC Bank",
+    "card_name": "PIXEL Go Credit Card",
+    "official_url": "https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card",
+    "extracted_at": "2026-12-12T17:24:14.567278+00:00",
+    "last_fetched_at": "2026-12-12T17:24:14.567278+00:00",
+    "last_verified_at": "2026-12-12T17:24:14.567278+00:00",
+    "data_status": "partial",
+    "completeness": 0.75,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": 250.0,
+    "annual_fee_waiver_spend": 10000.0,
+    "application_links": [
+      "https://pixel.hdfc.bank.in/omnisource/?flow=FDLien"
+    ],
+    "benefits": [
+      {
+        "benefit_description": "1% fuel surcharge waiver at all fuel stations across India on transactions of ₹400- ₹5,000. Maximum waiver of ₹250 per statement cycle.",
+        "benefit_type": "fuel",
+        "conditions": "1% fuel surcharge waiver at all fuel stations across India on transactions of ₹400- ₹5,000. Maximum waiver of ₹250 per statement cycle.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Exclusive Dining Privileges: Enjoy 10% savings off on all your restaurant bill payments via Swiggy Dineout. To know more,",
+        "benefit_type": "dining",
+        "conditions": "Exclusive Dining Privileges: Enjoy 10% savings off on all your restaurant bill payments via Swiggy Dineout. To know more,",
+        "frequency": null
+      }
+    ],
+    "card_network": [
+      "RuPay"
+    ],
+    "employment_type": null,
+    "evidence": {
+      "annual_fee": [
+        "Joining/Renewal Membership Fee: ₹250/- + Applicable Taxes"
+      ],
+      "annual_fee_waiver_spend": [
+        "Get a joining fee waiver by spending ₹10,000 within 90 days of issuance",
+        "Spend ₹50,000 or more in the preceding 12 months and get renewal membership fee waived off for next year.",
+        "Spend ₹10,000 in the first 90 days and get Joining fee waiver",
+        "Spend ₹50,000 or more in a year, before your Credit Card renewal date and get your renewal fee waived off.",
+        "Spend ₹10,000 in 90 days for a joining fee waiver and ₹50,000 annually for a renewal fee waiver."
+      ],
+      "fuel_surcharge_waiver_pct": [
+        "1% fuel surcharge waiver at all fuel stations across India on transactions of ₹400- ₹5,000. Maximum waiver of ₹250 per statement cycle."
+      ],
+      "joining_fee": [
+        "Joining/Renewal Membership Fee: ₹250/- + Applicable Taxes"
+      ],
+      "upi_enabled": [
+        "Navigate to Settings > \"Set RuPay UPI\"",
+        "Through the PIXEL RuPay credit card, customers will be able to make payment to a merchant by scanning the QR code for unified Payment Interface (UPI) Payments.",
+        "How to make UPI Payments with Credit Card",
+        "Earn 1% unlimited cashback on transactions, 5% on Smartbuy, and 1% on UPI spends (RuPay variant).",
+        "You can Tap & Pay at stores, Swipe to Pay online, and Scan & Pay via UPI (RuPay variant)."
+      ]
+    },
+    "fuel_surcharge_waiver_pct": 1.0,
+    "joining_fee": 250.0,
+    "maximum_age": null,
+    "merchant_offers": [
+      {
+        "description": "Up to 10% savings off on all your restaurant bill payments via Swiggy Dineout.",
+        "source_url": "https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card"
+      },
+      {
+        "description": "Exclusive Dining Privileges: Enjoy 10% savings off on all your restaurant bill payments via Swiggy Dineout. To know more,",
+        "source_url": "https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card"
+      }
+    ],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_notes": [
+      "1% CashBack on eligible transactions",
+      "5% Cashback on SmartBuy",
+      "5% Cashback on SmartBuy.",
+      "1% Cashback on UPI spends",
+      "5% CashBack on eligible transactions via SmartBuy",
+      "Upon the accumulation of 500 PIXEL CashPoints, they can be redeemed easily to the PayZapp Wallet and used to purchase your choice of brand vouchers within PayZapp digitally.",
+      "PIXEL CashPoints are valid for 2 years from the date of accumulation.",
+      "Earn 1% unlimited cashback on transactions, 5% on Smartbuy, and 1% on UPI spends (RuPay variant)."
+    ],
+    "rewards": [
+      {
+        "evidence": "1% CashBack on eligible transactions",
+        "exclusions": null,
+        "monthly_cap": null,
+        "reward_rate": 1.0,
+        "reward_type": "cashback",
+        "reward_unit": "percent",
+        "spend_category": "eligible transactions"
+      },
+      {
+        "evidence": "5% Cashback on SmartBuy",
+        "exclusions": null,
+        "monthly_cap": null,
+        "reward_rate": 5.0,
+        "reward_type": "cashback",
+        "reward_unit": "percent",
+        "spend_category": "SmartBuy"
+      },
+      {
+        "evidence": "5% Cashback on SmartBuy.",
+        "exclusions": null,
+        "monthly_cap": null,
+        "reward_rate": 5.0,
+        "reward_type": "cashback",
+        "reward_unit": "percent",
+        "spend_category": "SmartBuy"
+      },
+      {
+        "evidence": "1% Cashback on UPI spends",
+        "exclusions": null,
+        "monthly_cap": null,
+        "reward_rate": 1.0,
+        "reward_type": "cashback",
+        "reward_unit": "percent",
+        "spend_category": "UPI spends"
+      },
+      {
+        "evidence": "5% CashBack on eligible transactions via SmartBuy",
+        "exclusions": null,
+        "monthly_cap": null,
+        "reward_rate": 5.0,
+        "reward_type": "cashback",
+        "reward_unit": "percent",
+        "spend_category": "eligible transactions via SmartBuy"
+      }
+    ],
+    "terms_links": [
+      "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/MITC-PIXEL-Credit-Card-12Aug-26-1.pdf"
+    ],
+    "upi_enabled": true
+  },
+  {
     "card_id": "486dfa0f-ba93-5b77-b157-b35840592478",
     "issuer": "HDFC Bank",
     "card_name": "PIXEL Play Credit Card",
@@ -15333,6 +16386,124 @@
     ],
     "terms_links": [
       "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/MITC-PIXEL-Credit-Card-12Aug-26-1.pdf"
+    ],
+    "upi_enabled": true
+  },
+  {
+    "card_id": "92445145-8e63-5f92-983b-844324d0e8f5",
+    "issuer": "HDFC Bank",
+    "card_name": "PIXEL TIMES Credit Card",
+    "official_url": "https://www.hdfc.bank.in/credit-cards/pixel-times-credit-card",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/pixel-times-credit-card",
+    "extracted_at": "2026-12-12T17:24:14.728636+00:00",
+    "last_fetched_at": "2026-12-12T17:24:14.728636+00:00",
+    "last_verified_at": "2026-12-12T17:24:14.728636+00:00",
+    "data_status": "partial",
+    "completeness": 0.75,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": null,
+    "annual_fee_waiver_spend": 100000.0,
+    "application_links": [
+      "https://pixel.hdfc.bank.in/pixel-onboard/landing/?flow=TIMES",
+      "https://pixel.hdfc.bank.in/pixel-onboard/landing/?flow=TIMES&icid=website_organic_herobanner_pixeltimescreditcard:banner:applynow"
+    ],
+    "benefits": [
+      {
+        "benefit_description": "1% Fuel Surcharge waiver at all fuel stations across India (on a minimum transaction of ₹400 and a maximum transaction of ₹5,000. Maximum waiver of ₹250 per statement cycle).",
+        "benefit_type": "fuel",
+        "conditions": "1% Fuel Surcharge waiver at all fuel stations across India (on a minimum transaction of ₹400 and a maximum transaction of ₹5,000. Maximum waiver of ₹250 per statement cycle).",
+        "frequency": null
+      }
+    ],
+    "card_network": [
+      "RuPay"
+    ],
+    "employment_type": null,
+    "evidence": {
+      "annual_fee_waiver_spend": [
+        "Spend ₹1,00,000 or more in a year, before your Credit Card renewal date and get your renewal fee waived off​"
+      ],
+      "fuel_surcharge_waiver_pct": [
+        "1% Fuel Surcharge waiver at all fuel stations across India (on a minimum transaction of ₹400 and a maximum transaction of ₹5,000. Maximum waiver of ₹250 per statement cycle)."
+      ],
+      "reward_point_value_inr": [
+        "1 Reward Point = ₹0.25.",
+        "Customers can redeem the Reward Points against PayZapp wallet once they’ve earned 2000 Reward Points. Please note that 1 Reward Point = ₹0.25."
+      ],
+      "upi_enabled": [
+        "2 Reward Points per ₹200 spent on UPI Transactions (applicable only for RuPay Credit Cards).",
+        "2 Reward Points per ₹200 Spent on UPI Transactions (applicable only on RuPay Credit Cards).",
+        "2. Select \"Add RuPay Credit Card on UPI\", choose HDFC Bank, and continue.",
+        "With the PIXEL TIMES RuPay Credit Card, you can pay merchants by simply scanning a UPI QR code using any third-party app—making payments quick and convenient.",
+        "How to make UPI Payments with Credit Card"
+      ]
+    },
+    "fuel_surcharge_waiver_pct": 1.0,
+    "joining_fee": null,
+    "maximum_age": null,
+    "merchant_offers": [
+      {
+        "description": "25% discount on BookMyShow and Cinepolis",
+        "source_url": "https://www.hdfc.bank.in/credit-cards/pixel-times-credit-card"
+      },
+      {
+        "description": "Enjoy 25% OFF on BookMyShow and Cinepolis​",
+        "source_url": "https://www.hdfc.bank.in/credit-cards/pixel-times-credit-card"
+      },
+      {
+        "description": "Enjoy upto 10% off on all your restaurant bill payments via Swiggy Dineout across more than 20,000 restaurants. Offer valid only on payments done via Swiggy App. To know more,",
+        "source_url": "https://www.hdfc.bank.in/credit-cards/pixel-times-credit-card"
+      }
+    ],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_notes": [
+      "Earn upto 10X Reward Points on your choice of brands such as Amazon, Flipkart 5X Rewards on SmartBuy and 2 Rewards per Rs 200 on other eligible spends.",
+      "Up to 10X Reward Points on choice of any Two Brand Packs (E-commerce, Food & Grocery, Travel and Lifestyle)​.",
+      "2 Reward Points per ₹200 spent on eligible transactions.",
+      "2 Reward Points per ₹200 spent on UPI Transactions (applicable only for RuPay Credit Cards).",
+      "5X Reward Points on SmartBuy Transactions.",
+      "Up to 5X Reward Points on your choice of any Two Brand Packs.",
+      "2 Reward Points per ₹200 Spent on UPI Transactions (applicable only on RuPay Credit Cards).",
+      "Upon the accumulation of 2,000 Reward Points, the Reward Points will be eligible for redemption, and they can be redeemed easily to through your PayZapp Wallet and used to purchase your choice of brand vouchers via PayZapp digitally.",
+      "PIXEL TIMES Reward Points are valid for 2 years from the date of accumulation.",
+      "1 Reward Point = ₹0.25.",
+      "Customers can redeem the Reward Points against PayZapp wallet once they’ve earned 2000 Reward Points. Please note that 1 Reward Point = ₹0.25."
+    ],
+    "reward_point_value_inr": 0.25,
+    "rewards": [
+      {
+        "evidence": "2 Reward Points per ₹200 spent on eligible transactions.",
+        "exclusions": null,
+        "monthly_cap": null,
+        "reward_rate": 2,
+        "reward_type": "points",
+        "reward_unit": "points per INR 200",
+        "spend_category": "eligible transactions."
+      },
+      {
+        "evidence": "2 Reward Points per ₹200 spent on UPI Transactions (applicable only for RuPay Credit Cards).",
+        "exclusions": null,
+        "monthly_cap": null,
+        "reward_rate": 2,
+        "reward_type": "points",
+        "reward_unit": "points per INR 200",
+        "spend_category": "UPI Transactions (applicable only for RuPay Credit Cards)."
+      },
+      {
+        "evidence": "2 Reward Points per ₹200 Spent on UPI Transactions (applicable only on RuPay Credit Cards).",
+        "exclusions": null,
+        "monthly_cap": null,
+        "reward_rate": 2,
+        "reward_type": "points",
+        "reward_unit": "points per INR 200",
+        "spend_category": "UPI Transactions (applicable only on RuPay Credit Cards)."
+      }
+    ],
+    "terms_links": [
+      "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/pixel-play-credit-card/zapp-credit-card-mitc-version-1-05.pdf"
     ],
     "upi_enabled": true
   },
@@ -16733,6 +17904,150 @@
         "content_hash": "67b57adb616c25f2d49bd458d91e59896110e5fee0f2e4f8007b5505d2421472",
         "archive_path": "/config/Desktop/antigravity-multi-model-lab/MFAPIs-Credit-Card-ETL/live/raw/67b57adb616c25f2d49bd458d91e59896110e5fee0f2e4f8007b5505d2421472.pdf"
       }
+    ]
+  },
+  {
+    "card_id": "4f0e321d-3438-5ab8-a6cd-69dc606aac15",
+    "issuer": "HDFC Bank",
+    "card_name": "Shoppers Stop Black Credit Card",
+    "official_url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-black-credit-card",
+    "source_url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-black-credit-card",
+    "extracted_at": "2026-12-12T17:24:15.933202+00:00",
+    "last_fetched_at": "2026-12-12T17:24:15.933202+00:00",
+    "last_verified_at": "2026-12-12T17:24:15.933202+00:00",
+    "data_status": "partial",
+    "completeness": 0.5,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": 4500.0,
+    "application_links": [
+      "https://applyonline.hdfc.bank.in/cards/credit-cards.html?CHANNELSOURCE=FCBH&DEDUPE=N&LGcode=MKTG&mc_id=website_catpage&icid=website_catpage#nbb",
+      "https://applyonline.hdfc.bank.in/cards/credit-cards.html?CHANNELSOURCE=FCBH&dedupe=N&mc_id=website_organic_shoppers_stop_prod_pg_sticky_footer&icid=website_organic_shoppers_stop_prod_pg_sticky_footer#nbb"
+    ],
+    "benefits": [
+      {
+        "benefit_description": "Get 16 complimentary domestic lounge accesses.",
+        "benefit_type": "lounge",
+        "conditions": "Get 16 complimentary domestic lounge accesses.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Get 8 complimentary international lounge accesses.",
+        "benefit_type": "lounge",
+        "conditions": "Get 8 complimentary international lounge accesses.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "16 domestic lounge accesses (4 per quarter) and 8 international lounge accesses (2 per quarter) per calendar year.",
+        "benefit_type": "lounge",
+        "conditions": "16 domestic lounge accesses (4 per quarter) and 8 international lounge accesses (2 per quarter) per calendar year.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "1% fuel surcharge waiver",
+        "benefit_type": "fuel",
+        "conditions": "1% fuel surcharge waiver",
+        "frequency": null
+      },
+      {
+        "benefit_description": "2% Back as Reward Points on All other spends | Includes Groceries, Hotel and flights, Dining etc | 20000 | 240000 | 2400",
+        "benefit_type": "dining",
+        "conditions": "2% Back as Reward Points on All other spends | Includes Groceries, Hotel and flights, Dining etc | 20000 | 240000 | 2400",
+        "frequency": null
+      },
+      {
+        "benefit_description": "1% Fuel Surcharge Waiver (500/ statement cycle) | Fuel | 5000 | 60000 | 600",
+        "benefit_type": "fuel",
+        "conditions": "1% Fuel Surcharge Waiver (500/ statement cycle) | Fuel | 5000 | 60000 | 600",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Complimentary Airport Lounge Access (16 Domestic/ 8 International lounge access per annum) | Lounge | | | 26400",
+        "benefit_type": "lounge",
+        "conditions": "Complimentary Airport Lounge Access (16 Domestic/ 8 International lounge access per annum) | Lounge | | | 26400",
+        "frequency": null
+      },
+      {
+        "benefit_description": "The card offers 7% Reward points on every Shoppers Stop spend, 2% Reward points on every Non-Shoppers Stop spend, complimentary Shoppers Stop Black membership, lounge access, fuel surcharge waiver, premium benefits, smart EMI options, contactless payment, comprehensive insurance protection, and more.",
+        "benefit_type": "lounge",
+        "conditions": "The card offers 7% Reward points on every Shoppers Stop spend, 2% Reward points on every Non-Shoppers Stop spend, complimentary Shoppers Stop Black membership, lounge access, fuel surcharge waiver, premium benefits, smart EMI options, contactless payment, comprehensive insurance protection, and more.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "The card offers 7% Reward points on every Shoppers Stop spend, 2% Reward points on every Non-Shoppers Stop spend, complimentary Shoppers Stop Black membership, lounge access, fuel surcharge waiver, premium benefits, smart EMI options, contactless payment, comprehensive insurance protection, and more.",
+        "benefit_type": "fuel",
+        "conditions": "The card offers 7% Reward points on every Shoppers Stop spend, 2% Reward points on every Non-Shoppers Stop spend, complimentary Shoppers Stop Black membership, lounge access, fuel surcharge waiver, premium benefits, smart EMI options, contactless payment, comprehensive insurance protection, and more.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Use the card to pay for fuel and enjoy a 1% fuel waiver of up to ₹500, across all fuel stations in India.",
+        "benefit_type": "fuel",
+        "conditions": "Use the card to pay for fuel and enjoy a 1% fuel waiver of up to ₹500, across all fuel stations in India.",
+        "frequency": null
+      }
+    ],
+    "domestic_lounge_visits": 16,
+    "eligibility_notes": [
+      "Annual Income"
+    ],
+    "employment_type": null,
+    "evidence": {
+      "annual_fee": [
+        "Joining/Renewal Membership Fee – ₹4,500/- + Applicable Taxes"
+      ],
+      "domestic_lounge_visits": [
+        "Get 16 complimentary domestic lounge accesses.",
+        "16 domestic lounge accesses (4 per quarter) and 8 international lounge accesses (2 per quarter) per calendar year."
+      ],
+      "fuel_surcharge_waiver_pct": [
+        "1% fuel surcharge waiver",
+        "1% Fuel Surcharge Waiver (500/ statement cycle) | Fuel | 5000 | 60000 | 600",
+        "The card offers 7% Reward points on every Shoppers Stop spend, 2% Reward points on every Non-Shoppers Stop spend, complimentary Shoppers Stop Black membership, lounge access, fuel surcharge waiver, premium benefits, smart EMI options, contactless payment, comprehensive insurance protection, and more."
+      ],
+      "international_lounge_visits": [
+        "Get 8 complimentary international lounge accesses.",
+        "16 domestic lounge accesses (4 per quarter) and 8 international lounge accesses (2 per quarter) per calendar year.",
+        "Complimentary Airport Lounge Access (16 Domestic/ 8 International lounge access per annum) | Lounge | | | 26400"
+      ],
+      "joining_fee": [
+        "Joining/Renewal Membership Fee – ₹4,500/- + Applicable Taxes"
+      ],
+      "upi_enabled": [
+        "How to make UPI Payments with Credit Card"
+      ]
+    },
+    "fuel_surcharge_waiver_pct": 1.0,
+    "international_lounge_visits": 8,
+    "joining_fee": 4500.0,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_exclusions": [
+      "government"
+    ],
+    "reward_notes": [
+      "7% Reward Points On Shoppers Stop Purchases",
+      "7% Reward Points on every Shoppers Stop purchase and 2% Reward Points on every non-Shoppers Stop purchase",
+      "Reward Points worth ₹2,000 per month for a purchase of ₹50,000 or above on Shoppers Stop on weekends",
+      "Redeem Reward Points on NetBanking where 1 Reward point = 1 Rupee when redeemed against Shoppers Stop vouchers.",
+      "Avenue of Redemption | 1 Reward Point Value",
+      "Accrual of Reward Points on Grocery Spends capped at 1000 points per month per customer.",
+      "Reward Points are valid for 2 years.",
+      "7% Back as Reward Points for Spends in Shoppers Stop | SS spends | 10000 | 120000 | 8400",
+      "2% Back as Reward Points on All other spends | Includes Groceries, Hotel and flights, Dining etc | 20000 | 240000 | 2400"
+    ],
+    "rewards": [],
+    "terms_links": [
+      "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf"
+    ],
+    "upi_enabled": true,
+    "welcome_benefits": [
+      "Welcome Voucher Worth ₹1,500",
+      "Get Shoppers Stop welcome voucher.",
+      "Shoppers Stop voucher worth ₹1500 as welcome benefit on any transaction at Shoppers Stop",
+      "SS welcome voucher | - | - | 1500"
     ]
   },
   {
@@ -23678,6 +24993,531 @@
     ]
   },
   {
+    "card_id": "81031ee4-6cbe-56aa-8c3c-719bb0edf2a3",
+    "issuer": "IDBI Bank",
+    "card_name": "Aspire Platinum Credit Card",
+    "official_url": "https://www.idbi.bank.in/aspire-credit-card.aspx",
+    "source_url": "https://www.idbi.bank.in/aspire-credit-card.aspx",
+    "extracted_at": "2026-12-12T17:24:16.265638+00:00",
+    "last_fetched_at": "2026-12-12T17:24:16.265638+00:00",
+    "last_verified_at": "2026-12-12T17:24:16.265638+00:00",
+    "data_status": "partial",
+    "completeness": 0.5,
+    "pending_review": false,
+    "version": 1,
+    "addon_card_fee": 0.0,
+    "annual_fee": null,
+    "application_links": [
+      "https://www.idbi.bank.in/apply-now.aspx"
+    ],
+    "benefits": [
+      {
+        "benefit_description": "The IDBI Bank Aspire Platinum Card understands your lifestyle and rewards you for your needs. You will earn 2 Delight Points for every 150 spent by you using your Aspire Platinum Card; so enjoy on travelling, shopping, dining-out or watching movies, get rewarded for all your spends. Additionally, enjoy bonus delight points as following:",
+        "benefit_type": "dining",
+        "conditions": "The IDBI Bank Aspire Platinum Card understands your lifestyle and rewards you for your needs. You will earn 2 Delight Points for every 150 spent by you using your Aspire Platinum Card; so enjoy on travelling, shopping, dining-out or watching movies, get rewarded for all your spends. Additionally, enjoy bonus delight points as following:",
+        "frequency": null
+      },
+      {
+        "benefit_description": "The IDBI Bank Aspire Platinum Card understands your lifestyle and rewards you for your needs. You will earn 2 Delight Points for every 150 spent by you using your Aspire Platinum Card; so enjoy on travelling, shopping, dining-out or watching movies, get rewarded for all your spends. Additionally, enjoy bonus delight points as following:",
+        "benefit_type": "shopping",
+        "conditions": "The IDBI Bank Aspire Platinum Card understands your lifestyle and rewards you for your needs. You will earn 2 Delight Points for every 150 spent by you using your Aspire Platinum Card; so enjoy on travelling, shopping, dining-out or watching movies, get rewarded for all your spends. Additionally, enjoy bonus delight points as following:",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Waiver of 1%* fuel surcharge every time you fill fuel using IDBI Bank Aspire Platinum Card across all fuel stations for transactions in the range of 400 to 4000. So keep driving and enjoying with friends and family.",
+        "benefit_type": "fuel",
+        "conditions": "Waiver of 1%* fuel surcharge every time you fill fuel using IDBI Bank Aspire Platinum Card across all fuel stations for transactions in the range of 400 to 4000. So keep driving and enjoying with friends and family.",
+        "frequency": null
+      }
+    ],
+    "card_network": [
+      "Visa"
+    ],
+    "cash_advance_fee": "Cash Advance Fee | 2.5% of transaction fee or 500/-, whichever is higher",
+    "employment_type": null,
+    "evidence": {
+      "addon_card_fee": [
+        "Joining Fee - (Primary / Add-on Card) | Nil",
+        "Annual Fee – (Primary / Add-on Card) | Nil",
+        "Renewal Fee – (Primary / Add-on Card)) | Nil"
+      ],
+      "cash_advance_fee": [
+        "Cash Advance Fee | 2.5% of transaction fee or 500/-, whichever is higher"
+      ],
+      "forex_markup_pct": [
+        "Foreign Currency Transactions | Bank Charges Cross Currency mark- up 3.5%"
+      ],
+      "fuel_surcharge_waiver_pct": [
+        "Waiver of 1%* fuel surcharge every time you fill fuel using IDBI Bank Aspire Platinum Card across all fuel stations for transactions in the range of 400 to 4000. So keep driving and enjoying with friends and family."
+      ],
+      "interest_rate_annual_pct": [
+        "EMI Charges | Minimum Amount: Rs. 3000/- Interest Rate: 13% per Annum Processing and Foreclosure Fees: Nil EMI Tenure Options: 3, 6, 9 or 12 month"
+      ]
+    },
+    "forex_markup_pct": 3.5,
+    "fuel_surcharge_waiver_pct": 1.0,
+    "interest_rate_annual_pct": 13.0,
+    "joining_fee": null,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "milestone_benefits": [
+      "Additional milestone benefit of 1,000 points on net annual spends of Rs. 1 lakhs.",
+      "Additional milestone benefit of 1,500 points on net annual spends of Rs. 2 lakhs."
+    ],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "rewards": [],
+    "terms_links": []
+  },
+  {
+    "card_id": "fcd1f614-ee91-5bd4-b92b-02b86080a1c4",
+    "issuer": "IDBI Bank",
+    "card_name": "Euphoria World Credit Card",
+    "official_url": "https://www.idbi.bank.in/Euphoria-credit-card.aspx",
+    "source_url": "https://www.idbi.bank.in/Euphoria-credit-card.aspx",
+    "extracted_at": "2026-12-12T17:24:16.759115+00:00",
+    "last_fetched_at": "2026-12-12T17:24:16.759115+00:00",
+    "last_verified_at": "2026-12-12T17:24:16.759115+00:00",
+    "data_status": "partial",
+    "completeness": 0.5,
+    "pending_review": false,
+    "version": 1,
+    "addon_card_fee": 0.0,
+    "annual_fee": null,
+    "annual_fee_waiver_spend": 150000.0,
+    "application_links": [],
+    "benefits": [
+      {
+        "benefit_description": "Waiver of 1%* fuel surcharge every time you fill fuel using IDBI Bank World Card across all fuel stations for transactions in the range of Rs. 400 to Rs. 5000. So keep driving and enjoying with friends and family.",
+        "benefit_type": "fuel",
+        "conditions": "Waiver of 1%* fuel surcharge every time you fill fuel using IDBI Bank World Card across all fuel stations for transactions in the range of Rs. 400 to Rs. 5000. So keep driving and enjoying with friends and family.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "IDBI Bank Euphoria World Credit Card offers 12 complimentary lounge visits per calendar year at participating Airport Lounges in India.",
+        "benefit_type": "lounge",
+        "conditions": "IDBI Bank Euphoria World Credit Card offers 12 complimentary lounge visits per calendar year at participating Airport Lounges in India.",
+        "frequency": null
+      }
+    ],
+    "card_network": [
+      "Mastercard"
+    ],
+    "employment_type": null,
+    "evidence": {
+      "addon_card_fee": [
+        "Joining Fee - (Primary / Add-on Card) | Nil",
+        "Annual Fee – (Add-on Card) | Nil",
+        "Renewal Fee – (Primary / Add-on Card) | Nil"
+      ],
+      "annual_fee_waiver_spend": [
+        "Annual Fee Waiver | On spends of more than Rs. 1,50,000/- in a year"
+      ],
+      "forex_markup_pct": [
+        "Foreign Currency Transactions | Bank charges Cross Currency mark- up 3.5%"
+      ],
+      "fuel_surcharge_waiver_pct": [
+        "Waiver of 1%* fuel surcharge every time you fill fuel using IDBI Bank World Card across all fuel stations for transactions in the range of Rs. 400 to Rs. 5000. So keep driving and enjoying with friends and family."
+      ],
+      "interest_rate_annual_pct": [
+        "EMI Charges | Minimum Amount: Rs. 3000/- Interest Rate: 13% per Annum Processing and Foreclosure Fees: Nil EMI Tenure Options: 3, 6, 9 or 12 month"
+      ]
+    },
+    "forex_markup_pct": 3.5,
+    "fuel_surcharge_waiver_pct": 1.0,
+    "interest_rate_annual_pct": 13.0,
+    "joining_fee": null,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "milestone_benefits": [
+      "Additional milestone benefit of 1,500 points on net annual spends of Rs. 2 lakhs.",
+      "Additional milestone benefit of 2,000 points on net annual spends of Rs. 4 lakhs."
+    ],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "rewards": [],
+    "terms_links": []
+  },
+  {
+    "card_id": "2aa38968-b97e-5b8a-943e-da06006a13e4",
+    "issuer": "IDBI Bank",
+    "card_name": "IDBI Bank - LICCSL 'Lumine' Credit Card",
+    "official_url": "https://www.idbi.bank.in/Lumine-credit-card.aspx",
+    "source_url": "https://www.idbi.bank.in/Lumine-credit-card.aspx",
+    "extracted_at": "2026-12-12T17:24:16.862534+00:00",
+    "last_fetched_at": "2026-12-12T17:24:16.862534+00:00",
+    "last_verified_at": "2026-12-12T17:24:16.862534+00:00",
+    "data_status": "partial",
+    "completeness": 0.5,
+    "pending_review": false,
+    "version": 1,
+    "addon_card_fee": 0.0,
+    "annual_fee": null,
+    "application_links": [],
+    "benefits": [
+      {
+        "benefit_description": "The Co-branded Lumine Platinum Credit Card understands your lifestyle and rewards you for your needs. You will earn 3 Delight Points for every Rs. 100 spent by you using your Eclat Credit Card. So enjoy extra rewards on travelling, shopping, dine-out or watching movies! Get rewarded for all your spends! Additionally, enjoy bonus delight points as following:",
+        "benefit_type": "shopping",
+        "conditions": "The Co-branded Lumine Platinum Credit Card understands your lifestyle and rewards you for your needs. You will earn 3 Delight Points for every Rs. 100 spent by you using your Eclat Credit Card. So enjoy extra rewards on travelling, shopping, dine-out or watching movies! Get rewarded for all your spends! Additionally, enjoy bonus delight points as following:",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Waiver of 1%* fuel surcharge every time you fill fuel using Eclat Select Card across all fuel stations for transactions in the range of Rs. 400 to Rs. 4000. So keep driving and enjoying with friends and family.",
+        "benefit_type": "fuel",
+        "conditions": "Waiver of 1%* fuel surcharge every time you fill fuel using Eclat Select Card across all fuel stations for transactions in the range of Rs. 400 to Rs. 4000. So keep driving and enjoying with friends and family.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Fuel Surcharge Waiver | Yes (For transaction value minimum of Rs. 400/-, Maximum upto Rs. 4000/-, Maximum waiver of Rs. 300/- per month)",
+        "benefit_type": "fuel",
+        "conditions": "Fuel Surcharge Waiver | Yes (For transaction value minimum of Rs. 400/-, Maximum upto Rs. 4000/-, Maximum waiver of Rs. 300/- per month)",
+        "frequency": null
+      }
+    ],
+    "employment_type": null,
+    "evidence": {
+      "addon_card_fee": [
+        "Joining Fee - (Primary / Add-on Card) | Nil",
+        "Annual Fee – (Primary Card/Add-on Card) | Nil",
+        "Renewal Fee – (Primary / Add-on Card) | Nil"
+      ],
+      "forex_markup_pct": [
+        "Foreign Currency Transactions | Bank charges Cross Currency mark- up 3.5%"
+      ],
+      "fuel_surcharge_waiver_cap": [
+        "Fuel Surcharge Waiver | Yes (For transaction value minimum of Rs. 400/-, Maximum upto Rs. 4000/-, Maximum waiver of Rs. 300/- per month)"
+      ],
+      "fuel_surcharge_waiver_pct": [
+        "Waiver of 1%* fuel surcharge every time you fill fuel using Eclat Select Card across all fuel stations for transactions in the range of Rs. 400 to Rs. 4000. So keep driving and enjoying with friends and family."
+      ]
+    },
+    "forex_markup_pct": 3.5,
+    "fuel_surcharge_waiver_cap": 4000.0,
+    "fuel_surcharge_waiver_pct": 1.0,
+    "joining_fee": null,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "milestone_benefits": [
+      "Additional milestone benefit of 1,000 points on net annual spends of Rs. 1 lakhs.",
+      "Additional milestone benefit of 1,500 points on net annual spends of Rs. 2 lakhs."
+    ],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_notes": [
+      "Reward Points Redemption Fee | Rs. 99/- (per redemption)"
+    ],
+    "rewards": [],
+    "terms_links": []
+  },
+  {
+    "card_id": "33bb0502-d42f-5814-b869-e1471f956da8",
+    "issuer": "IDBI Bank",
+    "card_name": "Imperium Platinum Credit Card",
+    "official_url": "https://www.idbi.bank.in/Imperium-credit-card.aspx",
+    "source_url": "https://www.idbi.bank.in/Imperium-credit-card.aspx",
+    "extracted_at": "2026-12-12T17:24:17.785986+00:00",
+    "last_fetched_at": "2026-12-12T17:24:17.785986+00:00",
+    "last_verified_at": "2026-12-12T17:24:17.785986+00:00",
+    "data_status": "partial",
+    "completeness": 0.5,
+    "pending_review": false,
+    "version": 1,
+    "addon_card_fee": 0.0,
+    "annual_fee": null,
+    "annual_fee_waiver_spend": 75000.0,
+    "application_links": [],
+    "benefits": [
+      {
+        "benefit_description": "The Imperium Platinum Credit Card is your exchequer. You will earn 2 Delight Points for every Rs. 150 spent on shopping, watching movies, traveling etc. So shop till you drop with your Imperium Platinum Credit Card and earn Delight Points which can be redeemed against irresistible offers from globally renowned brands. Additionally, enjoy bonus delight points as following:",
+        "benefit_type": "shopping",
+        "conditions": "The Imperium Platinum Credit Card is your exchequer. You will earn 2 Delight Points for every Rs. 150 spent on shopping, watching movies, traveling etc. So shop till you drop with your Imperium Platinum Credit Card and earn Delight Points which can be redeemed against irresistible offers from globally renowned brands. Additionally, enjoy bonus delight points as following:",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Waiver of 1%* fuel surcharge every time you fill fuel using IDBI Bank Aspire Platinum Card across all fuel stations for transactions in the range of 400 to 4000. So keep driving and enjoying with friends and family. *Maximum waiver of upto 300 per month.",
+        "benefit_type": "fuel",
+        "conditions": "Waiver of 1%* fuel surcharge every time you fill fuel using IDBI Bank Aspire Platinum Card across all fuel stations for transactions in the range of 400 to 4000. So keep driving and enjoying with friends and family. *Maximum waiver of upto 300 per month.",
+        "frequency": null
+      }
+    ],
+    "card_network": [
+      "Visa"
+    ],
+    "cash_advance_fee": "Cash Advance Fee | 2.5% of transaction fee or Rs. 500/-, whichever is higher",
+    "employment_type": null,
+    "evidence": {
+      "addon_card_fee": [
+        "Joining Fee – (Add-on Card) | Nil",
+        "Annual Fee – (Add-on Card) | Nil",
+        "Renewal Fee – (Primary / Add-on Card) | Nil"
+      ],
+      "annual_fee_waiver_spend": [
+        "Annual Fee Waiver | On spends of more than Rs. 75,000/- in a year"
+      ],
+      "cash_advance_fee": [
+        "Cash Advance Fee | 2.5% of transaction fee or Rs. 500/-, whichever is higher"
+      ],
+      "forex_markup_pct": [
+        "Foreign Currency Transactions | Bank Charges Cross Currency mark- up 3.5%"
+      ],
+      "fuel_surcharge_waiver_pct": [
+        "Waiver of 1%* fuel surcharge every time you fill fuel using IDBI Bank Aspire Platinum Card across all fuel stations for transactions in the range of 400 to 4000. So keep driving and enjoying with friends and family. *Maximum waiver of upto 300 per month."
+      ],
+      "interest_rate_annual_pct": [
+        "EMI Charges | Minimum Amount: Rs. 3000/- Interest Rate: 13% per Annum Processing and Foreclosure Fees: Nil EMI Tenure Options: 3, 6, 9 or 12 month"
+      ]
+    },
+    "forex_markup_pct": 3.5,
+    "fuel_surcharge_waiver_pct": 1.0,
+    "interest_rate_annual_pct": 13.0,
+    "joining_fee": null,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "milestone_benefits": [
+      "Additional milestone benefit of 1,000 points on net annual spends of Rs. 1 lakhs.",
+      "Additional milestone benefit of 1,500 points on net annual spends of Rs. 2 lakhs."
+    ],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "rewards": [],
+    "terms_links": []
+  },
+  {
+    "card_id": "24545a80-6ca2-51bf-be1a-14b9c2a50476",
+    "issuer": "IDBI Bank",
+    "card_name": "LICCSL Eclat Credit Card",
+    "official_url": "https://www.idbi.bank.in/Eclat-credit-card.aspx",
+    "source_url": "https://www.idbi.bank.in/Eclat-credit-card.aspx",
+    "extracted_at": "2026-12-12T17:25:07.186396+00:00",
+    "last_fetched_at": "2026-12-12T17:25:07.186396+00:00",
+    "last_verified_at": "2026-12-12T17:25:07.186396+00:00",
+    "data_status": "partial",
+    "completeness": 0.5,
+    "pending_review": false,
+    "version": 1,
+    "addon_card_fee": 0.0,
+    "annual_fee": null,
+    "application_links": [],
+    "benefits": [
+      {
+        "benefit_description": "The Co-branded Eclat Select Credit Card understands your lifestyle and rewards you for your needs. You will earn 4 Delight Points for every Rs. 100 spent by you using your Eclat Credit Card. So enjoy extra rewards on travelling, shopping, dine-out or watching movies! Get rewarded for all your spends! Additionally, enjoy bonus delight points as following:",
+        "benefit_type": "shopping",
+        "conditions": "The Co-branded Eclat Select Credit Card understands your lifestyle and rewards you for your needs. You will earn 4 Delight Points for every Rs. 100 spent by you using your Eclat Credit Card. So enjoy extra rewards on travelling, shopping, dine-out or watching movies! Get rewarded for all your spends! Additionally, enjoy bonus delight points as following:",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Waiver of 1%* fuel surcharge every time you fill fuel using Eclat Select Card across all fuel stations for transactions in the range of Rs. 400 to Rs. 5000. So keep driving and enjoying with friends and family.",
+        "benefit_type": "fuel",
+        "conditions": "Waiver of 1%* fuel surcharge every time you fill fuel using Eclat Select Card across all fuel stations for transactions in the range of Rs. 400 to Rs. 5000. So keep driving and enjoying with friends and family.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Fuel Surcharge Waiver | Yes (For transaction value minimum of Rs. 400/-, Maximum upto Rs. 5000/-, Maximum waiver of Rs. 500/- per month)",
+        "benefit_type": "fuel",
+        "conditions": "Fuel Surcharge Waiver | Yes (For transaction value minimum of Rs. 400/-, Maximum upto Rs. 5000/-, Maximum waiver of Rs. 500/- per month)",
+        "frequency": null
+      }
+    ],
+    "card_network": [
+      "RuPay"
+    ],
+    "employment_type": null,
+    "evidence": {
+      "addon_card_fee": [
+        "Joining Fee - (Primary / Add-on Card) | Nil",
+        "Annual Fee – (Primary Card/Add-on Card) | Nil",
+        "Renewal Fee – (Primary / Add-on Card) | Nil"
+      ],
+      "forex_markup_pct": [
+        "Foreign Currency Transactions | Bank charges Cross Currency mark- up 3.5%"
+      ],
+      "fuel_surcharge_waiver_cap": [
+        "Fuel Surcharge Waiver | Yes (For transaction value minimum of Rs. 400/-, Maximum upto Rs. 5000/-, Maximum waiver of Rs. 500/- per month)"
+      ],
+      "fuel_surcharge_waiver_pct": [
+        "Waiver of 1%* fuel surcharge every time you fill fuel using Eclat Select Card across all fuel stations for transactions in the range of Rs. 400 to Rs. 5000. So keep driving and enjoying with friends and family."
+      ]
+    },
+    "forex_markup_pct": 3.5,
+    "fuel_surcharge_waiver_cap": 5000.0,
+    "fuel_surcharge_waiver_pct": 1.0,
+    "joining_fee": null,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "milestone_benefits": [
+      "Additional milestone benefit of 1,500 points on net annual spends of Rs. 2 lakhs.",
+      "Additional milestone benefit of 2,000 points on net annual spends of Rs. 4 lakhs."
+    ],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_notes": [
+      "Reward Points Redemption Fee | Rs. 99/- (per redemption)"
+    ],
+    "rewards": [],
+    "terms_links": []
+  },
+  {
+    "card_id": "15699546-0bf8-5e42-ae81-9a999595fdc1",
+    "issuer": "IDBI Bank",
+    "card_name": "Royale Signature Credit Card",
+    "official_url": "https://www.idbi.bank.in/royal-credit-card.aspx",
+    "source_url": "https://www.idbi.bank.in/royal-credit-card.aspx",
+    "extracted_at": "2026-12-12T17:24:18.135019+00:00",
+    "last_fetched_at": "2026-12-12T17:24:18.135019+00:00",
+    "last_verified_at": "2026-12-12T17:24:18.135019+00:00",
+    "data_status": "partial",
+    "completeness": 0.5,
+    "pending_review": false,
+    "version": 1,
+    "addon_card_fee": 0.0,
+    "annual_fee": null,
+    "application_links": [],
+    "benefits": [
+      {
+        "benefit_description": "The IDBI Bank Royale Signature Card understands your lifestyle and rewards you for your needs. You will earn 3 Delight Points for every Rs. 100 spent by you using your IDBI Bank Royale Signature Credit Card; so enjoy on travelling, shopping, dining-out or watching movies, get rewarded for all your spends. Additionally, enjoy bonus delight points as following:",
+        "benefit_type": "dining",
+        "conditions": "The IDBI Bank Royale Signature Card understands your lifestyle and rewards you for your needs. You will earn 3 Delight Points for every Rs. 100 spent by you using your IDBI Bank Royale Signature Credit Card; so enjoy on travelling, shopping, dining-out or watching movies, get rewarded for all your spends. Additionally, enjoy bonus delight points as following:",
+        "frequency": null
+      },
+      {
+        "benefit_description": "The IDBI Bank Royale Signature Card understands your lifestyle and rewards you for your needs. You will earn 3 Delight Points for every Rs. 100 spent by you using your IDBI Bank Royale Signature Credit Card; so enjoy on travelling, shopping, dining-out or watching movies, get rewarded for all your spends. Additionally, enjoy bonus delight points as following:",
+        "benefit_type": "shopping",
+        "conditions": "The IDBI Bank Royale Signature Card understands your lifestyle and rewards you for your needs. You will earn 3 Delight Points for every Rs. 100 spent by you using your IDBI Bank Royale Signature Credit Card; so enjoy on travelling, shopping, dining-out or watching movies, get rewarded for all your spends. Additionally, enjoy bonus delight points as following:",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Waiver of 1%* fuel surcharge every time you fill fuel using IDBI Bank Royale Signature Card across all fuel stations for transactions in the range of Rs. 400 to Rs. 5000. So keep driving and enjoying with friends and family.",
+        "benefit_type": "fuel",
+        "conditions": "Waiver of 1%* fuel surcharge every time you fill fuel using IDBI Bank Royale Signature Card across all fuel stations for transactions in the range of Rs. 400 to Rs. 5000. So keep driving and enjoying with friends and family.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "IDBI Bank Royale Signature Credit Card offers 1 complimentary lounge visit per calendar quarter at participating Airport Lounges in India.",
+        "benefit_type": "lounge",
+        "conditions": "IDBI Bank Royale Signature Credit Card offers 1 complimentary lounge visit per calendar quarter at participating Airport Lounges in India.",
+        "frequency": null
+      }
+    ],
+    "card_network": [
+      "Visa"
+    ],
+    "cash_advance_fee": "Cash Advance Fee | 2.5% of transaction fee or Rs. 500/-, whichever is higher",
+    "employment_type": null,
+    "evidence": {
+      "addon_card_fee": [
+        "Joining Fee - (Primary / Add-on Card) | Nil",
+        "Annual Fee – (Primary Card / Add-on Card) | Nil",
+        "Renewal Fee – (Primary / Add-on Card) | Nil"
+      ],
+      "cash_advance_fee": [
+        "Cash Advance Fee | 2.5% of transaction fee or Rs. 500/-, whichever is higher"
+      ],
+      "forex_markup_pct": [
+        "Foreign Currency Transactions | Bank charges Cross Currency mark- up 3.5%"
+      ],
+      "fuel_surcharge_waiver_pct": [
+        "Waiver of 1%* fuel surcharge every time you fill fuel using IDBI Bank Royale Signature Card across all fuel stations for transactions in the range of Rs. 400 to Rs. 5000. So keep driving and enjoying with friends and family."
+      ],
+      "interest_rate_annual_pct": [
+        "EMI Charges | Minimum Amount: Rs. 3000/- Interest Rate: 13% per Annum Processing and Foreclosure Fees: Nil EMI Tenure Options: 3, 6, 9 or 12 month"
+      ]
+    },
+    "forex_markup_pct": 3.5,
+    "fuel_surcharge_waiver_pct": 1.0,
+    "interest_rate_annual_pct": 13.0,
+    "joining_fee": null,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "milestone_benefits": [
+      "Additional milestone benefit of 1,500 points on net annual spends of Rs. 2 lakhs.",
+      "Additional milestone benefit of 2,000 points on net annual spends of Rs. 4 lakhs."
+    ],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "rewards": [],
+    "terms_links": []
+  },
+  {
+    "card_id": "675c0472-0518-5ffd-817a-c4e6ff4ef8d5",
+    "issuer": "IDBI Bank",
+    "card_name": "Winnings Credit Card",
+    "official_url": "https://www.idbi.bank.in/Winnings-credit-card.aspx",
+    "source_url": "https://www.idbi.bank.in/Winnings-credit-card.aspx",
+    "extracted_at": "2026-12-12T17:24:19.147582+00:00",
+    "last_fetched_at": "2026-12-12T17:24:19.147582+00:00",
+    "last_verified_at": "2026-12-12T17:24:19.147582+00:00",
+    "data_status": "partial",
+    "completeness": 0.5,
+    "pending_review": false,
+    "version": 1,
+    "addon_card_fee": 0.0,
+    "annual_fee": null,
+    "annual_fee_waiver_spend": 90000.0,
+    "application_links": [],
+    "benefits": [
+      {
+        "benefit_description": "Waiver of 1%* fuel surcharge every time you fill fuel using IDBI Bank Winnings RuPay Select card across all fuel stations for transactions in the range of Rs. 400 to Rs. 4000. So keep driving and enjoying with friends and family.",
+        "benefit_type": "fuel",
+        "conditions": "Waiver of 1%* fuel surcharge every time you fill fuel using IDBI Bank Winnings RuPay Select card across all fuel stations for transactions in the range of Rs. 400 to Rs. 4000. So keep driving and enjoying with friends and family.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "IDBI Bank Winnings Credit Card offers 2 complimentary lounge visits per calendar quarter at participating Airport Lounges in India and 2 complimentary lounge visits per calendar half year at participating Airport Lounges outside India.",
+        "benefit_type": "lounge",
+        "conditions": "IDBI Bank Winnings Credit Card offers 2 complimentary lounge visits per calendar quarter at participating Airport Lounges in India and 2 complimentary lounge visits per calendar half year at participating Airport Lounges outside India.",
+        "frequency": null
+      }
+    ],
+    "card_network": [
+      "RuPay"
+    ],
+    "cash_advance_fee": "Cash Advance Fee | 2.5% of transaction fee or Rs. 500/-, whichever is higher",
+    "employment_type": null,
+    "evidence": {
+      "addon_card_fee": [
+        "Joining Fee - (Primary / Add-on Card) | Nil",
+        "Annual Fee – (Add-on Card) | Nil",
+        "Renewal Fee – (Primary / Add-on Card) | Nil"
+      ],
+      "annual_fee_waiver_spend": [
+        "Annual Fee Waiver | On spends of more than Rs. 90,000/- in a year"
+      ],
+      "cash_advance_fee": [
+        "Cash Advance Fee | 2.5% of transaction fee or Rs. 500/-, whichever is higher"
+      ],
+      "forex_markup_pct": [
+        "Foreign Currency Transactions | Bank charges Cross Currency mark up 3.5%"
+      ],
+      "fuel_surcharge_waiver_pct": [
+        "Waiver of 1%* fuel surcharge every time you fill fuel using IDBI Bank Winnings RuPay Select card across all fuel stations for transactions in the range of Rs. 400 to Rs. 4000. So keep driving and enjoying with friends and family."
+      ],
+      "interest_rate_annual_pct": [
+        "EMI Charges | Minimum Amount: Rs. 3000/- Interest Rate: 13% per Annum Processing and Foreclosure Fees: Nil EMI Tenure Options: 3, 6, 9 or 12 month"
+      ]
+    },
+    "forex_markup_pct": 3.5,
+    "fuel_surcharge_waiver_pct": 1.0,
+    "interest_rate_annual_pct": 13.0,
+    "joining_fee": null,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "milestone_benefits": [
+      "Additional milestone benefit of 1,000 points on net annual spends of Rs. 1 lakhs.",
+      "Additional milestone benefit of 1,500 points on net annual spends of Rs. 2 lakhs."
+    ],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "rewards": [],
+    "terms_links": []
+  },
+  {
     "card_id": "8000d319-36ec-5baa-91aa-fc9584966203",
     "issuer": "IDFC FIRST Bank",
     "card_name": "Ashva Credit Card",
@@ -24584,6 +26424,85 @@
     ]
   },
   {
+    "card_id": "e34c6f03-787f-547c-99f9-0ce3460835ba",
+    "issuer": "IDFC FIRST Bank",
+    "card_name": "FIRST Corporate Credit Card",
+    "official_url": "https://www.idfcfirst.bank.in/credit-card/corporate-credit-card",
+    "source_url": "https://www.idfcfirst.bank.in/credit-card/corporate-credit-card",
+    "extracted_at": "2026-12-12T17:24:20.793883+00:00",
+    "last_fetched_at": "2026-12-12T17:24:20.793883+00:00",
+    "last_verified_at": "2026-12-12T17:24:20.793883+00:00",
+    "data_status": "partial",
+    "completeness": 0.5,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": null,
+    "application_links": [],
+    "benefits": [
+      {
+        "benefit_description": "Enjoy a 1% waiver on fuel surcharge, up to ₹500 per statement.",
+        "benefit_type": "fuel",
+        "conditions": "Enjoy a 1% waiver on fuel surcharge, up to ₹500 per statement.",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Access to worldwide lounges- 2 complimentary lounge access per quarter (domestic and/or international)",
+        "benefit_type": "lounge",
+        "conditions": "Access to worldwide lounges- 2 complimentary lounge access per quarter (domestic and/or international)",
+        "frequency": null
+      },
+      {
+        "benefit_description": "Fuel | 5541, 5542",
+        "benefit_type": "fuel",
+        "conditions": "Fuel | 5541, 5542",
+        "frequency": null
+      }
+    ],
+    "card_category": [
+      "business"
+    ],
+    "card_network": [
+      "Visa"
+    ],
+    "employment_type": null,
+    "evidence": {
+      "forex_markup_pct": [
+        "Zero Forex Markup Account",
+        "All IDFC FIRST Bank Credit cards now come with Zero forex markup",
+        "Maximise Zero Forex Markup benefits",
+        "When travelling internationally, always choose to pay in the local currency of the country you’re in to get the maximum benefit of Zero Forex Markup.",
+        "​ So, when asked to choose a currency, pick Dollars in New York, Yen in Tokyo or Dirhams in Dubai. Your credit card will handle the currency conversion with Zero Forex Markup.",
+        "Save more with Zero forex markup"
+      ],
+      "fuel_surcharge_waiver_cap": [
+        "Enjoy a 1% waiver on fuel surcharge, up to ₹500 per statement."
+      ],
+      "fuel_surcharge_waiver_pct": [
+        "Enjoy a 1% waiver on fuel surcharge, up to ₹500 per statement."
+      ],
+      "interest_rate_annual_pct": [
+        "APR: 36% per annum (Industry standard: 40%)"
+      ]
+    },
+    "forex_markup_pct": 0.0,
+    "fuel_surcharge_waiver_cap": 500.0,
+    "fuel_surcharge_waiver_pct": 1.0,
+    "interest_rate_annual_pct": 36.0,
+    "joining_fee": null,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_notes": [
+      "1% Cashback"
+    ],
+    "rewards": [],
+    "terms_links": [
+      "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/MITC-Corporate.pdf"
+    ]
+  },
+  {
     "card_id": "66be3112-30cb-502a-8911-5d755e34f9f2",
     "issuer": "IDFC FIRST Bank",
     "card_name": "FIRST EARN Credit Card",
@@ -24941,6 +26860,88 @@
       "• Click on the welcome benefit banner to pick a voucher of your choice. The voucher will be available for redemption up to 90 days of receiving the SMS/email.",
       "The FIRST Millennia Credit Card comes with no joining, or annual feesWhile offering value to customers through benefits like discount on movie tickets , fuel surcharge waiver , GV worth Rs. 500 as welcome offer on card activation and year round deals from partnered merchants* without the burden of additional fees.",
       "1. Receive a ₹500 welcome voucher when you spend ₹5,000 or more within 30 days of card activation."
+    ]
+  },
+  {
+    "card_id": "6db8bf16-7574-5fb9-861a-8abacfc035f9",
+    "issuer": "IDFC FIRST Bank",
+    "card_name": "FIRST Private Credit Card",
+    "official_url": "https://www.idfcfirst.bank.in/credit-card/FIRSTPrivateCreditCard",
+    "source_url": "https://www.idfcfirst.bank.in/credit-card/FIRSTPrivateCreditCard",
+    "extracted_at": "2026-12-12T17:24:18.313474+00:00",
+    "last_fetched_at": "2026-12-12T17:24:18.313474+00:00",
+    "last_verified_at": "2026-12-12T17:24:18.313474+00:00",
+    "data_status": "partial",
+    "completeness": 0.5,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": null,
+    "application_links": [],
+    "benefits": [
+      {
+        "benefit_description": "· *Reward program not applicable on Fuel, Insurance, EMI transactions & Cash. Rental and Property management transactions will not be a part of 10X reward program and 10X threshold calculations. However, such transactions will earn 3X & 1X reward points as applicable",
+        "benefit_type": "fuel",
+        "conditions": "· *Reward program not applicable on Fuel, Insurance, EMI transactions & Cash. Rental and Property management transactions will not be a part of 10X reward program and 10X threshold calculations. However, such transactions will earn 3X & 1X reward points as applicable",
+        "frequency": null
+      },
+      {
+        "benefit_description": "· Swipe your credit card at the Airport lounges in India to avail the complimentary lounge access. Card validation charges of ₹2 shall be charged to the card account",
+        "benefit_type": "lounge",
+        "conditions": "· Swipe your credit card at the Airport lounges in India to avail the complimentary lounge access. Card validation charges of ₹2 shall be charged to the card account",
+        "frequency": null
+      }
+    ],
+    "card_network": [
+      "Visa"
+    ],
+    "employment_type": null,
+    "evidence": {
+      "forex_markup_pct": [
+        "0% forex markup"
+      ],
+      "reward_point_value_inr": [
+        "1 Reward Point = ₹1.00 on travel bookings done via IDFC FIRST Bank Mobile App",
+        "1 Reward Point = ₹0.25 everywhere else",
+        "· 1 Reward Point = ₹0.25"
+      ]
+    },
+    "forex_markup_pct": 0.0,
+    "joining_fee": null,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_notes": [
+      "50,000 Reward Points redeemable up to ₹50,000",
+      "10X Reward Points on eligible domestic spends",
+      "5X Reward Points on eligible international spends",
+      "1X Reward Points on all domestic and international spends done on Rent, Education, Utilities, Insurance, Government Services, FasTag, Wallet Loads, Railways, Gift Vouchers, Jewellery",
+      "Reward Points are given per ₹150 spent on eligible transactions",
+      "1 Reward Point = ₹1.00 on travel bookings done via IDFC FIRST Bank Mobile App",
+      "1 Reward Point = ₹0.25 everywhere else",
+      "50 Bonus Reward Points on Hotels Bookings",
+      "20 Bonus Reward Points on Flight Bookings​",
+      "· Get 10X Reward Points on incremental spends above ₹30,000 per month and spends done on your birthday",
+      "· 6X and 3X Reward Points on online and in-store spends respectively on spends up to ₹30,000 per month.",
+      "· Get 1x Reward Point* on insurance premium payments",
+      "· 1X = 1 Reward point for every ₹100 spent",
+      "· *Reward program not applicable on Fuel, Insurance, EMI transactions & Cash. Rental and Property management transactions will not be a part of 10X reward program and 10X threshold calculations. However, such transactions will earn 3X & 1X reward points as applicable",
+      "· Rental transactions accrue 3X Reward Points and are not considered for 10X calculations",
+      "· 1 Reward Point = ₹0.25",
+      "· On redemption of these rewards against any of these charities, 25% Rewards are provided back to customers at the end of the statement cycle. E.g. If a customer redeems 1000 Reward Points against a charity of their choice, the customer will get 250 Reward Points credited back to their account."
+    ],
+    "reward_point_value_inr": 1.0,
+    "rewards": [],
+    "terms_links": [
+      "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/Offer-Lounge-and-Spa-Terms-and-Conditions.pdf",
+      "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/BMS-OFFER-Terms-and-Conditions.pdf",
+      "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/Golf-Offer-Terms-and-Conditions.pdf",
+      "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/Travel-Insurance-Offer-tnc.pdf",
+      "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/RSA-Terms-and-Conditions.pdf",
+      "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/Insurance-General-Terms-and-Conditions.pdf",
+      "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/MITC-Document-Customer.pdf",
+      "https://www.idfcfirst.bank.in/credit-card/mitc"
     ]
   },
   {
@@ -34607,6 +36608,47 @@
     ]
   },
   {
+    "card_id": "a2302a43-a163-5748-9ec0-d42c08dfb284",
+    "issuer": "Punjab National Bank",
+    "card_name": "Kiwi Credit Card",
+    "official_url": "https://gokiwi.in/cards/pnb/",
+    "source_url": "https://gokiwi.in/cards/pnb/",
+    "extracted_at": "2026-12-12T17:25:07.740783+00:00",
+    "last_fetched_at": "2026-12-12T17:25:07.740783+00:00",
+    "last_verified_at": "2026-12-12T17:25:07.740783+00:00",
+    "data_status": "partial",
+    "completeness": 0.25,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": null,
+    "application_links": [],
+    "benefits": [],
+    "employment_type": null,
+    "evidence": {
+      "upi_enabled": [
+        "for UPI payments",
+        "Save on UPI payments.",
+        "Save on UPI payments. Pay",
+        "on UPI scan & pay"
+      ]
+    },
+    "joining_fee": null,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_notes": [
+      "1.5% Cashback",
+      "0.5% Cashback",
+      "5% Cashback",
+      "2% Cashback"
+    ],
+    "rewards": [],
+    "terms_links": [],
+    "upi_enabled": true
+  },
+  {
     "card_id": "60f065c3-bfec-51dd-bf95-558e441bcc68",
     "issuer": "RBL Bank",
     "card_name": "Apex Credit Card",
@@ -43510,5 +45552,92 @@
     "minimum_monthly_salary": null,
     "rewards": [],
     "terms_links": []
+  },
+  {
+    "card_id": "32790af0-4152-52f9-8d1b-f6c853468ec6",
+    "issuer": "SBM Bank India",
+    "card_name": "SBM Secured Credit Card",
+    "official_url": "https://www.sbm.bank.in/personal-banking/cards/secured-credit-card",
+    "source_url": "https://www.sbm.bank.in/personal-banking/cards/secured-credit-card",
+    "extracted_at": "2026-12-12T17:24:21.338189+00:00",
+    "last_fetched_at": "2026-12-12T17:24:21.338189+00:00",
+    "last_verified_at": "2026-12-12T17:24:21.338189+00:00",
+    "data_status": "partial",
+    "completeness": 0.25,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": null,
+    "application_links": [],
+    "benefits": [],
+    "card_category": [
+      "secured"
+    ],
+    "employment_type": null,
+    "evidence": {
+      "forex_markup_pct": [
+        "A Fixed Deposit backed Global Credit Card that offers you zero forex mark-up* benefit. Enjoy the liquidity of a Credit Card, while earning up to 7% p.a.* assured interest on your Fixed Deposit."
+      ],
+      "upi_enabled": [
+        "An FD-backed RuPay credit card that offers a smart way to build your credit score while enjoying seamless payments via UPI. Earn up to 7% p.a.* interest on your fixed deposit and grow your wealth effortlessly!"
+      ]
+    },
+    "forex_markup_pct": 7.0,
+    "joining_fee": null,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "rewards": [],
+    "terms_links": [
+      "https://www.sbm.bank.in/pdf/notice-board/Niyo-CC_MITC.pdf",
+      "https://www.sbm.bank.in/pdf/notice-board/SBM-ZET-Credit-Card-MITC.pdf",
+      "https://www.sbm.bank.in/pdf/notice-board/CREDILIO-MITC.pdf",
+      "https://www.sbm.bank.in/pdf/terms-conditions/PB_paisaplus-MITC.pdf",
+      "https://www.sbm.bank.in/pdf/notice-board/SBM-Mobikwik-FirstCard-MITC.pdf",
+      "https://www.sbm.bank.in/terms-conditions"
+    ],
+    "upi_enabled": true
+  },
+  {
+    "card_id": "7facf791-c532-5c8a-8740-cbebb6efdf0b",
+    "issuer": "YES Bank",
+    "card_name": "YES Bank Kiwi Credit Card",
+    "official_url": "https://gokiwi.in/cards/yesbank/",
+    "source_url": "https://gokiwi.in/cards/yesbank/",
+    "extracted_at": "2026-12-12T17:25:07.917279+00:00",
+    "last_fetched_at": "2026-12-12T17:25:07.917279+00:00",
+    "last_verified_at": "2026-12-12T17:25:07.917279+00:00",
+    "data_status": "partial",
+    "completeness": 0.25,
+    "pending_review": false,
+    "version": 1,
+    "annual_fee": null,
+    "application_links": [],
+    "benefits": [],
+    "employment_type": null,
+    "evidence": {
+      "upi_enabled": [
+        "for UPI payments",
+        "Save on UPI payments.",
+        "Save on UPI payments. Pay",
+        "on UPI scan & pay"
+      ]
+    },
+    "joining_fee": null,
+    "maximum_age": null,
+    "merchant_offers": [],
+    "minimum_age": null,
+    "minimum_annual_income": null,
+    "minimum_monthly_salary": null,
+    "reward_notes": [
+      "1.5% Cashback",
+      "0.5% Cashback",
+      "5% Cashback",
+      "2% Cashback"
+    ],
+    "rewards": [],
+    "terms_links": [],
+    "upi_enabled": true
   }
 ]

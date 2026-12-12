@@ -115,3 +115,35 @@ class IssuerRulesTests(unittest.TestCase):
         self.assertEqual(issues, [])
         self.assertEqual(payload["joining_fee"], 1999.0)
         self.assertEqual(len(payload["fee_options"]), 1)
+
+    def test_hdfc_membership_fee_with_annual_context_resolves_cleanly(self):
+        lines = [
+            "Diners Club Privilege Credit Card",
+            "Membership Fee: ₹1,000 + applicable taxes",
+            "Spend ₹3,00,000 in an anniversary year for annual renewal waiver",
+        ]
+        payload, warnings = parse(lines)
+        issues = rules_for("HDFC Bank").apply(
+            payload,
+            lines,
+            source={"issuer": "HDFC Bank", "card_name": "Diners Club Privilege Credit Card"},
+            warnings=warnings,
+        )
+        self.assertEqual(issues, [])
+        self.assertEqual((payload["joining_fee"], payload["annual_fee"]), (1000.0, 1000.0))
+
+    def test_amex_first_year_and_second_year_fee_rules(self):
+        lines = [
+            "American Express Gold Card",
+            "First Year fee : Rs. 1,000 plus applicable taxes",
+            "Second Year onwards : Rs. 4,500 plus applicable taxes",
+        ]
+        payload, warnings = parse(lines)
+        issues = rules_for("American Express").apply(
+            payload,
+            lines,
+            source={"issuer": "American Express", "card_name": "American Express Gold Card"},
+            warnings=warnings,
+        )
+        self.assertEqual(issues, [])
+        self.assertEqual((payload["joining_fee"], payload["annual_fee"]), (1000.0, 4500.0))

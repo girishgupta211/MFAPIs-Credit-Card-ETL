@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-12T16:57:02.341379+00:00",
-  "total_cards": 408,
+  "generated_at": "2026-12-12T17:25:08.094237+00:00",
+  "total_cards": 435,
   "partner_summary": [
     {
       "partner_id": "intermiles",
@@ -1109,6 +1109,26 @@
       "official_url": "https://www.au.bank.in/premium-banking/credit-cards/zenith-plus-credit-card"
     },
     {
+      "card_id": "4f0e321d-3438-5ab8-a6cd-69dc606aac15",
+      "issuer": "HDFC Bank",
+      "card_name": "Shoppers Stop Black Credit Card",
+      "joining_fee": 4500.0,
+      "annual_fee": 4500.0,
+      "domestic_lounge_visits": 16,
+      "international_lounge_visits": 8,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "The card offers 7% Reward points on every Shoppers Stop spend, 2% Reward points on every Non-Shoppers Stop spend, complimentary Shoppers Stop Black membership, lounge access, fuel surcharge waiver, premium benefits, smart EMI options, contactless payment, comprehensive insurance protection, and more.",
+        "Get 16 complimentary domestic lounge accesses.",
+        "Get 8 complimentary international lounge accesses.",
+        "16 domestic lounge accesses (4 per quarter) and 8 international lounge accesses (2 per quarter) per calendar year.",
+        "Complimentary Airport Lounge Access (16 Domestic/ 8 International lounge access per annum) | Lounge | | | 26400"
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-black-credit-card"
+    },
+    {
       "card_id": "3c0985fb-f0ca-56ac-ba23-0b8f33c34438",
       "issuer": "HDFC Bank",
       "card_name": "Sap Concur Black Corporate Credit Card",
@@ -2039,6 +2059,26 @@
         "4 Complimentary Domestic Lounge Access in a year (1 per quarter) | 6,000"
       ],
       "official_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/platinum-lifeeasy-credit-card"
+    },
+    {
+      "card_id": "4d017091-a239-5604-aa49-21dd25c8b34a",
+      "issuer": "HDFC Bank",
+      "card_name": "Diners Club Privilege Credit Card",
+      "joining_fee": 1000.0,
+      "annual_fee": 1000.0,
+      "domestic_lounge_visits": 2,
+      "international_lounge_visits": 1,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Update- Starting 01 July 2026, customer will be able to avail 3 Airport Lounge Access Vouchers in a calendar quarter on Rs. 60,000 eligible spends in previous calendar quarter.",
+        "Enjoy 2 domestic and 1 international lounge visits per calendar quarter by spending Rs. 60,000 in the previous quarter.",
+        "Starting 01 July 2026, customer will be able to avail 3 Airport Lounge Access Vouchers in a calendar quarter on Rs. 60,000 eligible spends in previous calendar quarter.",
+        "3 vouchers will consist of 2 Domestic Lounge Vouchers & 1 International Lounge Voucher. Please",
+        "The Diners Club Privilege Credit Card offers several exclusive benefits. Cardholders enjoy a range of privileges, including 'Buy 1 Get 1 Free' on entertainment through BookMyShow, 5X reward points on popular dining platforms, and quarterly vouchers as milestone benefits on spends, along with two complimentary airport lounge accesses every quarter, enhancing the travel experience, and so much more!"
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card"
     },
     {
       "card_id": "387a02a0-7a4f-5250-8729-e24e3506ba40",
@@ -3742,6 +3782,40 @@
       "official_url": "https://www.axis.bank.in/cards/credit-card/titanium-smart-traveler-credit-card"
     },
     {
+      "card_id": "cee797d8-f625-5828-9201-78a530b57e92",
+      "issuer": "CSB Bank",
+      "card_name": "Jupiter Edge+ CSB Bank RuPay Credit Card",
+      "joining_fee": 0.0,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "15 Best Airport Lounge Access Credit Cards in India"
+      ],
+      "official_url": "https://jupiter.money/edge-plus-upi-rupay-credit-card/"
+    },
+    {
+      "card_id": "cd72720f-166a-56f0-93a7-48eb581f9cde",
+      "issuer": "DBS Bank India",
+      "card_name": "DBS Spark Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Up to 2 complimentary lounge access per quarter at select domestic airports",
+        "1 complimentary lounge access",
+        "2 complimentary lounge access"
+      ],
+      "official_url": "https://www.dbs.bank.in/in/credit-cards/spark.html"
+    },
+    {
       "card_id": "5489c9db-5241-5d65-9914-83ccc0c87c48",
       "issuer": "HDFC Bank",
       "card_name": "6e Rewards IndiGo Credit Card",
@@ -3981,6 +4055,22 @@
       "official_url": "https://www.hdfc.bank.in/credit-cards/international-credit-card"
     },
     {
+      "card_id": "043453e0-426e-59bb-96a8-af9a0f8a51d0",
+      "issuer": "HDFC Bank",
+      "card_name": "Pine Labs HDFC Bank Pro Credit Card",
+      "joining_fee": 1000.0,
+      "annual_fee": 1000.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "to know more about VISA lounge program (A transaction fee of ₹2 will be charged to your credit card for the lounge access)."
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/pine-labs-pro-credit-card"
+    },
+    {
       "card_id": "ab4dc92d-439a-5499-b946-7e426bee1372",
       "issuer": "HDFC Bank",
       "card_name": "Regalia First Credit Card",
@@ -4180,6 +4270,86 @@
         "A Pre-Approved ICICI Bank Credit Card offers a range of lifestyle, travel and security benefits. You can enjoy attractive discounts on shopping, dining and movies, along with complimentary access to airport lounges and fuel surcharge waivers. The card also allows you to earn ICICI Bank reward points, access 24/7 concierge services, etc. Additionally, the card’s advanced chip technology ensures enhanced security, protecting you against fraud and unauthorised transactions."
       ],
       "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/pre-approved-credit-card"
+    },
+    {
+      "card_id": "fcd1f614-ee91-5bd4-b92b-02b86080a1c4",
+      "issuer": "IDBI Bank",
+      "card_name": "Euphoria World Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "IDBI Bank Euphoria World Credit Card offers 12 complimentary lounge visits per calendar year at participating Airport Lounges in India."
+      ],
+      "official_url": "https://www.idbi.bank.in/Euphoria-credit-card.aspx"
+    },
+    {
+      "card_id": "15699546-0bf8-5e42-ae81-9a999595fdc1",
+      "issuer": "IDBI Bank",
+      "card_name": "Royale Signature Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "IDBI Bank Royale Signature Credit Card offers 1 complimentary lounge visit per calendar quarter at participating Airport Lounges in India."
+      ],
+      "official_url": "https://www.idbi.bank.in/royal-credit-card.aspx"
+    },
+    {
+      "card_id": "675c0472-0518-5ffd-817a-c4e6ff4ef8d5",
+      "issuer": "IDBI Bank",
+      "card_name": "Winnings Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "IDBI Bank Winnings Credit Card offers 2 complimentary lounge visits per calendar quarter at participating Airport Lounges in India and 2 complimentary lounge visits per calendar half year at participating Airport Lounges outside India."
+      ],
+      "official_url": "https://www.idbi.bank.in/Winnings-credit-card.aspx"
+    },
+    {
+      "card_id": "e34c6f03-787f-547c-99f9-0ce3460835ba",
+      "issuer": "IDFC FIRST Bank",
+      "card_name": "FIRST Corporate Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Access to worldwide lounges- 2 complimentary lounge access per quarter (domestic and/or international)"
+      ],
+      "official_url": "https://www.idfcfirst.bank.in/credit-card/corporate-credit-card"
+    },
+    {
+      "card_id": "6db8bf16-7574-5fb9-861a-8abacfc035f9",
+      "issuer": "IDFC FIRST Bank",
+      "card_name": "FIRST Private Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "· Swipe your credit card at the Airport lounges in India to avail the complimentary lounge access. Card validation charges of ₹2 shall be charged to the card account"
+      ],
+      "official_url": "https://www.idfcfirst.bank.in/credit-card/FIRSTPrivateCreditCard"
     },
     {
       "card_id": "a17a5995-4b12-5afc-8fec-1219f28613c5",

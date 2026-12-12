@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-12T16:57:02.309109+00:00",
-  "total_cards": 408,
+  "generated_at": "2026-12-12T17:25:08.063278+00:00",
+  "total_cards": 435,
   "articles": [
     {
       "slug": "market-snapshot-india-credit-cards",
       "category": "Data Study",
       "eyebrow": "Catalog Data Study",
-      "title": "India Credit Card Market Snapshot: 408 Cards Across 11 Issuers",
-      "subtitle": "A live, evidence-backed breakdown of disclosed annual fees, Lifetime Free availability, RuPay UPI adoption (42.2%), and the reward exclusions banks enforce most often.",
+      "title": "India Credit Card Market Snapshot: 435 Cards Across 18 Issuers",
+      "subtitle": "A live, evidence-backed breakdown of disclosed annual fees, Lifetime Free availability, RuPay UPI adoption (43.2%), and the reward exclusions banks enforce most often.",
       "read_time_min": 3,
       "published_at": "2026-12-12",
       "accent": "linear-gradient(135deg, #0b2545 0%, #1d4e89 100%)",
       "stats": [
         {
           "label": "Verified Catalog",
-          "value": "408 cards · 11 issuers"
+          "value": "435 cards · 18 issuers"
         },
         {
           "label": "Median Annual Fee",
@@ -26,34 +26,34 @@
         },
         {
           "label": "RuPay / UPI Share",
-          "value": "42.2%"
+          "value": "43.2%"
         }
       ],
       "key_takeaways": [
-        "The live catalog tracks 408 verified credit cards across 11 issuers, with official annual fees disclosed on 198 of 408 cards (48.5%).",
-        "Among fee-disclosed cards, the median annual fee is ₹999 while the average is ₹3,919, pulled upward by ultra-premium metal and invite-only cards reaching up to ₹1,75,000.",
-        "28 cards (6.9% of the catalog) are verified Lifetime Free (₹0 joining and ₹0 annual fee), while 172 cards (42.2%) support RuPay or UPI payments.",
-        "Across the 158 cards publishing explicit reward exclusions, the most frequently blocked categories are Fuel (107), EMI (78), Education (52), and Government (42)."
+        "The live catalog tracks 435 verified credit cards across 18 issuers, with official annual fees disclosed on 204 of 435 cards (46.9%).",
+        "Among fee-disclosed cards, the median annual fee is ₹999 while the average is ₹3,861, pulled upward by ultra-premium metal and invite-only cards reaching up to ₹1,75,000.",
+        "28 cards (6.4% of the catalog) are verified Lifetime Free (₹0 joining and ₹0 annual fee), while 188 cards (43.2%) support RuPay or UPI payments.",
+        "Across the 162 cards publishing explicit reward exclusions, the most frequently blocked categories are Fuel (109), EMI (79), Education (54), and Government (43)."
       ],
       "sections": [
         {
           "heading": "Annual Fees and the Lifetime Free Share",
           "paragraphs": [
-            "Out of 408 tracked cards, 198 publish a verified annual fee. The median disclosed annual fee is ₹999 and the arithmetic mean is ₹3,919. Looking strictly at the 168 paid cards with an annual fee above ₹0, the median renewal fee rises to ₹1,000.",
-            "Strictly verified Lifetime Free cards (both joining and annual fee equal to ₹0) account for 28 cards (14.1% of fee-disclosed cards). The remaining 210 cards with missing fee fields are left as 'Not disclosed' rather than assumed free."
+            "Out of 435 tracked cards, 204 publish a verified annual fee. The median disclosed annual fee is ₹999 and the arithmetic mean is ₹3,861. Looking strictly at the 174 paid cards with an annual fee above ₹0, the median renewal fee rises to ₹1,000.",
+            "Strictly verified Lifetime Free cards (both joining and annual fee equal to ₹0) account for 28 cards (13.7% of fee-disclosed cards). The remaining 231 cards with missing fee fields are left as 'Not disclosed' rather than assumed free."
           ]
         },
         {
           "heading": "RuPay UPI Adoption and Common Reward Exclusions",
           "paragraphs": [
-            "RuPay and UPI-enabled credit cards now represent 42.2% of the catalog (172 of 408 cards). Specifically, 117 cards carry RuPay as a verified card network and 125 cards are flagged as UPI-enabled.",
-            "Reward exclusions are just as important as headline earn rates. Among the 158 cards with structured exclusion disclosures, the top blocked spend categories are Fuel (107 cards, 67.7%), EMI (78 cards, 49.4%), Education (52 cards, 32.9%), Government (42 cards, 26.6%), Insurance (42 cards, 26.6%), Rent (39 cards, 24.7%), and Wallet (23 cards, 14.6%)."
+            "RuPay and UPI-enabled credit cards now represent 43.2% of the catalog (188 of 435 cards). Specifically, 125 cards carry RuPay as a verified card network and 139 cards are flagged as UPI-enabled.",
+            "Reward exclusions are just as important as headline earn rates. Among the 162 cards with structured exclusion disclosures, the top blocked spend categories are Fuel (109 cards, 67.3%), EMI (79 cards, 48.8%), Education (54 cards, 33.3%), Government (43 cards, 26.5%), Insurance (43 cards, 26.5%), Rent (39 cards, 24.1%), and Wallet (25 cards, 15.4%)."
           ]
         },
         {
           "heading": "Issuer Coverage Breakdown",
           "paragraphs": [
-            "Issuer coverage spans 11 banks and card issuers, led by HDFC Bank (80 cards, 19.6%), RBL Bank (62 cards, 15.2%), SBI Card (53 cards, 13.0%), Axis Bank (47 cards, 11.5%), and ICICI Bank (41 cards, 10.0%). Another 6 issuers make up the rest of the catalog: IndusInd Bank (34), Kotak Mahindra Bank (27), IDFC FIRST Bank (26), AU Small Finance Bank (24), HSBC (9), and American Express (5).",
+            "Issuer coverage spans 18 banks and card issuers, led by HDFC Bank (86 cards, 19.8%), RBL Bank (62 cards, 14.3%), SBI Card (53 cards, 12.2%), Axis Bank (47 cards, 10.8%), and ICICI Bank (41 cards, 9.4%). Another 13 issuers make up the rest of the catalog: IndusInd Bank (34), IDFC FIRST Bank (28), Kotak Mahindra Bank (27), AU Small Finance Bank (26), HSBC (9), IDBI Bank (7), American Express (6), DBS Bank India (3), CSB Bank (2), Federal Bank (1), Punjab National Bank (1), SBM Bank India (1), and YES Bank (1).",
             "Live catalog change monitoring is active with 0 fee or benefit revision events logged in the current changelog snapshot."
           ]
         }
@@ -143,9 +143,9 @@
         }
       ],
       "key_takeaways": [
-        "28 of 408 tracked cards (6.9%) are strictly verified Lifetime Free with both joining fee and annual renewal fee confirmed at ₹0 across 7 issuers.",
+        "28 of 435 tracked cards (6.4%) are strictly verified Lifetime Free with both joining fee and annual renewal fee confirmed at ₹0 across 7 issuers.",
         "Lifetime Free no longer means bare-bones: 14 verified ₹0 cards support RuPay/UPI, 11 carry structured reward rules, 6 include disclosed airport lounge visits, and 7 charge 2% or lower forex markup.",
-        "For paid cards that require spend-based renewal waivers instead of true ₹0 fees, the median disclosed annual waiver threshold is ₹2,00,000 across 80 cards."
+        "For paid cards that require spend-based renewal waivers instead of true ₹0 fees, the median disclosed annual waiver threshold is ₹2,00,000 across 84 cards."
       ],
       "sections": [
         {
@@ -224,7 +224,7 @@
       "slug": "best-rupay-upi-credit-cards",
       "category": "UPI",
       "eyebrow": "UPI on Credit",
-      "title": "Best RuPay & UPI Credit Cards for Scan & Pay (172 Verified)",
+      "title": "Best RuPay & UPI Credit Cards for Scan & Pay (188 Verified)",
       "subtitle": "Compare verified RuPay and UPI-enabled credit cards by annual fee, spend-based fee waivers, and structured rewards for daily merchant QR payments.",
       "read_time_min": 2,
       "published_at": "2026-12-12",
@@ -232,11 +232,11 @@
       "stats": [
         {
           "label": "RuPay / UPI Cards",
-          "value": "172 (42.2%)"
+          "value": "188 (43.2%)"
         },
         {
           "label": "Verified RuPay + UPI",
-          "value": "70"
+          "value": "76"
         },
         {
           "label": "Median Annual Fee",
@@ -248,23 +248,23 @@
         }
       ],
       "key_takeaways": [
-        "172 of 408 catalog cards (42.2%) across 9 issuers are on the RuPay network or flagged as UPI-enabled, including 70 cards verified on both attributes.",
-        "Entry costs stay accessible: 14 RuPay/UPI cards are verified Lifetime Free (₹0), and the median disclosed annual fee across 89 fee-disclosed options is ₹500.",
-        "86 RuPay/UPI cards publish spend-based annual fee waivers (median spend threshold ₹1,50,000), while 69 publish structured reward rules."
+        "188 of 435 catalog cards (43.2%) across 15 issuers are on the RuPay network or flagged as UPI-enabled, including 76 cards verified on both attributes.",
+        "Entry costs stay accessible: 14 RuPay/UPI cards are verified Lifetime Free (₹0), and the median disclosed annual fee across 94 fee-disclosed options is ₹500.",
+        "92 RuPay/UPI cards publish spend-based annual fee waivers (median spend threshold ₹1,50,000), while 74 publish structured reward rules."
       ],
       "sections": [
         {
           "heading": "How RuPay Credit Cards Work on UPI Scan & Pay",
           "paragraphs": [
             "Linking a RuPay credit card to a UPI app lets you pay merchant QR codes straight from your credit limit with an interest-free billing window—without handing over a physical card. Credit-on-UPI works strictly on merchant (P2M) QR codes, not person-to-person bank transfers.",
-            "In this catalog, 172 cards qualify under RuPay or UPI coverage, with 70 confirmed simultaneously for the RuPay network and UPI support."
+            "In this catalog, 188 cards qualify under RuPay or UPI coverage, with 76 confirmed simultaneously for the RuPay network and UPI support."
           ]
         },
         {
           "heading": "Fees, Waivers, and Rewards to Compare",
           "paragraphs": [
-            "Among the 89 RuPay/UPI cards with disclosed annual fees, the median fee is ₹500. 14 cards carry ₹0 joining and renewal fees.",
-            "If you choose a paid RuPay UPI card, check the waiver hurdle: across 86 cards disclosing waiver spend, the median annual spend needed to reverse the fee is ₹1,50,000."
+            "Among the 94 RuPay/UPI cards with disclosed annual fees, the median fee is ₹500. 14 cards carry ₹0 joining and renewal fees.",
+            "If you choose a paid RuPay UPI card, check the waiver hurdle: across 92 cards disclosing waiver spend, the median annual spend needed to reverse the fee is ₹1,50,000."
           ]
         }
       ],
@@ -297,13 +297,13 @@
           "source_url": "https://www.au.bank.in/personal-banking/credit-cards/altura-credit-card"
         },
         {
-          "card_id": "486dfa0f-ba93-5b77-b157-b35840592478",
+          "card_id": "812e58f0-aff0-58aa-9d25-a3c37d60b6a5",
           "issuer": "HDFC Bank",
-          "card_name": "PIXEL Play Credit Card",
-          "joining_fee": 500,
-          "annual_fee": 500,
-          "highlight": "RuPay + UPI verified · ₹500 fee (waived at ₹20,000) · 5% cashback on choice of any two following packs:",
-          "source_url": "https://www.hdfc.bank.in/credit-cards/pixel-play-credit-card"
+          "card_name": "PIXEL Go Credit Card",
+          "joining_fee": 250,
+          "annual_fee": 250,
+          "highlight": "RuPay + UPI verified · ₹250 fee (waived at ₹10,000) · 5% cashback on SmartBuy",
+          "source_url": "https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card"
         },
         {
           "card_id": "03cdfc47-304c-5cd7-89ea-78350c9d3272",
@@ -329,7 +329,7 @@
       "slug": "low-forex-international-travel-cards",
       "category": "Travel",
       "eyebrow": "International Travel",
-      "title": "Low & Zero Forex Credit Cards: 72 Verified Options at ≤ 2%",
+      "title": "Low & Zero Forex Credit Cards: 76 Verified Options at ≤ 2%",
       "subtitle": "Why a 3.5% standard markup quietly drains ₹3,500 per ₹1L spent abroad—and the verified low-forex and international lounge cards that stop the leak.",
       "read_time_min": 2,
       "published_at": "2026-12-12",
@@ -337,11 +337,11 @@
       "stats": [
         {
           "label": "Low Forex (≤ 2%)",
-          "value": "72"
+          "value": "76"
         },
         {
           "label": "Zero Forex (0%)",
-          "value": "37"
+          "value": "41"
         },
         {
           "label": "Lowest Verified Rate",
@@ -349,12 +349,12 @@
         },
         {
           "label": "3.5%+ Markup Cards",
-          "value": "83"
+          "value": "92"
         }
       ],
       "key_takeaways": [
-        "Of 161 cards disclosing foreign currency markup (out of 408), 72 charge 2% or less—including 37 verified 0% zero-forex cards.",
-        "A standard 3.5% forex markup quietly drains ₹3,500 on every ₹1,00,000 (₹1L) spent abroad (before GST on the fee)—and 83 cards in the catalog charge 3.5% or higher.",
+        "Of 174 cards disclosing foreign currency markup (out of 435), 76 charge 2% or less—including 41 verified 0% zero-forex cards.",
+        "A standard 3.5% forex markup quietly drains ₹3,500 on every ₹1,00,000 (₹1L) spent abroad (before GST on the fee)—and 92 cards in the catalog charge 3.5% or higher.",
         "Switching from a 3.5% card to the lowest verified catalog rate (0%) saves ₹3,500 per ₹1,00,000 spent internationally, and 14 low-forex cards also include disclosed international lounge visits."
       ],
       "sections": [
@@ -362,13 +362,13 @@
           "heading": "The Hidden Math of 3.5% Forex Markup",
           "paragraphs": [
             "Every swipe in USD, EUR, GBP, or any foreign currency—whether at an overseas hotel or an international SaaS checkout—incurs a foreign exchange markup. At the 3.5% standard rate, spending ₹1,00,000 abroad quietly costs ₹3,500 in markup fees alone (plus GST on that charge), often erasing the entire reward rate on a domestic card.",
-            "In our live dataset, 83 of 161 forex-disclosed cards charge 3.5% or more, while 72 stay at 2% or lower. Across cards charging above 2%, the most common disclosed markup is 3.5%."
+            "In our live dataset, 92 of 174 forex-disclosed cards charge 3.5% or more, while 76 stay at 2% or lower. Across cards charging above 2%, the most common disclosed markup is 3.5%."
           ]
         },
         {
           "heading": "Pairing Low Forex with International Lounges",
           "paragraphs": [
-            "Combining low forex markup with complimentary international airport lounges delivers the best net value for frequent flyers: 14 of the 72 low-forex cards also publish verified international lounge allowances.",
+            "Combining low forex markup with complimentary international airport lounges delivers the best net value for frequent flyers: 14 of the 76 low-forex cards also publish verified international lounge allowances.",
             "Standout verified options in this snapshot include AU Small Finance Bank Zenith+ Credit Card (0%), IndusInd Bank Indus Solitaire Credit Card (0%), IDFC FIRST Bank Ashva Credit Card (0%), and IDFC FIRST Bank FIRST Wealth Credit Card (0%). Always check whether zero-forex cards exclude international transactions from earning base reward points."
           ]
         }
@@ -434,7 +434,7 @@
       "slug": "airport-lounge-access-reality-check",
       "category": "Travel",
       "eyebrow": "Lounge Reality Check",
-      "title": "Airport Lounge Access Reality Check: 84 Verified Cards",
+      "title": "Airport Lounge Access Reality Check: 86 Verified Cards",
       "subtitle": "The highest verified domestic and international lounge allowances in the catalog—plus how spend-based lounge triggers change what 'complimentary' actually means.",
       "read_time_min": 2,
       "published_at": "2026-12-12",
@@ -442,11 +442,11 @@
       "stats": [
         {
           "label": "Domestic Lounge Cards",
-          "value": "77"
+          "value": "79"
         },
         {
           "label": "Intl Lounge Cards",
-          "value": "37"
+          "value": "39"
         },
         {
           "label": "Peak Visits Disclosed",
@@ -458,7 +458,7 @@
         }
       ],
       "key_takeaways": [
-        "77 cards disclose complimentary domestic airport lounge visits (up to 16/yr, median 2/yr) and 37 disclose international lounge visits (up to 16/yr, median 2/yr).",
+        "79 cards disclose complimentary domestic airport lounge visits (up to 16/yr, median 2/yr) and 39 disclose international lounge visits (up to 16/yr, median 2/yr).",
         "1 card explicitly publish a structured spend-based lounge trigger (lounge_spend_requirement) in the catalog.",
         "You do not always need a five-figure fee: 6 verified Lifetime Free (₹0) cards disclose complimentary airport lounge visits."
       ],
@@ -466,7 +466,7 @@
         {
           "heading": "Highest Verified Domestic & International Lounge Allowances",
           "paragraphs": [
-            "On domestic routes, the highest verified complimentary allowances come from AU Small Finance Bank Zenith+ Credit Card (16/yr), Adani ICICI Credit Card (16/yr), and AU Small Finance Bank Paytm AU Credit Card (12/yr).",
+            "On domestic routes, the highest verified complimentary allowances come from AU Small Finance Bank Zenith+ Credit Card (16/yr), HDFC Bank Shoppers Stop Black Credit Card (16/yr), and Adani ICICI Credit Card (16/yr).",
             "For overseas terminals, top verified international lounge counts are led by AU Small Finance Bank Zenith+ Credit Card (16/yr), HDFC Bank Sap Concur Black Corporate Credit Card (15/yr), and Axis Bank Select Credit Card (12/yr)."
           ]
         },
@@ -487,6 +487,15 @@
           "annual_fee": null,
           "highlight": "16 domestic/yr · 16 international/yr · Annual fee not disclosed",
           "source_url": "https://www.au.bank.in/premium-banking/credit-cards/zenith-plus-credit-card"
+        },
+        {
+          "card_id": "4f0e321d-3438-5ab8-a6cd-69dc606aac15",
+          "issuer": "HDFC Bank",
+          "card_name": "Shoppers Stop Black Credit Card",
+          "joining_fee": 4500,
+          "annual_fee": 4500,
+          "highlight": "16 domestic/yr · 8 international/yr · Annual fee ₹4,500",
+          "source_url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-black-credit-card"
         },
         {
           "card_id": "3c0985fb-f0ca-56ac-ba23-0b8f33c34438",
@@ -523,15 +532,6 @@
           "annual_fee": null,
           "highlight": "16 domestic/yr · Annual fee not disclosed",
           "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card"
-        },
-        {
-          "card_id": "e5ded720-6deb-577b-9559-1cdc453b45b1",
-          "issuer": "Axis Bank",
-          "card_name": "Samsung Axis Bank Infinite Credit Card",
-          "joining_fee": null,
-          "annual_fee": null,
-          "highlight": "8 domestic/yr · 6 international/yr · Annual fee not disclosed",
-          "source_url": "https://www.axis.bank.in/cards/credit-card/samsung-axis-bank-infinite-credit-card"
         }
       ]
     },
@@ -539,7 +539,7 @@
       "slug": "cashback-cards-caps-and-exclusions",
       "category": "Cashback",
       "eyebrow": "Cashback Mechanics",
-      "title": "Cashback Credit Cards: Caps, Exclusions & 59 Verified Options",
+      "title": "Cashback Credit Cards: Caps, Exclusions & 61 Verified Options",
       "subtitle": "How monthly caps, statement-cycle ceilings, and excluded merchant categories decide your actual cashback yield across India's top online shopping cards.",
       "read_time_min": 3,
       "published_at": "2026-12-12",
@@ -547,11 +547,11 @@
       "stats": [
         {
           "label": "Cashback Cards",
-          "value": "59"
+          "value": "61"
         },
         {
           "label": "Structured CB Rules",
-          "value": "49"
+          "value": "51"
         },
         {
           "label": "Verified Cap Rules",
@@ -563,9 +563,9 @@
         }
       ],
       "key_takeaways": [
-        "The catalog tracks 59 cashback and online-shopping cards, of which 49 carry structured cashback rate rules and 2 publish explicit numeric monthly or statement-cycle caps.",
+        "The catalog tracks 61 cashback and online-shopping cards, of which 51 carry structured cashback rate rules and 2 publish explicit numeric monthly or statement-cycle caps.",
         "Headline cashback percentages stop earning once you hit a card's monthly or statement-cycle cap—for instance, Cashback SBI Card caps 5% on Online at ₹2,000 per statement cycle (maxing out at ₹40,000 spend per statement cycle).",
-        "Across 33 cashback cards disclosing exclusions, Fuel (18), EMI (18), Education (12), and Rent (12) are the spend categories most commonly blocked from earning cashback."
+        "Across 34 cashback cards disclosing exclusions, Fuel (18), EMI (18), Education (13), and Rent (12) are the spend categories most commonly blocked from earning cashback."
       ],
       "sections": [
         {
@@ -578,7 +578,7 @@
         {
           "heading": "Exclusions That Quietly Shrink Real Returns",
           "paragraphs": [
-            "Merchant category exclusions quietly shrink real-world cashback yields. Across the 33 cashback cards with verified exclusion disclosures, the top blocked categories are Fuel (18 cards), EMI (18 cards), Education (12 cards), Rent (12 cards), Government (8 cards), and Wallet (7 cards).",
+            "Merchant category exclusions quietly shrink real-world cashback yields. Across the 34 cashback cards with verified exclusion disclosures, the top blocked categories are Fuel (18 cards), EMI (18 cards), Education (13 cards), Rent (12 cards), Government (8 cards), and Wallet (7 cards).",
             "Top dynamically ranked cashback picks in this catalog include HSBC Visa Cashback Credit Card, Swiggy HDFC Bank Credit Card, Cashback SBI Card, and AU Small Finance Bank Tejas Credit Card. Match your dominant monthly spend category against both the cap and the exclusion list before choosing."
           ]
         }
