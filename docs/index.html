@@ -238,6 +238,41 @@
       color: var(--ink-tertiary);
       white-space: nowrap;
     }
+    .global-search-btn {
+      height: 34px;
+      padding: 0 10px 0 12px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .global-search-btn:hover {
+      background: var(--glass-bg-strong);
+      border-color: var(--glass-border-hover);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+    .global-search-kbd {
+      font-family: var(--font);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink-tertiary);
+      line-height: 1.1;
+    }
     .theme-toggle {
       height: 34px;
       min-width: 38px;
@@ -2311,16 +2346,335 @@
       max-width: 340px;
     }
 
+    /* Global Search Spotlight Overlay — Apple Liquid Glass */
+    .gs-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: min(10vh, 76px) 16px 24px;
+      background: rgba(10, 13, 22, 0.36);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: gsFadeIn 0.16s ease;
+    }
+    html[data-theme="dark"] .gs-overlay {
+      background: rgba(3, 5, 10, 0.62);
+    }
+    .gs-overlay.open {
+      display: flex;
+    }
+    @keyframes gsFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes gsPopIn {
+      from { opacity: 0; transform: translateY(-10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .gs-dialog {
+      width: 100%;
+      max-width: 690px;
+      max-height: calc(100vh - 108px);
+      display: flex;
+      flex-direction: column;
+      border-radius: 24px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: saturate(200%) blur(32px);
+      -webkit-backdrop-filter: saturate(200%) blur(32px);
+      border: 1px solid var(--glass-border-hover);
+      box-shadow: var(--shadow-lg), var(--glass-inset);
+      overflow: hidden;
+      animation: gsPopIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gs-input-bar {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 14px 16px 14px 18px;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--glass-bg-subtle);
+    }
+    .gs-input-icon {
+      color: var(--accent);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+    .gs-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 16.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .gs-input::placeholder {
+      color: var(--ink-tertiary);
+      font-weight: 400;
+    }
+    .gs-clear-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+    }
+    .gs-clear-btn:hover { color: var(--ink); background: var(--surface-hover); }
+    .gs-esc-btn {
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-tertiary);
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+    }
+    .gs-esc-btn:hover { color: var(--ink); }
+    .gs-results {
+      overflow-y: auto;
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overscroll-behavior: contain;
+    }
+    .gs-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-tertiary);
+    }
+    .gs-group-action {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .gs-group-action:hover { background: var(--accent-soft); }
+    .gs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .gs-item {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: transparent;
+      transition: background 0.13s ease, border-color 0.13s ease, transform 0.13s ease;
+    }
+    .gs-item:hover,
+    .gs-item.active {
+      background: var(--surface-hover);
+      border-color: var(--glass-border-hover);
+    }
+    .gs-item-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+    .gs-card-swatch {
+      width: 38px;
+      height: 25px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      position: relative;
+    }
+    .gs-card-swatch::after {
+      content: "";
+      position: absolute;
+      right: 5px;
+      top: 5px;
+      width: 7px;
+      height: 5px;
+      border-radius: 1.5px;
+      background: rgba(255, 255, 255, 0.55);
+    }
+    .gs-icon-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--hairline);
+    }
+    .gs-item-text {
+      min-width: 0;
+      flex: 1;
+    }
+    .gs-item-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gs-item-sub {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+    .gs-item-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .gs-mini-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+    .gs-mini-pill.free { background: var(--green-soft); color: var(--green); border-color: transparent; }
+    .gs-mini-pill.accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+    .gs-mini-btn {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .gs-mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .gs-mini-btn.selected { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+    .gs-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 0 6px;
+    }
+    .gs-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
+      transition: all 0.14s ease;
+    }
+    .gs-chip:hover {
+      color: var(--ink);
+      background: var(--glass-bg-strong);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .gs-nl-box {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      border: 1px solid var(--hairline-strong);
+    }
+    .gs-nl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .gs-nl-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .gs-empty {
+      text-align: center;
+      padding: 28px 18px;
+      color: var(--ink-secondary);
+      font-size: 14px;
+    }
+    .gs-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 18px;
+      border-top: 1px solid var(--hairline);
+      background: var(--glass-bg-subtle);
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+    }
+    .gs-footer-keys {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .gs-footer kbd {
+      font-family: var(--font);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink-secondary);
+      margin-right: 3px;
+    }
+
     @media (max-width: 960px) {
       .calc-controls-grid { grid-template-columns: 1fr; }
       .optimizer-grid { grid-template-columns: 1fr; }
       .wallet-grid { grid-template-columns: 1fr; }
       .nl-cards-grid { grid-template-columns: 1fr; }
       .quiz-results-grid { grid-template-columns: 1fr; }
+      .global-search-kbd { display: none; }
     }
     @media (max-width: 820px) {
       .nav-inner { padding: 0 14px; gap: 8px; }
       .brand span:last-child { display: none; }
+      .global-search-label { display: none; }
+      .global-search-btn { padding: 0 10px; min-width: 36px; justify-content: center; }
+      .gs-overlay { padding: 14px 10px; }
+      .gs-dialog { max-height: calc(100vh - 28px); border-radius: 20px; }
+      .gs-footer { display: none; }
       .detail-hero { grid-template-columns: 1fr; padding: 22px; }
       .detail-sections { grid-template-columns: 1fr; }
       .nav-meta { display: none; }
@@ -2354,6 +2708,14 @@
       </nav>
       <div class="nav-right">
         <div class="nav-meta" id="nav-stats">Loading catalog…</div>
+        <button class="global-search-btn" id="global-search-btn" type="button" onclick="openGlobalSearch()" aria-label="Global search across all cards, partners, insights and tools" title="Global Search (⌘K or /)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <span class="global-search-label">Search</span>
+          <kbd class="global-search-kbd">⌘K</kbd>
+        </button>
         <button class="theme-toggle" id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Switch to dark mode" title="Toggle light / dark liquid glass theme">🌙</button>
       </div>
     </div>
@@ -2366,6 +2728,31 @@
   <div class="compare-dock" id="compare-dock" role="region" aria-label="Comparison tray">
     <div class="dock-chips" id="dock-chips"></div>
     <button class="btn-primary" onclick="navigate('compare')">Compare</button>
+  </div>
+
+  <div class="gs-overlay" id="global-search-overlay" role="dialog" aria-modal="true" aria-label="Global Search" onclick="onGlobalSearchBackdropClick(event)">
+    <div class="gs-dialog" onclick="event.stopPropagation()">
+      <div class="gs-input-bar">
+        <span class="gs-input-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+        </span>
+        <input class="gs-input" id="global-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search 306 cards, banks, KrisFlyer, Priority Pass, guides, or ask in plain English…" oninput="onGlobalSearchInput(this.value)" onkeydown="onGlobalSearchKeydown(event)" />
+        <button class="gs-clear-btn" id="global-search-clear" type="button" style="display:none" onclick="clearGlobalSearch()" aria-label="Clear search">&times;</button>
+        <button class="gs-esc-btn" type="button" onclick="closeGlobalSearch()" aria-label="Close global search">ESC</button>
+      </div>
+      <div class="gs-results" id="global-search-results"></div>
+      <div class="gs-footer">
+        <div class="gs-footer-keys">
+          <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+          <span><kbd>↵</kbd> Open</span>
+          <span><kbd>ESC</kbd> Close</span>
+        </div>
+        <span>Global Search · Cards, Partners, Lounges, Insights &amp; Tools</span>
+      </div>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2533,6 +2920,12 @@
         items: [],
         generatedAt: null,
         filter: "all",
+      },
+      globalSearch: {
+        open: false,
+        query: "",
+        activeIndex: -1,
+        actions: [],
       },
     };
 
@@ -7078,15 +7471,599 @@
       renderDock();
     }
 
+    const GLOBAL_SEARCH_SUGGESTIONS = [
+      "HDFC Infinia",
+      "Lifetime free RuPay UPI card",
+      "Zero forex travel card",
+      "Best card for Swiggy & Amazon",
+      "KrisFlyer",
+      "Priority Pass",
+      "SBI Cashback",
+    ];
+
+    const GLOBAL_SEARCH_TOOLS = [
+      {
+        id: "tool-wallet",
+        icon: "💳",
+        title: "My Wallet — Which Card Should I Swipe?",
+        sub: "Pick cards you own & get instant best-card guidance for Swiggy, UPI, Fuel, Forex & Lounges",
+        keywords: "wallet swipe owned my cards swiggy zomato amazon flipkart upi fuel rent utilities",
+        run: () => navigate("wallet"),
+      },
+      {
+        id: "tool-quiz",
+        icon: "🎯",
+        title: "30-Second Guided Card Finder Quiz",
+        sub: "4 quick taps → Top 3 verified matches with plain-English fit reasons",
+        keywords: "quiz finder recommend best card for me wizard shortlist",
+        run: () => navigate("quiz"),
+      },
+      {
+        id: "tool-calculator",
+        icon: "🧮",
+        title: "Net Annual Value Calculator & Wallet Optimizer",
+        sub: "Enter monthly Indian spends to compute ₹ net value & optimal 2–3 card stacks",
+        keywords: "calculator value net annual spend optimizer stack combo eligibility",
+        run: () => navigate("calculator"),
+      },
+      {
+        id: "tool-matrix",
+        icon: "✈️",
+        title: "Airline / Hotel Transfer Partners & Lounge Matrix",
+        sub: "Verify transfer ratios (KrisFlyer, Air India, Accor, Avios) & lounge spend-trigger rules",
+        keywords: "transfer points miles airline hotel partner lounge priority pass dreamfolks loungekey spend trigger matrix",
+        run: () => {
+          state.insights.subtab = "matrix";
+          navigate("insights");
+        },
+      },
+      {
+        id: "tool-compare",
+        icon: "⚖️",
+        title: "Side-by-Side Card Comparison",
+        sub: "Compare up to 4 verified cards & share via link or WhatsApp/Reddit summary",
+        keywords: "compare vs versus side by side diff share link whatsapp reddit",
+        run: () => navigate("compare"),
+      },
+      {
+        id: "tool-insights",
+        icon: "📰",
+        title: "Editorial Insights & Live Data Studies",
+        sub: "Auto-generated data studies & practical credit card guides grounded in official bank terms",
+        keywords: "insights blogs articles guides studies research reading",
+        run: () => {
+          state.insights.subtab = "guides";
+          navigate("insights");
+        },
+      },
+      {
+        id: "tool-changes",
+        icon: "⚡",
+        title: "Card Changes & Devaluation Tracker",
+        sub: "Verified fee hikes, lounge cuts, reward cap reductions & policy updates",
+        keywords: "changes devaluation updates changelog fee hike lounge cut",
+        run: () => navigate("changes"),
+      },
+      {
+        id: "tool-theme",
+        icon: "🌓",
+        title: "Toggle Light / Obsidian Dark Liquid Glass Mode",
+        sub: "Switch immediately between Apple Light Glass and Obsidian Dark Glass",
+        keywords: "dark mode light mode theme appearance glass night",
+        run: () => toggleTheme(),
+      },
+    ];
+
+    function openGlobalSearch(initialQuery = null) {
+      const overlay = document.getElementById("global-search-overlay");
+      const input = document.getElementById("global-search-input");
+      if (!overlay || !input) return;
+      state.globalSearch.open = true;
+      state.globalSearch.activeIndex = -1;
+      if (typeof initialQuery === "string") {
+        state.globalSearch.query = initialQuery;
+      }
+      input.value = state.globalSearch.query;
+      overlay.classList.add("open");
+      if (!state.changelog.loaded && !state.changelog.loading) {
+        loadChangelog().then(() => {
+          if (state.globalSearch.open) renderGlobalSearchResults();
+        });
+      }
+      renderGlobalSearchResults();
+      setTimeout(() => {
+        input.focus();
+        if (typeof input.select === "function" && input.value) {
+          input.select();
+        }
+      }, 10);
+    }
+
+    function closeGlobalSearch(restoreFocus = false) {
+      const overlay = document.getElementById("global-search-overlay");
+      state.globalSearch.open = false;
+      state.globalSearch.activeIndex = -1;
+      if (overlay) overlay.classList.remove("open");
+      if (restoreFocus) {
+        document.getElementById("global-search-btn")?.focus();
+      }
+    }
+
+    function onGlobalSearchBackdropClick(ev) {
+      if (ev.target && ev.target.id === "global-search-overlay") {
+        closeGlobalSearch(true);
+      }
+    }
+
+    function onGlobalSearchInput(val) {
+      state.globalSearch.query = val;
+      state.globalSearch.activeIndex = -1;
+      renderGlobalSearchResults();
+    }
+
+    function clearGlobalSearch() {
+      state.globalSearch.query = "";
+      state.globalSearch.activeIndex = -1;
+      const input = document.getElementById("global-search-input");
+      if (input) {
+        input.value = "";
+        input.focus();
+      }
+      renderGlobalSearchResults();
+    }
+
+    function setGlobalSearchQuery(q) {
+      state.globalSearch.query = q;
+      state.globalSearch.activeIndex = -1;
+      const input = document.getElementById("global-search-input");
+      if (input) {
+        input.value = q;
+        input.focus();
+      }
+      renderGlobalSearchResults();
+    }
+
+    function gsExecuteAction(idx) {
+      const action = state.globalSearch.actions[idx];
+      if (!action || typeof action.run !== "function") return;
+      closeGlobalSearch(false);
+      action.run();
+    }
+
+    function gsToggleCompareQuick(ev, cardId) {
+      if (ev && typeof ev.stopPropagation === "function") ev.stopPropagation();
+      toggleCompare(cardId);
+      if (state.globalSearch.open) renderGlobalSearchResults();
+    }
+
+    function gsViewAllInDiscover(queryText, openAskMode = false) {
+      closeGlobalSearch(false);
+      state.filters.q = queryText;
+      state.nl.askMode = Boolean(openAskMode);
+      state.nl.dismissedQuery = "";
+      state.pageSize = 36;
+      navigate("discover");
+    }
+
+    function scoreGlobalCardMatch(card, queryLower, tokens) {
+      const name = String(card.card_name || "").toLowerCase();
+      const issuer = String(card.issuer || "").toLowerCase();
+      const meta = [
+        ...(card.card_network || []),
+        ...(card.card_category || []),
+        card.upi_enabled ? "upi rupay" : "",
+        card.annual_fee === 0 ? "lifetime free ltf zero fee" : "",
+        card.forex_markup_pct === 0 ? "zero forex" : "",
+      ]
+        .join(" ")
+        .toLowerCase();
+      const deep = [
+        ...(card.reward_notes || []),
+        ...(card.welcome_benefits || []),
+        ...(card.benefits || []).map((b) => b.benefit_description || ""),
+        ...(card.rewards || []).map((r) => `${r.spend_category || ""} ${r.evidence || ""}`),
+        ...(card.merchant_offers || []).map((m) => m.description || ""),
+      ]
+        .join(" ")
+        .toLowerCase();
+      const full = `${name} ${issuer} ${meta} ${deep}`;
+      if (!tokens.every((t) => full.includes(t))) return 0;
+
+      let score = 10;
+      if (name === queryLower) score += 120;
+      else if (name.startsWith(queryLower)) score += 80;
+      else if (name.includes(queryLower)) score += 55;
+      if (issuer.includes(queryLower)) score += 32;
+      for (const t of tokens) {
+        if (name.includes(t)) score += 18;
+        else if (issuer.includes(t)) score += 12;
+        else if (meta.includes(t)) score += 8;
+        else if (deep.includes(t)) score += 4;
+      }
+      score += (card.completeness || 0) * 6;
+      return score;
+    }
+
+    function renderGlobalSearchResults() {
+      const container = document.getElementById("global-search-results");
+      const clearBtn = document.getElementById("global-search-clear");
+      if (!container) return;
+
+      const rawQ = String(state.globalSearch.query || "");
+      const q = rawQ.trim();
+      const qLower = q.toLowerCase();
+      if (clearBtn) clearBtn.style.display = rawQ ? "inline-flex" : "none";
+
+      const actions = [];
+      const registerAction = (run) => {
+        const idx = actions.length;
+        actions.push({ run });
+        return idx;
+      };
+
+      if (!q) {
+        const toolsHtml = GLOBAL_SEARCH_TOOLS.map((tool) => {
+          const idx = registerAction(tool.run);
+          return `
+            <button type="button" class="gs-item" data-gs-idx="${idx}" onclick="gsExecuteAction(${idx})">
+              <div class="gs-item-main">
+                <span class="gs-icon-badge" aria-hidden="true">${tool.icon}</span>
+                <div class="gs-item-text">
+                  <div class="gs-item-title">${esc(tool.title)}</div>
+                  <div class="gs-item-sub">${esc(tool.sub)}</div>
+                </div>
+              </div>
+              <span class="gs-mini-pill">Open ↵</span>
+            </button>`;
+        }).join("");
+
+        state.globalSearch.actions = actions;
+        container.innerHTML = `
+          <div>
+            <div class="gs-group-head"><span>Try Searching or Asking</span></div>
+            <div class="gs-chips">
+              ${GLOBAL_SEARCH_SUGGESTIONS.map(
+                (s) => `<button type="button" class="gs-chip" onclick='setGlobalSearchQuery(${JSON.stringify(s)})'>${esc(s)}</button>`
+              ).join("")}
+            </div>
+          </div>
+          <div>
+            <div class="gs-group-head"><span>Quick Jump Tools</span></div>
+            <div class="gs-list">${toolsHtml}</div>
+          </div>
+        `;
+        return;
+      }
+
+      const tokens = qLower.split(/\s+/).filter(Boolean);
+      const sections = [];
+
+      // 1. Instant Natural-Language Answer (when query looks conversational)
+      const nlResult = looksLikeNaturalQuery(qLower) ? runNaturalLanguageQuery(q) : null;
+      if (nlResult && nlResult.top3.length) {
+        const nlRows = nlResult.top3
+          .map(({ card: c, reasons }, rankIdx) => {
+            const idx = registerAction(() => navigate("detail", c.card_id));
+            return `
+              <button type="button" class="gs-item" data-gs-idx="${idx}" onclick="gsExecuteAction(${idx})">
+                <div class="gs-item-main">
+                  <span class="gs-card-swatch" style="background:${gradientFor(c.issuer)}"></span>
+                  <div class="gs-item-text">
+                    <div class="gs-item-title">#${rankIdx + 1} ${esc(c.card_name)}</div>
+                    <div class="gs-item-sub">${esc(c.issuer)} · ${esc(reasons[0] || "Verified official match")}</div>
+                  </div>
+                </div>
+                <div class="gs-item-right">
+                  <span class="gs-mini-pill ${c.annual_fee === 0 ? "free" : ""}">${fmtINR(c.annual_fee)}</span>
+                </div>
+              </button>`;
+          })
+          .join("");
+        sections.push(`
+          <div class="gs-nl-box">
+            <div class="gs-nl-head">
+              <span class="gs-nl-title">✨ Instant Answer · ${nlResult.matches.length} verified matches</span>
+              <button type="button" class="gs-group-action" onclick='gsViewAllInDiscover(${JSON.stringify(q)}, true)'>Full Instant Answer →</button>
+            </div>
+            <div class="gs-list">${nlRows}</div>
+          </div>
+        `);
+      }
+
+      // 2. Credit Cards (all 306 cards)
+      const cardHits = state.cards
+        .map((c) => ({ card: c, score: scoreGlobalCardMatch(c, qLower, tokens) }))
+        .filter((x) => x.score > 0)
+        .sort((a, b) => b.score - a.score || a.card.card_name.localeCompare(b.card.card_name));
+
+      if (cardHits.length) {
+        const topCards = cardHits.slice(0, 6);
+        const cardsHtml = topCards
+          .map(({ card: c }) => {
+            const idx = registerAction(() => navigate("detail", c.card_id));
+            const selected = state.compareIds.includes(c.card_id);
+            const loungeCount = (c.domestic_lounge_visits || 0) + (c.international_lounge_visits || 0);
+            const metaBits = [
+              c.issuer,
+              ...(c.card_network || []).slice(0, 1),
+              c.upi_enabled ? "UPI" : "",
+              c.forex_markup_pct != null ? `Forex ${fmtPct(c.forex_markup_pct)}` : "",
+              loungeCount > 0 ? `${loungeCount} Lounges` : "",
+            ].filter(Boolean);
+            return `
+              <div class="gs-item" role="button" tabindex="0" data-gs-idx="${idx}" onclick="gsExecuteAction(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();gsExecuteAction(${idx});}">
+                <div class="gs-item-main">
+                  <span class="gs-card-swatch" style="background:${gradientFor(c.issuer)}"></span>
+                  <div class="gs-item-text">
+                    <div class="gs-item-title">${esc(c.card_name)}</div>
+                    <div class="gs-item-sub">${esc(metaBits.join(" · "))}</div>
+                  </div>
+                </div>
+                <div class="gs-item-right">
+                  <span class="gs-mini-pill ${c.annual_fee === 0 ? "free" : ""}">${fmtINR(c.annual_fee)}</span>
+                  <button type="button" class="gs-mini-btn ${selected ? "selected" : ""}" onclick="gsToggleCompareQuick(event, '${esc(c.card_id)}')">${selected ? "✓ Comparing" : "+ Compare"}</button>
+                </div>
+              </div>`;
+          })
+          .join("");
+        sections.push(`
+          <div>
+            <div class="gs-group-head">
+              <span>Credit Cards (${cardHits.length})</span>
+              <button type="button" class="gs-group-action" onclick='gsViewAllInDiscover(${JSON.stringify(q)}, false)'>View all ${cardHits.length} in Discover →</button>
+            </div>
+            <div class="gs-list">${cardsHtml}</div>
+          </div>
+        `);
+      }
+
+      // 3. Airline / Hotel Transfer Partners & Lounge Networks
+      const transferRows = getActiveTransferRows();
+      const partnerHits = [];
+      const seenPartnerKey = new Set();
+      for (const r of transferRows) {
+        const blob = `${r.partner} ${r.partnerType} ${r.card_name} ${r.issuer} ${r.ratio} ${r.evidence}`.toLowerCase();
+        if (tokens.every((t) => blob.includes(t))) {
+          const dedup = `${r.partner}::${r.card_id}`;
+          if (!seenPartnerKey.has(dedup)) {
+            seenPartnerKey.add(dedup);
+            partnerHits.push(r);
+          }
+        }
+      }
+      const loungeNetworkNames = ["Priority Pass", "DreamFolks", "LoungeKey", "Centurion", "Plaza Premium"];
+      const matchedNetworks = loungeNetworkNames.filter((net) => tokens.some((t) => net.toLowerCase().includes(t)) && tokens.every((t) => `${net} airport lounge`.toLowerCase().includes(t)));
+
+      if (partnerHits.length || matchedNetworks.length) {
+        const itemsHtml = [
+          ...matchedNetworks.map((net) => {
+            const count = state.cards.filter((c) => (getLoungeInfo(c).providers || []).includes(net)).length;
+            const idx = registerAction(() => {
+              state.insights.subtab = "matrix";
+              state.transfers.loungeQuery = net;
+              state.transfers.loungeFilter = "all";
+              navigate("insights");
+            });
+            return `
+              <button type="button" class="gs-item" data-gs-idx="${idx}" onclick="gsExecuteAction(${idx})">
+                <div class="gs-item-main">
+                  <span class="gs-icon-badge" aria-hidden="true">🛫</span>
+                  <div class="gs-item-text">
+                    <div class="gs-item-title">${esc(net)} Lounge Network</div>
+                    <div class="gs-item-sub">${count} verified cards detected · View spend-trigger status in Lounge Directory</div>
+                  </div>
+                </div>
+                <span class="gs-mini-pill accent">Lounge Directory</span>
+              </button>`;
+          }),
+          ...partnerHits.slice(0, 4).map((r) => {
+            const idx = registerAction(() => {
+              state.insights.subtab = "matrix";
+              state.transfers.partnerQuery = r.partner;
+              state.transfers.partnerChip = "all";
+              navigate("insights");
+            });
+            return `
+              <button type="button" class="gs-item" data-gs-idx="${idx}" onclick="gsExecuteAction(${idx})">
+                <div class="gs-item-main">
+                  <span class="gs-icon-badge" aria-hidden="true">✈️</span>
+                  <div class="gs-item-text">
+                    <div class="gs-item-title">${esc(r.partner)} · ${esc(r.card_name)}</div>
+                    <div class="gs-item-sub">${esc(r.issuer)} · ${esc(r.partnerType || "Loyalty Partner")}</div>
+                  </div>
+                </div>
+                <span class="gs-mini-pill accent">${esc(r.ratio || "See terms")}</span>
+              </button>`;
+          }),
+        ].join("");
+        sections.push(`
+          <div>
+            <div class="gs-group-head">
+              <span>Transfer Partners &amp; Lounges</span>
+            </div>
+            <div class="gs-list">${itemsHtml}</div>
+          </div>
+        `);
+      }
+
+      // 4. Editorial Insights & Data Studies
+      const articles = getActiveInsightArticles();
+      const insightHits = articles.filter((a) => {
+        const blob = `${a.title} ${a.subtitle} ${a.category} ${a.eyebrow} ${(a.tags || []).join(" ")}`.toLowerCase();
+        return tokens.every((t) => blob.includes(t));
+      });
+      if (insightHits.length) {
+        const insightHtml = insightHits
+          .slice(0, 3)
+          .map((a) => {
+            const idx = registerAction(() => navigate("insight", a.slug));
+            return `
+              <button type="button" class="gs-item" data-gs-idx="${idx}" onclick="gsExecuteAction(${idx})">
+                <div class="gs-item-main">
+                  <span class="gs-icon-badge" aria-hidden="true">📰</span>
+                  <div class="gs-item-text">
+                    <div class="gs-item-title">${esc(a.title)}</div>
+                    <div class="gs-item-sub">${esc(a.category)} · ${esc(a.readTime)}</div>
+                  </div>
+                </div>
+                <span class="gs-mini-pill">Read</span>
+              </button>`;
+          })
+          .join("");
+        sections.push(`
+          <div>
+            <div class="gs-group-head"><span>Insights &amp; Guides (${insightHits.length})</span></div>
+            <div class="gs-list">${insightHtml}</div>
+          </div>
+        `);
+      }
+
+      // 5. Recent Card Changes / Devaluations
+      const changeHits = (state.changelog.items || []).filter((it) => {
+        const blob = `${it.card_name || ""} ${it.issuer || ""} ${it.field_label || it.field || ""} ${it.summary || it.note || ""} ${it.impact || ""}`.toLowerCase();
+        return tokens.every((t) => blob.includes(t));
+      });
+      if (changeHits.length) {
+        const changeHtml = changeHits
+          .slice(0, 3)
+          .map((it) => {
+            const idx = registerAction(() => navigate("changes"));
+            return `
+              <button type="button" class="gs-item" data-gs-idx="${idx}" onclick="gsExecuteAction(${idx})">
+                <div class="gs-item-main">
+                  <span class="gs-icon-badge" aria-hidden="true">⚡</span>
+                  <div class="gs-item-text">
+                    <div class="gs-item-title">${esc(it.card_name || it.card_id || "Policy Update")}</div>
+                    <div class="gs-item-sub">${esc(it.issuer || "")}${it.field_label || it.field ? ` · ${esc(it.field_label || it.field)}` : ""}</div>
+                  </div>
+                </div>
+                <span class="gs-mini-pill">Changes</span>
+              </button>`;
+          })
+          .join("");
+        sections.push(`
+          <div>
+            <div class="gs-group-head"><span>Recent Card Changes (${changeHits.length})</span></div>
+            <div class="gs-list">${changeHtml}</div>
+          </div>
+        `);
+      }
+
+      // 6. Platform Tools & Quick Actions
+      const toolHits = GLOBAL_SEARCH_TOOLS.filter((tool) => {
+        const blob = `${tool.title} ${tool.sub} ${tool.keywords}`.toLowerCase();
+        return tokens.every((t) => blob.includes(t));
+      });
+      if (toolHits.length) {
+        const toolsHtml = toolHits
+          .slice(0, 4)
+          .map((tool) => {
+            const idx = registerAction(tool.run);
+            return `
+              <button type="button" class="gs-item" data-gs-idx="${idx}" onclick="gsExecuteAction(${idx})">
+                <div class="gs-item-main">
+                  <span class="gs-icon-badge" aria-hidden="true">${tool.icon}</span>
+                  <div class="gs-item-text">
+                    <div class="gs-item-title">${esc(tool.title)}</div>
+                    <div class="gs-item-sub">${esc(tool.sub)}</div>
+                  </div>
+                </div>
+                <span class="gs-mini-pill">Jump ↵</span>
+              </button>`;
+          })
+          .join("");
+        sections.push(`
+          <div>
+            <div class="gs-group-head"><span>Tools &amp; Views</span></div>
+            <div class="gs-list">${toolsHtml}</div>
+          </div>
+        `);
+      }
+
+      state.globalSearch.actions = actions;
+
+      if (!sections.length) {
+        container.innerHTML = `
+          <div class="gs-empty">
+            <div style="font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px">No exact matches for “${esc(q)}”</div>
+            <div style="margin-bottom:14px">Try a bank name (HDFC, SBI, Axis), card name, lounge network (Priority Pass), or a plain-English goal.</div>
+            <button type="button" class="btn-primary" onclick='gsViewAllInDiscover(${JSON.stringify(q)}, true)'>Try Discover Search &amp; Instant Ask →</button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = sections.join("");
+      }
+    }
+
+    function updateGlobalSearchHighlight() {
+      const container = document.getElementById("global-search-results");
+      if (!container) return;
+      const nodes = container.querySelectorAll("[data-gs-idx]");
+      nodes.forEach((el) => {
+        const isCurrent = Number(el.dataset.gsIdx) === state.globalSearch.activeIndex;
+        el.classList.toggle("active", isCurrent);
+        if (isCurrent && typeof el.scrollIntoView === "function") {
+          try {
+            el.scrollIntoView({ block: "nearest" });
+          } catch (_) {}
+        }
+      });
+    }
+
+    function onGlobalSearchKeydown(ev) {
+      const total = state.globalSearch.actions.length;
+      if (ev.key === "Escape") {
+        ev.preventDefault();
+        closeGlobalSearch(true);
+        return;
+      }
+      if (ev.key === "ArrowDown" && total > 0) {
+        ev.preventDefault();
+        state.globalSearch.activeIndex = (state.globalSearch.activeIndex + 1) % total;
+        updateGlobalSearchHighlight();
+      } else if (ev.key === "ArrowUp" && total > 0) {
+        ev.preventDefault();
+        state.globalSearch.activeIndex = state.globalSearch.activeIndex <= 0 ? total - 1 : state.globalSearch.activeIndex - 1;
+        updateGlobalSearchHighlight();
+      } else if (ev.key === "Enter") {
+        ev.preventDefault();
+        if (state.globalSearch.activeIndex >= 0 && state.globalSearch.activeIndex < total) {
+          gsExecuteAction(state.globalSearch.activeIndex);
+        } else if (total > 0) {
+          gsExecuteAction(0);
+        } else if (state.globalSearch.query.trim()) {
+          gsViewAllInDiscover(state.globalSearch.query.trim(), looksLikeNaturalQuery(state.globalSearch.query));
+        }
+      }
+    }
+
     window.addEventListener("hashchange", () => {
+      if (state.globalSearch.open) closeGlobalSearch(false);
       syncFromHash();
       render();
     });
 
     window.addEventListener("keydown", (e) => {
-      if (e.key === "/" && document.activeElement?.tagName !== "INPUT" && state.view === "discover") {
+      const keyLower = String(e.key || "").toLowerCase();
+      if ((e.metaKey || e.ctrlKey) && keyLower === "k") {
         e.preventDefault();
-        document.getElementById("search-input")?.focus();
+        if (state.globalSearch.open) {
+          closeGlobalSearch(true);
+        } else {
+          openGlobalSearch();
+        }
+        return;
+      }
+      if (e.key === "Escape" && state.globalSearch.open) {
+        e.preventDefault();
+        closeGlobalSearch(true);
+        return;
+      }
+      const tag = document.activeElement?.tagName;
+      const inField = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || document.activeElement?.isContentEditable;
+      if (e.key === "/" && !inField && !state.globalSearch.open) {
+        e.preventDefault();
+        openGlobalSearch();
       }
     });
 
