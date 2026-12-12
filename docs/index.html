@@ -6,29 +6,37 @@
   <title>India Credit Cards — Discover &amp; Compare</title>
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f5f5f7;
-      --surface-hover: #ececef;
+      --bg: #f5f6fa;
+      --surface: rgba(255, 255, 255, 0.56);
+      --surface-hover: rgba(255, 255, 255, 0.82);
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-bg-strong: rgba(255, 255, 255, 0.86);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.54);
+      --glass-border: rgba(255, 255, 255, 0.75);
+      --glass-blur: saturate(180%) blur(22px);
+      --glass-shadow: 0 8px 28px rgba(15, 23, 42, 0.055), 0 1px 3px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --glass-shadow-hover: 0 16px 40px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      --glass-shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.045), 0 1px 2px rgba(15, 23, 42, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       --ink: #1d1d1f;
-      --ink-secondary: #6e6e73;
-      --ink-tertiary: #86868b;
-      --hairline: rgba(0, 0, 0, 0.08);
-      --hairline-strong: rgba(0, 0, 0, 0.14);
+      --ink-secondary: #56565b;
+      --ink-tertiary: #6e6e73;
+      --hairline: rgba(15, 23, 42, 0.08);
+      --hairline-strong: rgba(15, 23, 42, 0.14);
       --accent: #0071e3;
       --accent-hover: #0077ed;
-      --accent-soft: rgba(0, 113, 227, 0.09);
-      --green: #1d7a38;
-      --green-soft: rgba(29, 122, 56, 0.1);
-      --amber: #9a6700;
-      --amber-soft: rgba(154, 103, 0, 0.1);
-      --red: #c9342b;
-      --red-soft: rgba(201, 52, 43, 0.1);
-      --radius-sm: 10px;
-      --radius-md: 18px;
-      --radius-lg: 24px;
-      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.04);
-      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.08);
-      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.14);
+      --accent-soft: rgba(0, 113, 227, 0.1);
+      --green: #166a30;
+      --green-soft: rgba(22, 106, 48, 0.11);
+      --amber: #8a5a00;
+      --amber-soft: rgba(138, 90, 0, 0.11);
+      --red: #b92c24;
+      --red-soft: rgba(185, 44, 36, 0.11);
+      --radius-sm: 11px;
+      --radius-md: 20px;
+      --radius-lg: 26px;
+      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 14px 36px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.16);
       --max-w: 1180px;
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
     }
@@ -37,8 +45,15 @@
     html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     body {
       margin: 0;
+      min-height: 100vh;
       font-family: var(--font);
-      background: var(--bg);
+      background-color: #f5f6fa;
+      background-image:
+        radial-gradient(ellipse 78% 58% at 10% 6%, rgba(186, 224, 255, 0.46) 0%, rgba(186, 224, 255, 0) 62%),
+        radial-gradient(ellipse 68% 54% at 88% 12%, rgba(218, 206, 255, 0.38) 0%, rgba(218, 206, 255, 0) 60%),
+        radial-gradient(ellipse 74% 58% at 54% 94%, rgba(255, 232, 214, 0.38) 0%, rgba(255, 232, 214, 0) 64%),
+        radial-gradient(ellipse 56% 46% at 84% 74%, rgba(204, 235, 255, 0.28) 0%, rgba(204, 235, 255, 0) 58%);
+      background-attachment: fixed;
       color: var(--ink);
       line-height: 1.47;
       font-size: 15px;
@@ -48,21 +63,22 @@
     a:hover { text-decoration: underline; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
 
-    /* Top Nav — translucent Apple glass */
+    /* Top Nav — Apple Liquid Glass */
     .nav {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid var(--hairline);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06), 0 6px 24px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
     .nav-inner {
       max-width: var(--max-w);
       margin: 0 auto;
       padding: 0 24px;
-      height: 54px;
+      height: 58px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -76,33 +92,46 @@
       font-weight: 600;
       letter-spacing: -0.02em;
       color: var(--ink);
+      white-space: nowrap;
     }
+    .brand:hover { text-decoration: none; }
     .brand-dot {
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: var(--ink);
+      background: linear-gradient(135deg, #1d1d1f 0%, #3a3a40 100%);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
     }
     .nav-tabs {
       display: flex;
       align-items: center;
-      gap: 6px;
-      background: var(--surface);
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: var(--glass-shadow-sm);
       padding: 4px;
       border-radius: 999px;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
+    .nav-tabs::-webkit-scrollbar { display: none; }
     .nav-tab {
-      padding: 6px 16px;
+      padding: 6px 15px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 500;
       color: var(--ink-secondary);
-      transition: background 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
+    .nav-tab:hover { color: var(--ink); }
     .nav-tab.active {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.96);
       color: var(--ink);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1);
     }
     .nav-meta {
       font-size: 12px;
@@ -120,7 +149,7 @@
     /* Hero */
     .hero {
       text-align: center;
-      padding: 56px 0 36px;
+      padding: 58px 0 36px;
       max-width: 720px;
       margin: 0 auto;
     }
@@ -158,17 +187,20 @@
       height: 48px;
       padding: 0 48px 0 46px;
       border-radius: 999px;
-      border: 1px solid var(--hairline-strong);
-      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      box-shadow: var(--glass-shadow-sm);
       font-size: 15px;
       color: var(--ink);
       outline: none;
       transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
     .search-input:focus {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.92);
       border-color: var(--accent);
-      box-shadow: 0 0 0 4px var(--accent-soft);
+      box-shadow: 0 0 0 4px var(--accent-soft), var(--glass-shadow-sm);
     }
     .search-icon {
       position: absolute;
@@ -188,7 +220,7 @@
       border: 1px solid var(--hairline-strong);
       border-radius: 6px;
       padding: 2px 6px;
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.85);
     }
 
     /* Filters */
@@ -211,12 +243,24 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 500;
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       color: var(--ink-secondary);
       transition: all 0.16s ease;
     }
-    .pill:hover { background: var(--surface-hover); color: var(--ink); }
-    .pill.active { background: var(--ink); color: #ffffff; }
+    .pill:hover {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink);
+    }
+    .pill.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+      box-shadow: 0 4px 14px rgba(29, 29, 31, 0.22);
+    }
 
     .controls-row {
       display: flex;
@@ -233,16 +277,21 @@
     }
     .select {
       height: 36px;
-      padding: 0 12px;
+      padding: 0 14px;
       border-radius: 999px;
-      border: 1px solid var(--hairline-strong);
-      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       color: var(--ink);
       font-size: 13px;
       font-family: inherit;
       outline: none;
+      transition: background 0.16s ease, border-color 0.16s ease;
     }
-    .select:focus { border-color: var(--accent); }
+    .select:hover { background: rgba(255, 255, 255, 0.88); }
+    .select:focus { border-color: var(--accent); background: rgba(255, 255, 255, 0.94); }
     .result-count {
       font-size: 13px;
       color: var(--ink-secondary);
@@ -255,20 +304,23 @@
       gap: 22px;
     }
     .card {
-      background: #ffffff;
-      border: 1px solid var(--hairline);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
       border-radius: var(--radius-md);
       padding: 22px;
       display: flex;
       flex-direction: column;
       gap: 16px;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
-      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+      box-shadow: var(--glass-shadow);
     }
     .card:hover {
       transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--hairline-strong);
+      background: var(--glass-bg-strong);
+      box-shadow: var(--glass-shadow-hover);
+      border-color: rgba(255, 255, 255, 0.95);
     }
 
     /* Minimalist Apple-card visual header */
@@ -283,12 +335,13 @@
       position: relative;
       overflow: hidden;
       cursor: pointer;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
     }
     .card-visual::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 55%);
+      background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 55%);
       pointer-events: none;
     }
     .card-visual-top {
@@ -298,7 +351,7 @@
       font-size: 11px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      opacity: 0.88;
+      opacity: 0.9;
       position: relative;
       z-index: 1;
     }
@@ -307,7 +360,7 @@
       height: 20px;
       border-radius: 4px;
       border: 1px solid rgba(255,255,255,0.45);
-      background: rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.16);
     }
     .card-visual-name {
       font-size: 16px;
@@ -354,11 +407,12 @@
       font-weight: 500;
       padding: 3px 9px;
       border-radius: 999px;
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(15, 23, 42, 0.06);
       color: var(--ink-secondary);
     }
-    .tag.upi { background: var(--green-soft); color: var(--green); }
-    .tag.accent { background: var(--accent-soft); color: var(--accent); }
+    .tag.upi { background: var(--green-soft); border-color: transparent; color: var(--green); }
+    .tag.accent { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
 
     .card-highlight {
       font-size: 13px;
@@ -384,23 +438,42 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 500;
-      transition: background 0.16s ease;
+      box-shadow: 0 2px 10px rgba(0, 113, 227, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    .btn-primary:hover { background: var(--accent-hover); text-decoration: none; }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 113, 227, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
     .btn-ghost {
       padding: 8px 14px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 500;
       color: var(--ink-secondary);
-      border: 1px solid var(--hairline-strong);
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
       transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    .btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: var(--ink);
+      color: var(--ink);
+      text-decoration: none;
+    }
     .btn-ghost.selected {
       background: var(--ink);
       color: #ffffff;
       border-color: var(--ink);
+      box-shadow: 0 3px 10px rgba(29, 29, 31, 0.2);
     }
 
     /* Pagination */
@@ -416,16 +489,17 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 60;
-      background: rgba(29, 29, 31, 0.92);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(29, 29, 31, 0.84);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #ffffff;
       padding: 10px 14px 10px 20px;
       border-radius: 999px;
       display: none;
       align-items: center;
       gap: 16px;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.2);
       max-width: calc(100vw - 32px);
     }
     .compare-dock.visible { display: flex; }
@@ -444,7 +518,7 @@
       align-items: center;
       gap: 6px;
     }
-    .dock-chip button { color: rgba(255,255,255,0.7); font-size: 14px; line-height: 1; }
+    .dock-chip button { color: rgba(255,255,255,0.72); font-size: 14px; line-height: 1; }
     .dock-chip button:hover { color: #ffffff; }
 
     /* Detail View */
@@ -456,6 +530,18 @@
       font-weight: 500;
       color: var(--accent);
       margin: 28px 0 20px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.66);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: var(--glass-shadow-sm);
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+    .detail-back:hover {
+      background: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
     }
     .detail-hero {
       display: grid;
@@ -463,7 +549,11 @@
       gap: 36px;
       align-items: center;
       padding: 32px;
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: var(--glass-shadow);
       border-radius: var(--radius-lg);
       margin-bottom: 32px;
     }
@@ -507,8 +597,11 @@
       margin-bottom: 36px;
     }
     .kpi-box {
-      background: #ffffff;
-      border: 1px solid var(--hairline);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: var(--glass-shadow);
       border-radius: var(--radius-md);
       padding: 18px 20px;
     }
@@ -522,8 +615,11 @@
       gap: 24px;
     }
     .panel {
-      background: #ffffff;
-      border: 1px solid var(--hairline);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: var(--glass-shadow);
       border-radius: var(--radius-md);
       padding: 24px;
     }
@@ -544,7 +640,9 @@
     }
     .clean-list li {
       padding: 10px 14px;
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(15, 23, 42, 0.055);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
       border-radius: var(--radius-sm);
       font-size: 13.5px;
       color: var(--ink);
@@ -553,10 +651,13 @@
 
     details.evidence-box {
       margin-top: 28px;
-      border: 1px solid var(--hairline);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: var(--glass-shadow);
       border-radius: var(--radius-md);
       padding: 18px 22px;
-      background: var(--surface);
     }
     details.evidence-box summary {
       cursor: pointer;
@@ -568,7 +669,7 @@
       margin-top: 14px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px;
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.82);
       padding: 14px;
       border-radius: var(--radius-sm);
       overflow-x: auto;
@@ -591,9 +692,12 @@
     }
     .compare-table-wrap {
       overflow-x: auto;
-      border: 1px solid var(--hairline);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: var(--glass-shadow);
       border-radius: var(--radius-lg);
-      background: #ffffff;
     }
     table.compare-table {
       width: 100%;
@@ -608,7 +712,9 @@
       font-size: 14px;
     }
     table.compare-table thead th {
-      background: var(--surface);
+      background: rgba(248, 250, 254, 0.9);
+      backdrop-filter: saturate(160%) blur(16px);
+      -webkit-backdrop-filter: saturate(160%) blur(16px);
       position: sticky;
       top: 0;
     }
@@ -617,7 +723,7 @@
       font-weight: 600;
       color: var(--ink-secondary);
       font-size: 13px;
-      background: #fafafa;
+      background: rgba(248, 250, 254, 0.65);
     }
     .best-cell {
       background: var(--green-soft);
@@ -629,7 +735,7 @@
       padding: 8px 10px;
       border-radius: 10px;
       border: 1px solid var(--hairline-strong);
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.88);
       font-size: 13px;
       font-weight: 600;
       color: var(--ink);
@@ -671,10 +777,13 @@
       margin-bottom: 28px;
     }
     .calc-panel {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: var(--glass-shadow);
       border-radius: var(--radius-lg);
       padding: 24px;
-      border: 1px solid var(--hairline);
     }
     .calc-panel-header {
       display: flex;
@@ -726,16 +835,18 @@
       height: 40px;
       padding: 0 12px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--hairline-strong);
-      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
       font-size: 14px;
       font-family: inherit;
       color: var(--ink);
       outline: none;
-      transition: border-color 0.16s, box-shadow 0.16s;
+      transition: border-color 0.16s, box-shadow 0.16s, background 0.16s;
     }
     .field-input.has-prefix { padding-left: 26px; }
     .field-input:focus {
+      background: #ffffff;
       border-color: var(--accent);
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
@@ -745,16 +856,23 @@
       gap: 6px;
     }
     .preset-btn {
-      padding: 5px 11px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 500;
-      background: #ffffff;
-      border: 1px solid var(--hairline-strong);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       color: var(--ink-secondary);
       transition: all 0.15s ease;
     }
-    .preset-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .preset-btn:hover {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: var(--ink);
+      color: var(--ink);
+    }
     .calc-summary-strip {
       display: flex;
       flex-wrap: wrap;
@@ -820,11 +938,13 @@
       gap: 18px;
     }
     .optimizer-card {
-      background: #ffffff;
-      border: 1px solid var(--hairline);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: var(--glass-shadow);
       border-radius: var(--radius-lg);
       padding: 22px;
-      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -862,7 +982,7 @@
       white-space: nowrap;
     }
     .optimizer-delta.neutral {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.65);
       color: var(--ink-secondary);
     }
     .optimizer-stack {
@@ -873,7 +993,9 @@
     .optimizer-stack-item {
       padding: 10px 12px;
       border-radius: var(--radius-sm);
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(15, 23, 42, 0.055);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
       display: flex;
       flex-direction: column;
       gap: 3px;
@@ -898,16 +1020,19 @@
       gap: 14px;
     }
     .calc-rank-card {
-      background: #ffffff;
-      border: 1px solid var(--hairline);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: var(--glass-shadow);
       border-radius: var(--radius-md);
       padding: 20px 22px;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
     .calc-rank-card:hover {
-      border-color: var(--hairline-strong);
-      box-shadow: var(--shadow-md);
+      background: var(--glass-bg-strong);
+      border-color: rgba(255, 255, 255, 0.95);
+      box-shadow: var(--glass-shadow-hover);
     }
     .calc-rank-top {
       display: flex;
@@ -927,7 +1052,8 @@
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(15, 23, 42, 0.08);
       color: var(--ink-secondary);
       font-size: 13px;
       font-weight: 700;
@@ -938,6 +1064,7 @@
     }
     .calc-rank-num.top {
       background: var(--ink);
+      border-color: var(--ink);
       color: #ffffff;
     }
     .calc-card-title {
@@ -988,7 +1115,7 @@
     }
     .pill-status.eligible { background: var(--green-soft); color: var(--green); }
     .pill-status.check { background: var(--amber-soft); color: var(--amber); }
-    .pill-status.unknown { background: var(--surface); color: var(--ink-secondary); }
+    .pill-status.unknown { background: rgba(255, 255, 255, 0.65); color: var(--ink-secondary); }
     .pill-status.deval { background: var(--red-soft); color: var(--red); }
     .pill-status.term { background: var(--accent-soft); color: var(--accent); }
 
@@ -1023,7 +1150,7 @@
       font-size: 11.5px;
       font-weight: 600;
       color: var(--ink-tertiary);
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.56);
     }
     .math-table td.num, .math-table th.num {
       text-align: right;
@@ -1034,7 +1161,7 @@
       font-weight: 700;
       border-top: 1px solid var(--hairline-strong);
       border-bottom: none;
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.62);
     }
 
     /* Changes View */
@@ -1045,11 +1172,13 @@
       margin-top: 20px;
     }
     .change-card {
-      background: #ffffff;
-      border: 1px solid var(--hairline);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: var(--glass-shadow);
       border-radius: var(--radius-md);
       padding: 20px 22px;
-      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -1068,7 +1197,8 @@
       gap: 10px;
       padding: 10px 14px;
       border-radius: var(--radius-sm);
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(15, 23, 42, 0.055);
       font-size: 13.5px;
     }
     .change-old {
@@ -1082,9 +1212,12 @@
     .baseline-card {
       text-align: center;
       padding: 56px 28px;
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: var(--glass-shadow);
       border-radius: var(--radius-lg);
-      border: 1px solid var(--hairline);
       margin-top: 20px;
     }
     .baseline-card h3 {
@@ -1100,6 +1233,414 @@
       font-size: 14.5px;
     }
 
+    /* =========================
+       Insights Index & Reader
+       ========================= */
+    .insights-hero {
+      text-align: center;
+      padding: 54px 0 28px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .insights-hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(32px, 4.8vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+    }
+    .insights-hero p {
+      margin: 0 auto;
+      font-size: 17px;
+      color: var(--ink-secondary);
+      max-width: 560px;
+      letter-spacing: -0.01em;
+    }
+    .insights-filter-bar {
+      padding: 6px 0 32px;
+    }
+    .insight-featured {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-lg);
+      padding: 36px 38px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    }
+    .insight-featured:hover {
+      transform: translateY(-3px);
+      background: var(--glass-bg-strong);
+      box-shadow: var(--glass-shadow-hover);
+      border-color: rgba(255, 255, 255, 0.95);
+    }
+    .insight-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-tertiary);
+    }
+    .insight-eyebrow {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .insight-featured h2 {
+      margin: 0;
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.14;
+      color: var(--ink);
+      max-width: 780px;
+    }
+    .insight-featured-sub {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.56;
+      color: var(--ink-secondary);
+      max-width: 680px;
+    }
+    .insight-stat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .insight-stat-chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.64);
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+    .insight-stat-chip strong {
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .insight-featured-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 6px;
+    }
+
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .insight-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-md);
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    }
+    .insight-card:hover {
+      transform: translateY(-3px);
+      background: var(--glass-bg-strong);
+      box-shadow: var(--glass-shadow-hover);
+      border-color: rgba(255, 255, 255, 0.95);
+    }
+    .insight-card h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.024em;
+      line-height: 1.24;
+      color: var(--ink);
+    }
+    .insight-card-sub {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.56;
+      color: var(--ink-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .insight-card-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .insight-read-link {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Distraction-Free Glass Article Reader */
+    .article-reader {
+      max-width: 740px;
+      margin: 0 auto;
+      padding-bottom: 32px;
+    }
+    .article-header {
+      margin-bottom: 26px;
+    }
+    .article-header-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-tertiary);
+      margin-bottom: 12px;
+    }
+    .article-header h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4.4vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.032em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+    .article-header p {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.56;
+      color: var(--ink-secondary);
+      letter-spacing: -0.008em;
+    }
+
+    .article-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 24px 0;
+    }
+    .article-stat-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+    .article-stat-val {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .article-stat-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-top: 5px;
+    }
+    .article-stat-note {
+      font-size: 11px;
+      color: var(--ink-tertiary);
+      margin-top: 2px;
+    }
+
+    .article-takeaways {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      margin: 0 0 28px;
+    }
+    .article-takeaways-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 14px;
+    }
+    .article-takeaways ul {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .article-body {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      font-size: 17px;
+      line-height: 1.72;
+      color: var(--ink);
+    }
+    .article-section + .article-section {
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--hairline);
+    }
+    .article-section h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.022em;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .article-section p {
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+    .article-section p:last-child { margin-bottom: 0; }
+    .article-section ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .article-featured-section {
+      margin-top: 36px;
+    }
+    .article-featured-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .article-featured-head h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .article-featured-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .article-featured-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .article-featured-card:hover {
+      transform: translateY(-2px);
+      background: var(--glass-bg-strong);
+      box-shadow: var(--glass-shadow-hover);
+    }
+    .article-fc-banner {
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #ffffff;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .article-fc-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 60%);
+      pointer-events: none;
+    }
+    .article-fc-issuer {
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.88;
+      position: relative;
+      z-index: 1;
+    }
+    .article-fc-name {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-top: 4px;
+      line-height: 1.25;
+      position: relative;
+      z-index: 1;
+    }
+    .article-fc-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+    .article-fc-facts strong { color: var(--ink); }
+    .article-fc-facts strong.free { color: var(--green); }
+    .article-fc-note {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+    .article-fc-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .article-footer-nav {
+      margin-top: 36px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
     @media (max-width: 900px) {
       .calc-controls-grid { grid-template-columns: 1fr; }
       .optimizer-grid { grid-template-columns: 1fr; }
@@ -1109,7 +1650,11 @@
       .detail-sections { grid-template-columns: 1fr; }
       .nav-meta { display: none; }
       .spend-grid { grid-template-columns: 1fr; }
-      .nav-tab { padding: 6px 11px; font-size: 12.5px; }
+      .nav-tab { padding: 6px 10px; font-size: 12px; }
+      .insights-grid { grid-template-columns: 1fr; }
+      .insight-featured { padding: 26px 22px; }
+      .article-body { padding: 24px 20px; font-size: 16.5px; }
+      .article-featured-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1124,6 +1669,7 @@
         <button class="nav-tab active" id="tab-discover" onclick="navigate('discover')">Discover</button>
         <button class="nav-tab" id="tab-calculator" onclick="navigate('calculator')">Calculator</button>
         <button class="nav-tab" id="tab-compare" onclick="navigate('compare')">Compare <span id="tab-compare-count"></span></button>
+        <button class="nav-tab" id="tab-insights" onclick="navigate('insights')">Insights</button>
         <button class="nav-tab" id="tab-changes" onclick="navigate('changes')">Changes</button>
       </nav>
       <div class="nav-meta" id="nav-stats">Loading catalog…</div>
@@ -1214,6 +1760,7 @@
       filtered: [],
       view: "discover",
       detailId: null,
+      insightSlug: null,
       compareIds: [],
       diffOnly: false,
       pageSize: 36,
@@ -1245,6 +1792,15 @@
         domesticLoungeVal: 750,
         intlLoungeVal: 1500,
         showLimit: 25,
+      },
+      insights: {
+        loaded: false,
+        loading: false,
+        fromFile: false,
+        generatedAt: null,
+        articles: [],
+        synthesized: null,
+        category: "all",
       },
       changelog: {
         loaded: false,
@@ -1282,7 +1838,8 @@
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
 
     const gradientFor = (issuer) =>
       ISSUER_GRADIENTS[issuer] || "linear-gradient(135deg, #1d1d1f 0%, #434347 100%)";
@@ -1312,8 +1869,10 @@
       }
       const issuers = new Set(state.cards.map((c) => c.issuer)).size;
       document.getElementById("nav-stats").textContent = `${state.cards.length} cards · ${issuers} issuers`;
+      state.insights.synthesized = null;
       syncFromHash();
       render();
+      loadInsights();
     }
 
     function loadLocalFile(ev) {
@@ -1322,6 +1881,7 @@
       const reader = new FileReader();
       reader.onload = () => {
         state.cards = JSON.parse(reader.result);
+        state.insights.synthesized = null;
         const issuers = new Set(state.cards.map((c) => c.issuer)).size;
         document.getElementById("nav-stats").textContent = `${state.cards.length} cards · ${issuers} issuers`;
         render();
@@ -1334,6 +1894,12 @@
       if (h.startsWith("#card/")) {
         state.view = "detail";
         state.detailId = decodeURIComponent(h.slice(6));
+      } else if (h.startsWith("#insight/")) {
+        state.view = "insight";
+        state.insightSlug = decodeURIComponent(h.slice(9));
+      } else if (h.startsWith("#insights")) {
+        state.view = "insights";
+        state.insightSlug = null;
       } else if (h.startsWith("#compare")) {
         state.view = "compare";
       } else if (h.startsWith("#calculator")) {
@@ -1350,6 +1916,12 @@
       if (view === "detail" && id) {
         state.detailId = id;
         location.hash = `#card/${encodeURIComponent(id)}`;
+      } else if (view === "insight" && id) {
+        state.insightSlug = id;
+        location.hash = `#insight/${encodeURIComponent(id)}`;
+      } else if (view === "insights") {
+        state.insightSlug = null;
+        location.hash = "#insights";
       } else if (view === "compare") {
         location.hash = "#compare";
       } else if (view === "calculator") {
@@ -1374,7 +1946,7 @@
         return;
       }
       renderDock();
-      if (state.view === "discover" || state.view === "detail") {
+      if (state.view === "discover" || state.view === "detail" || state.view === "insight") {
         render();
       } else if (state.view === "calculator") {
         updateCalcResults();
@@ -2744,6 +3316,780 @@
       `;
     }
 
+    /* =========================
+       Insights & Card Guides
+       ========================= */
+    const INSIGHT_CATEGORIES = [
+      ["all", "All"],
+      ["data-study", "Data Study"],
+      ["guides", "Guides"],
+      ["travel", "Travel"],
+      ["cashback", "Cashback"],
+      ["upi", "UPI"],
+    ];
+
+    function estimateReadTimeMinutes(sections, takeaways) {
+      let words = 0;
+      for (const t of takeaways || []) words += String(t || "").split(/\s+/).filter(Boolean).length;
+      for (const s of sections || []) {
+        words += String(s.heading || "").split(/\s+/).filter(Boolean).length;
+        for (const p of s.paragraphs || []) words += String(p || "").split(/\s+/).filter(Boolean).length;
+        for (const b of s.bullets || []) words += String(b || "").split(/\s+/).filter(Boolean).length;
+      }
+      return Math.max(2, Math.round(words / 180));
+    }
+
+    function normalizeInsightArticle(raw, idx) {
+      const sections = (Array.isArray(raw.sections) ? raw.sections : []).map((s) => {
+        let paragraphs = [];
+        if (Array.isArray(s.paragraphs)) {
+          paragraphs = s.paragraphs.filter((p) => p != null && String(p).trim() !== "").map(String);
+        } else if (typeof s.paragraphs === "string" && s.paragraphs.trim()) {
+          paragraphs = [s.paragraphs.trim()];
+        } else if (typeof s.body === "string" && s.body.trim()) {
+          paragraphs = s.body.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+        } else if (typeof s.content === "string" && s.content.trim()) {
+          paragraphs = s.content.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+        }
+        const bullets = Array.isArray(s.bullets)
+          ? s.bullets.map(String).filter(Boolean)
+          : Array.isArray(s.points)
+          ? s.points.map(String).filter(Boolean)
+          : [];
+        return {
+          heading: String(s.heading || s.title || ""),
+          paragraphs,
+          bullets,
+        };
+      });
+
+      const rawTakeaways = raw.key_takeaways || raw.takeaways || raw.highlights || [];
+      const takeaways = Array.isArray(rawTakeaways) ? rawTakeaways.map(String).filter(Boolean) : [];
+
+      const rawStats = Array.isArray(raw.stats) ? raw.stats : [];
+      const stats = rawStats
+        .map((st) => {
+          if (typeof st === "string") return { label: "", value: st, note: "" };
+          if (st && typeof st === "object") {
+            return {
+              label: String(st.label || st.name || st.title || st.key || ""),
+              value: String(st.value ?? st.metric ?? st.stat ?? "—"),
+              note: String(st.note || st.sub || st.detail || ""),
+            };
+          }
+          return null;
+        })
+        .filter(Boolean);
+
+      const rawFeatured = raw.featured_cards || raw.featured_card_ids || raw.related_cards || raw.cards || [];
+      const featuredCards = (Array.isArray(rawFeatured) ? rawFeatured : [])
+        .map((fc) => {
+          if (typeof fc === "string") return { card_id: fc, note: "", fallback: null };
+          if (fc && typeof fc === "object") {
+            return {
+              card_id: String(fc.card_id || fc.id || ""),
+              note: String(fc.note || fc.reason || fc.highlight || fc.summary || ""),
+              fallback: fc.card_name
+                ? {
+                    card_id: String(fc.card_id || fc.id || ""),
+                    issuer: String(fc.issuer || ""),
+                    card_name: String(fc.card_name || ""),
+                    joining_fee: fc.joining_fee ?? null,
+                    annual_fee: fc.annual_fee ?? null,
+                  }
+                : null,
+            };
+          }
+          return null;
+        })
+        .filter((fc) => fc && fc.card_id);
+
+      let readTime = "";
+      if (typeof raw.read_time === "string" && raw.read_time.trim()) {
+        readTime = /^\d+$/.test(raw.read_time.trim()) ? `${raw.read_time.trim()} min read` : raw.read_time.trim();
+      } else {
+        const mins = Number(
+          raw.read_time_min ?? raw.read_time_minutes ?? raw.read_time_mins ?? raw.read_minutes ?? raw.read_time
+        );
+        readTime = `${Number.isFinite(mins) && mins > 0 ? Math.round(mins) : estimateReadTimeMinutes(sections, takeaways)} min read`;
+      }
+
+      const category = String(raw.category || raw.topic || "Guides");
+      return {
+        slug: String(raw.slug || raw.id || `insight-${idx + 1}`),
+        title: String(raw.title || raw.headline || "Credit Card Guide"),
+        subtitle: String(raw.subtitle || raw.summary || raw.excerpt || raw.description || ""),
+        category,
+        eyebrow: String(raw.eyebrow || raw.kicker || category),
+        accent: typeof raw.accent === "string" ? raw.accent : "",
+        readTime,
+        publishedAt: String(raw.published_at || raw.updated_at || raw.date || raw.generated_at || "").slice(0, 10),
+        featured: Boolean(raw.featured),
+        tags: Array.isArray(raw.tags) ? raw.tags.map(String) : [],
+        stats,
+        takeaways,
+        sections,
+        featuredCards,
+      };
+    }
+
+    function insightMatchesCategory(article, catKey) {
+      if (catKey === "all") return true;
+      const tokens = [article.category, article.eyebrow, ...(article.tags || [])]
+        .join(" ")
+        .toLowerCase();
+      if (catKey === "data-study") {
+        return /\b(data[\s_-]?study|study|research|benchmark|audit|analysis|report)\b/.test(tokens);
+      }
+      if (catKey === "guides") {
+        return /\b(guide|guides|how[\s_-]?to|beginner|playbook|explainer)\b/.test(tokens);
+      }
+      if (catKey === "travel") {
+        return /\b(travel|lounge|forex|miles|flight|airline)\b/.test(tokens);
+      }
+      if (catKey === "cashback") {
+        return /\b(cashback|cash[\s_-]?back)\b/.test(tokens);
+      }
+      if (catKey === "upi") {
+        return /\b(upi|rupay)\b/.test(tokens);
+      }
+      return tokens.includes(catKey);
+    }
+
+    function medianNum(nums) {
+      if (!nums.length) return null;
+      const sorted = [...nums].sort((a, b) => a - b);
+      const mid = Math.floor(sorted.length / 2);
+      return sorted.length % 2 ? sorted[mid] : Math.round((sorted[mid - 1] + sorted[mid]) / 2);
+    }
+
+    function pickDiverseCards(list, limit = 4) {
+      const chosen = [];
+      const seenIds = new Set();
+      const seenIssuers = new Set();
+      for (const c of list) {
+        if (chosen.length >= limit) break;
+        if (seenIds.has(c.card_id) || seenIssuers.has(c.issuer)) continue;
+        chosen.push(c);
+        seenIds.add(c.card_id);
+        seenIssuers.add(c.issuer);
+      }
+      for (const c of list) {
+        if (chosen.length >= limit) break;
+        if (seenIds.has(c.card_id)) continue;
+        chosen.push(c);
+        seenIds.add(c.card_id);
+      }
+      return chosen;
+    }
+
+    function synthesizeInsightsFromCards(cards) {
+      if (!Array.isArray(cards) || !cards.length) return [];
+
+      const byCompleteness = [...cards].sort(
+        (a, b) => (b.completeness || 0) - (a.completeness || 0) || a.card_name.localeCompare(b.card_name)
+      );
+      const issuerCount = new Set(cards.map((c) => c.issuer)).size;
+      const ltfCards = byCompleteness.filter((c) => c.annual_fee === 0 || c.joining_fee === 0);
+      const freeAnnualCards = byCompleteness.filter((c) => c.annual_fee === 0);
+      const paidFees = cards
+        .map((c) => c.annual_fee)
+        .filter((v) => v != null && Number(v) > 0)
+        .map(Number);
+      const medPaidFee = medianNum(paidFees);
+      const waiverCards = byCompleteness.filter(
+        (c) => c.annual_fee != null && Number(c.annual_fee) > 0 && c.annual_fee_waiver_spend != null && Number(c.annual_fee_waiver_spend) > 0
+      );
+      const medWaiver = medianNum(waiverCards.map((c) => Number(c.annual_fee_waiver_spend)));
+
+      const loungeCards = [...cards]
+        .filter((c) => (Number(c.domestic_lounge_visits) || 0) > 0 || (Number(c.international_lounge_visits) || 0) > 0)
+        .sort(
+          (a, b) =>
+            (Number(b.domestic_lounge_visits) || 0) + (Number(b.international_lounge_visits) || 0) -
+              ((Number(a.domestic_lounge_visits) || 0) + (Number(a.international_lounge_visits) || 0)) ||
+            (b.completeness || 0) - (a.completeness || 0)
+        );
+      const forexPublished = cards.filter((c) => c.forex_markup_pct != null);
+      const lowForexCards = [...forexPublished]
+        .filter((c) => Number(c.forex_markup_pct) <= 2)
+        .sort((a, b) => Number(a.forex_markup_pct) - Number(b.forex_markup_pct) || (b.completeness || 0) - (a.completeness || 0));
+      const maxDomLounge = loungeCards.length
+        ? Math.max(...loungeCards.map((c) => Number(c.domestic_lounge_visits) || 0))
+        : null;
+
+      const cashbackCards = byCompleteness.filter(
+        (c) =>
+          (c.card_category || []).includes("cashback") ||
+          (c.rewards || []).some((r) => String(r.reward_type || "").toLowerCase() === "cashback")
+      );
+      const withStructuredRewards = byCompleteness.filter((c) => (c.rewards || []).length > 0);
+      const withExclusions = cards.filter((c) => (c.reward_exclusions || []).length > 0);
+
+      const upiCards = byCompleteness.filter((c) => c.upi_enabled || (c.card_network || []).includes("RuPay"));
+      const upiFreeCards = upiCards.filter((c) => c.annual_fee === 0 || c.joining_fee === 0);
+      const upiIssuers = new Set(upiCards.map((c) => c.issuer)).size;
+
+      const travelPool = pickDiverseCards(
+        [...lowForexCards, ...loungeCards, ...byCompleteness.filter((c) => (c.card_category || []).includes("travel"))],
+        4
+      );
+      const cashbackPool = pickDiverseCards(cashbackCards.length ? cashbackCards : withStructuredRewards, 4);
+      const ltfPool = pickDiverseCards(freeAnnualCards.length ? freeAnnualCards : ltfCards, 4);
+      const upiPool = pickDiverseCards(upiCards, 4);
+      const studyPool = pickDiverseCards(byCompleteness, 4);
+
+      const today = (cards.map((c) => c.last_fetched_at).filter(Boolean).sort().pop() || "").slice(0, 10);
+
+      return [
+        normalizeInsightArticle(
+          {
+            slug: "india-credit-card-fee-and-waiver-study",
+            featured: true,
+            category: "Data Study",
+            eyebrow: "Data Study · Live Catalog",
+            read_time_minutes: 4,
+            published_at: today,
+            tags: ["data study", "fees", "waivers", "india"],
+            title: "State of Indian Credit Cards: Fees, Waivers & Lounge Access",
+            subtitle: `A live evidence audit of ${cards.length} verified product records across ${issuerCount} major Indian issuers—measuring ₹0 annual-fee options, waiver thresholds, and published travel perks.`,
+            stats: [
+              { label: "Verified Cards", value: String(cards.length), note: `${issuerCount} official issuers` },
+              { label: "₹0 Fee Cards", value: String(ltfCards.length), note: "Joining or annual ₹0" },
+              { label: "Median Paid Fee", value: medPaidFee != null ? fmtPlainINR(medPaidFee) : "—", note: `${paidFees.length} paid cards` },
+              { label: "With Lounge Data", value: String(loungeCards.length), note: "Published visit counts" },
+            ],
+            key_takeaways: [
+              `${ltfCards.length} of ${cards.length} verified cards publish a ₹0 joining or annual fee directly on official issuer pages.`,
+              medPaidFee != null
+                ? `Among ${paidFees.length} cards with an explicit annual renewal fee above ₹0, the median renewal fee is ${fmtPlainINR(medPaidFee)}.`
+                : "Annual renewal fees vary widely across issuers; verify MITC documents before applying.",
+              medWaiver != null
+                ? `${waiverCards.length} paid cards publish explicit spend-based renewal waivers, with a median annual spend threshold of ${fmtPlainINR(medWaiver)}.`
+                : "Check spend-based waiver thresholds carefully—excluded categories often do not count toward renewal waivers.",
+            ],
+            sections: [
+              {
+                heading: "How Indian Card Fees Actually Break Down",
+                paragraphs: [
+                  `Across ${cards.length} verified product records from ${issuerCount} issuers, fee disclosure falls into two clean tiers: cards with an explicit ₹0 fee and paid cards whose renewal cost can often be offset through spend-based waivers.`,
+                  medPaidFee != null
+                    ? `For paid products where the bank publishes a non-zero annual fee (${paidFees.length} cards), the median annual fee sits at ${fmtPlainINR(medPaidFee)}. Importantly, cards with unpublished fees are never assumed to be free—our evidence-first pipeline leaves unknown values blank until verified in official terms.`
+                    : "Cards without an explicit fee disclosure on the summary page are kept blank rather than assumed free, so you always know what has been officially verified.",
+                ],
+              },
+              {
+                heading: "Spend-Based Renewal Waivers Matter More Than Headline Fees",
+                paragraphs: [
+                  waiverCards.length
+                    ? `We identified ${waiverCards.length} paid cards with explicitly documented annual fee waiver thresholds${medWaiver != null ? ` (median spend requirement: ${fmtPlainINR(medWaiver)}/year)` : ""}. Before choosing a paid card, model whether your organic non-excluded spend clears the waiver comfortably.`
+                    : "Always confirm whether rent, wallet loads, utilities, or government payments are excluded from annual waiver calculations in the issuer MITC.",
+                  "Use the Calculator tab to test your exact monthly category spends against both single cards and 2–3 card wallet stacks.",
+                ],
+              },
+            ],
+            featured_cards: studyPool.map((c) => ({
+              card_id: c.card_id,
+              note: `Official record completeness ${Math.round((c.completeness || 0) * 100)}%${c.annual_fee_waiver_spend ? ` · Waiver at ${fmtPlainINR(c.annual_fee_waiver_spend)}/yr` : ""}.`,
+            })),
+          },
+          0
+        ),
+        normalizeInsightArticle(
+          {
+            slug: "lifetime-free-vs-spend-waived-cards-guide",
+            category: "Guides",
+            eyebrow: "Card Guide · Fees & Waivers",
+            read_time_minutes: 3,
+            published_at: today,
+            tags: ["guides", "fees", "lifetime free"],
+            title: "Lifetime-Free vs. Spend-Waived Cards: The Real ₹ Math",
+            subtitle: "When a ₹0 annual-fee card beats a paid card—and how to verify whether your realistic annual spend unlocks a renewal waiver.",
+            stats: [
+              { label: "₹0 Annual Fee", value: String(freeAnnualCards.length), note: "Explicitly published" },
+              { label: "Waiver-Eligible Paid", value: String(waiverCards.length), note: "Published threshold" },
+              { label: "Median Waiver Spend", value: medWaiver != null ? fmtPlainINR(medWaiver) : "—", note: "Annual spend target" },
+            ],
+            key_takeaways: [
+              "A true ₹0 annual-fee card carries zero break-even hurdle and makes an ideal foundation for a 2-card wallet.",
+              "A paid card only wins if net annual rewards plus perks you actually use exceed the renewal fee after exclusions.",
+              "Never chase spend-based waivers with extra discretionary spending—if you wouldn't organically hit the target, pick a lower-fee tier.",
+            ],
+            sections: [
+              {
+                heading: "Start With Your Unforced Annual Spend",
+                paragraphs: [
+                  "The simplest way to compare a lifetime-free card against a ₹500–₹5,000 paid card is break-even math. Divide the annual fee by the extra reward rate the paid card earns on your realistic spend.",
+                  `For example, if a paid card charges ₹1,000 and earns 2% more than your free card on online shopping, you need ₹50,000/year in eligible online spend just to break even—before factoring in GST on fees or monthly reward caps.`,
+                ],
+              },
+              {
+                heading: "Watch Waiver Exclusions in Official MITC",
+                paragraphs: [
+                  "Most Indian banks exclude rent payments, fuel, wallet reloads, EMI conversions, and cash advances from annual fee waiver spend milestones. Check each card's Detail page and official Terms & MITC link before relying on a waiver.",
+                ],
+              },
+            ],
+            featured_cards: ltfPool.map((c) => ({
+              card_id: c.card_id,
+              note: c.annual_fee === 0 ? "Published ₹0 annual fee on official product page." : "Published ₹0 joining fee tier.",
+            })),
+          },
+          1
+        ),
+        normalizeInsightArticle(
+          {
+            slug: "airport-lounges-and-low-forex-cards-india",
+            category: "Travel",
+            eyebrow: "Travel · Lounges & Forex",
+            read_time_minutes: 3,
+            published_at: today,
+            tags: ["travel", "lounge", "forex"],
+            title: "Airport Lounges & Low-Forex Cards: What Official Terms Reveal",
+            subtitle: "Comparing published domestic and international lounge visits alongside verified foreign currency markup rates across Indian issuers.",
+            stats: [
+              { label: "Lounge Cards", value: String(loungeCards.length), note: "Published visit counts" },
+              { label: "Top Dom. Visits", value: maxDomLounge != null ? String(maxDomLounge) : "—", note: "Highest published" },
+              { label: "Low-Forex (≤2%)", value: String(lowForexCards.length), note: `${forexPublished.length} forex rates verified` },
+            ],
+            key_takeaways: [
+              "Standard Indian credit cards typically charge ~3.5% forex markup plus GST—cutting that to ≤2% saves ₹1,500+ per ₹1,00,000 spent abroad.",
+              "Many issuers now gate complimentary domestic airport lounges behind quarterly spend requirements—always inspect the Lounge Spend Requirement field.",
+              "Pair a low-forex travel card with an everyday domestic card rather than paying high markup on international flights and hotels.",
+            ],
+            sections: [
+              {
+                heading: "Why Forex Markup Quietly Erodes Travel Rewards",
+                paragraphs: [
+                  `Out of ${forexPublished.length} cards with explicitly published forex markup percentages in our catalog, ${lowForexCards.length} charge 2% or less. On international trips, a 3.5% markup can wipe out standard base reward points completely.`,
+                  "In the Net Annual Value Calculator, entering your monthly International / Forex spend automatically deducts each card's published markup (or flags an estimated 3.5% baseline when unpublished).",
+                ],
+              },
+              {
+                heading: "Verifying Quarterly Lounge Spend Rules",
+                paragraphs: [
+                  `We track ${loungeCards.length} cards with published domestic or international lounge visit counts. Because issuers frequently revise complimentary lounge access, check both the Lounge Spend Requirement note on the card detail page and the Changes tab for verified devaluations.`,
+                ],
+              },
+            ],
+            featured_cards: travelPool.map((c) => ({
+              card_id: c.card_id,
+              note: [
+                c.forex_markup_pct != null ? `Forex ${c.forex_markup_pct}%` : null,
+                c.domestic_lounge_visits != null ? `${c.domestic_lounge_visits} domestic lounges` : null,
+                c.international_lounge_visits != null ? `${c.international_lounge_visits} intl lounges` : null,
+              ]
+                .filter(Boolean)
+                .join(" · ") || "Verified travel category card.",
+            })),
+          },
+          2
+        ),
+        normalizeInsightArticle(
+          {
+            slug: "cashback-caps-and-exclusions-explained",
+            category: "Cashback",
+            eyebrow: "Cashback · Reward Math",
+            read_time_minutes: 3,
+            published_at: today,
+            tags: ["cashback", "rewards", "guides"],
+            title: "Cashback Cards in India: Caps, Exclusions & Effective Yield",
+            subtitle: "Why headline reward rates only tell half the story—how monthly statement caps and excluded spend categories determine real return.",
+            stats: [
+              { label: "Cashback Cards", value: String(cashbackCards.length), note: "Tagged or cashback rules" },
+              { label: "Structured Rules", value: String(withStructuredRewards.length), note: "Parsed rate evidence" },
+              { label: "Explicit Exclusions", value: String(withExclusions.length), note: "Documented MCC blocks" },
+            ],
+            key_takeaways: [
+              "Always check monthly or statement-cycle caps: a 5% card capped at ₹500/month stops earning accelerated cashback above ₹10,000 monthly spend.",
+              `${withExclusions.length} verified cards explicitly document reward exclusions such as fuel, utilities, rent, wallet loads, or EMI spends.`,
+              "Splitting high spends across a 2-card wallet often beats pushing everything onto a single capped cashback card.",
+            ],
+            sections: [
+              {
+                heading: "Headline Rate vs. Effective Annual Yield",
+                paragraphs: [
+                  "Marketing banners emphasize top-tier partner rates—often 5% to 10% on select apps—while base offline spends earn 1% or less. Once a monthly cap is hit, marginal spend drops straight to base rate or zero.",
+                  "Every structured reward rule in our catalog preserves the exact official evidence quote and statement-cycle cap so you can see the ceiling before applying.",
+                ],
+              },
+              {
+                heading: "Using the Wallet Optimizer for Capped Spends",
+                paragraphs: [
+                  "When your monthly online shopping, dining, and utility bills exceed a single card's cap, the Calculator's 2–3 Card Wallet Optimizer routes each spend category to the highest-earning card net of combined renewal fees.",
+                ],
+              },
+            ],
+            featured_cards: cashbackPool.map((c) => ({
+              card_id: c.card_id,
+              note: c.rewards?.[0]?.evidence || "Verified cashback & everyday reward structure.",
+            })),
+          },
+          3
+        ),
+        normalizeInsightArticle(
+          {
+            slug: "rupay-upi-credit-cards-guide",
+            category: "UPI",
+            eyebrow: "UPI · RuPay Credit Guide",
+            read_time_minutes: 3,
+            published_at: today,
+            tags: ["upi", "rupay", "guides"],
+            title: "RuPay Credit Cards on UPI: Linking, Eligibility & Everyday Value",
+            subtitle: "How verified RuPay and UPI-enabled credit cards work across Indian merchant QR codes—and what to check before adding one to your wallet.",
+            stats: [
+              { label: "UPI / RuPay Cards", value: String(upiCards.length), note: `Across ${upiIssuers} issuers` },
+              { label: "₹0 Fee UPI Cards", value: String(upiFreeCards.length), note: "Zero-fee RuPay options" },
+              { label: "Issuers Supporting", value: String(upiIssuers), note: "Verified in catalog" },
+            ],
+            key_takeaways: [
+              "Only RuPay network credit cards can be linked to UPI apps for merchant QR scan-and-pay transactions in India.",
+              "Peer-to-peer (P2P) transfers and certain small-merchant or excluded MCC codes do not support credit-card UPI or earn rewards.",
+              `${upiFreeCards.length} verified RuPay/UPI cards carry a ₹0 joining or annual fee—making it easy to add a dedicated UPI card as slot #2 in your wallet.`,
+            ],
+            sections: [
+              {
+                heading: "Where UPI Credit Cards Actually Shine",
+                paragraphs: [
+                  `Our catalog currently verifies ${upiCards.length} RuPay or explicitly UPI-enabled credit cards across ${upiIssuers} Indian issuers. Linking a RuPay credit card to BHIM, GPay, PhonePe, or Paytm lets you earn rewards on local groceries, pharmacies, cafés, and merchant QR payments where physical POS terminals aren't available.`,
+                ],
+              },
+              {
+                heading: "Check Minimum Transaction Size & Exclusions",
+                paragraphs: [
+                  "Several issuers set minimum spend thresholds (such as ₹100 or ₹200 per UPI scan) or cap monthly UPI reward points. Open any card's Detail page to inspect extracted reward notes and official terms before linking.",
+                ],
+              },
+            ],
+            featured_cards: upiPool.map((c) => ({
+              card_id: c.card_id,
+              note: `${c.upi_enabled ? "Explicitly UPI-enabled" : "RuPay network"}${c.annual_fee === 0 ? " · ₹0 annual fee" : c.annual_fee != null ? ` · ${fmtPlainINR(c.annual_fee)}/yr` : ""}.`,
+            })),
+          },
+          4
+        ),
+      ];
+    }
+
+    function getSynthesizedInsights() {
+      if (!state.insights.synthesized && state.cards.length) {
+        state.insights.synthesized = synthesizeInsightsFromCards(state.cards);
+      }
+      return state.insights.synthesized || [];
+    }
+
+    function getActiveInsightArticles() {
+      if (state.insights.fromFile && state.insights.articles.length) {
+        return state.insights.articles;
+      }
+      if (state.insights.loaded && state.insights.articles.length) {
+        return state.insights.articles;
+      }
+      return getSynthesizedInsights();
+    }
+
+    async function loadInsights() {
+      if (state.insights.loaded || state.insights.loading) return;
+      state.insights.loading = true;
+      const candidates = ["./data/insights.json", "../docs/data/insights.json", "../data/insights.json"];
+      let fetched = null;
+      for (const path of candidates) {
+        try {
+          const res = await fetch(path, { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && data.length) {
+              fetched = data;
+              break;
+            } else if (data && typeof data === "object") {
+              const list = Array.isArray(data.articles)
+                ? data.articles
+                : Array.isArray(data.insights)
+                ? data.insights
+                : Array.isArray(data.posts)
+                ? data.posts
+                : Array.isArray(data.items)
+                ? data.items
+                : [];
+              if (list.length) {
+                fetched = list;
+                state.insights.generatedAt = data.generated_at || data.updated_at || null;
+                break;
+              }
+            }
+          }
+        } catch (_) {}
+      }
+
+      if (fetched && fetched.length) {
+        state.insights.articles = fetched.map((raw, idx) => normalizeInsightArticle(raw, idx));
+        state.insights.fromFile = true;
+      } else {
+        state.insights.articles = getSynthesizedInsights();
+        state.insights.fromFile = false;
+      }
+      state.insights.loaded = true;
+      state.insights.loading = false;
+      if (state.view === "insights" || state.view === "insight") {
+        render();
+      }
+    }
+
+    function setInsightCategory(catKey) {
+      state.insights.category = catKey;
+      render();
+    }
+
+    function renderStatChips(stats, limit = 3) {
+      if (!stats || !stats.length) return "";
+      return `
+        <div class="insight-stat-chips">
+          ${stats
+            .slice(0, limit)
+            .map(
+              (s) =>
+                `<span class="insight-stat-chip"><strong>${esc(s.value)}</strong>${s.label ? ` <span>${esc(s.label)}</span>` : ""}</span>`
+            )
+            .join("")}
+        </div>`;
+    }
+
+    function renderInsightsIndex() {
+      if (!state.insights.loaded && !state.insights.loading) {
+        loadInsights();
+      }
+
+      const allArticles = getActiveInsightArticles();
+      const cat = state.insights.category;
+      const filtered = allArticles.filter((a) => insightMatchesCategory(a, cat));
+
+      let lead = null;
+      let rest = [];
+      if (filtered.length) {
+        const leadIdx = cat === "all" ? Math.max(0, filtered.findIndex((a) => a.featured)) : 0;
+        lead = filtered[leadIdx];
+        rest = filtered.filter((_, idx) => idx !== leadIdx);
+      }
+
+      const leadHtml = lead
+        ? `
+        <article class="insight-featured" onclick="navigate('insight','${esc(lead.slug)}')">
+          <div class="insight-meta-row">
+            <span class="insight-eyebrow">Featured · ${esc(lead.eyebrow)}</span>
+            <span>${esc(lead.readTime)}${lead.publishedAt ? ` · ${esc(lead.publishedAt)}` : ""}</span>
+          </div>
+          <h2>${esc(lead.title)}</h2>
+          ${lead.subtitle ? `<p class="insight-featured-sub">${esc(lead.subtitle)}</p>` : ""}
+          ${renderStatChips(lead.stats, 4)}
+          <div class="insight-featured-foot">
+            <button class="btn-primary" onclick="event.stopPropagation();navigate('insight','${esc(lead.slug)}')">Read Guide →</button>
+            ${
+              lead.featuredCards.length
+                ? `<span style="font-size:12.5px;color:var(--ink-tertiary)">${lead.featuredCards.length} verified cards featured</span>`
+                : ""
+            }
+          </div>
+        </article>`
+        : `<div class="baseline-card"><h3>No insights in this category yet.</h3><p>Try selecting <strong>All</strong> above to explore our verified Indian credit card data studies and guides.</p></div>`;
+
+      const gridHtml = rest.length
+        ? `
+        <section class="insights-grid">
+          ${rest
+            .map(
+              (a) => `
+            <article class="insight-card" onclick="navigate('insight','${esc(a.slug)}')">
+              <div class="insight-meta-row">
+                <span class="insight-eyebrow">${esc(a.eyebrow)}</span>
+                <span>${esc(a.readTime)}</span>
+              </div>
+              <h3>${esc(a.title)}</h3>
+              ${a.subtitle ? `<p class="insight-card-sub">${esc(a.subtitle)}</p>` : ""}
+              ${renderStatChips(a.stats, 3)}
+              <div class="insight-card-foot">
+                <span class="insight-read-link">Read Guide →</span>
+                <span style="font-size:12px;color:var(--ink-tertiary)">${a.featuredCards.length ? `${a.featuredCards.length} cards` : esc(a.category)}</span>
+              </div>
+            </article>`
+            )
+            .join("")}
+        </section>`
+        : "";
+
+      return `
+        <section class="insights-hero">
+          <div class="hero-eyebrow">Verified Research &amp; Guides</div>
+          <h1>Insights &amp; Card Guides</h1>
+          <p>Clear, verified analysis from official Indian bank data.</p>
+        </section>
+
+        <section class="insights-filter-bar">
+          <div class="pill-row">
+            ${INSIGHT_CATEGORIES.map(
+              ([key, label]) =>
+                `<button class="pill ${cat === key ? "active" : ""}" onclick="setInsightCategory('${key}')">${label}</button>`
+            ).join("")}
+          </div>
+        </section>
+
+        ${leadHtml}
+        ${gridHtml}
+      `;
+    }
+
+    function renderInsightArticle() {
+      if (!state.insights.loaded && !state.insights.loading) {
+        loadInsights();
+      }
+      const articles = getActiveInsightArticles();
+      const articleIdx = articles.findIndex((a) => a.slug === state.insightSlug);
+      const article = articleIdx >= 0 ? articles[articleIdx] : null;
+
+      if (!article) {
+        if (!state.insights.loaded) {
+          return `<div class="loader">Loading verified card guide…</div>`;
+        }
+        return `
+          <div class="article-reader">
+            <button class="detail-back" onclick="navigate('insights')">← Back to Insights</button>
+            <div class="baseline-card">
+              <h3>Article not found.</h3>
+              <p>This insight may have moved or its slug changed. Browse all verified data studies and card guides instead.</p>
+              <div style="margin-top:20px"><button class="btn-primary" onclick="navigate('insights')">Browse Insights</button></div>
+            </div>
+          </div>`;
+      }
+
+      const resolvedCards = article.featuredCards
+        .map((fc) => {
+          const card = state.cards.find((c) => c.card_id === fc.card_id) || fc.fallback;
+          return card ? { card, note: fc.note } : null;
+        })
+        .filter(Boolean);
+
+      const statsHtml = article.stats.length
+        ? `
+        <section class="article-stats-strip" aria-label="Verified key statistics">
+          ${article.stats
+            .map(
+              (s) => `
+            <div class="article-stat-card">
+              <div class="article-stat-val">${esc(s.value)}</div>
+              ${s.label ? `<div class="article-stat-label">${esc(s.label)}</div>` : ""}
+              ${s.note ? `<div class="article-stat-note">${esc(s.note)}</div>` : ""}
+            </div>`
+            )
+            .join("")}
+        </section>`
+        : "";
+
+      const takeawaysHtml = article.takeaways.length
+        ? `
+        <section class="article-takeaways" aria-label="Key Takeaways">
+          <div class="article-takeaways-title">Key Takeaways</div>
+          <ul>
+            ${article.takeaways.map((t) => `<li>${esc(t)}</li>`).join("")}
+          </ul>
+        </section>`
+        : "";
+
+      const sectionsHtml = article.sections.length
+        ? `
+        <div class="article-body">
+          ${article.sections
+            .map(
+              (sec) => `
+            <section class="article-section">
+              ${sec.heading ? `<h2>${esc(sec.heading)}</h2>` : ""}
+              ${sec.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}
+              ${
+                sec.bullets && sec.bullets.length
+                  ? `<ul>${sec.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`
+                  : ""
+              }
+            </section>`
+            )
+            .join("")}
+        </div>`
+        : "";
+
+      const featuredCardsHtml = resolvedCards.length
+        ? `
+        <section class="article-featured-section">
+          <div class="article-featured-head">
+            <h3>Featured Cards</h3>
+            <span style="font-size:13px;color:var(--ink-secondary)">Inspect full official terms or compare side by side</span>
+          </div>
+          <div class="article-featured-grid">
+            ${resolvedCards
+              .map(({ card: c, note }) => {
+                const selected = state.compareIds.includes(c.card_id);
+                const secondFact =
+                  c.forex_markup_pct != null
+                    ? `<span>Forex: <strong>${fmtPct(c.forex_markup_pct)}</strong></span>`
+                    : c.annual_fee_waiver_spend != null
+                    ? `<span>Waiver: <strong>${fmtINR(c.annual_fee_waiver_spend)}</strong></span>`
+                    : c.domestic_lounge_visits != null
+                    ? `<span>Lounges: <strong>${c.domestic_lounge_visits} Dom</strong></span>`
+                    : "";
+                return `
+                <article class="article-featured-card">
+                  <div class="article-fc-banner" style="background:${gradientFor(c.issuer)}" onclick="navigate('detail','${esc(c.card_id)}')">
+                    <div class="article-fc-issuer">${esc(c.issuer)}</div>
+                    <div class="article-fc-name">${esc(c.card_name)}</div>
+                  </div>
+                  <div class="article-fc-facts">
+                    <span>Annual Fee: <strong class="${c.annual_fee === 0 ? "free" : ""}">${fmtINR(c.annual_fee)}</strong></span>
+                    ${secondFact}
+                  </div>
+                  ${note ? `<div class="article-fc-note">${esc(note)}</div>` : ""}
+                  <div class="article-fc-actions">
+                    <button class="btn-primary" onclick="navigate('detail','${esc(c.card_id)}')">View Details</button>
+                    <button class="btn-ghost ${selected ? "selected" : ""}" onclick="toggleCompare('${esc(c.card_id)}')">
+                      ${selected ? "✓ Comparing" : "+ Compare"}
+                    </button>
+                  </div>
+                </article>`;
+              })
+              .join("")}
+          </div>
+        </section>`
+        : "";
+
+      const nextArticle = articles.length > 1 ? articles[(articleIdx + 1) % articles.length] : null;
+
+      return `
+        <article class="article-reader">
+          <button class="detail-back" onclick="navigate('insights')">← Back to Insights</button>
+
+          <header class="article-header">
+            <div class="article-header-meta">
+              <span class="insight-eyebrow">${esc(article.eyebrow)}</span>
+              <span>·</span>
+              <span>${esc(article.readTime)}</span>
+              ${article.publishedAt ? `<span>·</span><span>Verified ${esc(article.publishedAt)}</span>` : ""}
+            </div>
+            <h1>${esc(article.title)}</h1>
+            ${article.subtitle ? `<p>${esc(article.subtitle)}</p>` : ""}
+          </header>
+
+          ${statsHtml}
+          ${takeawaysHtml}
+          ${sectionsHtml}
+          ${featuredCardsHtml}
+
+          <div class="article-footer-nav">
+            <button class="btn-ghost" onclick="navigate('insights')">← All Insights</button>
+            ${
+              nextArticle
+                ? `<button class="btn-ghost" onclick="navigate('insight','${esc(nextArticle.slug)}')">Next: ${esc(nextArticle.title)} →</button>`
+                : ""
+            }
+          </div>
+        </article>
+      `;
+    }
+
     function onSearch(val) {
       state.filters.q = val;
       state.pageSize = 36;
@@ -2770,6 +4116,7 @@
       document.getElementById("tab-discover").classList.toggle("active", state.view === "discover" || state.view === "detail");
       document.getElementById("tab-calculator").classList.toggle("active", state.view === "calculator");
       document.getElementById("tab-compare").classList.toggle("active", state.view === "compare");
+      document.getElementById("tab-insights").classList.toggle("active", state.view === "insights" || state.view === "insight");
       document.getElementById("tab-changes").classList.toggle("active", state.view === "changes");
       const app = document.getElementById("app");
       if (state.view === "detail") {
@@ -2778,6 +4125,10 @@
         app.innerHTML = renderCompare();
       } else if (state.view === "calculator") {
         app.innerHTML = renderCalculator();
+      } else if (state.view === "insights") {
+        app.innerHTML = renderInsightsIndex();
+      } else if (state.view === "insight") {
+        app.innerHTML = renderInsightArticle();
       } else if (state.view === "changes") {
         app.innerHTML = renderChanges();
       } else {

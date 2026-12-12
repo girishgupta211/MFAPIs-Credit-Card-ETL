@@ -1,14 +1,23 @@
 import argparse
+from datetime import datetime, timezone
+import heapq
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from itertools import combinations
 import json
 import os
 from pathlib import Path
 import re
+import threading
+import time
 from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CARDS_PATH = ROOT / "data" / "cards.json"
 DEFAULT_CHANGELOG_PATH = ROOT / "docs" / "data" / "changelog.json"
+DEFAULT_CACHE_SECONDS = 300.0
+MAX_STACK_CANDIDATES = 24
+
+_ENV_LOCK = threading.Lock()
 
 CORS_HEADERS = {
     "Access-Control-Allow-Origin": "*",
@@ -246,41 +255,77 @@ def _supports_upi(card):
     return any("rupay" in n for n in networks)
 
 
-def _score_card(card, monthly_spends, eligibility):
-    assumptions = set()
+def _utc_now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _normalize_card(card):
+    normalized = dict(card)
+    for ts_field in ("extracted_at", "last_fetched_at", "last_verified_at"):
+        val = normalized.get(ts_field)
+        if isinstance(val, datetime):
+            normalized[ts_field] = val.isoformat()
+    return normalized
+
+
+def _prepare_card_metrics(card, monthly_spends, eligibility):
     point_value = card.get("reward_point_value_inr")
     rewards = list(card.get("rewards") or [])
+    supports_upi = _supports_upi(card)
+    exclusions = {str(x).strip().lower() for x in (card.get("reward_exclusions") or [])}
+
+    prepared_rules = []
+    for rule in rewards:
+        rule_assumptions = set()
+        eff_rate = _rule_effective_rate(rule, point_value, rule_assumptions)
+        if eff_rate <= 0:
+            continue
+        text = f"{rule.get('spend_category') or ''} {rule.get('evidence') or ''}".lower()
+        cap_raw = rule.get("monthly_cap") or rule.get("statement_cycle_cap")
+        cap = float(cap_raw) if cap_raw is not None else None
+        prepared_rules.append(
+            (
+                text,
+                _rule_is_general(rule),
+                eff_rate,
+                cap,
+                tuple(sorted(rule_assumptions)),
+            )
+        )
 
     category_rewards_inr = {}
+    category_assumptions = {}
+    all_rule_assumptions = set()
+
     for cat in SPEND_CATEGORIES:
         monthly_amt = monthly_spends[cat]
-        if monthly_amt <= 0:
+        if monthly_amt <= 0 or (cat == "upi" and not supports_upi):
             category_rewards_inr[cat] = 0.0
-            continue
-        if cat == "upi" and not _supports_upi(card):
-            category_rewards_inr[cat] = 0.0
+            category_assumptions[cat] = ()
             continue
 
         best_annual = 0.0
-        excluded = _is_excluded(card, cat)
+        best_assumptions = ()
+        excluded = any(alias in exclusions for alias in EXCLUSION_ALIASES.get(cat, ()))
+        keywords = CATEGORY_KEYWORDS.get(cat, ())
 
-        for rule in rewards:
-            specific = _rule_matches_category(rule, cat)
-            general = (not specific) and (not excluded) and _rule_is_general(rule)
+        for text, is_general, eff_rate, cap, rule_assumptions in prepared_rules:
+            specific = any(kw in text for kw in keywords)
+            general = (not specific) and (not excluded) and is_general
             if not (specific or general):
                 continue
-            eff_rate = _rule_effective_rate(rule, point_value, assumptions)
-            if eff_rate <= 0:
-                continue
+            if rule_assumptions:
+                all_rule_assumptions.update(rule_assumptions)
             monthly_reward = monthly_amt * eff_rate
-            cap = rule.get("monthly_cap") or rule.get("statement_cycle_cap")
-            if cap is not None:
-                monthly_reward = min(monthly_reward, float(cap))
+            if cap is not None and monthly_reward > cap:
+                monthly_reward = cap
             annual_reward = monthly_reward * 12.0
             if annual_reward > best_annual:
                 best_annual = annual_reward
+                best_assumptions = rule_assumptions
 
         category_rewards_inr[cat] = round(best_annual, 2)
+        category_assumptions[cat] = best_assumptions
 
     fuel_waiver_inr = 0.0
     if monthly_spends["fuel"] > 0 and card.get("fuel_surcharge_waiver_pct") is not None:
@@ -300,26 +345,12 @@ def _score_card(card, monthly_spends, eligibility):
         else:
             forex_known = False
             forex_cost_inr = None
-            assumptions.add("forex_markup_pct unknown; forex markup cost omitted from net value")
 
-    total_annual_spend = sum(monthly_spends.values()) * 12.0
-    raw_annual_fee = card.get("annual_fee")
-    waiver_spend = card.get("annual_fee_waiver_spend")
-    fee_waived = False
-    if raw_annual_fee is not None:
-        if waiver_spend is not None and total_annual_spend >= float(waiver_spend):
-            effective_annual_fee = 0.0
-            fee_waived = True
-        else:
-            effective_annual_fee = float(raw_annual_fee)
-    else:
-        effective_annual_fee = None
-        assumptions.add("annual_fee unknown; annual fee not deducted from net value")
-
-    gross_rewards_inr = round(sum(category_rewards_inr.values()) + fuel_waiver_inr, 2)
-    net_annual_value_inr = round(
-        gross_rewards_inr - (effective_annual_fee or 0.0) - (forex_cost_inr or 0.0),
-        2,
+    raw_annual_fee = float(card["annual_fee"]) if card.get("annual_fee") is not None else None
+    waiver_spend = (
+        float(card["annual_fee_waiver_spend"])
+        if card.get("annual_fee_waiver_spend") is not None
+        else None
     )
 
     return {
@@ -327,52 +358,706 @@ def _score_card(card, monthly_spends, eligibility):
         "issuer": card.get("issuer"),
         "card_name": card.get("card_name"),
         "official_url": card.get("official_url"),
+        "eligibility": eligibility,
+        "completeness": float(card.get("completeness") or 0.0),
+        "supports_upi": supports_upi,
+        "raw_annual_fee": raw_annual_fee,
+        "waiver_spend": waiver_spend,
+        "has_fee_waiver": bool(raw_annual_fee and raw_annual_fee > 0 and waiver_spend is not None),
+        "category_rewards_inr": category_rewards_inr,
+        "category_assumptions": category_assumptions,
+        "all_rule_assumptions": all_rule_assumptions,
+        "fuel_waiver_inr": fuel_waiver_inr,
+        "forex_cost_inr": forex_cost_inr,
+        "forex_known": forex_known,
+    }
+
+
+def _score_card_from_metrics(metrics, monthly_spends):
+    assumptions = set(metrics["all_rule_assumptions"])
+    if not metrics["forex_known"]:
+        assumptions.add("forex_markup_pct unknown; forex markup cost omitted from net value")
+
+    total_annual_spend = sum(monthly_spends.values()) * 12.0
+    raw_annual_fee = metrics["raw_annual_fee"]
+    waiver_spend = metrics["waiver_spend"]
+    fee_waived = False
+    if raw_annual_fee is not None:
+        if waiver_spend is not None and total_annual_spend >= waiver_spend:
+            effective_annual_fee = 0.0
+            fee_waived = True
+        else:
+            effective_annual_fee = raw_annual_fee
+    else:
+        effective_annual_fee = None
+        assumptions.add("annual_fee unknown; annual fee not deducted from net value")
+
+    gross_rewards_inr = round(
+        sum(metrics["category_rewards_inr"].values()) + metrics["fuel_waiver_inr"],
+        2,
+    )
+    net_annual_value_inr = round(
+        gross_rewards_inr - (effective_annual_fee or 0.0) - (metrics["forex_cost_inr"] or 0.0),
+        2,
+    )
+
+    return {
+        "card_id": metrics["card_id"],
+        "issuer": metrics["issuer"],
+        "card_name": metrics["card_name"],
+        "official_url": metrics["official_url"],
         "annual_fee": raw_annual_fee,
         "effective_annual_fee": effective_annual_fee,
         "fee_waived": fee_waived,
         "gross_rewards_inr": gross_rewards_inr,
-        "fuel_waiver_inr": fuel_waiver_inr,
-        "forex_cost_inr": forex_cost_inr,
-        "forex_markup_known": forex_known,
+        "fuel_waiver_inr": metrics["fuel_waiver_inr"],
+        "forex_cost_inr": metrics["forex_cost_inr"],
+        "forex_markup_known": metrics["forex_known"],
         "net_annual_value_inr": net_annual_value_inr,
-        "eligibility": eligibility,
+        "eligibility": metrics["eligibility"],
         "breakdown": {
-            "category_rewards_inr": category_rewards_inr,
+            "category_rewards_inr": dict(metrics["category_rewards_inr"]),
             "assumptions": sorted(assumptions),
         },
-        "_sort_completeness": float(card.get("completeness") or 0.0),
+        "_sort_completeness": metrics["completeness"],
+    }
+
+
+def _score_card(card, monthly_spends, eligibility):
+    return _score_card_from_metrics(_prepare_card_metrics(card, monthly_spends, eligibility), monthly_spends)
+
+
+def _category_gross_value(metrics, cat):
+    rew = metrics["category_rewards_inr"][cat]
+    if cat == "fuel":
+        return round(rew + metrics["fuel_waiver_inr"], 2)
+    if cat == "forex":
+        return round(rew - (metrics["forex_cost_inr"] or 0.0), 2)
+    return rew
+
+
+def _select_stack_candidates(scored_pairs, monthly_spends, active_cats, max_candidates=MAX_STACK_CANDIDATES):
+    """Select a diverse top candidate pool combining overall winners and per-category specialists."""
+    if len(scored_pairs) <= max_candidates:
+        return [metrics for metrics, _ in scored_pairs]
+
+    selected = []
+    seen_indices = set()
+
+    def _add(idx):
+        if idx not in seen_indices and len(selected) < max_candidates:
+            seen_indices.add(idx)
+            selected.append(scored_pairs[idx][0])
+
+    # Always keep the top overall single-card contenders.
+    for idx in range(min(8, len(scored_pairs))):
+        _add(idx)
+
+    # For each active category, rank specialists both net-of-fee and gross.
+    cat_net_ranks = []
+    cat_gross_ranks = []
+    for cat in active_cats:
+        cat_annual_spend = monthly_spends[cat] * 12.0
+
+        def _net_key(idx, _cat=cat, _spend=cat_annual_spend):
+            m = scored_pairs[idx][0]
+            val = _category_gross_value(m, _cat)
+            rf = m["raw_annual_fee"]
+            ws = m["waiver_spend"]
+            eff_fee = 0.0 if (rf is None or (ws is not None and _spend >= ws)) else rf
+            net_val = round(val - eff_fee, 2)
+            if _cat == "forex":
+                return (m["forex_known"], net_val, rf is not None, m["completeness"], -idx)
+            if _cat == "upi":
+                return (m["supports_upi"], net_val, rf is not None, m["completeness"], -idx)
+            return (net_val, rf is not None, m["completeness"], -idx)
+
+        def _gross_key(idx, _cat=cat):
+            m = scored_pairs[idx][0]
+            val = _category_gross_value(m, _cat)
+            if _cat == "forex":
+                return (m["forex_known"], val, m["raw_annual_fee"] is not None, m["completeness"], -idx)
+            if _cat == "upi":
+                return (m["supports_upi"], val, m["raw_annual_fee"] is not None, m["completeness"], -idx)
+            return (val, m["raw_annual_fee"] is not None, m["completeness"], -idx)
+
+        indices = range(len(scored_pairs))
+        cat_net_ranks.append(heapq.nlargest(3, indices, key=_net_key))
+        cat_gross_ranks.append(heapq.nlargest(3, indices, key=_gross_key))
+
+    for depth in range(3):
+        for ranked in cat_net_ranks:
+            if depth < len(ranked):
+                _add(ranked[depth])
+        for ranked in cat_gross_ranks:
+            if depth < len(ranked):
+                _add(ranked[depth])
+        if len(selected) >= max_candidates:
+            break
+
+    for idx in range(len(scored_pairs)):
+        if len(selected) >= max_candidates:
+            break
+        _add(idx)
+
+    return selected
+
+
+def _optimize_wallet_stacks(scored_pairs, monthly_spends, max_cards=3, top=5):
+    """Compute optimal 2-card and 3-card wallet stacks across the user's monthly spend mix."""
+    if not scored_pairs:
+        return {
+            "candidate_pool_size": 0,
+            "best_single_card": None,
+            "best_2_card_stack": None,
+            "best_3_card_stack": None,
+            "stacks": [],
+            "stacks_by_size": {"2": [], **({"3": []} if max_cards >= 3 else {})},
+        }
+
+    best_single_clean = dict(scored_pairs[0][1])
+    best_single_clean.pop("_sort_completeness", None)
+    best_single_net = best_single_clean["net_annual_value_inr"]
+
+    active_cats = tuple(cat for cat in SPEND_CATEGORIES if monthly_spends[cat] > 0)
+    annual_spends = tuple(monthly_spends[cat] * 12.0 for cat in active_cats)
+    num_active = len(active_cats)
+    fuel_idx = active_cats.index("fuel") if "fuel" in active_cats else -1
+    forex_idx = active_cats.index("forex") if "forex" in active_cats else -1
+
+    pool = _select_stack_candidates(scored_pairs, monthly_spends, active_cats, MAX_STACK_CANDIDATES)
+    pool_size = len(pool)
+
+    # Precompute compact per-candidate arrays for fast inner-loop combination scoring.
+    cat_keys = []
+    cat_rews = []
+    raw_fees = []
+    waivers = []
+    fuel_waivers = []
+    forex_costs = []
+    forex_knowns = []
+    comps = []
+    for i, m in enumerate(pool):
+        keys_i = []
+        rews_i = []
+        for cat in active_cats:
+            rew = m["category_rewards_inr"][cat]
+            rews_i.append(rew)
+            if cat == "fuel":
+                keys_i.append((round(rew + m["fuel_waiver_inr"], 2), m["has_fee_waiver"], m["completeness"], -i))
+            elif cat == "forex":
+                net_fx = round(rew - (m["forex_cost_inr"] or 0.0), 2)
+                keys_i.append((m["forex_known"], net_fx, rew, m["has_fee_waiver"], m["completeness"], -i))
+            elif cat == "upi":
+                keys_i.append((m["supports_upi"], rew, m["has_fee_waiver"], m["completeness"], -i))
+            else:
+                keys_i.append((rew, m["has_fee_waiver"], m["completeness"], -i))
+        cat_keys.append(tuple(keys_i))
+        cat_rews.append(tuple(rews_i))
+        raw_fees.append(m["raw_annual_fee"])
+        waivers.append(m["waiver_spend"])
+        fuel_waivers.append(m["fuel_waiver_inr"])
+        forex_costs.append(m["forex_cost_inr"])
+        forex_knowns.append(m["forex_known"])
+        comps.append(m["completeness"])
+
+    # Convert per-category tuple keys into dense integer ranks for fast O(1) int comparisons.
+    cat_ranks = [[0] * num_active for _ in range(pool_size)]
+    for j in range(num_active):
+        order = sorted(range(pool_size), key=lambda idx: cat_keys[idx][j])
+        for rank, idx in enumerate(order):
+            cat_ranks[idx][j] = rank
+    cat_ranks = [tuple(row) for row in cat_ranks]
+
+    def _top_2_combos():
+        if pool_size < 2:
+            return []
+        scored = []
+        for a, b in combinations(range(pool_size), 2):
+            rk_a = cat_ranks[a]
+            rk_b = cat_ranks[b]
+            rw_a = cat_rews[a]
+            rw_b = cat_rews[b]
+            sp_a = 0.0
+            sp_b = 0.0
+            gross = 0.0
+            fuel_w = 0.0
+            fx_cost = 0.0
+            fx_known = True
+            used_a = 0
+            used_b = 0
+
+            for j in range(num_active):
+                if rk_a[j] > rk_b[j]:
+                    sp_a += annual_spends[j]
+                    gross += rw_a[j]
+                    used_a = 1
+                    if j == fuel_idx:
+                        fuel_w = fuel_waivers[a]
+                    elif j == forex_idx:
+                        fx_cost = forex_costs[a]
+                        fx_known = forex_knowns[a]
+                else:
+                    sp_b += annual_spends[j]
+                    gross += rw_b[j]
+                    used_b = 1
+                    if j == fuel_idx:
+                        fuel_w = fuel_waivers[b]
+                    elif j == forex_idx:
+                        fx_cost = forex_costs[b]
+                        fx_known = forex_knowns[b]
+
+            known_fees = 0.0
+            all_fees_known = True
+            rf_a = raw_fees[a]
+            if rf_a is None:
+                all_fees_known = False
+            else:
+                ws_a = waivers[a]
+                if ws_a is None or sp_a < ws_a:
+                    known_fees += rf_a
+            rf_b = raw_fees[b]
+            if rf_b is None:
+                all_fees_known = False
+            else:
+                ws_b = waivers[b]
+                if ws_b is None or sp_b < ws_b:
+                    known_fees += rf_b
+
+            net_val = round(gross + fuel_w - known_fees - (fx_cost or 0.0), 2)
+            scored.append((net_val, all_fees_known, fx_known, used_a + used_b, (comps[a] + comps[b]) * 0.5, (a, b)))
+        best = heapq.nlargest(top, scored, key=lambda row: row[:5])
+        return [_materialize_stack(row[5]) for row in best]
+
+    def _top_3_combos():
+        if pool_size < 3:
+            return []
+        scored = []
+        for a, b, c in combinations(range(pool_size), 3):
+            rk_a = cat_ranks[a]
+            rk_b = cat_ranks[b]
+            rk_c = cat_ranks[c]
+            rw_a = cat_rews[a]
+            rw_b = cat_rews[b]
+            rw_c = cat_rews[c]
+            sp_a = 0.0
+            sp_b = 0.0
+            sp_c = 0.0
+            gross = 0.0
+            fuel_w = 0.0
+            fx_cost = 0.0
+            fx_known = True
+            used_a = 0
+            used_b = 0
+            used_c = 0
+
+            for j in range(num_active):
+                ra = rk_a[j]
+                rb = rk_b[j]
+                rc = rk_c[j]
+                if ra > rb:
+                    if ra > rc:
+                        sp_a += annual_spends[j]
+                        gross += rw_a[j]
+                        used_a = 1
+                        if j == fuel_idx:
+                            fuel_w = fuel_waivers[a]
+                        elif j == forex_idx:
+                            fx_cost = forex_costs[a]
+                            fx_known = forex_knowns[a]
+                    else:
+                        sp_c += annual_spends[j]
+                        gross += rw_c[j]
+                        used_c = 1
+                        if j == fuel_idx:
+                            fuel_w = fuel_waivers[c]
+                        elif j == forex_idx:
+                            fx_cost = forex_costs[c]
+                            fx_known = forex_knowns[c]
+                elif rb > rc:
+                    sp_b += annual_spends[j]
+                    gross += rw_b[j]
+                    used_b = 1
+                    if j == fuel_idx:
+                        fuel_w = fuel_waivers[b]
+                    elif j == forex_idx:
+                        fx_cost = forex_costs[b]
+                        fx_known = forex_knowns[b]
+                else:
+                    sp_c += annual_spends[j]
+                    gross += rw_c[j]
+                    used_c = 1
+                    if j == fuel_idx:
+                        fuel_w = fuel_waivers[c]
+                    elif j == forex_idx:
+                        fx_cost = forex_costs[c]
+                        fx_known = forex_knowns[c]
+
+            known_fees = 0.0
+            all_fees_known = True
+            rf_a = raw_fees[a]
+            if rf_a is None:
+                all_fees_known = False
+            else:
+                ws_a = waivers[a]
+                if ws_a is None or sp_a < ws_a:
+                    known_fees += rf_a
+            rf_b = raw_fees[b]
+            if rf_b is None:
+                all_fees_known = False
+            else:
+                ws_b = waivers[b]
+                if ws_b is None or sp_b < ws_b:
+                    known_fees += rf_b
+            rf_c = raw_fees[c]
+            if rf_c is None:
+                all_fees_known = False
+            else:
+                ws_c = waivers[c]
+                if ws_c is None or sp_c < ws_c:
+                    known_fees += rf_c
+
+            net_val = round(gross + fuel_w - known_fees - (fx_cost or 0.0), 2)
+            scored.append(
+                (
+                    net_val,
+                    all_fees_known,
+                    fx_known,
+                    used_a + used_b + used_c,
+                    (comps[a] + comps[b] + comps[c]) / 3.0,
+                    (a, b, c),
+                )
+            )
+        best = heapq.nlargest(top, scored, key=lambda row: row[:5])
+        return [_materialize_stack(row[5]) for row in best]
+
+    def _materialize_stack(indices):
+        k = len(indices)
+        assigned_cats = [[] for _ in range(k)]
+        assigned_spends = [0.0] * k
+        assigned_cat_rews = [0.0] * k
+        assigned_fuel_w = [0.0] * k
+        assigned_fx_cost = [0.0] * k
+        category_assignments = {}
+        assumptions = set()
+
+        total_cat_rewards = 0.0
+        total_fuel_waiver = 0.0
+        stack_fx_cost = 0.0
+        stack_fx_known = True
+
+        for j, cat in enumerate(active_cats):
+            best_pos = 0
+            best_key = cat_keys[indices[0]][j]
+            for pos in range(1, k):
+                cand_key = cat_keys[indices[pos]][j]
+                if cand_key > best_key:
+                    best_key = cand_key
+                    best_pos = pos
+            winner_idx = indices[best_pos]
+            winner_m = pool[winner_idx]
+            rew = cat_rews[winner_idx][j]
+            spend = annual_spends[j]
+
+            assigned_cats[best_pos].append(cat)
+            assigned_spends[best_pos] += spend
+            assigned_cat_rews[best_pos] += rew
+            total_cat_rewards += rew
+            assumptions.update(winner_m["category_assumptions"][cat])
+
+            cat_fw = 0.0
+            cat_fx = 0.0
+            if j == fuel_idx:
+                cat_fw = fuel_waivers[winner_idx]
+                assigned_fuel_w[best_pos] = cat_fw
+                total_fuel_waiver = cat_fw
+            elif j == forex_idx:
+                cat_fx = forex_costs[winner_idx]
+                stack_fx_cost = cat_fx
+                stack_fx_known = forex_knowns[winner_idx]
+                assigned_fx_cost[best_pos] = cat_fx
+                if not stack_fx_known:
+                    assumptions.add("forex_markup_pct unknown; forex markup cost omitted from net value")
+
+            category_assignments[cat] = {
+                "card_id": winner_m["card_id"],
+                "card_name": winner_m["card_name"],
+                "annual_spend_inr": round(spend, 2),
+                "annual_reward_inr": round(rew, 2),
+                "fuel_waiver_inr": round(cat_fw, 2),
+                "forex_cost_inr": cat_fx,
+            }
+
+        card_entries = []
+        known_fees = 0.0
+        all_fees_known = True
+        comp_sum = 0.0
+        for pos in range(k):
+            idx = indices[pos]
+            m = pool[idx]
+            comp_sum += m["completeness"]
+            rf = m["raw_annual_fee"]
+            ws = m["waiver_spend"]
+            fee_waived = False
+            if rf is not None:
+                if ws is not None and assigned_spends[pos] >= ws:
+                    eff_fee = 0.0
+                    fee_waived = True
+                else:
+                    eff_fee = rf
+                    known_fees += rf
+            else:
+                eff_fee = None
+                all_fees_known = False
+                assumptions.add("annual_fee unknown; annual fee not deducted from net value")
+
+            card_entries.append(
+                {
+                    "card_id": m["card_id"],
+                    "issuer": m["issuer"],
+                    "card_name": m["card_name"],
+                    "official_url": m["official_url"],
+                    "annual_fee": rf,
+                    "effective_annual_fee": eff_fee,
+                    "fee_waived": fee_waived,
+                    "annual_fee_waiver_spend": ws,
+                    "assigned_categories": assigned_cats[pos],
+                    "assigned_annual_spend_inr": round(assigned_spends[pos], 2),
+                    "assigned_rewards_inr": round(assigned_cat_rews[pos] + assigned_fuel_w[pos], 2),
+                    "fuel_waiver_inr": round(assigned_fuel_w[pos], 2),
+                    "forex_cost_inr": assigned_fx_cost[pos],
+                    "eligibility": m["eligibility"],
+                }
+            )
+
+        card_entries.sort(
+            key=lambda c: (c["assigned_rewards_inr"], c["assigned_annual_spend_inr"], c["card_name"] or ""),
+            reverse=True,
+        )
+
+        gross_rewards_inr = round(total_cat_rewards + total_fuel_waiver, 2)
+        combined_annual_fee_inr = round(known_fees, 2) if all_fees_known else None
+        net_annual_value_inr = round(gross_rewards_inr - known_fees - (stack_fx_cost or 0.0), 2)
+
+        return {
+            "stack_size": k,
+            "card_ids": [c["card_id"] for c in card_entries],
+            "cards": card_entries,
+            "category_assignments": category_assignments,
+            "gross_rewards_inr": gross_rewards_inr,
+            "fuel_waiver_inr": round(total_fuel_waiver, 2),
+            "forex_cost_inr": stack_fx_cost,
+            "forex_markup_known": stack_fx_known,
+            "combined_annual_fee_inr": combined_annual_fee_inr,
+            "all_annual_fees_known": all_fees_known,
+            "net_annual_value_inr": net_annual_value_inr,
+            "best_single_net_annual_value_inr": best_single_net,
+            "extra_value_vs_best_single_inr": round(net_annual_value_inr - best_single_net, 2),
+            "assumptions": sorted(assumptions),
+            "_sort_avg_comp": comp_sum / k,
+        }
+
+    top_2_raw = _top_2_combos()
+    top_3_raw = _top_3_combos() if max_cards >= 3 else []
+
+    combined_raw = list(top_2_raw) + list(top_3_raw)
+    combined_raw.sort(
+        key=lambda item: (
+            item["net_annual_value_inr"],
+            item["all_annual_fees_known"],
+            item["forex_markup_known"],
+            -item["stack_size"],
+            item["_sort_avg_comp"],
+            tuple(str(cid or "") for cid in item["card_ids"]),
+        ),
+        reverse=True,
+    )
+
+    def _clean(items):
+        cleaned = []
+        for item in items:
+            copy = dict(item)
+            copy.pop("_sort_avg_comp", None)
+            cleaned.append(copy)
+        return cleaned
+
+    top_2 = _clean(top_2_raw)
+    top_3 = _clean(top_3_raw)
+    merged_top = _clean(combined_raw[:top])
+
+    stacks_by_size = {"2": top_2}
+    if max_cards >= 3:
+        stacks_by_size["3"] = top_3
+
+    return {
+        "candidate_pool_size": pool_size,
+        "best_single_card": best_single_clean,
+        "best_2_card_stack": top_2[0] if top_2 else None,
+        "best_3_card_stack": top_3[0] if (max_cards >= 3 and top_3) else None,
+        "stacks": merged_top,
+        "stacks_by_size": stacks_by_size,
     }
 
 
 class CatalogAPI:
-    def __init__(self, cards_path=None, changelog_path=None):
-        self.cards_path = Path(
-            cards_path or os.environ.get("MFAPIS_CARDS_PATH") or DEFAULT_CARDS_PATH
-        )
-        self.changelog_path = Path(
-            changelog_path or os.environ.get("MFAPIS_CHANGELOG_PATH") or DEFAULT_CHANGELOG_PATH
-        )
-        self.cards = self._load_cards()
-        self.cards_by_id = {str(c["card_id"]): c for c in self.cards if c.get("card_id")}
-        self.changelog = self._load_changelog()
+    def __init__(
+        self,
+        cards_path=None,
+        changelog_path=None,
+        store=None,
+        database_url=None,
+        sqlite_path=None,
+        cache_seconds=None,
+    ):
+        explicit_json = cards_path is not None or changelog_path is not None
+        use_db_env = _parse_bool(os.environ.get("MFAPIS_API_USE_DB") or "0")
+        env_db_url = (os.environ.get("DATABASE_URL") or "").strip() or None
 
-    def _load_cards(self):
+        if cache_seconds is None:
+            env_cache = (os.environ.get("MFAPIS_API_CACHE_SECONDS") or "").strip()
+            self.cache_seconds = (
+                _parse_float(env_cache, "MFAPIS_API_CACHE_SECONDS", minimum=0.0)
+                if env_cache
+                else DEFAULT_CACHE_SECONDS
+            )
+        else:
+            self.cache_seconds = _parse_float(cache_seconds, "cache_seconds", minimum=0.0)
+
+        self._store = store
+        self._sqlite_path = str(sqlite_path) if sqlite_path is not None else None
+        self._database_url = str(database_url).strip() if database_url else None
+        self._owned_memory_store = None
+
+        if (
+            self._store is None
+            and self._sqlite_path is None
+            and self._database_url is None
+            and not explicit_json
+            and use_db_env
+        ):
+            if not env_db_url:
+                raise ValueError("DATABASE_URL must be set when MFAPIS_API_USE_DB is enabled")
+            self._database_url = env_db_url
+
+        if self._store is not None or self._sqlite_path is not None or self._database_url is not None:
+            self.backend = "database"
+            self.cards_path = None
+            self.changelog_path = None
+        else:
+            self.backend = "json"
+            self.cards_path = Path(
+                cards_path or os.environ.get("MFAPIS_CARDS_PATH") or DEFAULT_CARDS_PATH
+            )
+            self.changelog_path = Path(
+                changelog_path or os.environ.get("MFAPIS_CHANGELOG_PATH") or DEFAULT_CHANGELOG_PATH
+            )
+
+        self._lock = threading.RLock()
+        self._loaded_monotonic = None
+        self.cached_at = None
+        self.cards = []
+        self.cards_by_id = {}
+        self.changelog = {"generated_at": None, "total_cards": 0, "events": []}
+        self._reload()
+
+    def _is_cache_expired(self):
+        if self._loaded_monotonic is None:
+            return True
+        if self.cache_seconds <= 0:
+            return True
+        return (time.monotonic() - self._loaded_monotonic) >= self.cache_seconds
+
+    def _open_store(self):
+        from pipeline.catalog import Store
+
+        if self._store is not None:
+            return self._store, False
+
+        sqlite_target = self._sqlite_path
+        if sqlite_target is None and self._database_url and self._database_url.startswith("sqlite:///"):
+            sqlite_target = self._database_url[len("sqlite:///") :]
+
+        if sqlite_target is not None:
+            if sqlite_target == ":memory:":
+                if self._owned_memory_store is None:
+                    self._owned_memory_store = Store(":memory:")
+                return self._owned_memory_store, False
+            return Store(sqlite_target), True
+
+        with _ENV_LOCK:
+            previous = os.environ.get("DATABASE_URL")
+            os.environ["DATABASE_URL"] = self._database_url
+            try:
+                store = Store(None)
+            finally:
+                if previous is None:
+                    os.environ.pop("DATABASE_URL", None)
+                else:
+                    os.environ["DATABASE_URL"] = previous
+        return store, True
+
+    def _load_from_database(self):
+        from pipeline.changelog import build_changelog_from_store
+
+        store, should_close = self._open_store()
+        try:
+            cards = [_normalize_card(c) for c in store.export()]
+            events = build_changelog_from_store(store, limit=None)
+            loaded_at = _utc_now()
+            changelog = {
+                "generated_at": loaded_at,
+                "total_cards": len(cards),
+                "events": events,
+            }
+            return cards, changelog, loaded_at
+        finally:
+            if should_close:
+                store.db.close()
+
+    def _load_cards_json(self):
         if not self.cards_path.exists():
             return []
         data = json.loads(self.cards_path.read_text(encoding="utf-8"))
         return data if isinstance(data, list) else []
 
-    def _load_changelog(self):
+    def _load_changelog_json(self, total_cards):
         if not self.changelog_path.exists():
-            return {"generated_at": None, "total_cards": len(self.cards), "events": []}
+            return {"generated_at": None, "total_cards": total_cards, "events": []}
         data = json.loads(self.changelog_path.read_text(encoding="utf-8"))
         if isinstance(data, list):
-            return {"generated_at": None, "total_cards": len(self.cards), "events": data}
+            return {"generated_at": None, "total_cards": total_cards, "events": data}
         return {
             "generated_at": data.get("generated_at"),
-            "total_cards": data.get("total_cards", len(self.cards)),
+            "total_cards": data.get("total_cards", total_cards),
             "events": list(data.get("events") or []),
         }
+
+    def _reload(self):
+        if self.backend == "database":
+            cards, changelog, loaded_at = self._load_from_database()
+        else:
+            cards = self._load_cards_json()
+            changelog = self._load_changelog_json(len(cards))
+            loaded_at = _utc_now()
+
+        cards_by_id = {str(c["card_id"]): c for c in cards if c.get("card_id")}
+        self.cards = cards
+        self.cards_by_id = cards_by_id
+        self.changelog = changelog
+        self.cached_at = loaded_at
+        self._loaded_monotonic = time.monotonic()
+
+    def refresh(self, force=True):
+        with self._lock:
+            if force or self._is_cache_expired():
+                self._reload()
+            return self.cards, self.cards_by_id, self.changelog, self.cached_at
+
+    def _get_snapshot(self):
+        with self._lock:
+            if self._is_cache_expired():
+                self._reload()
+            return self.cards, self.cards_by_id, self.changelog, self.cached_at
 
     def handle_request(self, method, path, query_string=""):
         method = method.upper()
@@ -391,18 +1076,27 @@ class CatalogAPI:
 
         try:
             if clean_path == "/api/v1/health":
-                return 200, headers, self._handle_health()
+                cards, _cards_by_id, changelog, cached_at = self._get_snapshot()
+                return 200, headers, self._handle_health(cards, changelog, cached_at)
             if clean_path == "/api/v1/cards":
-                return 200, headers, self._handle_cards(params)
+                cards, _cards_by_id, _changelog, _cached_at = self._get_snapshot()
+                return 200, headers, self._handle_cards(params, cards)
             if clean_path.startswith("/api/v1/cards/"):
                 card_id = unquote(clean_path[len("/api/v1/cards/") :])
-                return self._handle_card_detail(card_id, headers)
+                _cards, cards_by_id, _changelog, _cached_at = self._get_snapshot()
+                return self._handle_card_detail(card_id, headers, cards_by_id)
             if clean_path == "/api/v1/compare":
-                return self._handle_compare(params, headers)
+                _cards, cards_by_id, _changelog, _cached_at = self._get_snapshot()
+                return self._handle_compare(params, headers, cards_by_id)
             if clean_path == "/api/v1/changelog":
-                return 200, headers, self._handle_changelog(params)
+                cards, _cards_by_id, changelog, _cached_at = self._get_snapshot()
+                return 200, headers, self._handle_changelog(params, cards, changelog)
             if clean_path == "/api/v1/recommend":
-                return 200, headers, self._handle_recommend(params)
+                cards, _cards_by_id, _changelog, _cached_at = self._get_snapshot()
+                return 200, headers, self._handle_recommend(params, cards)
+            if clean_path == "/api/v1/stacks":
+                cards, _cards_by_id, _changelog, _cached_at = self._get_snapshot()
+                return 200, headers, self._handle_stacks(params, cards)
         except ValueError as exc:
             return 400, headers, {"error": str(exc)}
 
@@ -412,15 +1106,57 @@ class CatalogAPI:
         vals = params.get(key)
         return vals[0] if vals else None
 
-    def _handle_health(self):
+    def _parse_profile_params(self, params):
+        monthly_spends = {}
+        for cat in SPEND_CATEGORIES:
+            raw = self._first(params, cat)
+            monthly_spends[cat] = _parse_float(raw, cat, minimum=0.0) if raw is not None else 0.0
+
+        income_raw = self._first(params, "monthly_income")
+        monthly_income = _parse_float(income_raw, "monthly_income", minimum=0.0) if income_raw is not None else None
+        employment_type = self._first(params, "employment_type")
+        age_raw = self._first(params, "age")
+        age = _parse_int(age_raw, "age", minimum=1, maximum=120) if age_raw is not None else None
+        return monthly_spends, monthly_income, employment_type, age
+
+    def _score_eligible_cards(self, cards, monthly_spends, monthly_income, employment_type, age):
+        scored_pairs = []
+        for card in cards:
+            eligibility = _check_eligibility(
+                card,
+                monthly_income=monthly_income,
+                employment_type=employment_type,
+                age=age,
+            )
+            if eligibility["status"] == "ineligible":
+                continue
+            metrics = _prepare_card_metrics(card, monthly_spends, eligibility)
+            scored = _score_card_from_metrics(metrics, monthly_spends)
+            scored_pairs.append((metrics, scored))
+
+        scored_pairs.sort(
+            key=lambda pair: (
+                pair[1]["net_annual_value_inr"],
+                pair[1]["annual_fee"] is not None,
+                pair[1]["_sort_completeness"],
+                pair[1]["card_name"] or "",
+            ),
+            reverse=True,
+        )
+        return scored_pairs
+
+    def _handle_health(self, cards, changelog, cached_at):
         return {
             "status": "ok",
-            "cards_count": len(self.cards),
-            "changelog_events": len(self.changelog.get("events") or []),
-            "changelog_generated_at": self.changelog.get("generated_at"),
+            "backend": self.backend,
+            "cached_at": cached_at,
+            "cache_seconds": self.cache_seconds,
+            "cards_count": len(cards),
+            "changelog_events": len(changelog.get("events") or []),
+            "changelog_generated_at": changelog.get("generated_at"),
         }
 
-    def _handle_cards(self, params):
+    def _handle_cards(self, params, cards):
         issuer = self._first(params, "issuer")
         category = self._first(params, "category")
         network = self._first(params, "network")
@@ -436,7 +1172,7 @@ class CatalogAPI:
         min_lounge = _parse_int(min_lounge_raw, "min_lounge", minimum=0) if min_lounge_raw is not None else None
 
         filtered = []
-        for card in self.cards:
+        for card in cards:
             if issuer and issuer.lower() not in (card.get("issuer") or "").lower():
                 continue
             if category:
@@ -469,13 +1205,13 @@ class CatalogAPI:
             "items": filtered[offset : offset + limit],
         }
 
-    def _handle_card_detail(self, card_id, headers):
-        card = self.cards_by_id.get(card_id)
+    def _handle_card_detail(self, card_id, headers, cards_by_id):
+        card = cards_by_id.get(card_id)
         if card is None:
             return 404, headers, {"error": "card not found"}
         return 200, headers, card
 
-    def _handle_compare(self, params, headers):
+    def _handle_compare(self, params, headers, cards_by_id):
         ids_raw = self._first(params, "ids")
         if not ids_raw:
             return 400, headers, {"error": "missing required query parameter: ids"}
@@ -485,65 +1221,42 @@ class CatalogAPI:
         found = []
         missing = []
         for card_id in ids:
-            card = self.cards_by_id.get(card_id)
+            card = cards_by_id.get(card_id)
             if card is not None:
                 found.append(card)
             else:
                 missing.append(card_id)
         return 200, headers, {"count": len(found), "cards": found, "missing_ids": missing}
 
-    def _handle_changelog(self, params):
+    def _handle_changelog(self, params, cards, changelog):
         impact = self._first(params, "impact")
         limit_raw = self._first(params, "limit")
-        events = list(self.changelog.get("events") or [])
+        events = list(changelog.get("events") or [])
         if impact:
             events = [e for e in events if str(e.get("impact") or "").lower() == impact.lower()]
         if limit_raw is not None:
             limit = _parse_int(limit_raw, "limit", minimum=0, maximum=1000)
             events = events[:limit]
         return {
-            "generated_at": self.changelog.get("generated_at"),
-            "total_cards": self.changelog.get("total_cards", len(self.cards)),
+            "generated_at": changelog.get("generated_at"),
+            "total_cards": changelog.get("total_cards", len(cards)),
             "events": events,
         }
 
-    def _handle_recommend(self, params):
-        monthly_spends = {}
-        for cat in SPEND_CATEGORIES:
-            raw = self._first(params, cat)
-            monthly_spends[cat] = _parse_float(raw, cat, minimum=0.0) if raw is not None else 0.0
-
-        income_raw = self._first(params, "monthly_income")
-        monthly_income = _parse_float(income_raw, "monthly_income", minimum=0.0) if income_raw is not None else None
-        employment_type = self._first(params, "employment_type")
-        age_raw = self._first(params, "age")
-        age = _parse_int(age_raw, "age", minimum=1, maximum=120) if age_raw is not None else None
+    def _handle_recommend(self, params, cards):
+        monthly_spends, monthly_income, employment_type, age = self._parse_profile_params(params)
         top = _parse_int(self._first(params, "top") or 10, "top", minimum=1, maximum=50)
 
-        scored = []
-        for card in self.cards:
-            eligibility = _check_eligibility(
-                card,
-                monthly_income=monthly_income,
-                employment_type=employment_type,
-                age=age,
-            )
-            if eligibility["status"] == "ineligible":
-                continue
-            scored.append(_score_card(card, monthly_spends, eligibility))
-
-        scored.sort(
-            key=lambda item: (
-                item["net_annual_value_inr"],
-                item["annual_fee"] is not None,
-                item["_sort_completeness"],
-                item["card_name"] or "",
-            ),
-            reverse=True,
+        scored_pairs = self._score_eligible_cards(
+            cards,
+            monthly_spends,
+            monthly_income,
+            employment_type,
+            age,
         )
 
         recommendations = []
-        for item in scored[:top]:
+        for _metrics, item in scored_pairs[:top]:
             clean = dict(item)
             clean.pop("_sort_completeness", None)
             recommendations.append(clean)
@@ -557,22 +1270,87 @@ class CatalogAPI:
                 "top": top,
             },
             "total_annual_spend_inr": round(sum(monthly_spends.values()) * 12.0, 2),
-            "evaluated_cards": len(self.cards),
-            "eligible_cards": len(scored),
+            "evaluated_cards": len(cards),
+            "eligible_cards": len(scored_pairs),
             "recommendations": recommendations,
         }
 
+    def _handle_stacks(self, params, cards):
+        monthly_spends, monthly_income, employment_type, age = self._parse_profile_params(params)
+        max_cards_raw = self._first(params, "max_cards")
+        if max_cards_raw is None:
+            max_cards = 3
+        else:
+            max_cards = _parse_int(max_cards_raw, "max_cards")
+            if max_cards not in (2, 3):
+                raise ValueError("max_cards must be 2 or 3")
+        top = _parse_int(self._first(params, "top") or 5, "top", minimum=1, maximum=20)
 
-def create_app(cards_path=None, changelog_path=None):
-    return CatalogAPI(cards_path=cards_path, changelog_path=changelog_path)
+        scored_pairs = self._score_eligible_cards(
+            cards,
+            monthly_spends,
+            monthly_income,
+            employment_type,
+            age,
+        )
+        result = _optimize_wallet_stacks(scored_pairs, monthly_spends, max_cards=max_cards, top=top)
+
+        return {
+            "inputs": {
+                "monthly_spends_inr": monthly_spends,
+                "monthly_income": monthly_income,
+                "employment_type": employment_type,
+                "age": age,
+                "max_cards": max_cards,
+                "top": top,
+            },
+            "total_annual_spend_inr": round(sum(monthly_spends.values()) * 12.0, 2),
+            "evaluated_cards": len(cards),
+            "eligible_cards": len(scored_pairs),
+            **result,
+        }
+
+
+def create_app(
+    cards_path=None,
+    changelog_path=None,
+    store=None,
+    database_url=None,
+    sqlite_path=None,
+    cache_seconds=None,
+):
+    return CatalogAPI(
+        cards_path=cards_path,
+        changelog_path=changelog_path,
+        store=store,
+        database_url=database_url,
+        sqlite_path=sqlite_path,
+        cache_seconds=cache_seconds,
+    )
 
 
 def handle_request(app, method, path, query_string=""):
     return app.handle_request(method, path, query_string=query_string)
 
 
-def make_server(host="127.0.0.1", port=8000, cards_path=None, changelog_path=None):
-    app = create_app(cards_path=cards_path, changelog_path=changelog_path)
+def make_server(
+    host="127.0.0.1",
+    port=8000,
+    cards_path=None,
+    changelog_path=None,
+    store=None,
+    database_url=None,
+    sqlite_path=None,
+    cache_seconds=None,
+):
+    app = create_app(
+        cards_path=cards_path,
+        changelog_path=changelog_path,
+        store=store,
+        database_url=database_url,
+        sqlite_path=sqlite_path,
+        cache_seconds=cache_seconds,
+    )
 
     class RequestHandler(BaseHTTPRequestHandler):
         def _dispatch(self):
@@ -583,7 +1361,7 @@ def make_server(host="127.0.0.1", port=8000, cards_path=None, changelog_path=Non
             if body is None:
                 self.end_headers()
                 return
-            payload = json.dumps(body, ensure_ascii=False).encode("utf-8")
+            payload = json.dumps(body, default=str, ensure_ascii=False).encode("utf-8")
             self.send_header("Content-Length", str(len(payload)))
             self.end_headers()
             self.wfile.write(payload)
@@ -615,9 +1393,20 @@ def cli(argv=None):
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--cards", type=Path, default=None, help="Path to cards.json")
     parser.add_argument("--changelog", type=Path, default=None, help="Path to changelog.json")
+    parser.add_argument("--sqlite", type=Path, default=None, help="Path to SQLite catalog database")
+    parser.add_argument("--database-url", default=None, help="Database URL (PostgreSQL or sqlite:///)")
+    parser.add_argument("--cache-seconds", type=float, default=None, help="Catalog cache TTL in seconds")
     args = parser.parse_args(argv)
 
-    server = make_server(args.host, args.port, cards_path=args.cards, changelog_path=args.changelog)
+    server = make_server(
+        args.host,
+        args.port,
+        cards_path=args.cards,
+        changelog_path=args.changelog,
+        database_url=args.database_url,
+        sqlite_path=args.sqlite,
+        cache_seconds=args.cache_seconds,
+    )
     print(f"Serving MFAPIs catalog API on http://{args.host}:{args.port}", flush=True)
     try:
         server.serve_forever()

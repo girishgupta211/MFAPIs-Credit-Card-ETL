@@ -82,6 +82,24 @@ class IssuerRulesTests(unittest.TestCase):
         )
         self.assertIn("cashback PDF layout requires review", issues)
 
+    def test_hdfc_infinia_metal_faq_resolves_legacy_plastic_fee_conflict(self):
+        lines = [
+            "Joining Fee: ₹12,500 plus Applicable Taxes",
+            "Renewal Fee: ₹12,500 plus Applicable Taxes",
+            "Joining Fee: ₹10,000 plus Applicable Taxes",
+            "Renewal Fee: ₹10,000 plus Applicable Taxes",
+            "No, the Infinia Metal Credit Card is not free. There is a joining fee of ₹12,500 plus applicable taxes and an annual renewal fee of ₹12,500 plus applicable taxes.",
+        ]
+        payload, warnings = parse(lines)
+        issues = rules_for("HDFC Bank").apply(
+            payload,
+            lines,
+            source={"issuer": "HDFC Bank", "card_name": "Infinia Metal Edition Credit Card"},
+            warnings=warnings,
+        )
+        self.assertEqual(issues, [])
+        self.assertEqual((payload["joining_fee"], payload["annual_fee"]), (12500.0, 12500.0))
+
     def test_au_bank_prose_fee_and_fee_options(self):
         lines = [
             "The joining fee is ₹1,999 when you take out a new card.",

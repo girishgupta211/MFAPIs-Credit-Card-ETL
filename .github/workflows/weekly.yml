@@ -29,7 +29,7 @@ on:
       - 'migrations/**'
       - 'config/products.json'
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: weekly-issuer-refresh
   cancel-in-progress: false
@@ -52,6 +52,7 @@ jobs:
       ARCHIVE_S3_REGION: ${{ vars.ARCHIVE_S3_REGION || 'auto' }}
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      MFAPIS_FETCH_MITC: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -82,6 +83,51 @@ jobs:
       - name: Run weekly live refresh against persistent database
         if: ${{ inputs.review_observation == '' }}
         run: python -m pipeline.coverage
+      - name: Generate structured changelog
+        if: ${{ inputs.review_observation == '' }}
+        run: |
+          if [ -f data/cards.json ]; then
+            python -m pipeline.changelog --old data/cards.json --new live/combined/cards.json --output docs/data/changelog.json
+          else
+            python -m pipeline.changelog --cards live/combined/cards.json --output docs/data/changelog.json
+          fi
+      - name: Sync refreshed catalog snapshots to data and docs
+        if: ${{ inputs.review_observation == '' }}
+        run: |
+          mkdir -p data docs/data
+          cp live/combined/cards.json live/combined/quality.json live/combined/field-gaps.json data/
+          cp live/combined/cards.json live/combined/quality.json docs/data/
+      - name: Generate data-backed editorial insights
+        if: ${{ inputs.review_observation == '' }}
+        run: python -m pipeline.insights --input data/cards.json --changelog docs/data/changelog.json --output docs/data/insights.json
+      - name: Regenerate static SEO site
+        if: ${{ inputs.review_observation == '' }}
+        run: python -m pipeline.seo_generator --input data/cards.json --output docs --base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+      - name: Send devaluation alerts
+        if: ${{ inputs.review_observation == '' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          ALERT_EMAIL_FROM: ${{ secrets.ALERT_EMAIL_FROM }}
+        run: python -m pipeline.alerts --changelog docs/data/changelog.json --only-devaluations
+      - name: Commit and push refreshed data and docs
+        if: ${{ inputs.review_observation == '' }}
+        run: |
+          if [ -n "$(git status --porcelain data docs)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data docs
+            git commit -m "chore(catalog): weekly refresh data, changelog, and SEO site"
+            git push origin HEAD:main
+          else
+            echo "No changes in data/ or docs/; skipping commit."
+          fi
       - name: Dump persistent database for backup only and verify restore
         run: |
           sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-client-16

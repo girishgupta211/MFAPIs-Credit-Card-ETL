@@ -26,6 +26,13 @@ GENERIC_LABELS = {
     "view details", "more details", "apply now", "apply online", "apply", "details",
     "click here", "see details", "credit card", "credit cards",
 }
+GLOBAL_NON_CARD_PATTERNS = (
+    r"/(?:instant-loan|loan-on-credit-card|xpress-emi|smart-emi|dial-an-emi|contactless-payment)(?:/|$|-|\.)",
+    r"/(?:credit-card-for-[a-z-]+|airport-lounge-access|add-on-credit-card|address-change|balance-transfer)(?:/|$|-|\.)",
+    r"/(?:card-protection|credit-limit|pin-generation|rewards-redemption|premium-and-super-premium)(?:/|$|-|\.)",
+    r"/(?:co-branded-credit-cards|credit-card-services|credit-card-offers|credit-cards-overview|credit-card-emi)(?:/|$|-|\.)",
+    r"/(?:dining-credit-card|travel-credit-card|fuel-credit-card|shopping-credit-card|cashback-credit-cards)(?:/|$|\.)",
+)
 
 
 def canonicalize_url(url):
@@ -96,6 +103,8 @@ def matches_issuer_patterns(url, issuer_cfg):
     if includes and not any(re.search(pat, canon, re.I) for pat in includes):
         return False
     if any(re.search(pat, canon, re.I) for pat in excludes):
+        return False
+    if any(re.search(pat, canon, re.I) for pat in GLOBAL_NON_CARD_PATTERNS):
         return False
     return True
 

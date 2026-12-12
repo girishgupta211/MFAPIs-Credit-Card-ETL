@@ -74,17 +74,23 @@ Run `python -m pipeline.coverage` to collect all 66 live product pages in `confi
 
 ## Discovery web app, calculator, API, and programmatic SEO
 
-- **Interactive web app (`docs/index.html`):** Apple-minimalist static site supporting **Discover**, **Net Annual Value (₹) Calculator** with CIBIL-safe eligibility pre-check and **Best 2–3 Card Wallet Optimizer**, **4-Card Side-by-Side Comparison**, **Card Detail View** with source evidence and GitHub Issue reporting, and **Devaluations & Changes**. Deploy directly via GitHub Pages (`main` → `/docs`).
-- **MITC / KFS PDF deep extractor (`pipeline/mitc_parser.py`):** Set `MFAPIS_FETCH_MITC=1` during collection to parse linked RBI Key Fact Statement & MITC PDFs (`lounge_spend_requirement`, `overlimit_fee`, `reward_redemption_fee`, APR, forex, exclusions).
-- **Devaluation & change tracker (`pipeline/changelog.py`):**
+- **Interactive web app (`docs/index.html`):** Apple Liquid Glass static site supporting **Discover**, **Net Annual Value (₹) Calculator** with CIBIL-safe eligibility pre-check and **Best 2–3 Card Wallet Optimizer**, **4-Card Side-by-Side Comparison**, **Insights & Data Studies** (`#insights` with distraction-free glass article reader powered by `docs/data/insights.json`), **Card Detail View** with MITC fields, source evidence, and GitHub Issue reporting, and **Devaluations & Changes**. Deploy directly via GitHub Pages (`main` → `/docs`).
+- **Data-backed editorial insights (`pipeline/insights.py`):**
   ```sh
-  python -m pipeline.changelog --cards data/cards.json --output docs/data/changelog.json
-  python -m pipeline.changelog --old previous_cards.json --new data/cards.json --output docs/data/changelog.json
+  python -m pipeline.insights --input data/cards.json --changelog docs/data/changelog.json --output docs/data/insights.json
   ```
-- **Read-only REST JSON API (`api/server.py`):**
+- **MITC / KFS PDF deep extractor (`pipeline/mitc_parser.py`):** Set `MFAPIS_FETCH_MITC=1` during collection (enabled by default in `.github/workflows/weekly.yml`) to parse linked RBI Key Fact Statement & MITC PDFs (`lounge_spend_requirement`, `overlimit_fee`, `reward_redemption_fee`, APR, forex, exclusions).
+- **Devaluation & change tracker + alerts (`pipeline/changelog.py`, `pipeline/alerts.py`):**
+  ```sh
+  python -m pipeline.changelog --old previous_cards.json --new data/cards.json --output docs/data/changelog.json
+  python -m pipeline.alerts --changelog docs/data/changelog.json --only-devaluations
+  ```
+  Supports optional Telegram (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`), Slack/Discord webhook (`ALERT_WEBHOOK_URL`), and SMTP email notifications.
+- **Read-only REST JSON API (`api/server.py`, `deploy/Dockerfile`, `deploy/render.yaml`):**
   ```sh
   python -m api.server --port 8080
-  # Endpoints: /api/v1/health, /api/v1/cards, /api/v1/cards/<id>, /api/v1/compare, /api/v1/changelog, /api/v1/recommend
+  # Supports JSON mode (default) or live PostgreSQL mode (MFAPIS_API_USE_DB=1 + DATABASE_URL with TTL cache).
+  # Endpoints: /api/v1/health, /api/v1/cards, /api/v1/cards/<id>, /api/v1/compare, /api/v1/changelog, /api/v1/recommend, /api/v1/stacks
   ```
 - **Programmatic SEO generator (`pipeline/seo_generator.py`):**
   ```sh
@@ -94,4 +100,4 @@ Run `python -m pipeline.coverage` to collect all 66 live product pages in `confi
 
 ## Verification
 
-`.github/workflows/catalog.yml` installs pinned dependencies, runs all 44 unit tests against PostgreSQL 16 (`TEST_POSTGRES=1`)—covering parser validation, MITC/KFS PDF extraction, applicant decision fields, issuer auto-discovery, devaluation changelog & REST API, programmatic SEO generation, issuer rule fixtures, four-week deduplicated flagging, critical/descriptive split, first-observation override approval, semicolon-safe migrations, `mf_credit_card_master` views, durable S3 archiving, and live official-document fallback—replays the sample twice, verifies `pg_dump`/`pg_restore`, and executes live collection on push or manual dispatch.
+`.github/workflows/catalog.yml` installs pinned dependencies, runs all 77 unit tests against PostgreSQL 16 (`TEST_POSTGRES=1`)—covering parser validation, MITC/KFS PDF extraction, applicant decision fields, issuer auto-discovery, data-backed insights, devaluation changelog & alerts, dual-backend REST API & `/api/v1/stacks`, programmatic SEO generation, issuer rule fixtures (including HDFC Infinia Metal), four-week deduplicated flagging, critical/descriptive split, first-observation override approval, semicolon-safe migrations, `mf_credit_card_master` views, durable S3 archiving, and live official-document fallback—replays the sample twice, verifies `pg_dump`/`pg_restore`, and executes live collection on push or manual dispatch.

@@ -1,7 +1,9 @@
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 from api.server import create_app, handle_request
 from pipeline.catalog import Store, review
@@ -329,6 +331,9 @@ class RestAPITests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(headers["Access-Control-Allow-Origin"], "*")
         self.assertEqual(body["status"], "ok")
+        self.assertEqual(body["backend"], "json")
+        self.assertIsInstance(body["cached_at"], str)
+        self.assertTrue(body["cached_at"])
         self.assertEqual(body["cards_count"], 3)
         self.assertEqual(body["changelog_events"], 1)
 
@@ -433,6 +438,402 @@ class RestAPITests(unittest.TestCase):
         self.assertEqual(atlas["effective_annual_fee"], 5000.0)
         self.assertGreater(atlas["net_annual_value_inr"], 25000.0)
 
+    def test_stacks_2_card_and_3_card_optimization(self):
+        stack_cards = [
+            {
+                "card_id": "card-online",
+                "issuer": "HDFC Bank",
+                "card_name": "Online Cashback Card",
+                "official_url": "https://www.hdfcbank.com/online",
+                "completeness": 1.0,
+                "card_category": ["cashback", "shopping"],
+                "card_network": ["Visa"],
+                "upi_enabled": False,
+                "annual_fee": 1000.0,
+                "annual_fee_waiver_spend": 100000.0,
+                "forex_markup_pct": 3.5,
+                "reward_point_value_inr": 1.0,
+                "reward_exclusions": ["fuel"],
+                "eligibility_rules": [
+                    {
+                        "employment_type": "salaried",
+                        "minimum_monthly_salary": 35000.0,
+                        "minimum_age": 21,
+                        "maximum_age": 60,
+                    }
+                ],
+                "rewards": [
+                    {
+                        "reward_type": "cashback",
+                        "reward_rate": 5.0,
+                        "reward_unit": "percent",
+                        "spend_category": "Online",
+                        "monthly_cap": None,
+                        "evidence": "5% cashback on online spends",
+                    },
+                    {
+                        "reward_type": "cashback",
+                        "reward_rate": 1.0,
+                        "reward_unit": "percent",
+                        "spend_category": "All Spends",
+                        "monthly_cap": None,
+                        "evidence": "1% cashback on all other spends",
+                    },
+                ],
+            },
+            {
+                "card_id": "card-travel",
+                "issuer": "Axis Bank",
+                "card_name": "Atlas Travel Card",
+                "official_url": "https://www.axisbank.com/atlas",
+                "completeness": 1.0,
+                "card_category": ["travel"],
+                "card_network": ["Visa"],
+                "upi_enabled": False,
+                "annual_fee": 5000.0,
+                "annual_fee_waiver_spend": None,
+                "forex_markup_pct": 2.0,
+                "reward_point_value_inr": 2.0,
+                "reward_exclusions": ["fuel"],
+                "eligibility_rules": [
+                    {
+                        "employment_type": "salaried",
+                        "minimum_monthly_salary": 100000.0,
+                        "minimum_age": 21,
+                        "maximum_age": 65,
+                    }
+                ],
+                "rewards": [
+                    {
+                        "reward_type": "points",
+                        "reward_rate": 5.0,
+                        "reward_unit": "points per INR 100",
+                        "spend_category": "Travel",
+                        "monthly_cap": None,
+                        "evidence": "5 EDGE Miles per Rs 100 on travel airlines and hotels",
+                    },
+                    {
+                        "reward_type": "points",
+                        "reward_rate": 2.0,
+                        "reward_unit": "points per INR 100",
+                        "spend_category": "All Spends",
+                        "monthly_cap": None,
+                        "evidence": "2 EDGE Miles per Rs 100 on all other spends",
+                    },
+                ],
+            },
+            {
+                "card_id": "card-upi",
+                "issuer": "Kotak Mahindra Bank",
+                "card_name": "RuPay UPI LTF Card",
+                "official_url": "https://www.kotak.com/upi",
+                "completeness": 1.0,
+                "card_category": ["upi", "cashback"],
+                "card_network": ["RuPay"],
+                "upi_enabled": True,
+                "annual_fee": 0.0,
+                "annual_fee_waiver_spend": None,
+                "forex_markup_pct": 3.5,
+                "reward_point_value_inr": 1.0,
+                "rewards": [
+                    {
+                        "reward_type": "cashback",
+                        "reward_rate": 3.0,
+                        "reward_unit": "percent",
+                        "spend_category": "UPI",
+                        "monthly_cap": None,
+                        "evidence": "3% cashback on UPI scan and pay spends",
+                    }
+                ],
+            },
+            {
+                "card_id": "card-fuel-forex",
+                "issuer": "IDFC FIRST Bank",
+                "card_name": "Zero Forex Fuel Card",
+                "official_url": "https://www.idfcfirstbank.com/fuel",
+                "completeness": 1.0,
+                "card_category": ["fuel", "travel"],
+                "card_network": ["Mastercard"],
+                "upi_enabled": False,
+                "annual_fee": 500.0,
+                "annual_fee_waiver_spend": 50000.0,
+                "forex_markup_pct": 0.0,
+                "fuel_surcharge_waiver_pct": 1.0,
+                "fuel_surcharge_waiver_cap": 250.0,
+                "rewards": [
+                    {
+                        "reward_type": "cashback",
+                        "reward_rate": 5.0,
+                        "reward_unit": "percent",
+                        "spend_category": "Fuel",
+                        "monthly_cap": None,
+                        "evidence": "5% cashback on petrol and diesel fuel spends",
+                    }
+                ],
+            },
+            {
+                "card_id": "card-ineligible",
+                "issuer": "Private Bank",
+                "card_name": "Ultra Reserve Card",
+                "official_url": "https://example.com/ultra",
+                "completeness": 1.0,
+                "card_category": ["travel"],
+                "card_network": ["Visa"],
+                "upi_enabled": True,
+                "annual_fee": 0.0,
+                "forex_markup_pct": 0.0,
+                "eligibility_rules": [
+                    {
+                        "employment_type": "salaried",
+                        "minimum_monthly_salary": 500000.0,
+                        "minimum_age": 21,
+                        "maximum_age": 65,
+                    }
+                ],
+                "rewards": [
+                    {
+                        "reward_type": "cashback",
+                        "reward_rate": 15.0,
+                        "reward_unit": "percent",
+                        "spend_category": "All Spends",
+                        "monthly_cap": None,
+                        "evidence": "15% cashback on all spends",
+                    }
+                ],
+            },
+        ]
+        stack_cards_path = self.tmp_path / "stack_cards.json"
+        stack_cards_path.write_text(json.dumps(stack_cards), encoding="utf-8")
+        app = create_app(cards_path=stack_cards_path, changelog_path=self.changelog_path)
+
+        # 2-card optimization:
+        # Best single = Atlas Travel: online 4.8k + travel 36k + forex 4.8k - forex cost 2.4k - fee 5k = ₹38,200
+        # Best 2-card = Atlas Travel + RuPay UPI LTF: adds ₹5,400 UPI cashback with ₹0 fee -> ₹43,600 (+₹5,400)
+        qs_base = "online=10000&travel=30000&upi=15000&forex=10000&monthly_income=150000&employment_type=salaried&age=30"
+        status, _, body2 = handle_request(app, "GET", "/api/v1/stacks", qs_base + "&max_cards=2")
+        self.assertEqual(status, 200)
+        self.assertEqual(body2["eligible_cards"], 4)  # Ultra Reserve filtered out
+        self.assertEqual(body2["best_single_card"]["card_id"], "card-travel")
+        self.assertEqual(body2["best_single_card"]["net_annual_value_inr"], 38200.0)
+        self.assertIsNone(body2["best_3_card_stack"])
+
+        best2 = body2["best_2_card_stack"]
+        self.assertIsNotNone(best2)
+        self.assertEqual(best2["stack_size"], 2)
+        self.assertEqual(set(best2["card_ids"]), {"card-travel", "card-upi"})
+        self.assertEqual(best2["category_assignments"]["upi"]["card_id"], "card-upi")
+        self.assertEqual(best2["category_assignments"]["travel"]["card_id"], "card-travel")
+        self.assertEqual(best2["category_assignments"]["forex"]["card_id"], "card-travel")
+        self.assertEqual(best2["combined_annual_fee_inr"], 5000.0)
+        self.assertEqual(best2["forex_cost_inr"], 2400.0)
+        self.assertEqual(best2["net_annual_value_inr"], 43600.0)
+        self.assertEqual(best2["extra_value_vs_best_single_inr"], 5400.0)
+
+        # 3-card optimization:
+        # Adds Online Cashback Card for online (₹1.2L >= ₹1L waiver -> fee waived ₹0, 5% = ₹6k vs Atlas 4% = ₹4.8k)
+        # Net = ₹44,800 -> +₹6,600 over best single card, +₹1,200 over best 2-card stack!
+        status, _, body3 = handle_request(app, "GET", "/api/v1/stacks", qs_base + "&max_cards=3")
+        self.assertEqual(status, 200)
+        best3 = body3["best_3_card_stack"]
+        self.assertIsNotNone(best3)
+        self.assertEqual(best3["stack_size"], 3)
+        self.assertEqual(set(best3["card_ids"]), {"card-travel", "card-upi", "card-online"})
+        self.assertEqual(best3["category_assignments"]["online"]["card_id"], "card-online")
+        self.assertEqual(best3["category_assignments"]["upi"]["card_id"], "card-upi")
+        self.assertEqual(best3["category_assignments"]["travel"]["card_id"], "card-travel")
+        self.assertEqual(best3["combined_annual_fee_inr"], 5000.0)
+        self.assertEqual(best3["net_annual_value_inr"], 44800.0)
+        self.assertEqual(best3["extra_value_vs_best_single_inr"], 6600.0)
+        self.assertGreater(best3["net_annual_value_inr"], body3["best_2_card_stack"]["net_annual_value_inr"])
+        self.assertEqual(body3["stacks"][0]["stack_size"], 3)
+        online_entry = next(c for c in best3["cards"] if c["card_id"] == "card-online")
+        self.assertTrue(online_entry["fee_waived"])
+        self.assertEqual(online_entry["effective_annual_fee"], 0.0)
+
+        # Verify per-card fee waiver is checked on ASSIGNED spend (not total wallet spend):
+        # Drop online spend to ₹5,000/mo (₹60,000/yr < ₹1,00,000 waiver) while total spend stays ₹7.2L/yr.
+        # Online card's fee is NOT waived (₹1,000 > ₹600 extra reward), so 2-card stack beats 3-card stack!
+        qs_low_online = "online=5000&travel=30000&upi=15000&forex=10000&monthly_income=150000&employment_type=salaried&age=30&max_cards=3"
+        status, _, body_low = handle_request(app, "GET", "/api/v1/stacks", qs_low_online)
+        self.assertEqual(status, 200)
+        self.assertEqual(body_low["stacks"][0]["stack_size"], 2)
+        self.assertEqual(set(body_low["stacks"][0]["card_ids"]), {"card-travel", "card-upi"})
+        # Check the 3-card stack containing card-online shows fee NOT waived
+        online_3 = next(
+            s for s in body_low["stacks_by_size"]["3"] if "card-online" in s["card_ids"] and "card-travel" in s["card_ids"]
+        )
+        online_card_info = next(c for c in online_3["cards"] if c["card_id"] == "card-online")
+        self.assertFalse(online_card_info["fee_waived"])
+        self.assertEqual(online_card_info["effective_annual_fee"], 1000.0)
+        self.assertEqual(online_card_info["assigned_annual_spend_inr"], 60000.0)
+
+        # Fuel + Zero-Forex routing: card-fuel-forex wins fuel (5% + 1% waiver = ₹3,600) and saves 3.5% forex markup!
+        # User with ₹50k salary (Atlas Travel is ineligible): online=10k, fuel=5k (₹60k/yr >= ₹50k waiver -> ₹0 fee), forex=10k
+        qs_fuel_fx = "online=10000&fuel=5000&forex=10000&monthly_income=50000&employment_type=salaried&age=28&max_cards=2"
+        status, _, body_fx = handle_request(app, "GET", "/api/v1/stacks", qs_fuel_fx)
+        self.assertEqual(status, 200)
+        best_fx2 = body_fx["best_2_card_stack"]
+        self.assertEqual(set(best_fx2["card_ids"]), {"card-online", "card-fuel-forex"})
+        self.assertEqual(best_fx2["category_assignments"]["online"]["card_id"], "card-online")
+        self.assertEqual(best_fx2["category_assignments"]["fuel"]["card_id"], "card-fuel-forex")
+        self.assertEqual(best_fx2["category_assignments"]["forex"]["card_id"], "card-fuel-forex")
+        self.assertEqual(best_fx2["fuel_waiver_inr"], 600.0)
+        self.assertEqual(best_fx2["forex_cost_inr"], 0.0)
+        self.assertEqual(best_fx2["combined_annual_fee_inr"], 0.0)  # Both fees waived on assigned spend!
+        self.assertEqual(best_fx2["net_annual_value_inr"], 9600.0)  # 6000 online + 3000 fuel + 600 waiver
+        self.assertGreater(best_fx2["extra_value_vs_best_single_inr"], 0.0)
+
+        # Invalid max_cards returns 400
+        status, _, _ = handle_request(app, "GET", "/api/v1/stacks", qs_base + "&max_cards=4")
+        self.assertEqual(status, 400)
+        status, _, _ = handle_request(app, "GET", "/api/v1/stacks", qs_base + "&max_cards=1")
+        self.assertEqual(status, 400)
+
+    def test_database_backed_catalog_api_with_sqlite_store(self):
+        db_path = self.tmp_path / "live_catalog.sqlite"
+        store = Store(str(db_path))
+        try:
+            source_1 = {
+                "issuer": "HDFC Bank",
+                "card_name": "Regalia Gold",
+                "source_url": "https://www.hdfcbank.com/regalia-gold",
+            }
+            payload_1 = {
+                "card_category": ["travel"],
+                "card_network": ["Visa"],
+                "upi_enabled": False,
+                "annual_fee": 2500.0,
+                "forex_markup_pct": 3.5,
+                "domestic_lounge_visits": 12,
+                "evidence": {
+                    "annual_fee": ["Annual Fee: Rs. 2,500"],
+                    "forex_markup_pct": ["Forex Markup: 3.5%"],
+                    "domestic_lounge_visits": ["12 complimentary domestic lounge visits"],
+                },
+            }
+            self.assertEqual(
+                store.observe(source_1, payload_1, [], "h1", "html", "2026-01-01T00:00:00+00:00"),
+                "inserted",
+            )
+
+            # Update lounge visits (devaluation)
+            payload_1_v2 = json.loads(json.dumps(payload_1))
+            payload_1_v2["domestic_lounge_visits"] = 8
+            payload_1_v2["evidence"]["domestic_lounge_visits"] = ["8 complimentary domestic lounge visits"]
+            self.assertEqual(
+                store.observe(source_1, payload_1_v2, [], "h2", "html", "2026-02-01T00:00:00+00:00"),
+                "updated",
+            )
+
+            # Flagged critical fee hike -> appears in DB changelog
+            payload_1_v3 = json.loads(json.dumps(payload_1_v2))
+            payload_1_v3["annual_fee"] = 3500.0
+            payload_1_v3["evidence"]["annual_fee"] = ["Annual Fee revised to Rs. 3,500"]
+            self.assertEqual(
+                store.observe(source_1, payload_1_v3, [], "h3", "html", "2026-03-01T00:00:00+00:00"),
+                "flagged",
+            )
+
+            # Second card in DB
+            source_2 = {
+                "issuer": "Axis Bank",
+                "card_name": "Ace Cashback",
+                "source_url": "https://www.axisbank.com/ace",
+            }
+            payload_2 = {
+                "card_category": ["cashback"],
+                "card_network": ["Visa"],
+                "upi_enabled": False,
+                "annual_fee": 499.0,
+                "evidence": {"annual_fee": ["Annual Fee: Rs. 499"]},
+            }
+            self.assertEqual(
+                store.observe(source_2, payload_2, [], "h4", "html", "2026-03-05T00:00:00+00:00"),
+                "inserted",
+            )
+
+            # 1) Direct Store-backed CatalogAPI with TTL caching
+            app = create_app(store=store, cache_seconds=300)
+            status, _, health = handle_request(app, "GET", "/api/v1/health")
+            self.assertEqual(status, 200)
+            self.assertEqual(health["status"], "ok")
+            self.assertEqual(health["backend"], "database")
+            self.assertIsInstance(health["cached_at"], str)
+            self.assertTrue(health["cached_at"])
+            self.assertEqual(health["cache_seconds"], 300.0)
+            self.assertEqual(health["cards_count"], 2)
+            self.assertEqual(health["changelog_events"], 2)
+
+            status, _, cards_resp = handle_request(app, "GET", "/api/v1/cards")
+            self.assertEqual(status, 200)
+            self.assertEqual(cards_resp["total"], 2)
+            card_names = {c["card_name"] for c in cards_resp["items"]}
+            self.assertEqual(card_names, {"Regalia Gold", "Ace Cashback"})
+
+            status, _, filtered = handle_request(app, "GET", "/api/v1/cards", "issuer=hdfc")
+            self.assertEqual(status, 200)
+            self.assertEqual(filtered["total"], 1)
+            self.assertEqual(filtered["items"][0]["card_name"], "Regalia Gold")
+
+            status, _, changelog = handle_request(app, "GET", "/api/v1/changelog", "impact=devaluation")
+            self.assertEqual(status, 200)
+            self.assertEqual(changelog["total_cards"], 2)
+            self.assertEqual(len(changelog["events"]), 2)
+            fields = {e["field"] for e in changelog["events"]}
+            self.assertEqual(fields, {"domestic_lounge_visits", "annual_fee"})
+
+            # Insert a 3rd card into the live store: cached API should still serve 2 until refreshed
+            source_3 = {
+                "issuer": "SBI Card",
+                "card_name": "Cashback SBI Card",
+                "source_url": "https://www.sbicard.com/cashback",
+            }
+            payload_3 = {
+                "card_category": ["cashback"],
+                "annual_fee": 999.0,
+                "evidence": {"annual_fee": ["Annual Fee: Rs. 999"]},
+            }
+            self.assertEqual(
+                store.observe(source_3, payload_3, [], "h5", "html", "2026-03-10T00:00:00+00:00"),
+                "inserted",
+            )
+            status, _, cached_health = handle_request(app, "GET", "/api/v1/health")
+            self.assertEqual(cached_health["cards_count"], 2)
+            self.assertEqual(cached_health["cached_at"], health["cached_at"])
+
+            # Force refresh picks up the 3rd card immediately
+            app.refresh()
+            status, _, refreshed_health = handle_request(app, "GET", "/api/v1/health")
+            self.assertEqual(refreshed_health["cards_count"], 3)
+
+            # 2) sqlite_path mode with cache_seconds=0 refreshes live on every request
+            app_sqlite = create_app(sqlite_path=db_path, cache_seconds=0)
+            status, _, health_sq = handle_request(app_sqlite, "GET", "/api/v1/health")
+            self.assertEqual(status, 200)
+            self.assertEqual(health_sq["backend"], "database")
+            self.assertEqual(health_sq["cards_count"], 3)
+
+            # 3) Env-var driven database mode (MFAPIS_API_USE_DB=1 + DATABASE_URL + MFAPIS_API_CACHE_SECONDS)
+            sqlite_url = f"sqlite:///{db_path}"
+            with mock.patch.dict(
+                os.environ,
+                {
+                    "MFAPIS_API_USE_DB": "1",
+                    "DATABASE_URL": sqlite_url,
+                    "MFAPIS_API_CACHE_SECONDS": "45",
+                },
+                clear=False,
+            ):
+                app_env = create_app()
+                status, _, health_env = handle_request(app_env, "GET", "/api/v1/health")
+                self.assertEqual(status, 200)
+                self.assertEqual(health_env["backend"], "database")
+                self.assertEqual(health_env["cache_seconds"], 45.0)
+                self.assertEqual(health_env["cards_count"], 3)
+                self.assertEqual(health_env["changelog_events"], 2)
+        finally:
+            store.db.close()
+
     def test_real_catalog_smoke(self):
         real_cards = Path(__file__).resolve().parents[1] / "data" / "cards.json"
         if not real_cards.exists():
@@ -440,6 +841,7 @@ class RestAPITests(unittest.TestCase):
         app = create_app(cards_path=real_cards, changelog_path=self.tmp_path / "missing_changelog.json")
         status, _, health = handle_request(app, "GET", "/api/v1/health")
         self.assertEqual(status, 200)
+        self.assertEqual(health["backend"], "json")
         self.assertGreater(health["cards_count"], 0)
 
         status, _, rec = handle_request(
@@ -450,6 +852,19 @@ class RestAPITests(unittest.TestCase):
         )
         self.assertEqual(status, 200)
         self.assertEqual(len(rec["recommendations"]), 5)
+
+        status, _, stacks = handle_request(
+            app,
+            "GET",
+            "/api/v1/stacks",
+            "online=15000&upi=5000&dining=5000&travel=10000&fuel=3000&utilities=4000&forex=2000&max_cards=3&top=3",
+        )
+        self.assertEqual(status, 200)
+        self.assertIsNotNone(stacks["best_single_card"])
+        self.assertIsNotNone(stacks["best_2_card_stack"])
+        self.assertIsNotNone(stacks["best_3_card_stack"])
+        self.assertGreaterEqual(stacks["best_2_card_stack"]["extra_value_vs_best_single_inr"], 0.0)
+        self.assertGreaterEqual(stacks["best_3_card_stack"]["extra_value_vs_best_single_inr"], 0.0)
 
 
 if __name__ == "__main__":

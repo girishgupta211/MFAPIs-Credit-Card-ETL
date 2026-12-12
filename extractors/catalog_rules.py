@@ -280,9 +280,63 @@ class SbiCardRules(IssuerRules):
         return sorted(set(issues))
 
 
+class HdfcBankRules(IssuerRules):
+    """HDFC Bank FAQ fee disambiguation when Metal/current and legacy plastic variants share one page."""
+
+    def apply(
+        self,
+        payload,
+        lines,
+        *,
+        source=None,
+        warnings=None,
+        terms_lines=None,
+        terms_url=None,
+        fee_schedule=None,
+        sample=False,
+    ):
+        issues = super().apply(
+            payload,
+            lines,
+            source=source,
+            warnings=warnings,
+            terms_lines=terms_lines,
+            terms_url=terms_url,
+            fee_schedule=fee_schedule,
+            sample=sample,
+        )
+        card_name = (source or {}).get("card_name", "")
+        if not sample and card_name:
+            tokens = [
+                t
+                for t in re.findall(r"[a-z0-9]+", card_name.lower())
+                if t not in {"hdfc", "bank", "credit", "card", "edition"}
+            ]
+            faq_pattern = re.compile(
+                r"joining fee of (?:₹|INR|Rs\.?)\s*([\d,]+).*?(?:annual(?:\s+renewal)?|renewal)\s+fee of (?:₹|INR|Rs\.?)\s*([\d,]+)",
+                re.I,
+            )
+            for line in lines:
+                norm = " ".join(line.split())
+                if tokens and all(t in norm.lower() for t in tokens):
+                    match = faq_pattern.search(norm)
+                    if match:
+                        for key, value in zip(("joining_fee", "annual_fee"), match.groups()):
+                            payload[key] = float(value.replace(",", ""))
+                            payload["evidence"][key] = [norm]
+                        issues = [
+                            w
+                            for w in issues
+                            if w not in {"conflicting joining_fee", "conflicting annual_fee"}
+                        ]
+                        break
+        return sorted(set(issues))
+
+
 DEFAULT_RULES = IssuerRules()
 ISSUER_RULES = {
     "AU Small Finance Bank": AuBankRules(),
+    "HDFC Bank": HdfcBankRules(),
     "HSBC": HsbcRules(),
     "IDFC FIRST Bank": IdfcFirstRules(),
     "SBI Card": SbiCardRules(),

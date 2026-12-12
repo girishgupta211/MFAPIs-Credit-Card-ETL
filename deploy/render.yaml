@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: mfapis-credit-card-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: MFAPIS_CARDS_PATH
+        value: /app/data/cards.json
+      - key: MFAPIS_CHANGELOG_PATH
+        value: /app/docs/data/changelog.json
