@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 import heapq
 import hmac
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import inspect
 from itertools import combinations
 import json
 import os
@@ -1155,6 +1156,72 @@ def _normalize_review_overrides(raw_overrides):
     return parsed or None
 
 
+_SECRET_KEY_RE = re.compile(
+    r"(?:token|secret|password|passwd|database_url|dsn|api_key|private_key|credential)",
+    re.IGNORECASE,
+)
+
+
+def _call_with_supported_kwargs(func, candidate_kwargs):
+    try:
+        sig = inspect.signature(func)
+    except (TypeError, ValueError):
+        return func(**candidate_kwargs)
+    params = sig.parameters
+    if any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values()):
+        return func(**candidate_kwargs)
+    filtered = {k: v for k, v in candidate_kwargs.items() if k in params}
+    return func(**filtered)
+
+
+def _sanitize_secrets(obj, extra_secrets=()):
+    if isinstance(obj, dict):
+        cleaned = {}
+        for key, val in obj.items():
+            if _SECRET_KEY_RE.search(str(key)):
+                continue
+            cleaned[key] = _sanitize_secrets(val, extra_secrets=extra_secrets)
+        return cleaned
+    if isinstance(obj, list):
+        return [_sanitize_secrets(item, extra_secrets=extra_secrets) for item in obj]
+    if isinstance(obj, tuple):
+        return [_sanitize_secrets(item, extra_secrets=extra_secrets) for item in obj]
+    if isinstance(obj, str):
+        text = obj
+        for secret in extra_secrets:
+            if secret and secret in text:
+                text = text.replace(secret, "[REDACTED]")
+        return text
+    return obj
+
+
+def _parse_optional_json_object(raw_body):
+    if raw_body is None:
+        return {}
+    if isinstance(raw_body, dict):
+        return raw_body
+    if isinstance(raw_body, bytes):
+        if not raw_body.strip():
+            return {}
+        try:
+            parsed = json.loads(raw_body.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise ValueError(f"invalid JSON request body: {exc}") from exc
+    elif isinstance(raw_body, str):
+        if not raw_body.strip():
+            return {}
+        try:
+            parsed = json.loads(raw_body)
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"invalid JSON request body: {exc}") from exc
+    else:
+        raise ValueError("JSON request body must be an object")
+
+    if not isinstance(parsed, dict):
+        raise ValueError("JSON request body must be an object")
+    return parsed
+
+
 class CatalogAPI:
     def __init__(
         self,
@@ -1166,10 +1233,25 @@ class CatalogAPI:
         cache_seconds=None,
         transfers_path=None,
         admin_token=None,
+        repo_root=None,
+        scheduler_state_path=None,
+        auto_heal_state_path=None,
+        data_dir=None,
+        docs_data_dir=None,
     ):
         explicit_json = cards_path is not None or changelog_path is not None
         use_db_env = _parse_bool(os.environ.get("MFAPIS_API_USE_DB") or "0")
         env_db_url = (os.environ.get("DATABASE_URL") or "").strip() or None
+
+        self._repo_root = Path(repo_root) if repo_root is not None else ROOT
+        self._data_dir = Path(data_dir) if data_dir is not None else None
+        self._docs_data_dir = Path(docs_data_dir) if docs_data_dir is not None else None
+        self._scheduler_state_path = (
+            Path(scheduler_state_path) if scheduler_state_path is not None else None
+        )
+        self._auto_heal_state_path = (
+            Path(auto_heal_state_path) if auto_heal_state_path is not None else None
+        )
 
         if cache_seconds is None:
             env_cache = (os.environ.get("MFAPIS_API_CACHE_SECONDS") or "").strip()
@@ -1234,6 +1316,50 @@ class CatalogAPI:
         self.cards_by_id = {}
         self.changelog = {"generated_at": None, "total_cards": 0, "events": []}
         self._reload()
+
+    @property
+    def repo_root(self):
+        return self._repo_root
+
+    @repo_root.setter
+    def repo_root(self, value):
+        self._repo_root = Path(value) if value is not None else ROOT
+
+    @property
+    def data_dir(self):
+        if self._data_dir is not None:
+            return self._data_dir
+        return self._repo_root / "data"
+
+    @data_dir.setter
+    def data_dir(self, value):
+        self._data_dir = Path(value) if value is not None else None
+
+    @property
+    def docs_data_dir(self):
+        if self._docs_data_dir is not None:
+            return self._docs_data_dir
+        return self._repo_root / "docs" / "data"
+
+    @docs_data_dir.setter
+    def docs_data_dir(self, value):
+        self._docs_data_dir = Path(value) if value is not None else None
+
+    @property
+    def scheduler_state_path(self):
+        return self._scheduler_state_path
+
+    @scheduler_state_path.setter
+    def scheduler_state_path(self, value):
+        self._scheduler_state_path = Path(value) if value is not None else None
+
+    @property
+    def auto_heal_state_path(self):
+        return self._auto_heal_state_path
+
+    @auto_heal_state_path.setter
+    def auto_heal_state_path(self, value):
+        self._auto_heal_state_path = Path(value) if value is not None else None
 
     def _is_cache_expired(self):
         if self._loaded_monotonic is None:
@@ -1364,13 +1490,15 @@ class CatalogAPI:
         params = parse_qs(qs, keep_blank_values=False)
 
         if method == "POST":
-            if clean_path != "/api/v1/admin/review":
+            if clean_path not in ("/api/v1/admin/review", "/api/v1/admin/auto-heal"):
                 return 405, resp_headers, {"error": "method not allowed"}
             if not self._authorize_admin(headers):
                 resp_headers["WWW-Authenticate"] = "Bearer"
                 return 401, resp_headers, {"error": "unauthorized"}
             try:
-                return self._handle_admin_review(resp_headers, body)
+                if clean_path == "/api/v1/admin/review":
+                    return self._handle_admin_review(resp_headers, body)
+                return self._handle_admin_auto_heal(resp_headers, body)
             except ValueError as exc:
                 return 400, resp_headers, {"error": str(exc)}
 
@@ -1388,6 +1516,9 @@ class CatalogAPI:
             if clean_path == "/api/v1/health":
                 cards, _cards_by_id, changelog, cached_at = self._get_snapshot()
                 return 200, resp_headers, self._handle_health(cards, changelog, cached_at)
+            if clean_path == "/api/v1/etl/status":
+                cards, _cards_by_id, changelog, cached_at = self._get_snapshot()
+                return 200, resp_headers, self._handle_etl_status(params, cards, changelog, cached_at)
             if clean_path == "/api/v1/cards":
                 cards, _cards_by_id, _changelog, _cached_at = self._get_snapshot()
                 return 200, resp_headers, self._handle_cards(params, cards)
@@ -1789,6 +1920,156 @@ class CatalogAPI:
             "decision": decision,
         }
 
+    def _secret_values(self):
+        secrets = []
+        for val in (
+            self._admin_token,
+            self._database_url,
+            os.environ.get("DATABASE_URL"),
+            os.environ.get("MFAPIS_ADMIN_TOKEN"),
+        ):
+            if val and str(val).strip():
+                secrets.append(str(val).strip())
+        return tuple(secrets)
+
+    def _build_scheduler(self, healer=None):
+        from pipeline.scheduler import ETLScheduler
+
+        kwargs = {"repo_root": self.repo_root}
+        local_config = self.repo_root / "config" / "schedule.json"
+        default_config = ROOT / "config" / "schedule.json"
+        if not local_config.exists() and default_config.exists():
+            kwargs["config_path"] = default_config
+        if self.scheduler_state_path is not None:
+            kwargs["state_path"] = self.scheduler_state_path
+        if healer is not None:
+            kwargs["healer"] = healer
+        return _call_with_supported_kwargs(ETLScheduler, kwargs)
+
+    def _build_auto_healer(self):
+        from pipeline.auto_heal import AutoHealer
+
+        kwargs = {"repo_root": self.repo_root}
+        if self.auto_heal_state_path is not None:
+            kwargs["state_path"] = self.auto_heal_state_path
+        elif self._data_dir is not None and self._repo_root.resolve() == ROOT.resolve():
+            kwargs["state_path"] = self._data_dir.parent / "artifacts" / "auto_heal_state.json"
+        return _call_with_supported_kwargs(AutoHealer, kwargs)
+
+    def _auto_heal_path_kwargs(self):
+        kwargs = {
+            "data_dir": self.data_dir,
+            "docs_data_dir": self.docs_data_dir,
+        }
+        if self._data_dir is not None and self._repo_root.resolve() == ROOT.resolve():
+            kwargs["backup_dir"] = self._data_dir.parent / "artifacts" / "backups"
+        return kwargs
+
+    def _handle_etl_status(self, params, cards, changelog, cached_at):
+        stale_days_raw = self._first(params, "stale_days")
+        stale_days = (
+            _parse_int(stale_days_raw, "stale_days", minimum=1, maximum=3650)
+            if stale_days_raw is not None
+            else None
+        )
+
+        healer = None
+        try:
+            healer = self._build_auto_healer()
+            check_kwargs = dict(self._auto_heal_path_kwargs(), repair=False)
+            if stale_days is not None:
+                check_kwargs["stale_days"] = stale_days
+            health_summary = _call_with_supported_kwargs(healer.run_health_check, check_kwargs)
+        except ImportError as exc:
+            health_summary = {
+                "available": False,
+                "status": "unavailable",
+                "error": f"pipeline.auto_heal unavailable: {exc}",
+                "checks": [],
+                "issues": [],
+            }
+
+        try:
+            scheduler = self._build_scheduler(healer=healer)
+            scheduler_status = scheduler.get_status()
+        except (ImportError, FileNotFoundError) as exc:
+            scheduler_status = {
+                "available": False,
+                "error": f"pipeline.scheduler unavailable: {exc}",
+                "jobs": [],
+            }
+
+        payload = {
+            "status": "ok",
+            "checked_at": _utc_now(),
+            "backend": self.backend,
+            "cached_at": cached_at,
+            "cards_count": len(cards),
+            "changelog_events": len(changelog.get("events") or []),
+            "scheduler": scheduler_status,
+            "health": health_summary,
+        }
+        return _sanitize_secrets(payload, extra_secrets=self._secret_values())
+
+    def _handle_admin_auto_heal(self, resp_headers, raw_body):
+        payload = _parse_optional_json_object(raw_body)
+
+        raw_dry_run = payload.get("dry_run", False)
+        if raw_dry_run is None:
+            dry_run = False
+        elif isinstance(raw_dry_run, bool):
+            dry_run = raw_dry_run
+        elif isinstance(raw_dry_run, str):
+            dry_run = _parse_bool(raw_dry_run)
+        elif isinstance(raw_dry_run, int) and raw_dry_run in (0, 1):
+            dry_run = bool(raw_dry_run)
+        else:
+            raise ValueError("dry_run must be a boolean")
+
+        raw_stale_days = payload.get("stale_days", 14)
+        if raw_stale_days is None:
+            stale_days = 14
+        elif isinstance(raw_stale_days, bool):
+            raise ValueError("stale_days must be an integer")
+        else:
+            stale_days = _parse_int(raw_stale_days, "stale_days", minimum=1, maximum=3650)
+
+        try:
+            healer = self._build_auto_healer()
+        except ImportError as exc:
+            return 503, resp_headers, {"error": f"pipeline.auto_heal unavailable: {exc}"}
+
+        report = _call_with_supported_kwargs(
+            healer.run_health_check,
+            dict(
+                self._auto_heal_path_kwargs(),
+                repair=True,
+                dry_run=dry_run,
+                stale_days=stale_days,
+            ),
+        )
+
+        refreshed = False
+        if not dry_run:
+            self.refresh(force=True)
+            refreshed = True
+
+        if isinstance(report, dict):
+            result = dict(report)
+            result.setdefault("status", "ok")
+        else:
+            result = {"status": "ok", "result": report}
+
+        result["dry_run"] = dry_run
+        result["stale_days"] = stale_days
+        result["refreshed"] = refreshed
+        result["cached_at"] = self.cached_at
+        result["report"] = report
+        return 200, resp_headers, _sanitize_secrets(result, extra_secrets=self._secret_values())
+
+
+CatalogApp = CatalogAPI
+
 
 def create_app(
     cards_path=None,
@@ -1799,6 +2080,11 @@ def create_app(
     cache_seconds=None,
     transfers_path=None,
     admin_token=None,
+    repo_root=None,
+    scheduler_state_path=None,
+    auto_heal_state_path=None,
+    data_dir=None,
+    docs_data_dir=None,
 ):
     return CatalogAPI(
         cards_path=cards_path,
@@ -1809,6 +2095,11 @@ def create_app(
         cache_seconds=cache_seconds,
         transfers_path=transfers_path,
         admin_token=admin_token,
+        repo_root=repo_root,
+        scheduler_state_path=scheduler_state_path,
+        auto_heal_state_path=auto_heal_state_path,
+        data_dir=data_dir,
+        docs_data_dir=docs_data_dir,
     )
 
 
@@ -1827,6 +2118,11 @@ def make_server(
     cache_seconds=None,
     transfers_path=None,
     admin_token=None,
+    repo_root=None,
+    scheduler_state_path=None,
+    auto_heal_state_path=None,
+    data_dir=None,
+    docs_data_dir=None,
 ):
     app = create_app(
         cards_path=cards_path,
@@ -1837,6 +2133,11 @@ def make_server(
         cache_seconds=cache_seconds,
         transfers_path=transfers_path,
         admin_token=admin_token,
+        repo_root=repo_root,
+        scheduler_state_path=scheduler_state_path,
+        auto_heal_state_path=auto_heal_state_path,
+        data_dir=data_dir,
+        docs_data_dir=docs_data_dir,
     )
 
     class RequestHandler(BaseHTTPRequestHandler):
@@ -1925,6 +2226,7 @@ def cli(argv=None):
     parser.add_argument("--database-url", default=None, help="Database URL (PostgreSQL or sqlite:///)")
     parser.add_argument("--cache-seconds", type=float, default=None, help="Catalog cache TTL in seconds")
     parser.add_argument("--admin-token", default=None, help="Optional Bearer token for /api/v1/admin/* endpoints")
+    parser.add_argument("--repo-root", type=Path, default=None, help="Repository root for ETL status and auto-heal")
     args = parser.parse_args(argv)
 
     server = make_server(
@@ -1937,6 +2239,7 @@ def cli(argv=None):
         cache_seconds=args.cache_seconds,
         transfers_path=args.transfers,
         admin_token=args.admin_token,
+        repo_root=args.repo_root,
     )
     print(f"Serving MFAPIs catalog API on http://{args.host}:{args.port}", flush=True)
     try:

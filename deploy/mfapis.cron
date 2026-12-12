@@ -1,3 +1,9 @@
-# Install on the persistent ETL host with crontab.
-# .env defines DATABASE_URL (persistent PostgreSQL) and ARCHIVE_S3_BUCKET / ARCHIVE_DIR.
-15 2 * * 1 cd /opt/mfapis && set -a && . ./.env && set +a && flock -n /opt/mfapis/run.lock sh -c '.venv/bin/python -m pipeline.coverage && pg_dump -Fc --no-owner --no-acl "$DATABASE_URL" > /var/backups/mfapis/catalog-$(date -u +\%Y\%m\%d).dump' >> etl.log 2>&1
+# Install on the persistent ETL host with: crontab deploy/mfapis.cron
+# /opt/mfapis/.env defines DATABASE_URL (persistent PostgreSQL), ARCHIVE_S3_BUCKET / ARCHIVE_DIR,
+# and optional MFAPIS_ADMIN_TOKEN (Bearer auth for /api/v1/admin/* endpoints).
+
+# Weekly full catalog refresh + verified PostgreSQL backup (Mondays 02:15 UTC)
+15 2 * * 1 cd /opt/mfapis && set -a && . ./.env && set +a && flock -n /opt/mfapis/run.lock sh -c 'set -eu; .venv/bin/python -m pipeline.scheduler --run-now live_catalog_etl; mkdir -p /var/backups/mfapis; DUMP="/var/backups/mfapis/catalog-$(date -u +\%Y\%m\%d).dump"; pg_dump -Fc --no-owner --no-acl "$DATABASE_URL" > "$DUMP"; test -s "$DUMP" && pg_restore --list "$DUMP" >/dev/null' >> /opt/mfapis/etl.log 2>&1
+
+# Every-6-hour auto-heal & freshness watchdog (serialized with full ETL via flock)
+0 */6 * * * cd /opt/mfapis && set -a && . ./.env && set +a && flock -n /opt/mfapis/run.lock .venv/bin/python -m pipeline.scheduler --run-now health_auto_heal >> /opt/mfapis/auto_heal.log 2>&1

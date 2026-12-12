@@ -2,7 +2,7 @@
 
 An **evidence-first, auditable ETL pipeline, PostgreSQL catalog, REST API, and Apple Liquid Glass discovery platform** for Indian credit cards. Every extracted financial value keeps its exact official source line, source URL, and SHA-256 archived raw HTML/PDF digest. Missing values remain `null` (never guessed as `0`).
 
-> **Live Catalog Snapshot:** **306** verified Indian credit cards across **10** active live issuers (**23** issuers configured in `config/issuers.json` / **501** mapped product URLs), **51** official RBI MITC/KFS PDFs parsed live, **134** airport lounge cards & **9** verified loyalty transfer partners (`docs/data/transfers.json`), **6** auto-generated editorial insights, **330** programmatic SEO URLs, an installable Light/Dark Liquid Glass PWA, and **116** automated unit tests.
+> **Live Catalog Snapshot:** **306** verified Indian credit cards across **10** active live issuers (**23** issuers configured in `config/issuers.json` / **501** mapped product URLs), **51** official RBI MITC/KFS PDFs parsed live, **134** airport lounge cards & **9** verified loyalty transfer partners (`docs/data/transfers.json`), **6** auto-generated editorial insights, **330** programmatic SEO URLs, an installable Light/Dark Liquid Glass PWA with **Global Spotlight Search (`⌘K`)**, a built-in **ETL Scheduler & Self-Healing System**, and **198** automated tests.
 
 ---
 
@@ -10,7 +10,13 @@ An **evidence-first, auditable ETL pipeline, PostgreSQL catalog, REST API, and A
 
 ```mermaid
 flowchart TD
+    subgraph Orchestrate["0. ETL Scheduler & Self-Healing Control Plane"]
+        SchedCfg["config/schedule.json (IST Cron DAG)"] --> Sched["pipeline/scheduler.py (Cron Parser, LockManager, Daemon & Rollback Guard)"]
+        Healer["pipeline/auto_heal.py (Circuit Breakers, Backoff, .bank.in URL Heal, Artifact Repair)"] <--> Sched
+    end
+
     subgraph Discovery["1. Source Discovery (robots.txt compliant)"]
+        Sched --> Disc
         Issuers["config/issuers.json (23 Indian Issuers)"] --> Disc["pipeline/discovery.py (XML Sitemaps + Listing Pages)"]
         Disc --> Manifest["config/products.json (501 Official HTTPS URLs)"]
     end
@@ -39,7 +45,9 @@ flowchart TD
     subgraph Serve["5. Serving, Analytics & Publishing Layer"]
         DB --> Views["SQL Views (mf_card_decision_profile, mf_credit_card_master, mf_review_queue)"]
         DB --> Export["data/cards.json + quality.json + field-gaps.json"]
-        DB --> API["api/server.py (REST API: /cards, /compare, /recommend, /stacks, /ask, /transfers, /admin/review)"]
+        DB --> API["api/server.py (REST API: /cards, /compare, /recommend, /stacks, /ask, /transfers, /etl/status, /admin/*)"]
+        Sched --> API
+        Healer --> API
         Export --> API
         Assistant["pipeline/assistant.py (Deterministic NL Card Assistant)"] --> API
         Export --> Changelog["pipeline/changelog.py (Devaluation & Term-Change Diff)"]
@@ -235,6 +243,10 @@ python main.py
 |---|---|
 | **Auto-discover official card URLs (23 issuers)** | `python -m pipeline.discovery` |
 | **Live collection + MITC PDFs + official fallbacks** | `MFAPIS_FETCH_MITC=1 python -m pipeline.coverage` |
+| **Inspect ETL schedule, next runs & status** | `python -m pipeline.scheduler --status` *(add `--json` for machine output)* |
+| **Run scheduled job immediately (with rollback guard)** | `python -m pipeline.scheduler --run-now live_catalog_etl` *(or `--run-now health_auto_heal --dry-run`)* |
+| **Run continuous ETL Scheduler daemon** | `python -m pipeline.scheduler --daemon --tick-seconds 30` |
+| **Audit / Auto-heal catalog, locks & derived artifacts** | `python -m pipeline.auto_heal --check` / `python -m pipeline.auto_heal --repair` |
 | **Offline 2-pass sample rehearsal** | `python main.py --sample --sqlite demo.sqlite --output demo` |
 | **Approve flagged change (with optional overrides)** | `python main.py --review <UUID> --decision approve [--set annual_fee=12500] [--reviewer alice]` |
 | **Reject flagged change** | `python main.py --review <UUID> --decision reject [--reviewer alice]` |
@@ -245,10 +257,16 @@ python main.py
 | **Generate static SEO pages & sitemap** | `python -m pipeline.seo_generator --input data/cards.json --output docs --base-url https://<user>.github.io/<repo>` |
 | **Start REST API + Visual Review UI** | `python -m api.server --port 8080` *(set `MFAPIS_API_USE_DB=1`, `DATABASE_URL`, and optional `MFAPIS_ADMIN_TOKEN` for live DB & `/admin/review`)* |
 | **Preview Liquid Glass PWA locally** | `python3 -m http.server 8000 -d docs` |
-| **Run full test suite (116 tests)** | `python -m unittest discover -s tests -v` *(set `TEST_POSTGRES=1` for PostgreSQL 16)* |
+| **Run full test suite (198 tests)** | `python -m unittest discover -s tests -v` *(set `TEST_POSTGRES=1` for PostgreSQL 16)* |
+
+### ETL Scheduler & Auto-Heal System (`pipeline/scheduler.py`, `pipeline/auto_heal.py`, `config/schedule.json`)
+- **Declarative IST Cron DAG (`config/schedule.json`):** Schedules `url_discovery` (Sun 01:00 IST), `live_catalog_etl` (Mon 02:15 IST, auto-cascading `derived_artifacts`), `derived_artifacts` (Mon 03:45 IST), and `health_auto_heal` (every 6 hours) using a zero-dependency 5-field cron engine (`CronSchedule`) with single-fire protection and exclusive PID lockfiles (`LockManager`).
+- **8-Category Failure Classification & Resilience:** Classifies `transient_network`, `domain_migration`, `url_moved_404`, `waf_or_robots_blocked`, `parse_drift`, `artifact_corrupt_or_missing`, and `db_lock_or_connection`; applies bounded exponential-backoff retry (`retry_with_backoff`) strictly on retryable errors and per-issuer circuit breakers (`IssuerCircuitBreaker`: `closed → open → half_open → closed`).
+- **Evidence-First URL & Artifact Self-Healing:** Automatically resolves RBI `.bank.in` domain migrations, same-domain URL moves (strict HTTPS + same-issuer similarity `≥ 0.72`), and official MITC/KFS PDF fallbacks; cleans dead-PID stale lockfiles (`heal_stale_lock`); enforces a catastrophic-drop non-regression guard (`min_retention_ratio = 0.70`) so a broken scrape never overwrites `data/cards.json`; and atomically repairs missing/corrupt `docs/data/*.json` artifacts from verified `data/cards.json`.
 
 ### REST API & Admin Review Endpoints (`api/server.py`)
 - `GET /api/v1/health` — Backend (`json` / `database`), cache timestamp, card count
+- `GET /api/v1/etl/status` — Live ETL scheduler jobs, next run times, recent run history, freshness SLA, circuit breakers, and read-only artifact health audit (with automatic secret sanitization)
 - `GET /api/v1/cards` — Filter by `issuer`, `category`, `network`, `upi`, `max_fee`, `min_lounge`, `q`, `limit`, `offset`
 - `GET /api/v1/cards/<card_id>` — Full verified card record with source evidence
 - `GET /api/v1/compare?ids=<id1>,<id2>` — Side-by-side comparison payload
@@ -259,8 +277,10 @@ python main.py
 - `GET /api/v1/changelog` — Verified devaluations & improvements (`?impact=devaluation`)
 - `GET /admin/review` — Apple Liquid Glass Visual Review Queue Workbench (`api/review_ui.html`) for inspecting side-by-side diffs and approving/rejecting flagged changes
 - `GET /api/v1/admin/review-queue` & `POST /api/v1/admin/review` — Auth-gated review queue API (enforces `Authorization: Bearer $MFAPIS_ADMIN_TOKEN` when configured)
+- `POST /api/v1/admin/auto-heal` — Auth-gated on-demand artifact & health auto-heal trigger (`{ "dry_run": false, "stale_days": 14 }`) with instant API cache refresh
 
 ### Liquid Glass Discovery PWA (`docs/`)
+- **Global Spotlight Search (`⌘K` / `/`):** Always-accessible navbar Search button opening a frosted overlay that searches all 306 credit cards, plain-English Instant Answers, airline/hotel transfer partners, Priority Pass/DreamFolks lounge networks, editorial insights, recent card changes, and quick-jump tools simultaneously.
 - **My Wallet (`#wallet`):** Save the cards you already own locally (`localStorage`) and tap 11 Indian swipe scenarios (*Swiggy, Zomato, Amazon, Flipkart, UPI, Fuel, Flights, Forex, Rent, Utilities, Airport Lounge*) for instant best-card guidance plus verified reward-exclusion warnings.
 - **30-Second Guided Quiz (`#quiz`):** 4-step wizard outputting your Top 3 verified matches with plain-English fit reasons.
 - **Instant Natural-Language Ask:** Ask plain-English questions directly from the Discover hero with instant evidence-grounded matches.

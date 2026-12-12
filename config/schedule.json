@@ -1,0 +1,50 @@
+{
+  "timezone": "Asia/Kolkata",
+  "tick_seconds": 30,
+  "lock_max_age_seconds": 7200,
+  "stale_days_threshold": 14,
+  "min_retention_ratio": 0.7,
+  "circuit_breaker": {
+    "failure_threshold": 3,
+    "cooldown_seconds": 1800
+  },
+  "jobs": [
+    {
+      "name": "url_discovery",
+      "description": "Auto-discover official card URLs from configured Indian bank sitemaps and listing pages",
+      "cron": "0 1 * * 0",
+      "enabled": true,
+      "max_retries": 2,
+      "retry_base_delay_seconds": 5.0,
+      "depends_on": []
+    },
+    {
+      "name": "live_catalog_etl",
+      "description": "Collect live official pages, linked MITC/KFS PDFs, and official document fallbacks with non-regression rollback protection",
+      "cron": "15 2 * * 1",
+      "enabled": true,
+      "max_retries": 3,
+      "retry_base_delay_seconds": 10.0,
+      "depends_on": [],
+      "triggers": ["derived_artifacts"]
+    },
+    {
+      "name": "derived_artifacts",
+      "description": "Regenerate changelog.json, insights.json, transfers.json, static SEO pages, and dispatch devaluation alerts",
+      "cron": "45 3 * * 1",
+      "enabled": true,
+      "max_retries": 2,
+      "retry_base_delay_seconds": 5.0,
+      "depends_on": ["live_catalog_etl"]
+    },
+    {
+      "name": "health_auto_heal",
+      "description": "Audit catalog freshness, lock health, circuit breakers, and auto-heal missing or corrupted derived artifacts",
+      "cron": "0 */6 * * *",
+      "enabled": true,
+      "max_retries": 1,
+      "retry_base_delay_seconds": 2.0,
+      "depends_on": []
+    }
+  ]
+}
