@@ -333,3 +333,86 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(reopened.export()[0]["annual_fee"], 600.0)
             finally:
                 reopened.db.close()
+
+    def test_db_architectural_constraints_and_audit_trail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = open_store()
+            try:
+                source = dict(
+                    card_name="Audit Trail Card",
+                    issuer="Fixture",
+                    source_url="https://example.org/audit-trail",
+                    observed_at=now(),
+                    evidence=["Annual fee: INR 200"],
+                )
+                rep1 = execute(store, [source], Path(tmp), True)
+                hist_row = store.sql(
+                    "SELECT entity_id, run_id FROM mf_history WHERE verification_status='inserted'"
+                ).fetchone()
+                self.assertEqual(str(hist_row[1]), rep1["run_id"])
+
+                # Trigger flagged change & verify DB enforces at most 1 open flag per entity_id
+                source["evidence"] = ["Annual fee: INR 500"]
+                source["observed_at"] = now()
+                execute(store, [source], Path(tmp), True)
+                entity_id = hist_row[0]
+                with self.assertRaises(Exception):
+                    with store.transaction():
+                        store.sql(
+                            "INSERT INTO mf_history ("
+                            "observation_id, entity_id, source_url, source_type, extracted_at, last_seen_at, "
+                            "content_hash, candidate_hash, verification_status, candidate, issues, base_version"
+                            ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                            (
+                                "00000000-0000-0000-0000-000000000099",
+                                entity_id,
+                                "https://example.org/audit-trail",
+                                "mapped_excerpt",
+                                now(),
+                                now(),
+                                "h1",
+                                "c2",
+                                "flagged",
+                                "{}",
+                                "[]",
+                                1,
+                            ),
+                        )
+
+                # Verify CHECK constraint rejects invalid verification_status
+                with self.assertRaises(Exception):
+                    with store.transaction():
+                        store.sql(
+                            "INSERT INTO mf_history ("
+                            "observation_id, entity_id, source_url, source_type, extracted_at, last_seen_at, "
+                            "content_hash, candidate_hash, verification_status, candidate, issues, base_version"
+                            ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                            (
+                                "00000000-0000-0000-0000-000000000098",
+                                entity_id,
+                                "https://example.org/audit-trail",
+                                "mapped_excerpt",
+                                now(),
+                                now(),
+                                "h1",
+                                "c3",
+                                "invalid_status",
+                                "{}",
+                                "[]",
+                                1,
+                            ),
+                        )
+
+                # Approve and verify reviewed_at & reviewed_by audit columns are stamped
+                obs_id = store.sql(
+                    "SELECT observation_id FROM mf_history WHERE verification_status='flagged'"
+                ).fetchone()[0]
+                review(store, obs_id, "approve", reviewer="architect-qa")
+                audited = store.sql(
+                    "SELECT reviewed_at, reviewed_by FROM mf_history WHERE observation_id=?",
+                    (obs_id,),
+                ).fetchone()
+                self.assertIsNotNone(audited[0])
+                self.assertEqual(audited[1], "architect-qa")
+            finally:
+                store.db.close()

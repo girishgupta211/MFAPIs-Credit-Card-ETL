@@ -293,6 +293,7 @@ class Store:
         self,
         *,
         card,
+        run_id,
         issuer,
         name,
         url,
@@ -325,11 +326,13 @@ class Store:
                         (row_id,),
                     )
             self.sql(
-                "UPDATE mf_history SET source_url=?, source_type=?, last_seen_at=?, content_hash=?, "
-                "archive_path=COALESCE(?, archive_path), candidate=?, issues=?, base_version=?, "
+                "UPDATE mf_history SET run_id=COALESCE(?, run_id), source_url=?, source_type=?, "
+                "last_seen_at=?, content_hash=?, archive_path=COALESCE(?, archive_path), "
+                "candidate=?, issues=?, base_version=?, "
                 "issuer=COALESCE(?, issuer), card_name=COALESCE(?, card_name) "
                 "WHERE observation_id=?",
                 (
+                    run_id,
                     url,
                     kind,
                     stamp,
@@ -353,13 +356,14 @@ class Store:
         obs_id = str(uuid.uuid4())
         self.sql(
             "INSERT INTO mf_history ("
-            "observation_id, entity_id, issuer, card_name, source_url, source_type, "
+            "observation_id, entity_id, run_id, issuer, card_name, source_url, source_type, "
             "extracted_at, last_seen_at, content_hash, candidate_hash, archive_path, "
             "verification_status, candidate, issues, base_version"
-            ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (
                 obs_id,
                 card,
+                run_id,
                 issuer,
                 name,
                 url,
@@ -381,6 +385,7 @@ class Store:
         self,
         *,
         card,
+        run_id,
         issuer,
         name,
         url,
@@ -396,13 +401,14 @@ class Store:
     ):
         self.sql(
             "INSERT INTO mf_history ("
-            "observation_id, entity_id, issuer, card_name, source_url, source_type, "
+            "observation_id, entity_id, run_id, issuer, card_name, source_url, source_type, "
             "extracted_at, last_seen_at, content_hash, candidate_hash, archive_path, "
             "verification_status, candidate, issues, base_version"
-            ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (
                 str(uuid.uuid4()),
                 card,
+                run_id,
                 issuer,
                 name,
                 url,
@@ -419,7 +425,7 @@ class Store:
             ),
         )
 
-    def observe(self, source, payload, issues, digest, kind, stamp, archive_path=None):
+    def observe(self, source, payload, issues, digest, kind, stamp, archive_path=None, run_id=None):
         name, issuer, url = (source[k] for k in ("card_name", "issuer", "source_url"))
         official_url = source.get("official_url") or url
         card, bank = identity(issuer + "/" + name), identity(issuer)
@@ -436,6 +442,7 @@ class Store:
                 if base_issues:
                     self._record_flagged(
                         card=card,
+                        run_id=run_id,
                         issuer=issuer,
                         name=name,
                         url=url,
@@ -480,6 +487,7 @@ class Store:
                 )
                 self._insert_history(
                     card=card,
+                    run_id=run_id,
                     issuer=issuer,
                     name=name,
                     url=url,
@@ -513,6 +521,7 @@ class Store:
                 )
                 self._record_flagged(
                     card=card,
+                    run_id=run_id,
                     issuer=issuer,
                     name=name,
                     url=url,
@@ -547,6 +556,7 @@ class Store:
                         )
                         self._insert_history(
                             card=card,
+                            run_id=run_id,
                             issuer=issuer,
                             name=name,
                             url=url,
@@ -571,6 +581,7 @@ class Store:
                 )
                 self._record_flagged(
                     card=card,
+                    run_id=run_id,
                     issuer=issuer,
                     name=name,
                     url=url,
@@ -614,6 +625,7 @@ class Store:
                 )
                 self._insert_history(
                     card=card,
+                    run_id=run_id,
                     issuer=issuer,
                     name=name,
                     url=url,
@@ -635,6 +647,7 @@ class Store:
             )
             self._insert_history(
                 card=card,
+                run_id=run_id,
                 issuer=issuer,
                 name=name,
                 url=url,
@@ -767,9 +780,10 @@ def _lookup_catalog_identity(card_id):
     return None, None, None
 
 
-def review(store, observation, decision, overrides=None):
+def review(store, observation, decision, overrides=None, reviewer=None):
     if decision != "approve" and overrides:
         raise ValueError("overrides can only be supplied with --decision approve")
+    actor = reviewer or os.getenv("REVIEWER") or os.getenv("USER") or "cli"
     with store.transaction():
         row = store.sql(
             "SELECT entity_id, issuer, card_name, base_version, candidate, "
@@ -845,9 +859,10 @@ def review(store, observation, decision, overrides=None):
                 if changed.rowcount != 1:
                     raise ValueError("stale review; compare current version")
             changed = store.sql(
-                "UPDATE mf_history SET verification_status='approved', candidate=? "
+                "UPDATE mf_history SET verification_status='approved', candidate=?, "
+                "reviewed_at=?, reviewed_by=? "
                 "WHERE observation_id=? AND verification_status='flagged'",
-                (encode(resolved_payload), observation),
+                (encode(resolved_payload), approved_at, actor, observation),
             )
             if changed.rowcount != 1:
                 raise ValueError("observation already reviewed")
@@ -858,10 +873,11 @@ def review(store, observation, decision, overrides=None):
             )
             return
 
+        rejected_at = now()
         changed = store.sql(
-            "UPDATE mf_history SET verification_status='rejected' "
+            "UPDATE mf_history SET verification_status='rejected', reviewed_at=?, reviewed_by=? "
             "WHERE observation_id=? AND verification_status='flagged'",
-            (observation,),
+            (rejected_at, actor, observation),
         )
         if changed.rowcount != 1:
             raise ValueError("observation already reviewed")
@@ -1004,6 +1020,7 @@ def execute(store, products, output, sample=False, collector=None, source_kind=N
                 kind,
                 stamp,
                 archive_path=archive_path,
+                run_id=run_id,
             )
             event.update(issues=issues, content_hash=digest, archive_path=archive_path)
         except Exception as exc:
@@ -1134,6 +1151,7 @@ def cli(argv=None):
         metavar="FIELD=VALUE",
         help="Explicit field value chosen by reviewer when resolving conflicts",
     )
+    parser.add_argument("--reviewer", help="Reviewer identifier recorded in mf_history.reviewed_by")
     args = parser.parse_args(argv)
     if bool(args.review) != bool(args.decision):
         parser.error("--review and --decision must be used together")
@@ -1143,7 +1161,7 @@ def cli(argv=None):
     store = Store(args.sqlite)
     try:
         if args.review:
-            review(store, args.review, args.decision, parse_cli_overrides(args.overrides))
+            review(store, args.review, args.decision, parse_cli_overrides(args.overrides), reviewer=args.reviewer)
             return 0
         report = execute(store, json.loads((ROOT / manifest).read_text(encoding="utf-8")), args.output, args.sample)
         print(json.dumps(report["counts"]))

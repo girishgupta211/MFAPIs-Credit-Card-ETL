@@ -1,103 +1,257 @@
-# MFAPIs credit card ETL
+# MFAPIs — India Credit Card ETL & Discovery Platform
 
-The catalog tracks official Indian credit card products across 22 configured issuers in `config/issuers.json` (currently 516 discovered & curated products in `config/products.json`). A mapped product entry is distinct from a successful live extraction. `main.py` runs one configurable product-page collector (`pipeline/catalog.py`, `pipeline/evidence.py`, `pipeline/enrichment.py`, `pipeline/decision_fields.py`) backed by per-issuer extraction rules behind `extractors.catalog_rules.rules_for(issuer)`.
+An **evidence-first, auditable ETL pipeline, PostgreSQL catalog, REST API, and Apple Liquid Glass discovery platform** for Indian credit cards. Every extracted financial value keeps its exact official source line, source URL, and SHA-256 archived raw HTML/PDF digest. Missing values remain `null` (never guessed as `0`).
 
-## Auto-discover all Indian credit cards
+> **Live Catalog Snapshot:** **306** verified Indian credit cards across **10** active live issuers (**23** issuers configured in `config/issuers.json` / **501** mapped product URLs), **51** official RBI MITC/KFS PDFs parsed live, **6** auto-generated editorial insights, **330** programmatic SEO URLs, and **78** automated unit tests.
 
-Run `python -m pipeline.discovery` to crawl official `robots.txt`-permitted XML sitemaps and issuer listing pages across all 22 issuers in `config/issuers.json`, merging newly discovered card URLs into `config/products.json` while preserving existing curated metadata (`terms_url`, `fee_schedule`, `fallback_source`):
+---
 
-```sh
-python -m pipeline.discovery
-python -m pipeline.discovery --issuer "HDFC Bank" --dry-run
+## 1. End-to-End Platform & ETL Architecture
+
+```mermaid
+flowchart TD
+    subgraph Discovery["1. Source Discovery (robots.txt compliant)"]
+        Issuers["config/issuers.json (23 Indian Issuers)"] --> Disc["pipeline/discovery.py (XML Sitemaps + Listing Pages)"]
+        Disc --> Manifest["config/products.json (501 Official HTTPS URLs)"]
+    end
+
+    subgraph Extract["2. Polite Collection & Durable Archive"]
+        Manifest --> Collector["pipeline/evidence.py :: Collector (HTTPS, robots.txt, retries, same-domain redirects)"]
+        Collector --> Archive["ArchiveStore (SHA-256 Local + S3 / Cloudflare R2)"]
+        Collector --> DocParse["document() :: BeautifulSoup HTML + pdfplumber PDF"]
+    end
+
+    subgraph Transform["3. Multi-Stage Evidence-First Transformation"]
+        DocParse --> CoreParse["pipeline/evidence.py :: parse() (Conservative Regex + Validation)"]
+        CoreParse --> Enrich["pipeline/enrichment.py :: enrich() (Fees, Income Bands, Points, Offers, Links)"]
+        Enrich --> Decision["pipeline/decision_fields.py (Waivers, Forex, APR, Lounges, UPI, Perks, Exclusions)"]
+        Decision --> MITC["pipeline/mitc_parser.py (Linked RBI KFS & MITC PDFs)"]
+        MITC --> Rules["extractors/catalog_rules.py :: rules_for(issuer) (HDFC, HSBC, SBI, IDFC, AU)"]
+    end
+
+    subgraph Load["4. Transactional State & Governance (PostgreSQL / SQLite)"]
+        Rules --> Store["pipeline/catalog.py :: Store.observe() (Advisory Lock + Critical/Descriptive Split)"]
+        Store --> DB[("PostgreSQL 16 (mf_issuers, mf_cards, mf_history, mf_runs)")]
+        ReviewCLI["main.py --review UUID --decision approve --set ..."] --> Store
+        Coverage["pipeline/coverage.py (Live Official-Document Fallback)"] --> Store
+    end
+
+    subgraph Serve["5. Serving, Analytics & Publishing Layer"]
+        DB --> Views["SQL Views (mf_card_decision_profile, mf_credit_card_master, mf_review_queue)"]
+        DB --> Export["data/cards.json + quality.json + field-gaps.json"]
+        DB --> API["api/server.py (REST API: /cards, /compare, /recommend, /stacks, /changelog)"]
+        Export --> API
+        Export --> Changelog["pipeline/changelog.py (Devaluation & Term-Change Diff)"]
+        Changelog --> Alerts["pipeline/alerts.py (Telegram, Slack/Discord Webhook, SMTP Email)"]
+        Export --> Insights["pipeline/insights.py (6 Live Data-Backed Editorial Guides)"]
+        Export --> SEO["pipeline/seo_generator.py (330 Static Pages + JSON-LD + sitemap.xml)"]
+        Export --> UI["docs/index.html (Liquid Glass App: Discover, Calculator, Wallet Optimizer, Compare, Insights, Changes)"]
+        Insights --> UI
+        Changelog --> UI
+    end
 ```
 
-## Install and run
+---
 
-Use Python 3.11+ and PostgreSQL 15+. Dependencies are pinned in `requirements.txt` (compiled from `requirements.in`). Create a persistent PostgreSQL database and configure `.env`:
+## 2. Weekly Refresh & Zero-Touch Publishing Sequence
 
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Cron as GitHub Actions (weekly.yml / Mondays 02:15 IST)
+    participant Banks as Official Bank Sites & MITC PDFs
+    participant S3 as Durable Object Storage (S3 / R2)
+    participant PG as Persistent PostgreSQL DB
+    participant Verify as Ephemeral Postgres 16 (restore_verify)
+    participant Notify as Alerts (Telegram / Webhook / SMTP)
+    participant Pages as GitHub Pages (main /docs)
+
+    Cron->>Banks: Fetch official product HTML & linked MITC/KFS PDFs (MFAPIS_FETCH_MITC=1)
+    Banks-->>Cron: Raw HTML / PDF bytes
+    Cron->>S3: Put immutable raw/<sha256[:2]>/<sha256>.{html,pdf}
+    Cron->>PG: Upsert cards under pg_advisory_xact_lock (auto-apply descriptive, flag critical)
+    Cron->>PG: pg_dump -Fc (backup only — never overwrites production)
+    Cron->>Verify: pg_restore & compare mf_cards / mf_history row counts
+    Cron->>Cron: Diff previous data/cards.json vs new run -> docs/data/changelog.json
+    Cron->>Cron: Generate docs/data/insights.json & 330+ SEO HTML pages
+    Cron->>Notify: Dispatch devaluation alerts (if any devaluations detected)
+    Cron->>Pages: Commit & push updated data/ and docs/ to main
+```
+
+---
+
+## 3. Observation & Human-in-the-Loop Review State Machine
+
+Critical financial fields (`joining_fee`, `annual_fee`, `annual_fee_waiver_spend`, `forex_markup_pct`, `interest_rate_*`, `fuel_surcharge_waiver_*`, `addon_card_fee`, `reward_point_value_inr`, `fee_options`, `eligibility_rules`, structured `rewards`) are change-gated for manual review, while descriptive copy (`benefits`, `merchant_offers`, `reward_notes`, `application_links`, `terms_links`, `welcome_benefits`, `milestone_benefits`, `reward_exclusions`) auto-applies with full audit history.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Extracted: Fetch & Parse Official Page
+
+    Extracted --> inserted: First observation & 0 issues
+    Extracted --> flagged: Validation issue OR critical field changed
+    Extracted --> updated: Existing card & only descriptive fields changed
+    Extracted --> unchanged: Existing card & no changes (supersedes open flags)
+
+    flagged --> flagged: Same candidate_hash seen next week (updates last_seen_at in place)
+    flagged --> superseded: Newer differing candidate OR page reverts to baseline
+    flagged --> approved: Human runs --review UUID --decision approve [--set K=V]
+    flagged --> rejected: Human runs --review UUID --decision reject
+
+    approved --> [*]: mf_cards updated (version + 1, pending_review = false, audited)
+    rejected --> [*]: mf_cards preserved (pending_review cleared)
+    superseded --> [*]: Closed automatically
+```
+
+---
+
+## 4. Database Design & Entity-Relationship Diagram
+
+The database uses a **Hybrid Relational + JSONB Architecture** compatible with **PostgreSQL 16** (production) and **SQLite 3** (fast local/rehearsal testing), managed by transactional, semicolon-safe migrations tracked in `schema_migrations`.
+
+```mermaid
+erDiagram
+    schema_migrations {
+        TEXT version PK
+        TIMESTAMPTZ applied_at
+    }
+
+    mf_issuers {
+        UUID issuer_id PK "UUIDv5(mfapis:issuer)"
+        TEXT name UK "Canonical issuer name"
+    }
+
+    mf_cards {
+        UUID card_id PK "UUIDv5(mfapis:issuer/card_name)"
+        UUID issuer_id FK "REFERENCES mf_issuers(issuer_id)"
+        TEXT card_name "UNIQUE(issuer_id, card_name)"
+        TEXT official_url UK "Canonical product page HTTPS URL"
+        TEXT source_url "Latest fetched source (page or fallback PDF)"
+        TIMESTAMPTZ extracted_at
+        TIMESTAMPTZ last_fetched_at "Updated on every successful parse"
+        TIMESTAMPTZ last_verified_at "Updated when critical fields confirmed/approved"
+        TEXT data_status "CHECK: partial|mapped_partial|official_document_fallback|reviewed|retired"
+        NUMERIC completeness "CHECK: 0.0 to 1.0"
+        BOOLEAN pending_review "TRUE while an open flagged row exists"
+        INTEGER version "CHECK: >= 1 (optimistic concurrency)"
+        JSONB payload "Structured attributes + per-field evidence"
+    }
+
+    mf_runs {
+        UUID run_id PK
+        TIMESTAMPTZ started_at
+        JSONB report "Run counts, mode, and per-source events"
+    }
+
+    mf_history {
+        UUID observation_id PK
+        UUID entity_id "Logical card_id (supports base_version=0 before insert)"
+        UUID run_id "Logical FK to mf_runs.run_id"
+        TEXT issuer
+        TEXT card_name
+        TEXT source_url
+        TEXT source_type "html|pdf|mapped_excerpt|official_document_fallback"
+        TIMESTAMPTZ extracted_at "First seen timestamp"
+        TIMESTAMPTZ last_seen_at "Updated on deduplicated weekly hits"
+        TEXT content_hash "Raw document SHA-256"
+        TEXT candidate_hash "Normalized critical payload + issues SHA-256"
+        TEXT archive_path "Durable s3://bucket/raw/... or local path"
+        TEXT verification_status "CHECK: inserted|unchanged|updated|flagged|approved|rejected|superseded"
+        TIMESTAMPTZ reviewed_at "Audit timestamp of approve/reject"
+        TEXT reviewed_by "Audit actor (--reviewer / $REVIEWER / $USER)"
+        JSONB candidate "Candidate payload snapshot"
+        JSONB issues "Validation or changed-field reasons"
+        INTEGER base_version "CHECK: >= 0 (0 = initial uninserted card)"
+    }
+
+    mf_issuers ||--o{ mf_cards : "issues"
+    mf_cards ||--o{ mf_history : "audited by (logical entity_id)"
+    mf_runs ||--o{ mf_history : "produces"
+```
+
+### PostgreSQL Analytical & Operational Views (`migrations/002_views.postgres.sql` & `003_architectural_hardening.postgres.sql`)
+
+| View | Purpose | Key Columns |
+|---|---|---|
+| **`mf_card_decision_profile`** | Single denormalized view for discovery UI, calculator, and BI | Issuer, network, category, UPI, joining/annual fee, waiver spend, forex, monthly/annual APR, fuel waiver, add-on/cash/late/overlimit/redemption fees, lounge counts & spend triggers, rewards, eligibility, perks, exclusions, freshness |
+| **`mf_credit_card_master`** | Clean master summary table | `card_id`, `issuer_id`, `card_name`, `official_url`, `joining_fee`, `annual_fee`, `fee_options`, `data_status`, `completeness`, `pending_review`, `last_fetched_at`, `last_verified_at`, `version` |
+| **`mf_review_queue`** | Ready-to-act reviewer workbench | Open `flagged` observations joined with current verified `mf_cards.payload`, `candidate_payload`, `issues`, `first_seen_at`, `last_seen_at`, `archive_path` |
+| **`mf_eligibility`** | Scalar age/income thresholds & notes | `minimum_age`, `maximum_age`, `minimum_monthly_salary`, `minimum_annual_income`, `employment_type`, `eligibility_notes` |
+| **`mf_employment_rules`** | Exploded salaried vs. self-employed bands | `employment_type`, `minimum_age`, `maximum_age`, `minimum_monthly_salary`, `minimum_annual_income`, evidence |
+| **`mf_rewards`** | Exploded structured cashback & points rules | `spend_category`, `reward_type`, `reward_rate`, `reward_unit`, `rate_is_maximum`, `monthly_cap`, `statement_cycle_cap`, `exclusions`, `evidence` |
+| **`mf_benefits`** | Exploded lounge/fuel/dining/shopping perks | `benefit_type`, `benefit_description`, `frequency`, `conditions` |
+| **`mf_merchant_offers`** | Exploded co-brand & partner discounts | `description`, `source_url` |
+
+---
+
+## 5. Principal Data Architect & ETL Architect Review
+
+### A. Architectural Strengths (Worth Keeping)
+1. **Deterministic Idempotent Keys (`UUIDv5`):** Generating `card_id = UUIDv5(NAMESPACE_URL, "mfapis:<issuer>/<card_name>")` and `issuer_id = UUIDv5(...)` guarantees idempotent reruns and deterministic cross-environment joins without surrogate sequence drift.
+2. **Evidence-First Financial Provenance:** Every extracted attribute carries exact source lines (`payload.evidence`), field-level source URLs (`payload.field_sources`), raw document SHA-256 (`content_hash`), and durable object storage URI (`archive_path`). Unknowns stay `NULL`—never imputed as `0`.
+3. **Concurrency Safety:** Every card write executes inside a transaction protected by `pg_advisory_xact_lock(hashtext(card_id))` (PostgreSQL) or `BEGIN IMMEDIATE` (SQLite), combined with optimistic version checking (`WHERE card_id = ? AND version = ?`) on approvals so concurrent reviews cannot silently overwrite each other.
+4. **Intentional Event-Sourced Inbox (`mf_history.entity_id`):** `mf_history.entity_id` intentionally omits a hard foreign key to `mf_cards(card_id)` so a conflicted **first observation** (`base_version = 0`) can land in the review queue before the card exists in `mf_cards`, and be promoted to `version = 1` via `--review --decision approve --set ...`.
+5. **Two-Tier Change Governance:** Splitting `CRITICAL_FIELDS` (financial rates/fees/eligibility) from `DESCRIPTIVE_FIELDS` (offers/notes/links) prevents alert fatigue across hundreds of cards while strictly protecting financial accuracy.
+
+### B. Database Audit Findings & Hardening Implemented (`001_catalog.sql` + `003_architectural_hardening.postgres.sql`)
+
+| # | Audit Finding | Severity | Resolution Implemented |
+|---|---|---|---|
+| 1 | **Single-open-flag invariant only in Python:** Application deduplication had no DB-level guard against duplicate open `flagged` rows for the same card. | **High** | Added engine-enforced partial unique index `mf_history_one_open_flag ON mf_history(entity_id) WHERE verification_status = 'flagged'` (with safe deduplication CTE for brownfield upgrades). |
+| 2 | **Missing domain `CHECK` constraints:** `data_status`, `verification_status`, `completeness`, `version`, and `base_version` accepted arbitrary values. | **High** | Added strict `CHECK` constraints on allowed status enums, `completeness BETWEEN 0 AND 1`, `version >= 1`, and `base_version >= 0`. |
+| 3 | **Missing production & JSONB query indexes:** Unindexed FK `mf_cards(issuer_id)`, no freshness SLA index, no queue index, and full-table scans on JSONB decision filters (`annual_fee`, `forex_markup_pct`, `upi_enabled`). | **High** | Added B-tree indexes (`mf_cards_issuer`, `mf_cards_freshness`, `mf_history_queue`, `mf_history_content_hash`, `mf_history_run`, `mf_runs_started`), partial index `mf_cards_pending_review`, PostgreSQL GIN index `mf_cards_payload_gin`, and functional expression indexes on `annual_fee`, `forex_markup_pct`, and `upi_enabled`. |
+| 4 | **Incomplete governance audit trail:** `mf_history` lacked `run_id` lineage and human approval audit columns (`reviewed_at`, `reviewed_by`). | **Medium** | Added `run_id`, `reviewed_at`, and `reviewed_by` to `mf_history` (populated automatically by `execute()` and `review(..., reviewer=...)`), plus an operational `mf_review_queue` view. |
+| 5 | **Semicolon-split SQL migrations:** Naive `.split(";")` broke procedural SQL and lacked version tracking. | **Medium** | Replaced with transactional `schema_migrations` tracking using native multi-statement execution on PostgreSQL (`DO $$ ... $$;`) and `sqlite3.complete_statement` lexer parsing on SQLite. |
+
+### C. Hybrid Relational + JSONB Tradeoffs & Next-Stage Scale Roadmap (10k+ Products / High-QPS SaaS)
+
+The current Hybrid Relational + JSONB design is optimal for **300–3,000 Indian banking products**, balancing strict transactional governance on lifecycle columns with rapid schema agility as issuers change page structures. When scaling to **10,000+ financial products, multi-region teams, or high-QPS public SaaS**, evolve along these four steps:
+
+1. **Promote Hot JSONB Arrays to Physical 3NF Child Tables:** Materialize `mf_card_rewards` and `mf_card_eligibility_rules` as physical tables synced inside the same advisory-locked transaction to enable direct B-tree indexing on `(spend_category, reward_rate)` and DB-level `CHECK (reward_rate <= 100)` constraints without `CROSS JOIN LATERAL jsonb_to_recordset(...)` overhead.
+2. **Decompose `mf_runs.report` & Partition `mf_history`:** Move per-source run outcomes out of the monolithic `mf_runs.report` JSONB blob into a normalized `mf_run_events(run_id, card_id, result, error, elapsed_ms)` table to prevent PostgreSQL TOAST bloat, and partition `mf_history` by `RANGE (extracted_at)` annually.
+3. **Add SCD Type-2 Temporal Versioning (`valid_from`, `valid_to`):** Introduce `mf_card_versions` with PostgreSQL `tstzrange` exclusion constraints (`EXCLUDE USING GIST`) for instant point-in-time historical queries (*"What was SBI Cashback's cap on 1 Jan 2026?"*) without replaying `mf_history`.
+4. **Relax `mf_cards.official_url UNIQUE` for Multi-Variant Pages:** If an issuer launches two distinct card variants (e.g., Visa & RuPay) hosted on a single shared URL, rely solely on `UNIQUE(issuer_id, card_name)` and downgrade `official_url` to a non-unique B-tree index.
+
+---
+
+## 6. Quick Start & Developer Reference
+
+### Install & Run
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-# Edit .env with your persistent DATABASE_URL and optional ARCHIVE_S3_BUCKET.
+# Configure persistent DATABASE_URL and optional ARCHIVE_S3_BUCKET in .env
 python main.py
 ```
 
-`main.py` loads `.env` automatically and performs both initial and incremental runs. Versioned SQL migrations in `migrations/` are tracked in `schema_migrations` and executed once per database in a transaction without splitting procedural SQL on semicolons. PostgreSQL views in `migrations/002_views.postgres.sql` expose `mf_credit_card_master`, `mf_card_decision_profile` (joining issuer, card network/category, UPI capability, joining/annual fees, fee waiver spend, forex markup, monthly/annual APR, fuel surcharge waiver, add-on/cash-advance/late fees, reward point value, domestic/international lounge visits, eligibility, welcome/milestone benefits, exclusions, and links), `mf_eligibility`, `mf_employment_rules`, `mf_rewards`, `mf_benefits`, and `mf_merchant_offers`. Indian rupee amounts exclude taxes when qualified by the source text. Missing fields remain `null` (unknown) rather than zero.
+### Key Pipeline Commands
+| Task | Command |
+|---|---|
+| **Auto-discover official card URLs (23 issuers)** | `python -m pipeline.discovery` |
+| **Live collection + MITC PDFs + official fallbacks** | `MFAPIS_FETCH_MITC=1 python -m pipeline.coverage` |
+| **Offline 2-pass sample rehearsal** | `python main.py --sample --sqlite demo.sqlite --output demo` |
+| **Approve flagged change (with optional overrides)** | `python main.py --review <UUID> --decision approve [--set annual_fee=12500] [--reviewer alice]` |
+| **Reject flagged change** | `python main.py --review <UUID> --decision reject [--reviewer alice]` |
+| **Generate devaluation changelog** | `python -m pipeline.changelog --old prev.json --new data/cards.json --output docs/data/changelog.json` |
+| **Dispatch devaluation alerts** | `python -m pipeline.alerts --changelog docs/data/changelog.json --only-devaluations` |
+| **Generate live editorial insights** | `python -m pipeline.insights --input data/cards.json --changelog docs/data/changelog.json --output docs/data/insights.json` |
+| **Generate static SEO pages & sitemap** | `python -m pipeline.seo_generator --input data/cards.json --output docs --base-url https://<user>.github.io/<repo>` |
+| **Start Read-Only REST API (JSON or Postgres)** | `python -m api.server --port 8080` *(set `MFAPIS_API_USE_DB=1` + `DATABASE_URL` for live DB mode)* |
+| **Preview Liquid Glass Web App locally** | `python3 -m http.server 8000 -d docs` |
+| **Run full test suite (78 tests)** | `python -m unittest discover -s tests -v` *(set `TEST_POSTGRES=1` for PostgreSQL 16)* |
 
-## Reproduce the offline sample
+### REST API Endpoints (`api/server.py`)
+- `GET /api/v1/health` — Backend (`json` / `database`), cache timestamp, card count
+- `GET /api/v1/cards` — Filter by `issuer`, `category`, `network`, `upi`, `max_fee`, `min_lounge`, `q`, `limit`, `offset`
+- `GET /api/v1/cards/<card_id>` — Full verified card record with source evidence
+- `GET /api/v1/compare?ids=<id1>,<id2>` — Side-by-side comparison payload
+- `GET /api/v1/recommend` — Transparent Net Annual Value (₹) + CIBIL-safe eligibility check across 7 Indian spend categories
+- `GET /api/v1/stacks` — Optimal 2-card & 3-card wallet stack optimizer (`extra_value_vs_best_single_inr`)
+- `GET /api/v1/changelog` — Verified devaluations & improvements (`?impact=devaluation`)
 
-Keep demonstration fixtures in a separate SQLite or rehearsal database—`samples/observations.json` is never imported by production coverage runs:
-
-```sh
-python main.py --sample --sqlite demo.sqlite --output demo
-python main.py --sample --sqlite demo.sqlite --output demo
-python -m unittest discover -s tests -v
-```
-
-The checked-in sample export and execution reports are in `samples/replay/`. The first run inserts 52 records and the repeat run reports 52 unchanged (21 with joining fees, 5 with annual fees, 1 with employment-specific income bands, and 1 with two statement-cycle cashback rules). Sample observations older than 90 days are flagged by design.
-
-## Persistent refresh, archiving, and review workflow
-
-Run weekly refreshes against **one persistent PostgreSQL database**—either via `deploy/mfapis.cron` on a Linux host or via `.github/workflows/weekly.yml` pointed at `secrets.DATABASE_URL` (Mondays at 02:15 IST). Each weekly run executes against the shared database so manual review approvals persist across runs, and writes a verified `pg_dump` artifact strictly as an off-site backup rather than overwriting database state on the next run.
-
-Raw HTML and PDF responses are archived by SHA-256 locally and, when `ARCHIVE_S3_BUCKET` is set (AWS S3, Cloudflare R2, GCS S3-interop, or MinIO), uploaded to durable object storage with the `s3://...` URI recorded in `mf_history.archive_path`.
-
-Changes are split into two tiers:
-- **Descriptive fields** (`benefits`, `merchant_offers`, `reward_notes`, `eligibility_notes`, `application_links`, `terms_links`, `terms`, `fee_schedule`, and wording-only provenance): auto-applied immediately with an `updated` history entry.
-- **Critical fields** (`joining_fee`, `annual_fee`, `fee_options`, salary/income/age thresholds, `employment_type`, `eligibility_rules`, and structured `rewards` rates/caps): held for manual review while keeping verified stored values intact.
-
-`mf_cards` tracks `last_fetched_at` (page retrieved and parsed), `last_verified_at` (stored critical values confirmed), `pending_review` (an open flagged candidate exists), and `completeness` (fraction of the four core fact groups populated). Repeated observations of the same pending change update `last_seen_at` on the existing open `mf_history` row instead of creating duplicate review items; newer differing candidates or page reverts mark older open items `superseded`.
-
-```sql
-SELECT observation_id, card_name, source_url, last_seen_at, issues, archive_path
-FROM mf_history
-WHERE verification_status = 'flagged';
-
-SELECT card_name, pending_review, last_fetched_at, last_verified_at
-FROM mf_cards
-WHERE last_fetched_at < now() - interval '90 days' OR pending_review = TRUE;
-```
-
-Approve or reject a pending observation against the persistent database (and pass `--set FIELD=VALUE` when resolving conflicting fees or approving a conflicted first observation at `base_version = 0`):
-
-```sh
-python main.py --review <OBSERVATION_UUID> --decision approve
-python main.py --review <OBSERVATION_UUID> --decision approve --set joining_fee=499 --set annual_fee=499
-python main.py --review <OBSERVATION_UUID> --decision reject
-```
-
-## Combined coverage and official-document fallbacks
-
-Run `python -m pipeline.coverage` to collect all 66 live product pages in `config/products.json`. When a primary product URL fails or yields no parsable facts and has no accepted record yet, `pipeline.coverage` refetches any configured official secondary document (`fallback_source`, `terms_url`, or `fee_schedule` in `config/products.json`) live, archives its current bytes and SHA-256 hash, and labels resulting records `official_document_fallback` while preserving the primary URL's failure count in `live_counts`. Because fallback documents are refetched live on each run rather than read from static sample fixtures, they carry current timestamps and do not expire after 90 days.
-
-## Discovery web app, calculator, API, and programmatic SEO
-
-- **Interactive web app (`docs/index.html`):** Apple Liquid Glass static site supporting **Discover**, **Net Annual Value (₹) Calculator** with CIBIL-safe eligibility pre-check and **Best 2–3 Card Wallet Optimizer**, **4-Card Side-by-Side Comparison**, **Insights & Data Studies** (`#insights` with distraction-free glass article reader powered by `docs/data/insights.json`), **Card Detail View** with MITC fields, source evidence, and GitHub Issue reporting, and **Devaluations & Changes**. Deploy directly via GitHub Pages (`main` → `/docs`).
-- **Data-backed editorial insights (`pipeline/insights.py`):**
-  ```sh
-  python -m pipeline.insights --input data/cards.json --changelog docs/data/changelog.json --output docs/data/insights.json
-  ```
-- **MITC / KFS PDF deep extractor (`pipeline/mitc_parser.py`):** Set `MFAPIS_FETCH_MITC=1` during collection (enabled by default in `.github/workflows/weekly.yml`) to parse linked RBI Key Fact Statement & MITC PDFs (`lounge_spend_requirement`, `overlimit_fee`, `reward_redemption_fee`, APR, forex, exclusions).
-- **Devaluation & change tracker + alerts (`pipeline/changelog.py`, `pipeline/alerts.py`):**
-  ```sh
-  python -m pipeline.changelog --old previous_cards.json --new data/cards.json --output docs/data/changelog.json
-  python -m pipeline.alerts --changelog docs/data/changelog.json --only-devaluations
-  ```
-  Supports optional Telegram (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`), Slack/Discord webhook (`ALERT_WEBHOOK_URL`), and SMTP email notifications.
-- **Read-only REST JSON API (`api/server.py`, `deploy/Dockerfile`, `deploy/render.yaml`):**
-  ```sh
-  python -m api.server --port 8080
-  # Supports JSON mode (default) or live PostgreSQL mode (MFAPIS_API_USE_DB=1 + DATABASE_URL with TTL cache).
-  # Endpoints: /api/v1/health, /api/v1/cards, /api/v1/cards/<id>, /api/v1/compare, /api/v1/changelog, /api/v1/recommend, /api/v1/stacks
-  ```
-- **Programmatic SEO generator (`pipeline/seo_generator.py`):**
-  ```sh
-  python -m pipeline.seo_generator --input data/cards.json --output docs --base-url https://girishgupta211.github.io/MFAPIs-Credit-Card-ETL
-  ```
-  Generates static indexable `/cards/<slug>`, `/best/<category>`, `/compare/<a>-vs-<b>` pages with schema.org `FinancialProduct` JSON-LD, `docs/sitemap.xml`, and `docs/robots.txt`.
-
-## Verification
-
-`.github/workflows/catalog.yml` installs pinned dependencies, runs all 77 unit tests against PostgreSQL 16 (`TEST_POSTGRES=1`)—covering parser validation, MITC/KFS PDF extraction, applicant decision fields, issuer auto-discovery, data-backed insights, devaluation changelog & alerts, dual-backend REST API & `/api/v1/stacks`, programmatic SEO generation, issuer rule fixtures (including HDFC Infinia Metal), four-week deduplicated flagging, critical/descriptive split, first-observation override approval, semicolon-safe migrations, `mf_credit_card_master` views, durable S3 archiving, and live official-document fallback—replays the sample twice, verifies `pg_dump`/`pg_restore`, and executes live collection on push or manual dispatch.
+### Deployment
+- **Static Discovery App + 330 SEO Pages:** Enable **GitHub Pages** (`Settings → Pages → Branch: main / Folder: /docs`). Updated automatically every Monday by `.github/workflows/weekly.yml`.
+- **REST API:** Deploy via `deploy/Dockerfile` or one-click Render Blueprint (`deploy/render.yaml`).
+- **Self-Hosted VM Cron:** Install `deploy/mfapis.cron` with persistent PostgreSQL `DATABASE_URL` and durable `ARCHIVE_S3_BUCKET`.
