@@ -66,6 +66,14 @@ RBI_DOMAIN_MIGRATIONS: dict[str, str] = {
     "www.equitasbank.com": "www.equitas.bank.in",
     "federalbank.co.in": "federal.bank.in",
     "www.federalbank.co.in": "www.federal.bank.in",
+    "rblbank.com": "rbl.bank.in",
+    "www.rblbank.com": "www.rbl.bank.in",
+    "idbibank.in": "idbi.bank.in",
+    "www.idbibank.in": "www.idbi.bank.in",
+    "dbs.com": "dbs.bank.in",
+    "www.dbs.com": "www.dbs.bank.in",
+    "canarabank.com": "canarabank.bank.in",
+    "www.canarabank.com": "www.canarabank.bank.in",
 }
 
 _LEGACY_ROOT_DOMAINS: dict[str, str] = {

@@ -1,8 +1,8 @@
 [
   {
     "issuer": "American Express",
-    "card_name": "How do I manage my Online Account?",
-    "source_url": "https://www.americanexpress.com/in/credit-cards/manage-your-card/"
+    "card_name": "American Express Gold Card",
+    "source_url": "https://www.americanexpress.com/in/charge-cards/gold-card/"
   },
   {
     "issuer": "American Express",
@@ -46,12 +46,12 @@
   },
   {
     "issuer": "AU Small Finance Bank",
-    "card_name": "Altura Credit Card Transform Your Shopping Into Savings",
+    "card_name": "Altura Credit Card",
     "source_url": "https://www.au.bank.in/personal-banking/credit-cards/altura-credit-card"
   },
   {
     "issuer": "AU Small Finance Bank",
-    "card_name": "Altura Plus Credit Card Multiply Rewards. Multiply Luxury.",
+    "card_name": "Altura Plus Credit Card",
     "source_url": "https://www.au.bank.in/personal-banking/credit-cards/altura-plus-credit-card"
   },
   {
@@ -71,22 +71,22 @@
   },
   {
     "issuer": "AU Small Finance Bank",
-    "card_name": "AU Zaggle Credit Card Spend Anywhere. Earn Everywhere.",
+    "card_name": "AU Zaggle Credit Card",
     "source_url": "https://www.au.bank.in/personal-banking/credit-cards/au-zaggle-credit-card"
   },
   {
     "issuer": "AU Small Finance Bank",
-    "card_name": "CheQ AU Credit Card India’s First LED Credit Card",
+    "card_name": "CheQ AU Credit Card",
     "source_url": "https://www.au.bank.in/personal-banking/credit-cards/cheq-au-credit-card"
   },
   {
     "issuer": "AU Small Finance Bank",
-    "card_name": "InstaPay RuPay Credit Card Ditch the Wallet, Keep the Perks: Link Your Virtual Card to UPI",
+    "card_name": "InstaPay RuPay Credit Card",
     "source_url": "https://www.au.bank.in/personal-banking/credit-cards/instapay-credit-card"
   },
   {
     "issuer": "AU Small Finance Bank",
-    "card_name": "ixigo AU Credit Card India's Most Rewarding Travel Credit Card",
+    "card_name": "ixigo AU Credit Card",
     "source_url": "https://www.au.bank.in/personal-banking/credit-cards/ixigo-au-credit-card"
   },
   {
@@ -101,22 +101,22 @@
   },
   {
     "issuer": "AU Small Finance Bank",
-    "card_name": "LIT Credit Card India’s 1st Customisable Credit Card",
+    "card_name": "LIT Credit Card",
     "source_url": "https://www.au.bank.in/personal-banking/credit-cards/lit-credit-card"
   },
   {
     "issuer": "AU Small Finance Bank",
-    "card_name": "NOMO Credit Card From Fixed Deposit to Flexible Credit",
+    "card_name": "NOMO Credit Card",
     "source_url": "https://www.au.bank.in/personal-banking/credit-cards/nomo-credit-card"
   },
   {
     "issuer": "AU Small Finance Bank",
-    "card_name": "Paytm AU Credit Card Turn your everyday spends into wealth",
+    "card_name": "Paytm AU Credit Card",
     "source_url": "https://www.au.bank.in/personal-banking/credit-cards/paytm-au-credit-card"
   },
   {
     "issuer": "AU Small Finance Bank",
-    "card_name": "Prathama Credit Card Make your first move & every spend work harder for you",
+    "card_name": "Prathama Credit Card",
     "source_url": "https://www.au.bank.in/personal-banking/credit-cards/prathama-credit-card"
   },
   {
@@ -126,7 +126,7 @@
   },
   {
     "issuer": "AU Small Finance Bank",
-    "card_name": "Spont Credit Card Turning all your spends into Big Rewards",
+    "card_name": "Spont Credit Card",
     "source_url": "https://www.au.bank.in/personal-banking/credit-cards/au-spont-credit-card"
   },
   {
@@ -141,7 +141,7 @@
   },
   {
     "issuer": "AU Small Finance Bank",
-    "card_name": "Tejas Credit Card Maximise your savings and rewards with each spend",
+    "card_name": "Tejas Credit Card",
     "source_url": "https://www.au.bank.in/personal-banking/credit-cards/tejas-credit-card"
   },
   {
@@ -151,7 +151,7 @@
   },
   {
     "issuer": "AU Small Finance Bank",
-    "card_name": "Vetta Credit Card Premium Lifestyle Deserves Premium Rewards",
+    "card_name": "Vetta Credit Card",
     "source_url": "https://www.au.bank.in/personal-banking/credit-cards/vetta-credit-card"
   },
   {
@@ -166,7 +166,7 @@
   },
   {
     "issuer": "AU Small Finance Bank",
-    "card_name": "Zenith Credit Card Get Premium Rewards Just Like You Lifestyle",
+    "card_name": "Zenith Credit Card",
     "source_url": "https://www.au.bank.in/personal-banking/credit-cards/zenith-credit-card"
   },
   {
@@ -236,7 +236,13 @@
   },
   {
     "issuer": "Axis Bank",
-    "card_name": "Axis Bank Privilege Credit Card Lifetime Free",
+    "card_name": "Axis Bank Olympus Credit Card",
+    "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-olympus-credit-card",
+    "terms_url": "https://www.axis.bank.in/docs/default-source/ld/olympus-terms-and-conditions.pdf"
+  },
+  {
+    "issuer": "Axis Bank",
+    "card_name": "Axis Bank Privilege Credit Card",
     "source_url": "https://www.axis.bank.in/cards/credit-card/privilege-credit-card-with-unlimited-benefits"
   },
   {
@@ -268,21 +274,6 @@
     "issuer": "Axis Bank",
     "card_name": "Cashback Credit Card",
     "source_url": "https://www.axis.bank.in/cards/credit-card/cashback-credit-card"
-  },
-  {
-    "issuer": "Axis Bank",
-    "card_name": "Compare Credit Cards",
-    "source_url": "https://www.axis.bank.in/cards/credit-card/compare-credit-cards"
-  },
-  {
-    "issuer": "Axis Bank",
-    "card_name": "Credit Card Refer for Rewards",
-    "source_url": "https://www.axis.bank.in/cards/credit-card/credit-card-referral-program"
-  },
-  {
-    "issuer": "Axis Bank",
-    "card_name": "FD linked Credit Cards",
-    "source_url": "https://www.axis.bank.in/cards/credit-card/credit-card-against-fixed-deposit"
   },
   {
     "issuer": "Axis Bank",
@@ -338,11 +329,6 @@
     "issuer": "Axis Bank",
     "card_name": "Lic Axis Bank Signature Credit Card",
     "source_url": "https://www.axis.bank.in/cards/credit-card/lic-axis-bank-signature-credit-card"
-  },
-  {
-    "issuer": "Axis Bank",
-    "card_name": "Lifestyle Credit Cards",
-    "source_url": "https://www.axis.bank.in/cards/credit-card/lifestyle-credit-cards"
   },
   {
     "issuer": "Axis Bank",
@@ -477,7 +463,8 @@
   {
     "issuer": "Federal Bank",
     "card_name": "Scapia Federal Bank Credit Card",
-    "source_url": "https://www.federal.bank.in/personal/cards/credit-cards/scapia-credit-card"
+    "source_url": "https://www.federal.bank.in/personal/cards/credit-cards/scapia-credit-card",
+    "terms_url": "https://www.federal.bank.in/documents/10180/479160671/MITC+Scapia+Federal+Credit+Card.pdf/c28b86fd-a111-322a-1e60-6be6be077b91?t=1715080807005"
   },
   {
     "issuer": "Federal Bank",
@@ -501,18 +488,8 @@
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "Add On Card",
-    "source_url": "https://www.hdfc.bank.in/credit-cards/add-on-card"
-  },
-  {
-    "issuer": "HDFC Bank",
     "card_name": "All Miles Credit Card",
     "source_url": "https://www.hdfc.bank.in/credit-cards/all-miles-credit-card"
-  },
-  {
-    "issuer": "HDFC Bank",
-    "card_name": "APR Calculator for Credit Cards",
-    "source_url": "https://www.hdfc.bank.in/credit-cards/membership-kit"
   },
   {
     "issuer": "HDFC Bank",
@@ -556,16 +533,6 @@
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "Business Money Back Annual Spend Benefit Credit Card",
-    "source_url": "https://www.hdfc.bank.in/credit-cards/business-money-back-annual-spend-benefit"
-  },
-  {
-    "issuer": "HDFC Bank",
-    "card_name": "Business Money Back Reward Point Credit Card",
-    "source_url": "https://www.hdfc.bank.in/credit-cards/business-money-back-reward-point"
-  },
-  {
-    "issuer": "HDFC Bank",
     "card_name": "Business Platinum Credit Card",
     "source_url": "https://www.hdfc.bank.in/business-credit-cards/business-platinum-credit-card"
   },
@@ -583,11 +550,6 @@
     "issuer": "HDFC Bank",
     "card_name": "CashBack Credit Card",
     "source_url": "https://www.hdfc.bank.in/credit-cards/money-back-credit-card"
-  },
-  {
-    "issuer": "HDFC Bank",
-    "card_name": "Credit Card Against Fd",
-    "source_url": "https://www.hdfc.bank.in/credit-cards/credit-card-against-fd"
   },
   {
     "issuer": "HDFC Bank",
@@ -611,11 +573,6 @@
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "Diners Club Black Metal Edition Credit Card Test",
-    "source_url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card-test"
-  },
-  {
-    "issuer": "HDFC Bank",
     "card_name": "Diners Club Miles Credit Card",
     "source_url": "https://www.hdfc.bank.in/credit-cards/diners-club-miles-credit-card"
   },
@@ -626,7 +583,7 @@
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "Diners Club Privilege Credit Card If the world is where you belong, Welcome to the Club",
+    "card_name": "Diners Club Privilege Credit Card",
     "source_url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card"
   },
   {
@@ -651,22 +608,17 @@
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "Flipkart Wholesale HDFC Bank Credit Card Soaring Ambitions. Ready for you.",
-    "source_url": "https://www.hdfc.bank.in/credit-cards/flipkart-wholesale-credit-card"
-  },
-  {
-    "issuer": "HDFC Bank",
     "card_name": "Freedom Card Credit Card Old",
     "source_url": "https://www.hdfc.bank.in/credit-cards/freedom-card-credit-card-old"
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "Freedom Credit Card The Credit Card for All Your Firsts and Beyond",
+    "card_name": "Freedom Credit Card",
     "source_url": "https://www.hdfc.bank.in/credit-cards/freedom-credit-card"
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "GIGA Business Credit Card Made for Business. Made for Your Business.",
+    "card_name": "GIGA Business Credit Card",
     "source_url": "https://www.hdfc.bank.in/business-credit-cards/giga-business-credit-card"
   },
   {
@@ -686,7 +638,7 @@
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "HDFC Bank UPI RuPay Credit Card Convenience of UPI & Credit Card benefits",
+    "card_name": "HDFC Bank UPI RuPay Credit Card",
     "source_url": "https://www.hdfc.bank.in/credit-cards/hdfc-bank-upi-rupay-credit-card"
   },
   {
@@ -701,7 +653,7 @@
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "Indian Oil HDFC Bank Credit Card Fuel Benefits. Ready For You.",
+    "card_name": "IndianOil HDFC Bank Credit Card",
     "source_url": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card"
   },
   {
@@ -731,7 +683,7 @@
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "IRCTC HDFC Bank Credit Card There's a train ride in every swipe",
+    "card_name": "IRCTC HDFC Bank Credit Card",
     "source_url": "https://www.hdfc.bank.in/credit-cards/irctc-credit-card"
   },
   {
@@ -761,12 +713,12 @@
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "Millennia Credit Card The Best CashBack Credit Card",
+    "card_name": "Millennia Credit Card",
     "source_url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card"
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "MoneyBack+ Credit Card Rewarding Credit Card For Everyday Spends",
+    "card_name": "MoneyBack+ Credit Card",
     "source_url": "https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card"
   },
   {
@@ -786,12 +738,12 @@
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "Paytm HDFC Bank Business Credit Card Get The Credit You Deserve!",
+    "card_name": "Paytm HDFC Bank Business Credit Card",
     "source_url": "https://www.hdfc.bank.in/business-credit-cards/paytm-hdfc-bank-business-credit-card"
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "Paytm HDFC Bank Select Business Credit Card Access the Credit You Merit",
+    "card_name": "Paytm HDFC Bank Select Business Credit Card",
     "source_url": "https://www.hdfc.bank.in/business-credit-cards/paytm-select-business-credit-card"
   },
   {
@@ -831,7 +783,7 @@
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "PIXEL Play Credit Card Not Your Usual Credit Card",
+    "card_name": "PIXEL Play Credit Card",
     "source_url": "https://www.hdfc.bank.in/credit-cards/pixel-play-credit-card"
   },
   {
@@ -926,7 +878,7 @@
   },
   {
     "issuer": "HDFC Bank",
-    "card_name": "Swiggy Ornge HDFC Bank Credit Card Rewards that keep up with your appetite, everywhere",
+    "card_name": "Swiggy Ornge HDFC Bank Credit Card",
     "source_url": "https://www.hdfc.bank.in/credit-cards/swiggy-ornge-hdfc-bank-credit-card"
   },
   {
@@ -1016,6 +968,11 @@
   },
   {
     "issuer": "ICICI Bank",
+    "card_name": "1838 Reserve ICICI Credit Card",
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/1838-reserve-icici-credit-card"
+  },
+  {
+    "issuer": "ICICI Bank",
     "card_name": "Adani ICICI Credit Card",
     "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card"
   },
@@ -1041,53 +998,8 @@
   },
   {
     "issuer": "ICICI Bank",
-    "card_name": "Application Status Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/application-status"
-  },
-  {
-    "issuer": "ICICI Bank",
-    "card_name": "Attractive MakeMyTrip Benefits MakeMyTrip Platinum Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/makemytrip/platinum-credit-card"
-  },
-  {
-    "issuer": "ICICI Bank",
-    "card_name": "Automobile Associated Benefits HPCL Coral Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-coral-credit-card"
-  },
-  {
-    "issuer": "ICICI Bank",
-    "card_name": "Block Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/block-credit-card"
-  },
-  {
-    "issuer": "ICICI Bank",
-    "card_name": "Bookmyshow Faqs Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/experience/bookmyshow-faqs"
-  },
-  {
-    "issuer": "ICICI Bank",
-    "card_name": "Bookmyshow Tnc Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/experience/bookmyshow-tnc"
-  },
-  {
-    "issuer": "ICICI Bank",
-    "card_name": "Card Cancellation",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/cancellation"
-  },
-  {
-    "issuer": "ICICI Bank",
-    "card_name": "Chip And Pin Credit Cards Faqs",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/chip-and-pin-credit-cards-faqs"
-  },
-  {
-    "issuer": "ICICI Bank",
-    "card_name": "Concierge Medical Tnc Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/experience/concierge-medical-tnc"
-  },
-  {
-    "issuer": "ICICI Bank",
-    "card_name": "Concierge Travel Tnc Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/experience/concierge-travel-tnc"
+    "card_name": "Chennai Super Kings Credit Card",
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/csk-card"
   },
   {
     "issuer": "ICICI Bank",
@@ -1096,23 +1008,8 @@
   },
   {
     "issuer": "ICICI Bank",
-    "card_name": "Coral Contactless Credit Card Faqs",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-contactless-credit-card/coral-contactless-credit-card-faqs"
-  },
-  {
-    "issuer": "ICICI Bank",
     "card_name": "Credit Builder Programme Credit Card",
     "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/credit-builder-programme"
-  },
-  {
-    "issuer": "ICICI Bank",
-    "card_name": "Credit Card Against Fixed Deposit",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/credit-card-against-fixed-deposit"
-  },
-  {
-    "issuer": "ICICI Bank",
-    "card_name": "Credit Card benefits Credit Card benefits",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/benefits-and-features"
   },
   {
     "issuer": "ICICI Bank",
@@ -1128,16 +1025,6 @@
     "issuer": "ICICI Bank",
     "card_name": "Credit Dictionary Credit Card",
     "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/credit-builder-programme/credit-dictionary"
-  },
-  {
-    "issuer": "ICICI Bank",
-    "card_name": "Credit Score Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/credit-score"
-  },
-  {
-    "issuer": "ICICI Bank",
-    "card_name": "Cricket Enthusiasts Chennai Super Kings Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/csk-card"
   },
   {
     "issuer": "ICICI Bank",
@@ -1171,23 +1058,14 @@
   },
   {
     "issuer": "ICICI Bank",
-    "card_name": "Dreamfolks Tnc Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/experience/dreamfolks-tnc"
-  },
-  {
-    "issuer": "ICICI Bank",
     "card_name": "Emeralde Credit Card",
     "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-credit-card"
   },
   {
     "issuer": "ICICI Bank",
     "card_name": "Emeralde Private Metal Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-private-metal-credit-card"
-  },
-  {
-    "issuer": "ICICI Bank",
-    "card_name": "EMI Calculator",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emi-calculator"
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
+    "terms_url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-pages/emeralde-private-metal-credit-card/membership-guide-emrld-.pdf"
   },
   {
     "issuer": "ICICI Bank",
@@ -1221,6 +1099,11 @@
   },
   {
     "issuer": "ICICI Bank",
+    "card_name": "Emirates Skywards Rubyx Credit Card",
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emirates-rubyx-credit-card"
+  },
+  {
+    "issuer": "ICICI Bank",
     "card_name": "Experience Credit Card",
     "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/experience"
   },
@@ -1228,21 +1111,6 @@
     "issuer": "ICICI Bank",
     "card_name": "Fair Practice Code Credit Card",
     "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/fair-practice-code"
-  },
-  {
-    "issuer": "ICICI Bank",
-    "card_name": "Faqs Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card/faqs"
-  },
-  {
-    "issuer": "ICICI Bank",
-    "card_name": "Frequent Flyers Emirates Skywards Rubyx Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emirates-rubyx-credit-card"
-  },
-  {
-    "issuer": "ICICI Bank",
-    "card_name": "Frequent Holiday Goers MakeMyTrip Signature Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/makemytrip/signature-credit-card"
   },
   {
     "issuer": "ICICI Bank",
@@ -1256,13 +1124,13 @@
   },
   {
     "issuer": "ICICI Bank",
-    "card_name": "High-End Flying Perks Emirates Emeralde Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emirates-emeralde-credit-card"
+    "card_name": "HPCL Coral Credit Card",
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-coral-credit-card"
   },
   {
     "issuer": "ICICI Bank",
-    "card_name": "Ideal for Indian Defence & Paramilitary Personnel Parakram Select Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/parakram-cards/parakram-select"
+    "card_name": "HPCL Super Saver Credit Card",
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-super-saver"
   },
   {
     "issuer": "ICICI Bank",
@@ -1271,18 +1139,8 @@
   },
   {
     "issuer": "ICICI Bank",
-    "card_name": "INOX Tnc Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/experience/inox-tnc"
-  },
-  {
-    "issuer": "ICICI Bank",
     "card_name": "Instant EMI Credit Card",
     "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emi-products/instant-emi"
-  },
-  {
-    "issuer": "ICICI Bank",
-    "card_name": "Insurance Tnc Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/experience/insurance-tnc"
   },
   {
     "issuer": "ICICI Bank",
@@ -1311,11 +1169,6 @@
   },
   {
     "issuer": "ICICI Bank",
-    "card_name": "Luxury Travel and Lifestyle Emirates Sapphiro Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emirates-sapphiro"
-  },
-  {
-    "issuer": "ICICI Bank",
     "card_name": "MakeMyTrip Credit Card",
     "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/makemytrip"
   },
@@ -1326,18 +1179,38 @@
   },
   {
     "issuer": "ICICI Bank",
+    "card_name": "MakeMyTrip ICICI Credit Card",
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/makemytrip/makemytrip-icici-credit-card"
+  },
+  {
+    "issuer": "ICICI Bank",
+    "card_name": "MakeMyTrip Platinum Credit Card",
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/makemytrip/platinum-credit-card"
+  },
+  {
+    "issuer": "ICICI Bank",
+    "card_name": "MakeMyTrip Signature Credit Card",
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/makemytrip/signature-credit-card"
+  },
+  {
+    "issuer": "ICICI Bank",
     "card_name": "Membership Kits Credit Card",
     "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/membership-kits"
   },
   {
     "issuer": "ICICI Bank",
-    "card_name": "More than a Card. A Masterpiece 1838 Reserve Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/1838-reserve-icici-credit-card"
+    "card_name": "Parakram Cards",
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/parakram-cards"
   },
   {
     "issuer": "ICICI Bank",
-    "card_name": "Parakram Cards",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/parakram-cards"
+    "card_name": "Parakram Select Credit Card",
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/parakram-cards/parakram-select"
+  },
+  {
+    "issuer": "ICICI Bank",
+    "card_name": "Platinum Chip Credit Card",
+    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/platinum-chip-credit-card"
   },
   {
     "issuer": "ICICI Bank",
@@ -1356,11 +1229,6 @@
   },
   {
     "issuer": "ICICI Bank",
-    "card_name": "Priority Pass Tnc Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/experience/priority-pass-tnc"
-  },
-  {
-    "issuer": "ICICI Bank",
     "card_name": "Referral Programme Credit Card",
     "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/referral-programme"
   },
@@ -1368,11 +1236,6 @@
     "issuer": "ICICI Bank",
     "card_name": "Replacement Card Not Recieved",
     "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/replacement-card-not-recieved"
-  },
-  {
-    "issuer": "ICICI Bank",
-    "card_name": "Rewards on Everyday Spends Platinum Chip Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/platinum-chip-credit-card"
   },
   {
     "issuer": "ICICI Bank",
@@ -1388,11 +1251,6 @@
     "issuer": "ICICI Bank",
     "card_name": "Sapphiro",
     "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/sapphiro-card"
-  },
-  {
-    "issuer": "ICICI Bank",
-    "card_name": "Scan To Pay Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/credit-card-bill-payment/scan-to-pay"
   },
   {
     "issuer": "ICICI Bank",
@@ -1420,74 +1278,44 @@
     "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card"
   },
   {
-    "issuer": "ICICI Bank",
-    "card_name": "Travel Enthusiasts Seeking Value and Flexibility MakeMyTrip Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/makemytrip/makemytrip-icici-credit-card"
-  },
-  {
-    "issuer": "ICICI Bank",
-    "card_name": "Unmatched Savings on Fuel HPCL Super Saver Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-super-saver"
-  },
-  {
-    "issuer": "ICICI Bank",
-    "card_name": "Upcoming Changes Features And Charges Credit Card",
-    "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/upcoming-changes-features-and-charges"
-  },
-  {
     "issuer": "IDBI Bank",
     "card_name": "Aspire Platinum Credit Card",
-    "source_url": "https://www.idbibank.in/aspire-credit-card.aspx"
-  },
-  {
-    "issuer": "IDBI Bank",
-    "card_name": "Credit Cards Overview",
-    "source_url": "https://www.idbibank.in/credit-card.aspx"
+    "source_url": "https://www.idbi.bank.in/aspire-credit-card.aspx"
   },
   {
     "issuer": "IDBI Bank",
     "card_name": "Euphoria World Credit Card",
-    "source_url": "https://www.idbibank.in/Euphoria-credit-card.aspx"
+    "source_url": "https://www.idbi.bank.in/Euphoria-credit-card.aspx"
   },
   {
     "issuer": "IDBI Bank",
     "card_name": "IDBI Bank - LICCSL 'Elat' Credit Card",
-    "source_url": "https://www.idbibank.in/Eclat-credit-card.aspx"
+    "source_url": "https://www.idbi.bank.in/Eclat-credit-card.aspx"
   },
   {
     "issuer": "IDBI Bank",
     "card_name": "IDBI Bank - LICCSL 'Lumine' Credit Card",
-    "source_url": "https://www.idbibank.in/Lumine-credit-card.aspx"
+    "source_url": "https://www.idbi.bank.in/Lumine-credit-card.aspx"
   },
   {
     "issuer": "IDBI Bank",
     "card_name": "Imperium Platinum Credit Card",
-    "source_url": "https://www.idbibank.in/Imperium-credit-card.aspx"
+    "source_url": "https://www.idbi.bank.in/Imperium-credit-card.aspx"
   },
   {
     "issuer": "IDBI Bank",
     "card_name": "Royale Signature Credit Card",
-    "source_url": "https://www.idbibank.in/royal-credit-card.aspx"
+    "source_url": "https://www.idbi.bank.in/royal-credit-card.aspx"
   },
   {
     "issuer": "IDBI Bank",
     "card_name": "Winnings Credit Card",
-    "source_url": "https://www.idbibank.in/Winnings-credit-card.aspx"
-  },
-  {
-    "issuer": "IDFC FIRST Bank",
-    "card_name": "Activate Credit Card",
-    "source_url": "https://www.idfcfirst.bank.in/credit-card/activate-credit-card"
+    "source_url": "https://www.idbi.bank.in/Winnings-credit-card.aspx"
   },
   {
     "issuer": "IDFC FIRST Bank",
     "card_name": "Ashva Credit Card",
     "source_url": "https://www.idfcfirst.bank.in/credit-card/metal-credit-card/ashva"
-  },
-  {
-    "issuer": "IDFC FIRST Bank",
-    "card_name": "Benefits Credit Card",
-    "source_url": "https://www.idfcfirst.bank.in/credit-card/benefits"
   },
   {
     "issuer": "IDFC FIRST Bank",
@@ -1506,17 +1334,17 @@
   },
   {
     "issuer": "IDFC FIRST Bank",
-    "card_name": "Diamond Reserve Zero Forex Travel ₹3,000",
+    "card_name": "Diamond Reserve Credit Card",
     "source_url": "https://www.idfcfirst.bank.in/credit-card/diamond-reserve-credit-card"
   },
   {
     "issuer": "IDFC FIRST Bank",
-    "card_name": "FIRST Business UPI Rewards Zero Forex​",
+    "card_name": "FIRST Business Credit Card",
     "source_url": "https://www.idfcfirst.bank.in/credit-card/business-credit-card-sme"
   },
   {
     "issuer": "IDFC FIRST Bank",
-    "card_name": "FIRST Classic 10X Rewards Shopping Lifestyle",
+    "card_name": "FIRST Classic Credit Card",
     "source_url": "https://www.idfcfirst.bank.in/credit-card/classic"
   },
   {
@@ -1526,17 +1354,17 @@
   },
   {
     "issuer": "IDFC FIRST Bank",
-    "card_name": "FIRST EARN Virtual 1% Cashback ₹499",
+    "card_name": "FIRST EARN Credit Card",
     "source_url": "https://www.idfcfirst.bank.in/credit-card/secured-rupay-credit-card"
   },
   {
     "issuer": "IDFC FIRST Bank",
-    "card_name": "FIRST Millennia 10X Rewards Shopping",
+    "card_name": "FIRST Millennia Credit Card",
     "source_url": "https://www.idfcfirst.bank.in/credit-card/millennia"
   },
   {
     "issuer": "IDFC FIRST Bank",
-    "card_name": "FIRST Power & Power+ Rewards UPI ₹199",
+    "card_name": "FIRST Power Credit Card",
     "source_url": "https://www.idfcfirst.bank.in/credit-card/hpcl-power-fuel-credit-card"
   },
   {
@@ -1546,38 +1374,33 @@
   },
   {
     "issuer": "IDFC FIRST Bank",
-    "card_name": "FIRST Purchase Lifetime free​ Working capital needs Rewards",
+    "card_name": "FIRST Purchase Credit Card",
     "source_url": "https://www.idfcfirst.bank.in/credit-card/purchase-credit-card"
   },
   {
     "issuer": "IDFC FIRST Bank",
-    "card_name": "FIRST Select 10X Rewards Lifestyle Zero Forex​",
+    "card_name": "FIRST Select Credit Card",
     "source_url": "https://www.idfcfirst.bank.in/credit-card/select"
   },
   {
     "issuer": "IDFC FIRST Bank",
-    "card_name": "FIRST SWYP EMI OfferMax ₹499",
+    "card_name": "FIRST SWYP Credit Card",
     "source_url": "https://www.idfcfirst.bank.in/credit-card/swyp-emi-credit-card"
   },
   {
     "issuer": "IDFC FIRST Bank",
-    "card_name": "FIRST Wealth 10X Rewards Lifestyle Zero Forex​",
+    "card_name": "FIRST Wealth Credit Card",
     "source_url": "https://www.idfcfirst.bank.in/credit-card/wealth"
   },
   {
     "issuer": "IDFC FIRST Bank",
-    "card_name": "FIRST WOW! Black Assured Zero Forex Travel",
+    "card_name": "FIRST WOW! Black Credit Card",
     "source_url": "https://www.idfcfirst.bank.in/credit-card/wow-black-credit-card"
   },
   {
     "issuer": "IDFC FIRST Bank",
-    "card_name": "FIRST WOW! FD-Backed Travel Zero Forex",
+    "card_name": "FIRST WOW! Credit Card",
     "source_url": "https://www.idfcfirst.bank.in/credit-card/wow"
-  },
-  {
-    "issuer": "IDFC FIRST Bank",
-    "card_name": "Fuel Credit Cards",
-    "source_url": "https://www.idfcfirst.bank.in/credit-card/fuel-credit-cards"
   },
   {
     "issuer": "IDFC FIRST Bank",
@@ -1591,12 +1414,12 @@
   },
   {
     "issuer": "IDFC FIRST Bank",
-    "card_name": "IndiGo IDFC FIRST Dual Card Travel Lifestyle ₹4,999",
+    "card_name": "IndiGo IDFC FIRST Dual Credit Card",
     "source_url": "https://www.idfcfirst.bank.in/credit-card/indigo-credit-card"
   },
   {
     "issuer": "IDFC FIRST Bank",
-    "card_name": "LIC Classic & LIC Select Credit Card Insurance Rewards Shopping",
+    "card_name": "LIC Classic & Select Credit Card",
     "source_url": "https://www.idfcfirst.bank.in/credit-card/lic-credit-card"
   },
   {
@@ -1611,17 +1434,12 @@
   },
   {
     "issuer": "IDFC FIRST Bank",
-    "card_name": "Lounge Access Credit Cards",
-    "source_url": "https://www.idfcfirst.bank.in/credit-card/lounge-access-cards"
-  },
-  {
-    "issuer": "IDFC FIRST Bank",
     "card_name": "Mayura Credit Card",
     "source_url": "https://www.idfcfirst.bank.in/credit-card/metal-credit-card/mayura"
   },
   {
     "issuer": "IDFC FIRST Bank",
-    "card_name": "Micro Enterprise Credit card UPI-ready Udyam registered MSMEs",
+    "card_name": "Micro Enterprise Credit Card",
     "source_url": "https://www.idfcfirst.bank.in/credit-card/micro-enterprise-credit-card"
   },
   {
@@ -1656,18 +1474,8 @@
   },
   {
     "issuer": "IDFC FIRST Bank",
-    "card_name": "Visa Payment Passkey OTP-free payments Faster checkout One-time setup",
-    "source_url": "https://www.idfcfirst.bank.in/credit-card/payment-passkey"
-  },
-  {
-    "issuer": "IDFC FIRST Bank",
     "card_name": "Vistara Credit Card",
     "source_url": "https://www.idfcfirst.bank.in/credit-card/vistara-credit-card"
-  },
-  {
-    "issuer": "IDFC FIRST Bank",
-    "card_name": "Zero Forex Markup Credit Cards",
-    "source_url": "https://www.idfcfirst.bank.in/credit-card/forex-cards"
   },
   {
     "issuer": "IndusInd Bank",
@@ -1861,23 +1669,8 @@
   },
   {
     "issuer": "Kotak Mahindra Bank",
-    "card_name": "Business Credit Card",
-    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/business-credit-card.html"
-  },
-  {
-    "issuer": "Kotak Mahindra Bank",
     "card_name": "Cashback Credit Card",
     "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/cashback-credit-card.html"
-  },
-  {
-    "issuer": "Kotak Mahindra Bank",
-    "card_name": "Claim Credit Card Reward Points",
-    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/claim-credit-card-reward-points.html"
-  },
-  {
-    "issuer": "Kotak Mahindra Bank",
-    "card_name": "Commercial Credit Card",
-    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/commercial-credit-card.html"
   },
   {
     "issuer": "Kotak Mahindra Bank",
@@ -1898,11 +1691,6 @@
     "issuer": "Kotak Mahindra Bank",
     "card_name": "Corporate Wealth Signature Credit Card",
     "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/corporate-wealth-signature-credit-card.html"
-  },
-  {
-    "issuer": "Kotak Mahindra Bank",
-    "card_name": "credit score",
-    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/cibil-score-for-credit-card.html"
   },
   {
     "issuer": "Kotak Mahindra Bank",
@@ -1961,6 +1749,11 @@
   },
   {
     "issuer": "Kotak Mahindra Bank",
+    "card_name": "Mojo Platinum Credit Card",
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/mojo-platinum-credit-card.html"
+  },
+  {
+    "issuer": "Kotak Mahindra Bank",
     "card_name": "Movie Credit Card",
     "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/get-movie-credit-cards.html"
   },
@@ -1986,11 +1779,6 @@
   },
   {
     "issuer": "Kotak Mahindra Bank",
-    "card_name": "RUPAY Credit Cards",
-    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/rupay-credit-cards.html"
-  },
-  {
-    "issuer": "Kotak Mahindra Bank",
     "card_name": "Solitaire Business Credit Card",
     "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/solitaire-business-credit-card.html"
   },
@@ -2005,29 +1793,334 @@
     "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-credit-card.html"
   },
   {
+    "issuer": "Kotak Mahindra Bank",
+    "card_name": "White Reserve Credit Card",
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-reserve-credit-card.html"
+  },
+  {
+    "issuer": "Kotak Mahindra Bank",
+    "card_name": "Zen Signature Credit Card",
+    "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/zen-signature-credit-card.html"
+  },
+  {
     "issuer": "RBL Bank",
-    "card_name": "Category Credit Card",
-    "source_url": "https://www.rblbank.com/personal-banking/cards/credit-cards/category"
+    "card_name": "Apex Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/apex-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Aspire Banking Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/aspire-banking-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Binge Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/binge-credit-card"
   },
   {
     "issuer": "RBL Bank",
     "card_name": "Cookies Credit Card",
-    "source_url": "https://www.rblbank.com/personal-banking/cards/credit-cards/cookies-credit-card"
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/cookies-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Dmi Finance Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/dmi-finance-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Easysaver Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/easysaver-credit-card"
   },
   {
     "issuer": "RBL Bank",
     "card_name": "Icon Credit Card",
-    "source_url": "https://www.rblbank.com/personal-banking/cards/credit-cards/icon-credit-card"
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/icon-credit-card"
   },
   {
     "issuer": "RBL Bank",
-    "card_name": "Network Guide Credit Card",
-    "source_url": "https://www.rblbank.com/personal-banking/cards/credit-cards/network-guide"
+    "card_name": "Iglobe Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/iglobe-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Indianoil RBL Bank Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/indianoil-rbl-bank-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Indianoil RBL Bank Xtra Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/indianoil-rbl-bank-xtra-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Insignia Preferred Banking Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/insignia-preferred-banking-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "IRCTC RBL Bank Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/irctc-rbl-bank-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Jalsa Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/jalsa-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Lumiere Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/lumiere-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Mocash Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/mocash-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Moneytap Black Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/moneytap-black-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Moneytap Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/moneytap-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Monthly Treats Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/monthly-treats-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Myfirst Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/myfirst-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Nova Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/nova-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Platinum Advantage Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/platinum-advantage-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Platinum Bonus Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/platinum-bonus-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Platinum Choice Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/platinum-choice-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Platinum Classic Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/platinum-classic-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Platinum Delight Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/platinum-delight-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Platinum Edge Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/platinum-edge-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Platinum Lifeeasy Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/platinum-lifeeasy-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Platinum Max Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/platinum-max-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Platinum Maxima Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/platinum-maxima-credit-card"
   },
   {
     "issuer": "RBL Bank",
     "card_name": "Platinum Maxima Plus Credit Card",
-    "source_url": "https://www.rblbank.com/personal-banking/cards/credit-cards/platinum-maxima-plus-credit-card"
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/platinum-maxima-plus-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Platinum Plus Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/platinum-plus-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Platinum Prime Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/platinum-prime-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Platinum Shopdaily Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/platinum-shopdaily-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Platinum Shopgain Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/platinum-shopgain-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Platinum Shopsmart Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/platinum-shopsmart-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Platinum Traveleasy Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/platinum-traveleasy-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Platinum Valueplus Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/platinum-valueplus-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "RBL Bank Bankbazaar Savemax Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-bankbazaar-savemax-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "RBL Bank Bankbazaar Savemax Pro Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-bankbazaar-savemax-pro-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "RBL Bank Blockbuster Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-blockbuster-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "RBL Bank Fun Plus Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-fun-plus-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "RBL Bank Movies And More Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-movies-and-more-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "RBL Bank Paisabazaar Duet Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-paisabazaar-duet-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "RBL Bank Paisabazaar Duet Plus Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-paisabazaar-duet-plus-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "RBL Bank Patanjali Swarn Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-patanjali-swarn-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "RBL Bank Patanjali Vishisht Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-patanjali-vishisht-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "RBL Bank Play Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-play-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "RBL Bank Popcorn Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-popcorn-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "RBL Bank Quick Pay Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-quick-pay-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "RBL Bank Shoppers Stop Black Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-shoppers-stop-black-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "RBL Bank Shoppers Stop Gold Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-shoppers-stop-gold-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "RBL Bank Shoppers Stop Platinum Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-shoppers-stop-platinum-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Salaryse Up Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/salaryse-up-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Shoprite Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/shoprite-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Signature Banking Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/signature-banking-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Titanium Delight Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/titanium-delight-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Tvs Credit RBL Bank Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/tvs-credit-rbl-bank-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "Tvs Credit RBL Bank Gold Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/tvs-credit-rbl-bank-gold-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "World Max Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/world-max-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "World Plus Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/world-plus-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "World Prime Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/world-prime-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "World Safari Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/world-safari-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "World Safari Lite Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/world-safari-lite-credit-card"
+  },
+  {
+    "issuer": "RBL Bank",
+    "card_name": "World Safari Plus Credit Card",
+    "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/world-safari-plus-credit-card"
   },
   {
     "issuer": "SBI Card",
@@ -2063,6 +2156,12 @@
     "issuer": "SBI Card",
     "card_name": "Apollo SBI Card Select",
     "source_url": "https://www.sbicard.com/en/personal/credit-cards/apollo-sbi-card-select.html",
+    "fee_schedule": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933"
+  },
+  {
+    "issuer": "SBI Card",
+    "card_name": "AURUM SBI Card",
+    "source_url": "https://www.aurumcreditcard.com/",
     "fee_schedule": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933"
   },
   {
@@ -2146,12 +2245,6 @@
     "issuer": "SBI Card",
     "card_name": "Club Vistara SBI Card Prime",
     "source_url": "https://www.sbicard.com/en/personal/credit-cards/club-vistara-sbi-card-prime.html",
-    "fee_schedule": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933"
-  },
-  {
-    "issuer": "SBI Card",
-    "card_name": "Compare cards",
-    "source_url": "https://www.sbicard.com/en/personal/credit-cards/compare-cards.page",
     "fee_schedule": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/14925042140218108933"
   },
   {
@@ -2619,6 +2712,7 @@
   {
     "issuer": "YES Bank",
     "card_name": "Marquee Credit Card",
-    "source_url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/marquee-credit-card"
+    "source_url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/marquee-credit-card",
+    "terms_url": "https://www.yes.bank.in/sites/web/content/published/api/v1.1/assets/CONTAA57595B2EF245259C4C623B1F7D33B3/native/ybl_mitc_pdf.pdf"
   }
 ]

@@ -144,16 +144,16 @@
   },
   {
     "issuer": "RBL Bank",
-    "domains": ["rblbank.com", "rbl.bank.in"],
-    "sitemaps": ["https://www.rblbank.com/sitemap.xml"],
+    "domains": ["rbl.bank.in", "rblbank.com"],
+    "sitemaps": ["https://www.rbl.bank.in/sitemap.xml"],
     "listing_urls": [
-      "https://www.rblbank.com/personal-banking/cards/credit-cards"
+      "https://www.rbl.bank.in/personal-banking/cards/credit-cards"
     ],
     "include_patterns": [
-      "^https://(?:www\\.)?rblbank\\.com/(?:personal-banking/cards/)?credit-cards/[a-z0-9-]+(?:/[a-z0-9-]+)?/?$"
+      "^https://(?:www\\.)?rbl\\.bank\\.in/(?:personal-banking/cards/)?credit-cards/[a-z0-9-]+/?$"
     ],
     "exclude_patterns": [
-      "/(?:apply|eligibility|fees|charges|offers|rewards|emi|faq|compare|login|status|block|pin|statement|calculator|terms|mitc|types)(?:/|$)"
+      "/(?:apply|eligibility|fees|charges|offers|rewards|emi|faq|compare|login|status|block|pin|statement|calculator|terms|mitc|types|category|network-guide)(?:/|$)"
     ]
   },
   {
@@ -229,13 +229,13 @@
   },
   {
     "issuer": "Canara Bank",
-    "domains": ["canarabank.com"],
-    "sitemaps": ["https://canarabank.com/sitemap.xml"],
+    "domains": ["canarabank.bank.in", "canarabank.com"],
+    "sitemaps": ["https://www.canarabank.bank.in/sitemap.xml"],
     "listing_urls": [
-      "https://canarabank.com/pages/credit-cards"
+      "https://www.canarabank.bank.in/pages/credit-cards"
     ],
     "include_patterns": [
-      "^https://(?:www\\.)?canarabank\\.com/(?:pages/)?[a-z0-9-]*credit-card[a-z0-9-]*/?$"
+      "^https://(?:www\\.)?canarabank\\.(?:bank\\.in|com)/(?:pages/)?[a-z0-9-]*credit-card[a-z0-9-]*/?$"
     ],
     "exclude_patterns": [
       "/(?:credit-cards|apply|faq|terms|mitc)(?:/|$)"
@@ -271,16 +271,16 @@
   },
   {
     "issuer": "IDBI Bank",
-    "domains": ["idbibank.in"],
-    "sitemaps": ["https://www.idbibank.in/sitemap.xml"],
+    "domains": ["idbi.bank.in", "idbibank.in"],
+    "sitemaps": ["https://www.idbi.bank.in/sitemap.xml"],
     "listing_urls": [
-      "https://www.idbibank.in/credit-cards.aspx"
+      "https://www.idbi.bank.in/credit-card.aspx"
     ],
     "include_patterns": [
-      "^https://(?:www\\.)?idbibank\\.in/[a-z0-9-]*credit-card[a-z0-9-]*\\.aspx$"
+      "^https://(?:www\\.)?idbi\\.bank\\.in/[a-z0-9-]*credit-card[a-z0-9-]*\\.aspx$"
     ],
     "exclude_patterns": [
-      "/credit-cards\\.aspx$"
+      "/(?:credit-card|credit-cards|credit-card-contact-us|credit-card-ipay|credit-card-offers)\\.aspx$"
     ]
   },
   {
@@ -313,13 +313,13 @@
   },
   {
     "issuer": "DBS Bank India",
-    "domains": ["dbs.com"],
-    "sitemaps": ["https://www.dbs.com/in/sitemap.xml"],
+    "domains": ["dbs.bank.in", "dbs.com"],
+    "sitemaps": ["https://www.dbs.bank.in/in/sitemap.xml"],
     "listing_urls": [
-      "https://www.dbs.com/in/treasures/cards/credit-cards/default.page"
+      "https://www.dbs.bank.in/in/treasures/cards/credit-cards/default.page"
     ],
     "include_patterns": [
-      "^https://(?:www\\.)?dbs\\.com/in/(?:treasures|personal)/cards/credit-cards/[a-z0-9-]+\\.page$"
+      "^https://(?:www\\.)?dbs\\.(?:bank\\.in|com)/in/(?:treasures|personal)/cards/credit-cards/[a-z0-9-]+\\.page$"
     ],
     "exclude_patterns": [
       "/default\\.page$"

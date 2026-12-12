@@ -28,10 +28,15 @@ GENERIC_LABELS = {
 }
 GLOBAL_NON_CARD_PATTERNS = (
     r"/(?:instant-loan|loan-on-credit-card|xpress-emi|smart-emi|dial-an-emi|contactless-payment)(?:/|$|-|\.)",
-    r"/(?:credit-card-for-[a-z-]+|airport-lounge-access|add-on-credit-card|address-change|balance-transfer)(?:/|$|-|\.)",
+    r"/(?:credit-card-for-[a-z-]+|airport-lounge-access|add-on-credit-card|add-on-card|address-change|balance-transfer)(?:/|$|-|\.)",
     r"/(?:card-protection|credit-limit|pin-generation|rewards-redemption|premium-and-super-premium)(?:/|$|-|\.)",
     r"/(?:co-branded-credit-cards|credit-card-services|credit-card-offers|credit-cards-overview|credit-card-emi)(?:/|$|-|\.)",
-    r"/(?:dining-credit-card|travel-credit-card|fuel-credit-card|shopping-credit-card|cashback-credit-cards)(?:/|$|\.)",
+    r"/(?:dining-credit-card|travel-credit-card|fuel-credit-cards?|shopping-credit-card|cashback-credit-cards|lifestyle-credit-cards)(?:/|$|\.)",
+    r"/(?:membership-kit|benefits-and-features|emi-calculator|activate-credit-card|benefits|lounge-access-cards|forex-cards)(?:/|$|\.)",
+    r"/(?:rupay-credit-cards|manage-your-card|application-status|block-credit-card|cancellation|credit-score|cibil-score-for-credit-card)(?:/|$|\.)",
+    r"/(?:claim-credit-card-reward-points|compare-credit-cards|credit-card-referral-program|credit-card-against-fd|credit-card-against-fixed-deposit)(?:/|$|\.)",
+    r"/(?:upcoming-changes-features-and-charges|scan-to-pay|payment-passkey|network-guide|category|faqs|tnc)(?:/|$|\.)",
+    r"(?:-faqs|-tnc|-test)(?:/|$|\.)",
 )
 
 
@@ -81,12 +86,18 @@ def slug_to_card_name(url, issuer=""):
 
 
 def clean_anchor_name(label, url, issuer=""):
-    text = " ".join((label or "").split()).strip(" -|•·>")
+    text = " ".join((label or "").replace("\u200b", " ").split()).strip(" -|•·>")
     if not text or len(text) < 4 or len(text) > 90:
         return slug_to_card_name(url, issuer)
     if text.lower() in GENERIC_LABELS:
         return slug_to_card_name(url, issuer)
     if re.search(r"^(?:apply|know more|learn more|view|explore|check)\b", text, re.I):
+        return slug_to_card_name(url, issuer)
+    # Strip trailing marketing taglines after "Credit Card" or price/benefit badges (₹, 10X, Zero Forex)
+    m_cc = re.match(r"^(.+?\bcredit\s+card)\b\s+.{6,}$", text, re.I)
+    if m_cc and len(m_cc.group(1)) >= 8:
+        text = m_cc.group(1).strip()
+    elif re.search(r"(?:₹|10X\s+Rewards|Zero\s+Forex|Lifetime\s+free|FD-Backed|EMI\s+OfferMax)", text, re.I):
         return slug_to_card_name(url, issuer)
     return text
 
