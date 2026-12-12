@@ -1519,6 +1519,9 @@ class CatalogAPI:
             if clean_path == "/api/v1/etl/status":
                 cards, _cards_by_id, changelog, cached_at = self._get_snapshot()
                 return 200, resp_headers, self._handle_etl_status(params, cards, changelog, cached_at)
+            if clean_path == "/api/v1/etl/metrics":
+                cards, _cards_by_id, _changelog, _cached_at = self._get_snapshot()
+                return 200, resp_headers, self._handle_etl_metrics(cards)
             if clean_path == "/api/v1/cards":
                 cards, _cards_by_id, _changelog, _cached_at = self._get_snapshot()
                 return 200, resp_headers, self._handle_cards(params, cards)
@@ -2009,6 +2012,31 @@ class CatalogAPI:
             "scheduler": scheduler_status,
             "health": health_summary,
         }
+        return _sanitize_secrets(payload, extra_secrets=self._secret_values())
+
+    def _handle_etl_metrics(self, cards):
+        from pipeline.quality_engine import build_catalog_telemetry
+
+        artifacts_dir = self.repo_root / "artifacts"
+        scheduler_state_path = (
+            self.scheduler_state_path
+            if self.scheduler_state_path is not None
+            else artifacts_dir / "scheduler_state.json"
+        )
+        if self.auto_heal_state_path is not None:
+            auto_heal_state_path = self.auto_heal_state_path
+        elif self._data_dir is not None and self._repo_root.resolve() == ROOT.resolve():
+            auto_heal_state_path = self._data_dir.parent / "artifacts" / "auto_heal_state.json"
+        else:
+            auto_heal_state_path = artifacts_dir / "auto_heal_state.json"
+
+        payload = build_catalog_telemetry(
+            cards,
+            dlq_path=artifacts_dir / "dlq.json",
+            scheduler_state_path=scheduler_state_path,
+            auto_heal_state_path=auto_heal_state_path,
+            http_cache_path=artifacts_dir / "http_cache.json",
+        )
         return _sanitize_secrets(payload, extra_secrets=self._secret_values())
 
     def _handle_admin_auto_heal(self, resp_headers, raw_body):

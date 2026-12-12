@@ -1,0 +1,424 @@
+{
+  "generated_at": "2026-12-12T17:55:36.668311+00:00",
+  "total_cards": 435,
+  "total_issuers": 18,
+  "overall_quality": {
+    "avg_score": 54.52,
+    "median_score": 57.0,
+    "grade_distribution": {
+      "A+": 18,
+      "A": 80,
+      "B": 117,
+      "C": 107,
+      "D": 113
+    }
+  },
+  "field_fill_rates": {
+    "evidence": {
+      "count": 423,
+      "pct": 97.24
+    },
+    "card_category": {
+      "count": 396,
+      "pct": 91.03
+    },
+    "benefits": {
+      "count": 356,
+      "pct": 81.84
+    },
+    "reward_notes": {
+      "count": 326,
+      "pct": 74.94
+    },
+    "annual_fee": {
+      "count": 300,
+      "pct": 68.97
+    },
+    "card_network": {
+      "count": 267,
+      "pct": 61.38
+    },
+    "joining_fee": {
+      "count": 251,
+      "pct": 57.7
+    },
+    "terms_links": {
+      "count": 244,
+      "pct": 56.09
+    },
+    "application_links": {
+      "count": 196,
+      "pct": 45.06
+    },
+    "fuel_surcharge_waiver_pct": {
+      "count": 184,
+      "pct": 42.3
+    },
+    "forex_markup_pct": {
+      "count": 181,
+      "pct": 41.61
+    },
+    "rewards": {
+      "count": 168,
+      "pct": 38.62
+    },
+    "annual_fee_waiver_spend": {
+      "count": 162,
+      "pct": 37.24
+    },
+    "reward_exclusions": {
+      "count": 162,
+      "pct": 37.24
+    },
+    "welcome_benefits": {
+      "count": 142,
+      "pct": 32.64
+    },
+    "upi_enabled": {
+      "count": 139,
+      "pct": 31.95
+    },
+    "minimum_age": {
+      "count": 123,
+      "pct": 28.28
+    },
+    "interest_rate_monthly_pct": {
+      "count": 120,
+      "pct": 27.59
+    },
+    "interest_rate_annual_pct": {
+      "count": 99,
+      "pct": 22.76
+    },
+    "maximum_age": {
+      "count": 99,
+      "pct": 22.76
+    },
+    "domestic_lounge_visits": {
+      "count": 82,
+      "pct": 18.85
+    },
+    "cash_advance_fee": {
+      "count": 79,
+      "pct": 18.16
+    },
+    "eligibility_notes": {
+      "count": 78,
+      "pct": 17.93
+    },
+    "reward_point_value_inr": {
+      "count": 78,
+      "pct": 17.93
+    },
+    "milestone_benefits": {
+      "count": 74,
+      "pct": 17.01
+    },
+    "lounge_spend_requirement": {
+      "count": 72,
+      "pct": 16.55
+    },
+    "addon_card_fee": {
+      "count": 70,
+      "pct": 16.09
+    },
+    "minimum_annual_income": {
+      "count": 64,
+      "pct": 14.71
+    },
+    "eligibility_rules": {
+      "count": 46,
+      "pct": 10.57
+    },
+    "late_payment_fee": {
+      "count": 44,
+      "pct": 10.11
+    },
+    "international_lounge_visits": {
+      "count": 39,
+      "pct": 8.97
+    },
+    "minimum_monthly_salary": {
+      "count": 39,
+      "pct": 8.97
+    }
+  },
+  "issuer_scorecard": [
+    {
+      "issuer": "HDFC Bank",
+      "card_count": 86,
+      "avg_quality_score": 60.51,
+      "grade": "B",
+      "fee_coverage_pct": 58.14,
+      "forex_coverage_pct": 29.07,
+      "lounge_coverage_pct": 16.28,
+      "rewards_coverage_pct": 45.35,
+      "anomaly_count": 0
+    },
+    {
+      "issuer": "RBL Bank",
+      "card_count": 62,
+      "avg_quality_score": 51.08,
+      "grade": "C",
+      "fee_coverage_pct": 79.03,
+      "forex_coverage_pct": 8.06,
+      "lounge_coverage_pct": 9.68,
+      "rewards_coverage_pct": 61.29,
+      "anomaly_count": 0
+    },
+    {
+      "issuer": "SBI Card",
+      "card_count": 53,
+      "avg_quality_score": 27.06,
+      "grade": "D",
+      "fee_coverage_pct": 98.11,
+      "forex_coverage_pct": 0.0,
+      "lounge_coverage_pct": 0.0,
+      "rewards_coverage_pct": 1.89,
+      "anomaly_count": 0
+    },
+    {
+      "issuer": "Axis Bank",
+      "card_count": 47,
+      "avg_quality_score": 68.02,
+      "grade": "B",
+      "fee_coverage_pct": 89.36,
+      "forex_coverage_pct": 95.74,
+      "lounge_coverage_pct": 23.4,
+      "rewards_coverage_pct": 21.28,
+      "anomaly_count": 0
+    },
+    {
+      "issuer": "ICICI Bank",
+      "card_count": 41,
+      "avg_quality_score": 56.78,
+      "grade": "C",
+      "fee_coverage_pct": 70.73,
+      "forex_coverage_pct": 63.41,
+      "lounge_coverage_pct": 48.78,
+      "rewards_coverage_pct": 2.44,
+      "anomaly_count": 0
+    },
+    {
+      "issuer": "IndusInd Bank",
+      "card_count": 34,
+      "avg_quality_score": 48.85,
+      "grade": "C",
+      "fee_coverage_pct": 20.59,
+      "forex_coverage_pct": 44.12,
+      "lounge_coverage_pct": 8.82,
+      "rewards_coverage_pct": 97.06,
+      "anomaly_count": 0
+    },
+    {
+      "issuer": "IDFC FIRST Bank",
+      "card_count": 28,
+      "avg_quality_score": 69.54,
+      "grade": "B",
+      "fee_coverage_pct": 92.86,
+      "forex_coverage_pct": 100.0,
+      "lounge_coverage_pct": 32.14,
+      "rewards_coverage_pct": 17.86,
+      "anomaly_count": 0
+    },
+    {
+      "issuer": "Kotak Mahindra Bank",
+      "card_count": 27,
+      "avg_quality_score": 56.3,
+      "grade": "C",
+      "fee_coverage_pct": 70.37,
+      "forex_coverage_pct": 37.04,
+      "lounge_coverage_pct": 29.63,
+      "rewards_coverage_pct": 62.96,
+      "anomaly_count": 0
+    },
+    {
+      "issuer": "AU Small Finance Bank",
+      "card_count": 26,
+      "avg_quality_score": 62.04,
+      "grade": "B",
+      "fee_coverage_pct": 73.08,
+      "forex_coverage_pct": 34.62,
+      "lounge_coverage_pct": 46.15,
+      "rewards_coverage_pct": 65.38,
+      "anomaly_count": 0
+    },
+    {
+      "issuer": "HSBC",
+      "card_count": 9,
+      "avg_quality_score": 81.78,
+      "grade": "A",
+      "fee_coverage_pct": 100.0,
+      "forex_coverage_pct": 88.89,
+      "lounge_coverage_pct": 33.33,
+      "rewards_coverage_pct": 77.78,
+      "anomaly_count": 0
+    },
+    {
+      "issuer": "IDBI Bank",
+      "card_count": 7,
+      "avg_quality_score": 50.0,
+      "grade": "C",
+      "fee_coverage_pct": 42.86,
+      "forex_coverage_pct": 100.0,
+      "lounge_coverage_pct": 0.0,
+      "rewards_coverage_pct": 0.0,
+      "anomaly_count": 0
+    },
+    {
+      "issuer": "American Express",
+      "card_count": 6,
+      "avg_quality_score": 50.17,
+      "grade": "C",
+      "fee_coverage_pct": 100.0,
+      "forex_coverage_pct": 0.0,
+      "lounge_coverage_pct": 16.67,
+      "rewards_coverage_pct": 0.0,
+      "anomaly_count": 0
+    },
+    {
+      "issuer": "DBS Bank India",
+      "card_count": 3,
+      "avg_quality_score": 23.67,
+      "grade": "D",
+      "fee_coverage_pct": 0.0,
+      "forex_coverage_pct": 33.33,
+      "lounge_coverage_pct": 0.0,
+      "rewards_coverage_pct": 0.0,
+      "anomaly_count": 0
+    },
+    {
+      "issuer": "CSB Bank",
+      "card_count": 2,
+      "avg_quality_score": 53.5,
+      "grade": "C",
+      "fee_coverage_pct": 100.0,
+      "forex_coverage_pct": 50.0,
+      "lounge_coverage_pct": 0.0,
+      "rewards_coverage_pct": 0.0,
+      "anomaly_count": 0
+    },
+    {
+      "issuer": "Federal Bank",
+      "card_count": 1,
+      "avg_quality_score": 29.0,
+      "grade": "D",
+      "fee_coverage_pct": 100.0,
+      "forex_coverage_pct": 0.0,
+      "lounge_coverage_pct": 0.0,
+      "rewards_coverage_pct": 0.0,
+      "anomaly_count": 0
+    },
+    {
+      "issuer": "SBM Bank India",
+      "card_count": 1,
+      "avg_quality_score": 25.0,
+      "grade": "D",
+      "fee_coverage_pct": 0.0,
+      "forex_coverage_pct": 100.0,
+      "lounge_coverage_pct": 0.0,
+      "rewards_coverage_pct": 0.0,
+      "anomaly_count": 0
+    },
+    {
+      "issuer": "Punjab National Bank",
+      "card_count": 1,
+      "avg_quality_score": 14.0,
+      "grade": "D",
+      "fee_coverage_pct": 0.0,
+      "forex_coverage_pct": 0.0,
+      "lounge_coverage_pct": 0.0,
+      "rewards_coverage_pct": 0.0,
+      "anomaly_count": 0
+    },
+    {
+      "issuer": "YES Bank",
+      "card_count": 1,
+      "avg_quality_score": 14.0,
+      "grade": "D",
+      "fee_coverage_pct": 0.0,
+      "forex_coverage_pct": 0.0,
+      "lounge_coverage_pct": 0.0,
+      "rewards_coverage_pct": 0.0,
+      "anomaly_count": 0
+    }
+  ],
+  "anomalies": {
+    "total": 0,
+    "by_severity": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "by_code": {},
+    "sample": []
+  },
+  "top_extraction_gaps": [
+    {
+      "field": "international_lounge_visits",
+      "populated": 39,
+      "missing": 396,
+      "fill_pct": 8.97
+    },
+    {
+      "field": "minimum_monthly_salary",
+      "populated": 39,
+      "missing": 396,
+      "fill_pct": 8.97
+    },
+    {
+      "field": "late_payment_fee",
+      "populated": 44,
+      "missing": 391,
+      "fill_pct": 10.11
+    },
+    {
+      "field": "eligibility_rules",
+      "populated": 46,
+      "missing": 389,
+      "fill_pct": 10.57
+    },
+    {
+      "field": "minimum_annual_income",
+      "populated": 64,
+      "missing": 371,
+      "fill_pct": 14.71
+    },
+    {
+      "field": "addon_card_fee",
+      "populated": 70,
+      "missing": 365,
+      "fill_pct": 16.09
+    },
+    {
+      "field": "milestone_benefits",
+      "populated": 74,
+      "missing": 361,
+      "fill_pct": 17.01
+    },
+    {
+      "field": "reward_point_value_inr",
+      "populated": 78,
+      "missing": 357,
+      "fill_pct": 17.93
+    },
+    {
+      "field": "cash_advance_fee",
+      "populated": 79,
+      "missing": 356,
+      "fill_pct": 18.16
+    },
+    {
+      "field": "domestic_lounge_visits",
+      "populated": 82,
+      "missing": 353,
+      "fill_pct": 18.85
+    }
+  ],
+  "operational": {
+    "dlq_count": 0,
+    "http_cache_entries": 0,
+    "last_scheduler_run": null,
+    "last_auto_heal_status": null
+  }
+}

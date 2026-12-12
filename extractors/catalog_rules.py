@@ -1,5 +1,12 @@
 """Issuer-specific rules behind a uniform `rules_for(issuer)` interface."""
 import re
+from pipeline.decision_fields import (
+    LIFETIME_FREE_RE,
+    LTF_DISQUALIFIER_RE,
+    _extract_waiver_spend,
+    _has_nonzero_fee_mention,
+    _has_nonzero_specific_fee,
+)
 from pipeline.enrichment import MONEY
 from pipeline.evidence import parse
 
@@ -399,13 +406,475 @@ class AmexRules(IssuerRules):
         return sorted(set(issues))
 
 
+_MULTI_FEE_VARIANT_RE = re.compile(r"/\s*(?:nil|zero|free|₹|INR|Rs\.?|[0-9])", re.I)
+_FEE_VALUE_PART = r"(?:(?:₹|INR|Rs\.?)\s*([\d,]+(?:\.\d{1,2})?)|(?:₹|INR|Rs\.?)?\s*(nil|zero|free)\b)"
+
+
+def _record_rule_field(payload, field, value, line):
+    existing = payload.get(field)
+    if existing is None:
+        payload[field] = value
+    elif existing != value:
+        return False
+    ev = payload.setdefault("evidence", {}).setdefault(field, [])
+    if line not in ev:
+        ev.append(line)
+    return True
+
+
+def _record_fee_option(payload, line):
+    opts = payload.setdefault("fee_options", [])
+    if line not in opts:
+        opts.append(line)
+
+
+def _join_adjacent_fee_lines(lines):
+    merged = []
+    for idx, raw in enumerate(lines):
+        line = " ".join(raw.split()).strip(" *")
+        if (
+            re.fullmatch(
+                r"(?:joining|annual(?:\s+(?:membership|renewal))?|renewal|first\s+year|1st\s+year|"
+                r"second\s+year(?:\s+onwards)?|2nd\s+year(?:\s+onwards)?)\s+fees?(?:\s*\([^)]*\))?\s*[:|–—-]?",
+                line,
+                re.I,
+            )
+            and idx + 1 < len(lines)
+        ):
+            nxt = " ".join(lines[idx + 1].split()).strip(" *")
+            if nxt and len(nxt) <= 120:
+                line = f"{line} {nxt}"
+        merged.append(line)
+    return merged
+
+
+def _parse_fee_match_value(num_grp, zero_grp):
+    if zero_grp:
+        return 0.0
+    if num_grp:
+        return float(num_grp.replace(",", ""))
+    return None
+
+
+class AxisBankRules(IssuerRules):
+    """Axis Bank prose/table fee phrasing and EDGE Rewards/Miles notes without flagging clean cards."""
+
+    _JOINING_RE = re.compile(
+        r"\b(?:joining|first\s+year|1st\s+year)\s+fees?"
+        r"(?:\s*(?:[-–—]\s*primary\s+card|for\s+[^.,;]{1,65}))?\s*(?:is|of)?\s*[:|–—-]?\s*"
+        + _FEE_VALUE_PART,
+        re.I,
+    )
+    _ANNUAL_RE = re.compile(
+        r"\b(?:annual(?:\s+(?:renewal|membership))?|renewal|second\s+year(?:\s+onwards)?|2nd\s+year(?:\s+onwards)?)"
+        r"\s*(?:fees?)?(?:\s*\((?:(?:from\s+)?(?:2nd|second)\s+year\s+onwards|per\s+annum)\))?"
+        r"(?:\s*(?:[-–—]\s*primary\s+card|for\s+[^.,;]{1,65}))?\s*(?:is|of)?\s*[:|–—-]?\s*"
+        + _FEE_VALUE_PART,
+        re.I,
+    )
+    _JOINING_PIPE_RE = re.compile(r"^joining\s+fees?\s*\|\s*([\d,]+)(?:\s|\(|$)", re.I)
+    _ANNUAL_PIPE_RE = re.compile(r"^(?:annual|renewal)\s+fees?\s*\|\s*([\d,]+)(?:\s|\(|$)", re.I)
+    _FIRST_YR_NIL_RE = re.compile(r"\b(?:1st|first)\s+year\s*[:|–—-]\s*(nil|zero|free)\b", re.I)
+    _EDGE_NOTE_RE = re.compile(r"\bedge\s+(?:rewards?(?:\s+points?)?|miles?)\b", re.I)
+    _EDGE_VAL_RE = re.compile(
+        r"\b1\s+edge\s+(?:reward\s+point|mile)\s*(?:=|equals|worth|is)\s*(?:up\s*to\s*)?(?:₹|INR|Rs\.?|Re\.?)\s*(\d+(?:\.\d{1,3})?)",
+        re.I,
+    )
+
+    def apply(
+        self,
+        payload,
+        lines,
+        *,
+        source=None,
+        warnings=None,
+        terms_lines=None,
+        terms_url=None,
+        fee_schedule=None,
+        sample=False,
+    ):
+        issues = super().apply(
+            payload,
+            lines,
+            source=source,
+            warnings=warnings,
+            terms_lines=terms_lines,
+            terms_url=terms_url,
+            fee_schedule=fee_schedule,
+            sample=sample,
+        )
+        if not sample:
+            merged_lines = _join_adjacent_fee_lines(lines)
+            has_nonzero_joining = payload.get("joining_fee") not in (None, 0, 0.0) or _has_nonzero_specific_fee(
+                merged_lines, "(?:joining|first\\s+year|1st\\s+year)"
+            )
+            has_nonzero_annual = payload.get("annual_fee") not in (None, 0, 0.0) or _has_nonzero_specific_fee(
+                merged_lines, "(?:annual|renewal|second\\s+year|2nd\\s+year)"
+            )
+            for line in merged_lines:
+                if not line or len(line) > 600 or line.endswith("?"):
+                    continue
+                if (
+                    len(line) <= 300
+                    and self._EDGE_NOTE_RE.search(line)
+                    and (
+                        re.search(r"\d", line)
+                        or (
+                            len(line) >= 24
+                            and re.search(
+                                r"\b(?:earn|redeem|transfer|convert|welcome|milestone|bonus|worth|value|accelerated|partner)\b",
+                                line,
+                                re.I,
+                            )
+                        )
+                    )
+                ):
+                    notes = payload.setdefault("reward_notes", [])
+                    if line not in notes:
+                        notes.append(line)
+                    ev_rn = payload.setdefault("evidence", {}).setdefault("reward_notes", [])
+                    if line not in ev_rn:
+                        ev_rn.append(line)
+                    ev_val = self._EDGE_VAL_RE.search(line)
+                    if ev_val and payload.get("reward_point_value_inr") is None:
+                        val = float(ev_val.group(1))
+                        if 0 < val <= 100:
+                            _record_rule_field(payload, "reward_point_value_inr", val, line)
+
+                if re.search(r"\badd[- ]?on\b", line, re.I) or line.count("|") > 1:
+                    continue
+                if _MULTI_FEE_VARIANT_RE.search(line) and re.search(r"\b(?:joining|annual|renewal)\s+fee", line, re.I):
+                    _record_fee_option(payload, line)
+                    continue
+
+                if payload.get("joining_fee") is None:
+                    mj = self._JOINING_RE.search(line)
+                    if mj and not re.search(r"\bwaiv", line[: mj.start()], re.I):
+                        val = _parse_fee_match_value(mj.group(1), mj.group(2))
+                        if val is not None and (val > 0 or not has_nonzero_joining):
+                            _record_rule_field(payload, "joining_fee", val, line)
+                    else:
+                        mp = self._JOINING_PIPE_RE.match(line)
+                        if mp:
+                            val = float(mp.group(1).replace(",", ""))
+                            if val <= 500000:
+                                _record_rule_field(payload, "joining_fee", val, line)
+                        elif not has_nonzero_joining and self._FIRST_YR_NIL_RE.search(line):
+                            _record_rule_field(payload, "joining_fee", 0.0, line)
+
+                if payload.get("annual_fee") is None:
+                    ma = self._ANNUAL_RE.search(line)
+                    if ma and not re.search(r"\bwaiv", line[: ma.start()], re.I):
+                        val = _parse_fee_match_value(ma.group(1), ma.group(2))
+                        if val is not None and (val > 0 or not has_nonzero_annual):
+                            _record_rule_field(payload, "annual_fee", val, line)
+                    else:
+                        mp = self._ANNUAL_PIPE_RE.match(line)
+                        if mp:
+                            val = float(mp.group(1).replace(",", ""))
+                            if val <= 500000:
+                                _record_rule_field(payload, "annual_fee", val, line)
+
+                if payload.get("annual_fee_waiver_spend") is None:
+                    waiver = _extract_waiver_spend(line)
+                    if waiver is not None:
+                        _record_rule_field(payload, "annual_fee_waiver_spend", waiver, line)
+        return sorted(set(issues))
+
+
+class KotakRules(IssuerRules):
+    """Kotak Mahindra Bank fee phrasing and annual/renewal fee waiver spend thresholds."""
+
+    _JOINING_RE = re.compile(
+        r"\bjoining\s+fees?(?:\s+for\s+[^.,;]{1,65})?\s*(?:is|of)?\s*\*?\s*[:|–—-]?\s*" + _FEE_VALUE_PART,
+        re.I,
+    )
+    _ANNUAL_RE = re.compile(
+        r"\b(?:annual(?:\s+(?:renewal|membership))?|renewal)\s+fees?(?:\s+for\s+[^.,;]{1,65})?\s*(?:is|of)?\s*\*?\s*[:|–—-]?\s*"
+        + _FEE_VALUE_PART,
+        re.I,
+    )
+
+    def apply(
+        self,
+        payload,
+        lines,
+        *,
+        source=None,
+        warnings=None,
+        terms_lines=None,
+        terms_url=None,
+        fee_schedule=None,
+        sample=False,
+    ):
+        issues = super().apply(
+            payload,
+            lines,
+            source=source,
+            warnings=warnings,
+            terms_lines=terms_lines,
+            terms_url=terms_url,
+            fee_schedule=fee_schedule,
+            sample=sample,
+        )
+        if not sample:
+            merged_lines = _join_adjacent_fee_lines(lines)
+            has_nonzero_joining = payload.get("joining_fee") not in (None, 0, 0.0) or _has_nonzero_specific_fee(
+                merged_lines, "joining"
+            )
+            has_nonzero_annual = payload.get("annual_fee") not in (None, 0, 0.0) or _has_nonzero_specific_fee(
+                merged_lines, "(?:annual|renewal)"
+            )
+            for line in merged_lines:
+                if not line or len(line) > 600 or line.endswith("?"):
+                    continue
+                if re.search(r"\badd[- ]?on\b", line, re.I) or line.count("|") > 1:
+                    continue
+                if _MULTI_FEE_VARIANT_RE.search(line) and re.search(r"\b(?:joining|annual|renewal)\s+fee", line, re.I):
+                    _record_fee_option(payload, line)
+                    continue
+
+                if payload.get("joining_fee") is None and not re.search(r"\bwaiver\s+of\s+joining\b", line, re.I):
+                    mj = self._JOINING_RE.search(line)
+                    if mj:
+                        val = _parse_fee_match_value(mj.group(1), mj.group(2))
+                        if val is not None and (val > 0 or not has_nonzero_joining):
+                            _record_rule_field(payload, "joining_fee", val, line)
+
+                if payload.get("annual_fee") is None and not re.search(
+                    r"\b(?:waiver\s+of\s+(?:annual|renewal)|(?:annual|renewal)\s+fees?\s+waiver)\b", line, re.I
+                ):
+                    ma = self._ANNUAL_RE.search(line)
+                    if ma:
+                        val = _parse_fee_match_value(ma.group(1), ma.group(2))
+                        if val is not None and (val > 0 or (not has_nonzero_annual and "if downgraded" not in line.lower())):
+                            _record_rule_field(payload, "annual_fee", val, line)
+
+                if payload.get("annual_fee_waiver_spend") is None:
+                    waiver = _extract_waiver_spend(line)
+                    if waiver is not None:
+                        _record_rule_field(payload, "annual_fee_waiver_spend", waiver, line)
+        return sorted(set(issues))
+
+
+class RblBankRules(IssuerRules):
+    """RBL Bank card-page fee wording including paired fees, prose fees, and First Year Free."""
+
+    _PAIRED_RE = re.compile(
+        r"\bjoining\s*(?:fee\s*)?(?:/|&|and)\s*(?:annual|renewal)(?:\s+membership)?\s+fees?\s*(?:is|of)?\s*[:|–—-]?\s*"
+        + _FEE_VALUE_PART,
+        re.I,
+    )
+    _JOINING_RE = re.compile(
+        r"\bjoining(?:\s+membership)?\s+fees?(?:\s+for\s+[^.,;]{1,80})?\s*(?:is|of|[:|–—-])+\s*(?:just\s+)?"
+        + _FEE_VALUE_PART,
+        re.I,
+    )
+    _ANNUAL_RE = re.compile(
+        r"\b(?:annual(?:\s+(?:membership|renewal))?|renewal(?:\s+membership)?)\s+fees?"
+        r"(?:\s+for\s+[^.,;]{1,80})?\s*(?:is|of|[:|–—-])+\s*(?:just\s+)?"
+        + _FEE_VALUE_PART,
+        re.I,
+    )
+    _FIRST_YR_FREE_RE = re.compile(
+        r"\b(?:first|1st)[- ]year\s+(?:free|fee\s*[:|–—-]\s*(?:nil|zero|free))\b",
+        re.I,
+    )
+    _FIRST_YR_CAVEAT_RE = re.compile(
+        r"\b(?:no\s+welcome|welcome\s+(?:rewards?|gift|benefit)|not\s+(?:given|applicable|eligible)|for\s+(?:first|1st)[- ]year\s+free\s+cards?)\b",
+        re.I,
+    )
+
+    def apply(
+        self,
+        payload,
+        lines,
+        *,
+        source=None,
+        warnings=None,
+        terms_lines=None,
+        terms_url=None,
+        fee_schedule=None,
+        sample=False,
+    ):
+        issues = super().apply(
+            payload,
+            lines,
+            source=source,
+            warnings=warnings,
+            terms_lines=terms_lines,
+            terms_url=terms_url,
+            fee_schedule=fee_schedule,
+            sample=sample,
+        )
+        if not sample:
+            merged_lines = _join_adjacent_fee_lines(lines)
+            has_nonzero_joining = payload.get("joining_fee") not in (None, 0, 0.0) or _has_nonzero_specific_fee(
+                merged_lines, "joining"
+            )
+            has_nonzero_annual = payload.get("annual_fee") not in (None, 0, 0.0) or _has_nonzero_specific_fee(
+                merged_lines, "(?:annual|renewal)"
+            )
+            for line in merged_lines:
+                if not line or len(line) > 600 or line.endswith("?"):
+                    continue
+                if re.search(r"\badd[- ]?on\b", line, re.I) or line.count("|") > 1:
+                    continue
+                if _MULTI_FEE_VARIANT_RE.search(line) and re.search(r"\b(?:joining|annual|renewal)\s+fee", line, re.I):
+                    _record_fee_option(payload, line)
+                    continue
+
+                mp = self._PAIRED_RE.search(line)
+                if mp:
+                    val = _parse_fee_match_value(mp.group(1), mp.group(2))
+                    if val is not None:
+                        if payload.get("joining_fee") is None and (val > 0 or not has_nonzero_joining):
+                            _record_rule_field(payload, "joining_fee", val, line)
+                        if payload.get("annual_fee") is None and (val > 0 or not has_nonzero_annual):
+                            _record_rule_field(payload, "annual_fee", val, line)
+                else:
+                    if payload.get("joining_fee") is None:
+                        mj = self._JOINING_RE.search(line)
+                        if mj and not re.search(r"\bwaiv", line[: mj.start()], re.I):
+                            val = _parse_fee_match_value(mj.group(1), mj.group(2))
+                            if val is not None and (val > 0 or not has_nonzero_joining):
+                                _record_rule_field(payload, "joining_fee", val, line)
+                    if payload.get("annual_fee") is None and not re.search(
+                        r"\b(?:preferred\s+banking\s+customers|waiver\s+of\s+(?:annual|renewal))\b", line, re.I
+                    ):
+                        ma = self._ANNUAL_RE.search(line)
+                        if ma and not re.search(r"\bwaiv", line[: ma.start()], re.I):
+                            val = _parse_fee_match_value(ma.group(1), ma.group(2))
+                            if val is not None and (val > 0 or not has_nonzero_annual):
+                                _record_rule_field(payload, "annual_fee", val, line)
+
+                # First Year Free strictly sets joining_fee = 0.0 and NEVER touches annual_fee
+                if (
+                    payload.get("joining_fee") is None
+                    and not has_nonzero_joining
+                    and self._FIRST_YR_FREE_RE.search(line)
+                    and not self._FIRST_YR_CAVEAT_RE.search(line)
+                ):
+                    _record_rule_field(payload, "joining_fee", 0.0, line)
+
+                if payload.get("annual_fee_waiver_spend") is None:
+                    waiver = _extract_waiver_spend(line)
+                    if waiver is not None:
+                        _record_rule_field(payload, "annual_fee_waiver_spend", waiver, line)
+        return sorted(set(issues))
+
+
+class IciciRules(IssuerRules):
+    """ICICI Bank fee phrasing (Joining, 2nd-Year-Onwards Annual, and explicit Lifetime Free)."""
+
+    _JOINING_RE = re.compile(
+        r"\bjoining\s+fees?(?:\s*\((?:one[- ]?time|1st\s+year|first\s+year)\))?\s*(?:is|of)?\s*[:|–—-]?\s*"
+        + _FEE_VALUE_PART,
+        re.I,
+    )
+    _ANNUAL_RE = re.compile(
+        r"\b(?:annual(?:\s+(?:renewal|membership))?|renewal)\s+fees?"
+        r"(?:\s*\((?:(?:from\s+)?(?:2nd|second)\s+year\s+onwards|per\s+annum|annual)\))?"
+        r"\s*(?:(?:from\s+)?(?:2nd|second)\s+year\s+onwards)?\s*(?:is|of)?\s*[:|–—-]?\s*"
+        + _FEE_VALUE_PART,
+        re.I,
+    )
+
+    def apply(
+        self,
+        payload,
+        lines,
+        *,
+        source=None,
+        warnings=None,
+        terms_lines=None,
+        terms_url=None,
+        fee_schedule=None,
+        sample=False,
+    ):
+        issues = super().apply(
+            payload,
+            lines,
+            source=source,
+            warnings=warnings,
+            terms_lines=terms_lines,
+            terms_url=terms_url,
+            fee_schedule=fee_schedule,
+            sample=sample,
+        )
+        if not sample:
+            merged_lines = _join_adjacent_fee_lines(lines)
+            has_nonzero_joining = payload.get("joining_fee") not in (None, 0, 0.0) or _has_nonzero_specific_fee(
+                merged_lines, "joining"
+            )
+            has_nonzero_annual = payload.get("annual_fee") not in (None, 0, 0.0) or _has_nonzero_specific_fee(
+                merged_lines, "(?:annual|renewal)"
+            )
+            has_any_nonzero = _has_nonzero_fee_mention(merged_lines)
+
+            for line in merged_lines:
+                if not line or len(line) > 600 or line.endswith("?"):
+                    continue
+                if re.search(r"\badd[- ]?on\b", line, re.I) or line.count("|") > 1:
+                    continue
+                if _MULTI_FEE_VARIANT_RE.search(line) and re.search(r"\b(?:joining|annual|renewal)\s+fee", line, re.I):
+                    _record_fee_option(payload, line)
+                    continue
+
+                if payload.get("joining_fee") is None:
+                    mj = self._JOINING_RE.search(line)
+                    if mj and not re.search(r"\bwaiv", line[: mj.start()], re.I):
+                        val = _parse_fee_match_value(mj.group(1), mj.group(2))
+                        if val is not None and (val > 0 or not has_nonzero_joining):
+                            _record_rule_field(payload, "joining_fee", val, line)
+
+                if payload.get("annual_fee") is None and not re.search(
+                    r"\b(?:annual|renewal)\s+fee\s+waiver\b", line, re.I
+                ):
+                    ma = self._ANNUAL_RE.search(line)
+                    if ma and not re.search(r"\bwaiv", line[: ma.start()], re.I):
+                        val = _parse_fee_match_value(ma.group(1), ma.group(2))
+                        if val is not None and (val > 0 or not has_nonzero_annual):
+                            _record_rule_field(payload, "annual_fee", val, line)
+
+                if payload.get("annual_fee_waiver_spend") is None:
+                    waiver = _extract_waiver_spend(line)
+                    if waiver is not None:
+                        _record_rule_field(payload, "annual_fee_waiver_spend", waiver, line)
+
+            # Explicit Lifetime Free (only when no non-zero fee and no fee options or waiver spend exist)
+            if (
+                not payload.get("fee_options")
+                and not has_any_nonzero
+                and payload.get("joining_fee") in (None, 0, 0.0)
+                and payload.get("annual_fee") in (None, 0, 0.0)
+                and payload.get("annual_fee_waiver_spend") is None
+            ):
+                for line in merged_lines:
+                    if not line or len(line) > 350 or line.endswith("?"):
+                        continue
+                    if re.search(r"\badd[- ]?on\b", line, re.I) or LTF_DISQUALIFIER_RE.search(line):
+                        continue
+                    if LIFETIME_FREE_RE.search(line):
+                        if payload.get("joining_fee") is None:
+                            _record_rule_field(payload, "joining_fee", 0.0, line)
+                        if payload.get("annual_fee") is None:
+                            _record_rule_field(payload, "annual_fee", 0.0, line)
+                        break
+        return sorted(set(issues))
+
+
 DEFAULT_RULES = IssuerRules()
 ISSUER_RULES = {
     "American Express": AmexRules(),
     "AU Small Finance Bank": AuBankRules(),
+    "Axis Bank": AxisBankRules(),
     "HDFC Bank": HdfcBankRules(),
     "HSBC": HsbcRules(),
+    "ICICI Bank": IciciRules(),
     "IDFC FIRST Bank": IdfcFirstRules(),
+    "Kotak Mahindra Bank": KotakRules(),
+    "RBL Bank": RblBankRules(),
     "SBI Card": SbiCardRules(),
 }
 

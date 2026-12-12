@@ -2,7 +2,7 @@
 
 An **evidence-first, auditable ETL pipeline, PostgreSQL catalog, REST API, and Apple Liquid Glass discovery platform** for Indian credit cards. Every extracted financial value keeps its exact official source line, source URL, and SHA-256 archived raw HTML/PDF digest. Missing values remain `null` (never guessed as `0`).
 
-> **Live Catalog Snapshot:** **435** verified Indian credit cards across **18** active live issuers (**23+** issuers configured / **528** clean mapped product URLs), **51+** official RBI MITC/KFS PDFs parsed live, **202** airport lounge cards & **9** verified loyalty transfer partners (`docs/data/transfers.json`), **6** auto-generated editorial insights, **459** programmatic SEO URLs, an installable Light/Dark Liquid Glass PWA with **Global Spotlight Search (`⌘K`)**, a built-in **ETL Scheduler & Self-Healing System**, and **200** automated tests.
+> **Live Catalog Snapshot:** **435** verified Indian credit cards across **18** active live issuers (**526** clean mapped product URLs), **51+** official RBI MITC/KFS PDFs parsed live, **202** airport lounge cards & **9** verified loyalty transfer partners (`docs/data/transfers.json`), **54.52** avg / **57.0** median Decision-Readiness Score (`docs/data/telemetry.json`, **0** anomalies), **6** auto-generated editorial insights, **459** programmatic SEO URLs, an installable Light/Dark Liquid Glass PWA with **Global Spotlight Search (`⌘K`)**, a **10x Concurrent ETL Engine + Scheduler + Auto-Heal System**, and **250** automated tests.
 
 ---
 
@@ -257,7 +257,9 @@ python main.py
 | **Generate static SEO pages & sitemap** | `python -m pipeline.seo_generator --input data/cards.json --output docs --base-url https://<user>.github.io/<repo>` |
 | **Start REST API + Visual Review UI** | `python -m api.server --port 8080` *(set `MFAPIS_API_USE_DB=1`, `DATABASE_URL`, and optional `MFAPIS_ADMIN_TOKEN` for live DB & `/admin/review`)* |
 | **Preview Liquid Glass PWA locally** | `python3 -m http.server 8000 -d docs` |
-| **Run full test suite (198 tests)** | `python -m unittest discover -s tests -v` *(set `TEST_POSTGRES=1` for PostgreSQL 16)* |
+| **Run 10x concurrent ETL (ETag/304 cache + DLQ + resume)** | `python -m pipeline.engine --workers 6 --max-per-host 2` *(add `--resume`, `--replay-dlq`, or `--dlq-status`)* |
+| **Compute catalog Decision-Readiness & anomaly telemetry** | `python -m pipeline.quality_engine --input data/cards.json --output docs/data/telemetry.json` |
+| **Run full test suite (250 tests)** | `python -m unittest discover -s tests -v` *(set `TEST_POSTGRES=1` for PostgreSQL 16)* |
 
 ### ETL Scheduler & Auto-Heal System (`pipeline/scheduler.py`, `pipeline/auto_heal.py`, `config/schedule.json`)
 - **Declarative IST Cron DAG (`config/schedule.json`):** Schedules `url_discovery` (Sun 01:00 IST), `live_catalog_etl` (Mon 02:15 IST, auto-cascading `derived_artifacts`), `derived_artifacts` (Mon 03:45 IST), and `health_auto_heal` (every 6 hours) using a zero-dependency 5-field cron engine (`CronSchedule`) with single-fire protection and exclusive PID lockfiles (`LockManager`).
@@ -267,6 +269,7 @@ python main.py
 ### REST API & Admin Review Endpoints (`api/server.py`)
 - `GET /api/v1/health` — Backend (`json` / `database`), cache timestamp, card count
 - `GET /api/v1/etl/status` — Live ETL scheduler jobs, next run times, recent run history, freshness SLA, circuit breakers, and read-only artifact health audit (with automatic secret sanitization)
+- `GET /api/v1/etl/metrics` — Live Decision-Readiness scorecard (`0–100`, `A+`–`D`), per-issuer fill rates, anomaly audit, top extraction gaps, DLQ count, and HTTP cache telemetry
 - `GET /api/v1/cards` — Filter by `issuer`, `category`, `network`, `upi`, `max_fee`, `min_lounge`, `q`, `limit`, `offset`
 - `GET /api/v1/cards/<card_id>` — Full verified card record with source evidence
 - `GET /api/v1/compare?ids=<id1>,<id2>` — Side-by-side comparison payload

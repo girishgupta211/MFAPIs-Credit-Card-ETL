@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T17:25:08.063278+00:00",
+  "generated_at": "2026-12-12T17:54:43.475112+00:00",
   "total_cards": 435,
   "articles": [
     {
@@ -18,11 +18,11 @@
         },
         {
           "label": "Median Annual Fee",
-          "value": "₹999"
+          "value": "₹750"
         },
         {
           "label": "Lifetime Free",
-          "value": "28 verified ₹0"
+          "value": "55 verified ₹0"
         },
         {
           "label": "RuPay / UPI Share",
@@ -30,17 +30,17 @@
         }
       ],
       "key_takeaways": [
-        "The live catalog tracks 435 verified credit cards across 18 issuers, with official annual fees disclosed on 204 of 435 cards (46.9%).",
-        "Among fee-disclosed cards, the median annual fee is ₹999 while the average is ₹3,861, pulled upward by ultra-premium metal and invite-only cards reaching up to ₹1,75,000.",
-        "28 cards (6.4% of the catalog) are verified Lifetime Free (₹0 joining and ₹0 annual fee), while 188 cards (43.2%) support RuPay or UPI payments.",
+        "The live catalog tracks 435 verified credit cards across 18 issuers, with official annual fees disclosed on 300 of 435 cards (69.0%).",
+        "Among fee-disclosed cards, the median annual fee is ₹750 while the average is ₹3,098, pulled upward by ultra-premium metal and invite-only cards reaching up to ₹1,75,000.",
+        "55 cards (12.6% of the catalog) are verified Lifetime Free (₹0 joining and ₹0 annual fee), while 188 cards (43.2%) support RuPay or UPI payments.",
         "Across the 162 cards publishing explicit reward exclusions, the most frequently blocked categories are Fuel (109), EMI (79), Education (54), and Government (43)."
       ],
       "sections": [
         {
           "heading": "Annual Fees and the Lifetime Free Share",
           "paragraphs": [
-            "Out of 435 tracked cards, 204 publish a verified annual fee. The median disclosed annual fee is ₹999 and the arithmetic mean is ₹3,861. Looking strictly at the 174 paid cards with an annual fee above ₹0, the median renewal fee rises to ₹1,000.",
-            "Strictly verified Lifetime Free cards (both joining and annual fee equal to ₹0) account for 28 cards (13.7% of fee-disclosed cards). The remaining 231 cards with missing fee fields are left as 'Not disclosed' rather than assumed free."
+            "Out of 435 tracked cards, 300 publish a verified annual fee. The median disclosed annual fee is ₹750 and the arithmetic mean is ₹3,098. Looking strictly at the 241 paid cards with an annual fee above ₹0, the median renewal fee rises to ₹1,000.",
+            "Strictly verified Lifetime Free cards (both joining and annual fee equal to ₹0) account for 55 cards (18.3% of fee-disclosed cards). The remaining 135 cards with missing fee fields are left as 'Not disclosed' rather than assumed free."
           ]
         },
         {
@@ -69,6 +69,15 @@
           "source_url": "https://www.hsbc.bank.in/credit-cards/products/travelone/"
         },
         {
+          "card_id": "06aa02c6-cabf-5657-8379-66ca0a2dc646",
+          "issuer": "HDFC Bank",
+          "card_name": "Harley Davidson Diners Club Credit Card",
+          "joining_fee": 2500,
+          "annual_fee": 2500,
+          "highlight": "Annual fee ₹2,500 · 3.5% forex · RuPay / UPI · 100% completeness",
+          "source_url": "https://www.hdfc.bank.in/credit-cards/harley-davidson-diners-club-credit-card"
+        },
+        {
           "card_id": "cfef8f30-d2a3-515c-8545-e03012b8c818",
           "issuer": "IDFC FIRST Bank",
           "card_name": "FIRST WOW! Black Credit Card",
@@ -78,22 +87,22 @@
           "source_url": "https://www.idfcfirst.bank.in/credit-card/wow-black-credit-card"
         },
         {
-          "card_id": "0bc66d26-90e2-5385-803f-eeaed4773196",
-          "issuer": "AU Small Finance Bank",
-          "card_name": "Ananta Credit Card",
-          "joining_fee": 2000,
-          "annual_fee": 2000,
-          "highlight": "Annual fee ₹2,000 · 4 domestic lounges/yr · RuPay / UPI · 75% completeness",
-          "source_url": "https://www.au.bank.in/personal-banking/credit-cards/ananta-credit-card"
+          "card_id": "e5ded720-6deb-577b-9559-1cdc453b45b1",
+          "issuer": "Axis Bank",
+          "card_name": "Samsung Axis Bank Infinite Credit Card",
+          "joining_fee": 5000,
+          "annual_fee": 5000,
+          "highlight": "Annual fee ₹5,000 · 3.5% forex · 8 domestic lounges/yr · 75% completeness",
+          "source_url": "https://www.axis.bank.in/cards/credit-card/samsung-axis-bank-infinite-credit-card"
         },
         {
-          "card_id": "8682d95a-2ab1-5884-a8f2-e991aee50446",
-          "issuer": "Axis Bank",
-          "card_name": "Axis Bank MY Zone Easy Credit Card",
-          "joining_fee": 500,
-          "annual_fee": 500,
-          "highlight": "Annual fee ₹500 · 3.5% forex · 75% completeness",
-          "source_url": "https://www.axis.bank.in/cards/credit-card/my-zone-easy-credit-card"
+          "card_id": "4a1b087b-8e16-5421-8e24-037455d6c917",
+          "issuer": "AU Small Finance Bank",
+          "card_name": "AU CA Metal Credit Card",
+          "joining_fee": 0,
+          "annual_fee": 0,
+          "highlight": "Lifetime Free · 1.99% forex · 2 domestic lounges/yr · 75% completeness",
+          "source_url": "https://www.au.bank.in/personal-banking/credit-cards/ca-credit-card"
         },
         {
           "card_id": "4275ba62-41e2-5246-b163-0bed63d2f1b7",
@@ -103,15 +112,6 @@
           "annual_fee": 0,
           "highlight": "Lifetime Free · 3.5% forex · 1 domestic lounge/yr · 75% completeness",
           "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/parakram-cards/parakram"
-        },
-        {
-          "card_id": "2e0a71a7-5a30-5086-a58f-54826d790554",
-          "issuer": "HDFC Bank",
-          "card_name": "Diners Club Black Credit Card",
-          "joining_fee": 10000,
-          "annual_fee": 10000,
-          "highlight": "Annual fee ₹10,000 · 2% forex · RuPay / UPI · 75% completeness",
-          "source_url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-credit-card"
         }
       ]
     },
@@ -119,7 +119,7 @@
       "slug": "best-lifetime-free-credit-cards",
       "category": "Guides",
       "eyebrow": "Zero-Fee Guide",
-      "title": "Best Lifetime Free Credit Cards: 28 Verified ₹0 Picks",
+      "title": "Best Lifetime Free Credit Cards: 55 Verified ₹0 Picks",
       "subtitle": "Every card below has both its joining fee and renewal fee verified at ₹0—ranked by data completeness and real everyday perks instead of promotional claims.",
       "read_time_min": 3,
       "published_at": "2026-12-12",
@@ -127,39 +127,39 @@
       "stats": [
         {
           "label": "Verified LTF Cards",
-          "value": "28"
+          "value": "55"
         },
         {
           "label": "Issuers Offering LTF",
-          "value": "7"
+          "value": "8"
         },
         {
           "label": "LTF with UPI / RuPay",
-          "value": "14"
+          "value": "31"
         },
         {
           "label": "LTF with Lounge Access",
-          "value": "6"
+          "value": "11"
         }
       ],
       "key_takeaways": [
-        "28 of 435 tracked cards (6.4%) are strictly verified Lifetime Free with both joining fee and annual renewal fee confirmed at ₹0 across 7 issuers.",
-        "Lifetime Free no longer means bare-bones: 14 verified ₹0 cards support RuPay/UPI, 11 carry structured reward rules, 6 include disclosed airport lounge visits, and 7 charge 2% or lower forex markup.",
-        "For paid cards that require spend-based renewal waivers instead of true ₹0 fees, the median disclosed annual waiver threshold is ₹2,00,000 across 84 cards."
+        "55 of 435 tracked cards (12.6%) are strictly verified Lifetime Free with both joining fee and annual renewal fee confirmed at ₹0 across 8 issuers.",
+        "Lifetime Free no longer means bare-bones: 31 verified ₹0 cards support RuPay/UPI, 17 carry structured reward rules, 11 include disclosed airport lounge visits, and 21 charge 2% or lower forex markup.",
+        "For paid cards that require spend-based renewal waivers instead of true ₹0 fees, the median disclosed annual waiver threshold is ₹1,50,000 across 114 cards."
       ],
       "sections": [
         {
           "heading": "What Counts as Truly Lifetime Free",
           "paragraphs": [
-            "We only classify a card as Lifetime Free when official bank data explicitly confirms both a ₹0 joining fee and a ₹0 annual fee—yielding 28 verified cards in the current catalog. Cards with undisclosed fees are never assumed free.",
-            "Watch out for look-alikes: 2 cards in the dataset have a ₹0 joining fee but charge a recurring annual fee from year two onward, and 2 cards have a ₹0 renewal fee without a confirmed ₹0 joining fee."
+            "We only classify a card as Lifetime Free when official bank data explicitly confirms both a ₹0 joining fee and a ₹0 annual fee—yielding 55 verified cards in the current catalog. Cards with undisclosed fees are never assumed free.",
+            "Watch out for look-alikes: 4 cards in the dataset have a ₹0 joining fee but charge a recurring annual fee from year two onward, and 4 cards have a ₹0 renewal fee without a confirmed ₹0 joining fee."
           ]
         },
         {
           "heading": "Perks You Can Realistically Expect at ₹0",
           "paragraphs": [
-            "Among the 28 verified Lifetime Free cards, 14 enable RuPay or UPI payments, 12 disclose a fuel surcharge waiver, 6 disclose complimentary lounge visits, and 7 disclose low or zero foreign currency markup (≤ 2%).",
-            "Top-ranked zero-fee picks in this snapshot include AU Small Finance Bank Paytm AU Credit Card, IDFC FIRST Bank FIRST Wealth Credit Card, HSBC Visa Cashback Credit Card, and IndusInd Bank EazyDiner Platinum Credit Card, ranked by data completeness and verified everyday perks."
+            "Among the 55 verified Lifetime Free cards, 31 enable RuPay or UPI payments, 31 disclose a fuel surcharge waiver, 11 disclose complimentary lounge visits, and 21 disclose low or zero foreign currency markup (≤ 2%).",
+            "Top-ranked zero-fee picks in this snapshot include AU Small Finance Bank Paytm AU Credit Card, IDFC FIRST Bank Lifestyle Credit Card, HSBC Visa Cashback Credit Card, and Axis Bank Supermoney Credit Card, ranked by data completeness and verified everyday perks."
           ]
         }
       ],
@@ -174,13 +174,13 @@
           "source_url": "https://www.au.bank.in/personal-banking/credit-cards/paytm-au-credit-card"
         },
         {
-          "card_id": "1817ada5-263f-53dc-8f3f-cef5fbd64972",
+          "card_id": "9a08c890-ef8a-59d8-b26f-dca4fab754fa",
           "issuer": "IDFC FIRST Bank",
-          "card_name": "FIRST Wealth Credit Card",
+          "card_name": "Lifestyle Credit Card",
           "joining_fee": 0,
           "annual_fee": 0,
-          "highlight": "₹0 joining & annual fee · 1% Cashback · 1 domestic lounge/yr · 0% forex markup",
-          "source_url": "https://www.idfcfirst.bank.in/credit-card/wealth"
+          "highlight": "₹0 joining & annual fee · 1% Cashback · 2 domestic lounges/yr · 0% forex markup",
+          "source_url": "https://www.idfcfirst.bank.in/credit-card/lifestyle-credit-card"
         },
         {
           "card_id": "314f2b0a-ed43-545e-8821-0bcc79cb6221",
@@ -192,6 +192,15 @@
           "source_url": "https://www.hsbc.bank.in/credit-cards/products/visa-cashback/"
         },
         {
+          "card_id": "55de6e29-5f48-5e59-be04-8eb4cd76cb4c",
+          "issuer": "Axis Bank",
+          "card_name": "Supermoney Credit Card",
+          "joining_fee": 0,
+          "annual_fee": 0,
+          "highlight": "₹0 joining & annual fee · 3% cashback on eligible UPI purchases via the super.money app... · RuPay / UPI enabled · 1% fuel waiver",
+          "source_url": "https://www.axis.bank.in/cards/credit-card/supermoney-credit-card"
+        },
+        {
           "card_id": "03cdfc47-304c-5cd7-89ea-78350c9d3272",
           "issuer": "IndusInd Bank",
           "card_name": "EazyDiner Platinum Credit Card",
@@ -199,15 +208,6 @@
           "annual_fee": 0,
           "highlight": "₹0 joining & annual fee · 2 points per INR 100 · RuPay / UPI enabled · 1% fuel waiver",
           "source_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/eazydiner-platinum-credit-card.html"
-        },
-        {
-          "card_id": "3989ed4b-8fb1-59b8-a914-d0bc0c3764f2",
-          "issuer": "Axis Bank",
-          "card_name": "Lic Axis Bank Platinum Credit Card",
-          "joining_fee": 0,
-          "annual_fee": 0,
-          "highlight": "₹0 joining & annual fee · 2 points per INR 100 · RuPay / UPI enabled · 1% fuel waiver",
-          "source_url": "https://www.axis.bank.in/cards/credit-card/lic-axis-bank-platinum-credit-card"
         },
         {
           "card_id": "507d1507-492d-5926-9d34-80398aa457a6",
@@ -244,13 +244,13 @@
         },
         {
           "label": "Lifetime Free UPI",
-          "value": "14"
+          "value": "31"
         }
       ],
       "key_takeaways": [
         "188 of 435 catalog cards (43.2%) across 15 issuers are on the RuPay network or flagged as UPI-enabled, including 76 cards verified on both attributes.",
-        "Entry costs stay accessible: 14 RuPay/UPI cards are verified Lifetime Free (₹0), and the median disclosed annual fee across 94 fee-disclosed options is ₹500.",
-        "92 RuPay/UPI cards publish spend-based annual fee waivers (median spend threshold ₹1,50,000), while 74 publish structured reward rules."
+        "Entry costs stay accessible: 31 RuPay/UPI cards are verified Lifetime Free (₹0), and the median disclosed annual fee across 133 fee-disclosed options is ₹500.",
+        "98 RuPay/UPI cards publish spend-based annual fee waivers (median spend threshold ₹1,50,000), while 74 publish structured reward rules."
       ],
       "sections": [
         {
@@ -263,8 +263,8 @@
         {
           "heading": "Fees, Waivers, and Rewards to Compare",
           "paragraphs": [
-            "Among the 94 RuPay/UPI cards with disclosed annual fees, the median fee is ₹500. 14 cards carry ₹0 joining and renewal fees.",
-            "If you choose a paid RuPay UPI card, check the waiver hurdle: across 92 cards disclosing waiver spend, the median annual spend needed to reverse the fee is ₹1,50,000."
+            "Among the 133 RuPay/UPI cards with disclosed annual fees, the median fee is ₹500. 31 cards carry ₹0 joining and renewal fees.",
+            "If you choose a paid RuPay UPI card, check the waiver hurdle: across 98 cards disclosing waiver spend, the median annual spend needed to reverse the fee is ₹1,50,000."
           ]
         }
       ],
@@ -306,6 +306,15 @@
           "source_url": "https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card"
         },
         {
+          "card_id": "5d98b15b-66ea-5efd-a781-b1be67d48bb6",
+          "issuer": "RBL Bank",
+          "card_name": "Shoprite Credit Card",
+          "joining_fee": null,
+          "annual_fee": 500,
+          "highlight": "RuPay + UPI verified · ₹500 fee (waived at ₹1,50,000) · 20 points per INR 100",
+          "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/shoprite-credit-card"
+        },
+        {
           "card_id": "03cdfc47-304c-5cd7-89ea-78350c9d3272",
           "issuer": "IndusInd Bank",
           "card_name": "EazyDiner Platinum Credit Card",
@@ -313,15 +322,6 @@
           "annual_fee": 0,
           "highlight": "RuPay + UPI verified · Lifetime Free (₹0) · 2 points per INR 100",
           "source_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/eazydiner-platinum-credit-card.html"
-        },
-        {
-          "card_id": "cfef8f30-d2a3-515c-8545-e03012b8c818",
-          "issuer": "IDFC FIRST Bank",
-          "card_name": "FIRST WOW! Black Credit Card",
-          "joining_fee": 750,
-          "annual_fee": 750,
-          "highlight": "RuPay + UPI verified · ₹750 fee (waived at ₹1,50,000) · 4 points per INR 150",
-          "source_url": "https://www.idfcfirst.bank.in/credit-card/wow-black-credit-card"
         }
       ]
     },
@@ -329,7 +329,7 @@
       "slug": "low-forex-international-travel-cards",
       "category": "Travel",
       "eyebrow": "International Travel",
-      "title": "Low & Zero Forex Credit Cards: 76 Verified Options at ≤ 2%",
+      "title": "Low & Zero Forex Credit Cards: 83 Verified Options at ≤ 2%",
       "subtitle": "Why a 3.5% standard markup quietly drains ₹3,500 per ₹1L spent abroad—and the verified low-forex and international lounge cards that stop the leak.",
       "read_time_min": 2,
       "published_at": "2026-12-12",
@@ -337,11 +337,11 @@
       "stats": [
         {
           "label": "Low Forex (≤ 2%)",
-          "value": "76"
+          "value": "83"
         },
         {
           "label": "Zero Forex (0%)",
-          "value": "41"
+          "value": "42"
         },
         {
           "label": "Lowest Verified Rate",
@@ -353,23 +353,23 @@
         }
       ],
       "key_takeaways": [
-        "Of 174 cards disclosing foreign currency markup (out of 435), 76 charge 2% or less—including 41 verified 0% zero-forex cards.",
+        "Of 181 cards disclosing foreign currency markup (out of 435), 83 charge 2% or less—including 42 verified 0% zero-forex cards.",
         "A standard 3.5% forex markup quietly drains ₹3,500 on every ₹1,00,000 (₹1L) spent abroad (before GST on the fee)—and 92 cards in the catalog charge 3.5% or higher.",
-        "Switching from a 3.5% card to the lowest verified catalog rate (0%) saves ₹3,500 per ₹1,00,000 spent internationally, and 14 low-forex cards also include disclosed international lounge visits."
+        "Switching from a 3.5% card to the lowest verified catalog rate (0%) saves ₹3,500 per ₹1,00,000 spent internationally, and 16 low-forex cards also include disclosed international lounge visits."
       ],
       "sections": [
         {
           "heading": "The Hidden Math of 3.5% Forex Markup",
           "paragraphs": [
             "Every swipe in USD, EUR, GBP, or any foreign currency—whether at an overseas hotel or an international SaaS checkout—incurs a foreign exchange markup. At the 3.5% standard rate, spending ₹1,00,000 abroad quietly costs ₹3,500 in markup fees alone (plus GST on that charge), often erasing the entire reward rate on a domestic card.",
-            "In our live dataset, 92 of 174 forex-disclosed cards charge 3.5% or more, while 76 stay at 2% or lower. Across cards charging above 2%, the most common disclosed markup is 3.5%."
+            "In our live dataset, 92 of 181 forex-disclosed cards charge 3.5% or more, while 83 stay at 2% or lower. Across cards charging above 2%, the most common disclosed markup is 3.5%."
           ]
         },
         {
           "heading": "Pairing Low Forex with International Lounges",
           "paragraphs": [
-            "Combining low forex markup with complimentary international airport lounges delivers the best net value for frequent flyers: 14 of the 76 low-forex cards also publish verified international lounge allowances.",
-            "Standout verified options in this snapshot include AU Small Finance Bank Zenith+ Credit Card (0%), IndusInd Bank Indus Solitaire Credit Card (0%), IDFC FIRST Bank Ashva Credit Card (0%), and IDFC FIRST Bank FIRST Wealth Credit Card (0%). Always check whether zero-forex cards exclude international transactions from earning base reward points."
+            "Combining low forex markup with complimentary international airport lounges delivers the best net value for frequent flyers: 16 of the 83 low-forex cards also publish verified international lounge allowances.",
+            "Standout verified options in this snapshot include AU Small Finance Bank Zenith+ Credit Card (0%), IndusInd Bank Indus Solitaire Credit Card (0%), MakeMyTrip ICICI Credit Card (0%), and IDFC FIRST Bank Ashva Credit Card (0%). Always check whether zero-forex cards exclude international transactions from earning base reward points."
           ]
         }
       ],
@@ -393,6 +393,15 @@
           "source_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/solitaire-credit-card.html"
         },
         {
+          "card_id": "4e8c7620-c22a-5f25-b530-a102b44068c7",
+          "issuer": "ICICI Bank",
+          "card_name": "MakeMyTrip ICICI Credit Card",
+          "joining_fee": 999,
+          "annual_fee": 999,
+          "highlight": "0% forex markup · 1 intl lounge/yr · 2 domestic lounges/yr · Annual fee ₹999",
+          "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/makemytrip/makemytrip-icici-credit-card"
+        },
+        {
           "card_id": "8000d319-36ec-5baa-91aa-fc9584966203",
           "issuer": "IDFC FIRST Bank",
           "card_name": "Ashva Credit Card",
@@ -402,31 +411,22 @@
           "source_url": "https://www.idfcfirst.bank.in/credit-card/metal-credit-card/ashva"
         },
         {
-          "card_id": "1817ada5-263f-53dc-8f3f-cef5fbd64972",
+          "card_id": "9a08c890-ef8a-59d8-b26f-dca4fab754fa",
           "issuer": "IDFC FIRST Bank",
-          "card_name": "FIRST Wealth Credit Card",
+          "card_name": "Lifestyle Credit Card",
           "joining_fee": 0,
           "annual_fee": 0,
-          "highlight": "0% forex markup · 1 intl lounge/yr · 1 domestic lounge/yr · Lifetime Free",
-          "source_url": "https://www.idfcfirst.bank.in/credit-card/wealth"
+          "highlight": "0% forex markup · 2 intl lounges/yr · 2 domestic lounges/yr · Lifetime Free",
+          "source_url": "https://www.idfcfirst.bank.in/credit-card/lifestyle-credit-card"
         },
         {
           "card_id": "f87018dc-4b20-5d92-898a-8d65cbe0edeb",
           "issuer": "AU Small Finance Bank",
           "card_name": "ixigo AU Credit Card",
-          "joining_fee": null,
-          "annual_fee": null,
-          "highlight": "0% forex markup · 1 intl lounge/yr · 8 domestic lounges/yr · Annual fee not disclosed",
-          "source_url": "https://www.au.bank.in/personal-banking/credit-cards/ixigo-au-credit-card"
-        },
-        {
-          "card_id": "bd1c7db1-e5aa-542d-91a2-bcd29b2a3ed6",
-          "issuer": "Kotak Mahindra Bank",
-          "card_name": "Solitaire Credit Card",
           "joining_fee": 0,
-          "annual_fee": null,
-          "highlight": "0% forex markup · 2 intl lounges/yr · Annual fee not disclosed",
-          "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card.html"
+          "annual_fee": 0,
+          "highlight": "0% forex markup · 1 intl lounge/yr · 8 domestic lounges/yr · Lifetime Free",
+          "source_url": "https://www.au.bank.in/personal-banking/credit-cards/ixigo-au-credit-card"
         }
       ]
     },
@@ -434,15 +434,15 @@
       "slug": "airport-lounge-access-reality-check",
       "category": "Travel",
       "eyebrow": "Lounge Reality Check",
-      "title": "Airport Lounge Access Reality Check: 86 Verified Cards",
+      "title": "Airport Lounge Access Reality Check: 87 Verified Cards",
       "subtitle": "The highest verified domestic and international lounge allowances in the catalog—plus how spend-based lounge triggers change what 'complimentary' actually means.",
-      "read_time_min": 2,
+      "read_time_min": 3,
       "published_at": "2026-12-12",
       "accent": "linear-gradient(135deg, #5c0f30 0%, #97144d 100%)",
       "stats": [
         {
           "label": "Domestic Lounge Cards",
-          "value": "79"
+          "value": "82"
         },
         {
           "label": "Intl Lounge Cards",
@@ -454,13 +454,13 @@
         },
         {
           "label": "Spend-Trigger Rules",
-          "value": "1"
+          "value": "72"
         }
       ],
       "key_takeaways": [
-        "79 cards disclose complimentary domestic airport lounge visits (up to 16/yr, median 2/yr) and 39 disclose international lounge visits (up to 16/yr, median 2/yr).",
-        "1 card explicitly publish a structured spend-based lounge trigger (lounge_spend_requirement) in the catalog.",
-        "You do not always need a five-figure fee: 6 verified Lifetime Free (₹0) cards disclose complimentary airport lounge visits."
+        "82 cards disclose complimentary domestic airport lounge visits (up to 16/yr, median 2/yr) and 39 disclose international lounge visits (up to 16/yr, median 2/yr).",
+        "72 cards explicitly publish a structured spend-based lounge trigger (lounge_spend_requirement) in the catalog.",
+        "You do not always need a five-figure fee: 11 verified Lifetime Free (₹0) cards disclose complimentary airport lounge visits."
       ],
       "sections": [
         {
@@ -473,7 +473,7 @@
         {
           "heading": "Spend-Based Lounge Triggers (lounge_spend_requirement)",
           "paragraphs": [
-            "Indian issuers increasingly gate complimentary lounge swipes behind quarterly or monthly spend hurdles. In this dataset, 1 card carry a verified lounge_spend_requirement: IDFC FIRST Bank Gaj: Credit Card (Spend ₹20,000 within the current calendar month to access railway lounge benefits in the following month.).",
+            "Indian issuers increasingly gate complimentary lounge swipes behind quarterly or monthly spend hurdles. In this dataset, 72 cards carry a verified lounge_spend_requirement: American Express Platinum Travel Credit Card (Effective 1 October 2026, enjoy 2 complimentary domestic lounge visits per calendar quarter upon reaching eligible spends in the preceding quarter (₹70,000 in Q3'26 for Q4'26 visits; ₹1 Lakh per quarter from Q4'26 onwards for Q1'27 visits)), AU Small Finance Bank Abc Pro Credit Card (Enjoy 2 Complimentary Domestic Airport Lounge access per quarter. Access to domestic airport lounges will be based on a minimum spend of Rs.20,000 in a calendar quarter For details,), AU Small Finance Bank Ananta Credit Card (Yes. Cardholders get 4 complimentary domestic lounge visits per quarter when they book flight tickets of ₹5,000 or more via AU Rewardz.), AU Small Finance Bank ixigo AU Credit Card (Access to Domestic Airport Lounges will be based on a minimum spend of ₹50,000 in a calendar quarter to avail domestic airport lounge access in subsequent quarter. Only Primary Cardholders will be eligible for the Complimentary Domestic Airport lounge access. Customers can avail 2 complimentary lounge visits in every quarter on meeting the spends criteria in previous quarter. Therefore, customer will get 8 complimentary domestic airport lounge visits in a calendar year.), and AU Small Finance Bank Laksya Credit Card (Yes. Cardholders get 8 complimentary domestic lounge visits per year, subject to spends criteria being met. Cardholders will be eligible for 2 complimentary domestic airport Lounge access each quarter on spending ₹50,000 in previous quarter.).",
             "If you miss the preceding-quarter spend target, the card terminal will decline free entry or bill the walk-in fee—making unconditional lounge cards worth checking carefully."
           ]
         }
@@ -521,7 +521,7 @@
           "card_name": "Select Credit Card",
           "joining_fee": 3000,
           "annual_fee": 3000,
-          "highlight": "2 domestic/yr · 12 international/yr · Annual fee ₹3,000",
+          "highlight": "2 domestic/yr · 12 international/yr · Trigger: Enjoy 2 complimentary domestic lounge visits per quarter on spending ₹50,000 in the last 3 months. · Annual fee ₹3,000",
           "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-select-credit-card"
         },
         {
@@ -530,7 +530,7 @@
           "card_name": "Adani ICICI Credit Card",
           "joining_fee": null,
           "annual_fee": null,
-          "highlight": "16 domestic/yr · Annual fee not disclosed",
+          "highlight": "16 domestic/yr · Trigger: There are multiple benefits available with the Adani One ICICI Bank Signature Credit Card like flight and hotel vouchers worth ₹5,000 and ₹2,000, 16 domestic lounge access per year, Pranaam services, premium lounge upgrades, porter services, reward points for spending in the Adani Ecosystem and many more. · Annual fee not disclosed",
           "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card"
         }
       ]
@@ -539,7 +539,7 @@
       "slug": "cashback-cards-caps-and-exclusions",
       "category": "Cashback",
       "eyebrow": "Cashback Mechanics",
-      "title": "Cashback Credit Cards: Caps, Exclusions & 61 Verified Options",
+      "title": "Cashback Credit Cards: Caps, Exclusions & 124 Verified Options",
       "subtitle": "How monthly caps, statement-cycle ceilings, and excluded merchant categories decide your actual cashback yield across India's top online shopping cards.",
       "read_time_min": 3,
       "published_at": "2026-12-12",
@@ -547,7 +547,7 @@
       "stats": [
         {
           "label": "Cashback Cards",
-          "value": "61"
+          "value": "124"
         },
         {
           "label": "Structured CB Rules",
@@ -563,9 +563,9 @@
         }
       ],
       "key_takeaways": [
-        "The catalog tracks 61 cashback and online-shopping cards, of which 51 carry structured cashback rate rules and 2 publish explicit numeric monthly or statement-cycle caps.",
+        "The catalog tracks 124 cashback and online-shopping cards, of which 51 carry structured cashback rate rules and 2 publish explicit numeric monthly or statement-cycle caps.",
         "Headline cashback percentages stop earning once you hit a card's monthly or statement-cycle cap—for instance, Cashback SBI Card caps 5% on Online at ₹2,000 per statement cycle (maxing out at ₹40,000 spend per statement cycle).",
-        "Across 34 cashback cards disclosing exclusions, Fuel (18), EMI (18), Education (13), and Rent (12) are the spend categories most commonly blocked from earning cashback."
+        "Across 70 cashback cards disclosing exclusions, Fuel (46), EMI (34), Education (24), and Rent (17) are the spend categories most commonly blocked from earning cashback."
       ],
       "sections": [
         {
@@ -578,21 +578,12 @@
         {
           "heading": "Exclusions That Quietly Shrink Real Returns",
           "paragraphs": [
-            "Merchant category exclusions quietly shrink real-world cashback yields. Across the 34 cashback cards with verified exclusion disclosures, the top blocked categories are Fuel (18 cards), EMI (18 cards), Education (13 cards), Rent (12 cards), Government (8 cards), and Wallet (7 cards).",
-            "Top dynamically ranked cashback picks in this catalog include HSBC Visa Cashback Credit Card, Swiggy HDFC Bank Credit Card, Cashback SBI Card, and AU Small Finance Bank Tejas Credit Card. Match your dominant monthly spend category against both the cap and the exclusion list before choosing."
+            "Merchant category exclusions quietly shrink real-world cashback yields. Across the 70 cashback cards with verified exclusion disclosures, the top blocked categories are Fuel (46 cards), EMI (34 cards), Education (24 cards), Rent (17 cards), Government (14 cards), and Wallet (12 cards).",
+            "Top dynamically ranked cashback picks in this catalog include Swiggy HDFC Bank Credit Card, HSBC Visa Cashback Credit Card, AU Small Finance Bank Tejas Credit Card, and Samsung Axis Bank Infinite Credit Card. Match your dominant monthly spend category against both the cap and the exclusion list before choosing."
           ]
         }
       ],
       "featured_cards": [
-        {
-          "card_id": "314f2b0a-ed43-545e-8821-0bcc79cb6221",
-          "issuer": "HSBC",
-          "card_name": "Visa Cashback Credit Card",
-          "joining_fee": 0,
-          "annual_fee": 0,
-          "highlight": "10% cashback on all dining, food delivery and grocery spends... · Lifetime Free (₹0) · Excludes EMI",
-          "source_url": "https://www.hsbc.bank.in/credit-cards/products/visa-cashback/"
-        },
         {
           "card_id": "44b4f803-54c0-5443-9bba-6b210898ddb7",
           "issuer": "HDFC Bank",
@@ -603,13 +594,13 @@
           "source_url": "https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card"
         },
         {
-          "card_id": "3999165f-01ac-5e63-b20c-3c1e7c718ab6",
-          "issuer": "SBI Card",
-          "card_name": "Cashback SBI Card",
-          "joining_fee": 999,
-          "annual_fee": 999,
-          "highlight": "5% cashback on Online (cap ₹2,000/cycle) · Annual fee ₹999",
-          "source_url": "https://www.sbicard.com/en/personal/credit-cards/cashback-sbi-card.html"
+          "card_id": "314f2b0a-ed43-545e-8821-0bcc79cb6221",
+          "issuer": "HSBC",
+          "card_name": "Visa Cashback Credit Card",
+          "joining_fee": 0,
+          "annual_fee": 0,
+          "highlight": "10% cashback on all dining, food delivery and grocery spends... · Lifetime Free (₹0) · Excludes EMI",
+          "source_url": "https://www.hsbc.bank.in/credit-cards/products/visa-cashback/"
         },
         {
           "card_id": "f364e1ae-8d71-5247-9cc3-0e3d68a93dc0",
@@ -621,22 +612,31 @@
           "source_url": "https://www.au.bank.in/personal-banking/credit-cards/tejas-credit-card"
         },
         {
-          "card_id": "ebd4c7e9-2f38-569c-a359-388db1740e9f",
-          "issuer": "Kotak Mahindra Bank",
-          "card_name": "Kotak Cashback+ Credit Card",
-          "joining_fee": 750,
-          "annual_fee": 750,
-          "highlight": "5% cashback on online food deliveries, groceries and entertainment · ₹750 fee (waived at ₹2,00,000)",
-          "source_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-credit-card.html"
+          "card_id": "e5ded720-6deb-577b-9559-1cdc453b45b1",
+          "issuer": "Axis Bank",
+          "card_name": "Samsung Axis Bank Infinite Credit Card",
+          "joining_fee": 5000,
+          "annual_fee": 5000,
+          "highlight": "10% cashback on Samsung purchases (including EMI transactions) · ₹5,000 fee (waived at ₹7,00,000) · Excludes Fuel",
+          "source_url": "https://www.axis.bank.in/cards/credit-card/samsung-axis-bank-infinite-credit-card"
         },
         {
-          "card_id": "8821094b-811c-5933-8908-318448647b1e",
+          "card_id": "968408e2-c577-56f4-8432-691c0b9d84d1",
           "issuer": "RBL Bank",
-          "card_name": "RBL Bank Patanjali Vishisht Credit Card",
+          "card_name": "Platinum Valueplus Credit Card",
           "joining_fee": null,
-          "annual_fee": null,
-          "highlight": "10% cashback on Patanjali Online and Offline Spends · Annual fee not disclosed · Excludes Education, EMI, Fuel",
-          "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-patanjali-vishisht-credit-card"
+          "annual_fee": 499,
+          "highlight": "10% cashback on Fuel Purchases(INR 250 per month) | 3,000 · ₹499 fee (waived at ₹50,000)",
+          "source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/platinum-valueplus-credit-card"
+        },
+        {
+          "card_id": "3999165f-01ac-5e63-b20c-3c1e7c718ab6",
+          "issuer": "SBI Card",
+          "card_name": "Cashback SBI Card",
+          "joining_fee": 999,
+          "annual_fee": 999,
+          "highlight": "5% cashback on Online (cap ₹2,000/cycle) · Annual fee ₹999",
+          "source_url": "https://www.sbicard.com/en/personal/credit-cards/cashback-sbi-card.html"
         }
       ]
     }
