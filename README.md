@@ -2,7 +2,7 @@
 
 An **evidence-first, auditable ETL pipeline, PostgreSQL catalog, REST API, and Apple Liquid Glass discovery platform** for Indian credit cards. Every extracted financial value keeps its exact official source line, source URL, and SHA-256 archived raw HTML/PDF digest. Missing values remain `null` (never guessed as `0`).
 
-> **Live Catalog Snapshot:** **306** verified Indian credit cards across **10** active live issuers (**23** issuers configured in `config/issuers.json` / **501** mapped product URLs), **51** official RBI MITC/KFS PDFs parsed live, **6** auto-generated editorial insights, **330** programmatic SEO URLs, and **78** automated unit tests.
+> **Live Catalog Snapshot:** **306** verified Indian credit cards across **10** active live issuers (**23** issuers configured in `config/issuers.json` / **501** mapped product URLs), **51** official RBI MITC/KFS PDFs parsed live, **134** airport lounge cards & **9** verified loyalty transfer partners (`docs/data/transfers.json`), **6** auto-generated editorial insights, **330** programmatic SEO URLs, an installable Light/Dark Liquid Glass PWA, and **116** automated unit tests.
 
 ---
 
@@ -32,21 +32,25 @@ flowchart TD
     subgraph Load["4. Transactional State & Governance (PostgreSQL / SQLite)"]
         Rules --> Store["pipeline/catalog.py :: Store.observe() (Advisory Lock + Critical/Descriptive Split)"]
         Store --> DB[("PostgreSQL 16 (mf_issuers, mf_cards, mf_history, mf_runs)")]
-        ReviewCLI["main.py --review UUID --decision approve --set ..."] --> Store
+        ReviewCLI["main.py --review UUID / GET /admin/review Workbench"] --> Store
         Coverage["pipeline/coverage.py (Live Official-Document Fallback)"] --> Store
     end
 
     subgraph Serve["5. Serving, Analytics & Publishing Layer"]
         DB --> Views["SQL Views (mf_card_decision_profile, mf_credit_card_master, mf_review_queue)"]
         DB --> Export["data/cards.json + quality.json + field-gaps.json"]
-        DB --> API["api/server.py (REST API: /cards, /compare, /recommend, /stacks, /changelog)"]
+        DB --> API["api/server.py (REST API: /cards, /compare, /recommend, /stacks, /ask, /transfers, /admin/review)"]
         Export --> API
+        Assistant["pipeline/assistant.py (Deterministic NL Card Assistant)"] --> API
         Export --> Changelog["pipeline/changelog.py (Devaluation & Term-Change Diff)"]
         Changelog --> Alerts["pipeline/alerts.py (Telegram, Slack/Discord Webhook, SMTP Email)"]
         Export --> Insights["pipeline/insights.py (6 Live Data-Backed Editorial Guides)"]
+        Export --> Transfers["pipeline/transfer_partners.py (Airline/Hotel Partners & Lounge Matrix)"]
         Export --> SEO["pipeline/seo_generator.py (330 Static Pages + JSON-LD + sitemap.xml)"]
-        Export --> UI["docs/index.html (Liquid Glass App: Discover, Calculator, Wallet Optimizer, Compare, Insights, Changes)"]
+        Export --> UI["docs/index.html (Liquid Glass PWA: Discover, My Wallet, Quiz, NL Ask, Calculator, Compare, Insights, Changes)"]
         Insights --> UI
+        Transfers --> UI
+        Transfers --> API
         Changelog --> UI
     end
 ```
@@ -73,7 +77,7 @@ sequenceDiagram
     Cron->>PG: pg_dump -Fc (backup only — never overwrites production)
     Cron->>Verify: pg_restore & compare mf_cards / mf_history row counts
     Cron->>Cron: Diff previous data/cards.json vs new run -> docs/data/changelog.json
-    Cron->>Cron: Generate docs/data/insights.json & 330+ SEO HTML pages
+    Cron->>Cron: Generate docs/data/insights.json, docs/data/transfers.json & 330+ SEO HTML pages
     Cron->>Notify: Dispatch devaluation alerts (if any devaluations detected)
     Cron->>Pages: Commit & push updated data/ and docs/ to main
 ```
@@ -237,19 +241,32 @@ python main.py
 | **Generate devaluation changelog** | `python -m pipeline.changelog --old prev.json --new data/cards.json --output docs/data/changelog.json` |
 | **Dispatch devaluation alerts** | `python -m pipeline.alerts --changelog docs/data/changelog.json --only-devaluations` |
 | **Generate live editorial insights** | `python -m pipeline.insights --input data/cards.json --changelog docs/data/changelog.json --output docs/data/insights.json` |
+| **Generate transfer partner & lounge matrix** | `python -m pipeline.transfer_partners --input data/cards.json --output docs/data/transfers.json` |
 | **Generate static SEO pages & sitemap** | `python -m pipeline.seo_generator --input data/cards.json --output docs --base-url https://<user>.github.io/<repo>` |
-| **Start Read-Only REST API (JSON or Postgres)** | `python -m api.server --port 8080` *(set `MFAPIS_API_USE_DB=1` + `DATABASE_URL` for live DB mode)* |
-| **Preview Liquid Glass Web App locally** | `python3 -m http.server 8000 -d docs` |
-| **Run full test suite (78 tests)** | `python -m unittest discover -s tests -v` *(set `TEST_POSTGRES=1` for PostgreSQL 16)* |
+| **Start REST API + Visual Review UI** | `python -m api.server --port 8080` *(set `MFAPIS_API_USE_DB=1`, `DATABASE_URL`, and optional `MFAPIS_ADMIN_TOKEN` for live DB & `/admin/review`)* |
+| **Preview Liquid Glass PWA locally** | `python3 -m http.server 8000 -d docs` |
+| **Run full test suite (116 tests)** | `python -m unittest discover -s tests -v` *(set `TEST_POSTGRES=1` for PostgreSQL 16)* |
 
-### REST API Endpoints (`api/server.py`)
+### REST API & Admin Review Endpoints (`api/server.py`)
 - `GET /api/v1/health` — Backend (`json` / `database`), cache timestamp, card count
 - `GET /api/v1/cards` — Filter by `issuer`, `category`, `network`, `upi`, `max_fee`, `min_lounge`, `q`, `limit`, `offset`
 - `GET /api/v1/cards/<card_id>` — Full verified card record with source evidence
 - `GET /api/v1/compare?ids=<id1>,<id2>` — Side-by-side comparison payload
 - `GET /api/v1/recommend` — Transparent Net Annual Value (₹) + CIBIL-safe eligibility check across 7 Indian spend categories
 - `GET /api/v1/stacks` — Optimal 2-card & 3-card wallet stack optimizer (`extra_value_vs_best_single_inr`)
+- `GET /api/v1/ask?q=<query>&top=5` — Deterministic, zero-hallucination Natural-Language Card Assistant powered by `pipeline/assistant.py`
+- `GET /api/v1/transfers` — Evidence-backed airline/hotel transfer partners & airport lounge spend-requirement directory
 - `GET /api/v1/changelog` — Verified devaluations & improvements (`?impact=devaluation`)
+- `GET /admin/review` — Apple Liquid Glass Visual Review Queue Workbench (`api/review_ui.html`) for inspecting side-by-side diffs and approving/rejecting flagged changes
+- `GET /api/v1/admin/review-queue` & `POST /api/v1/admin/review` — Auth-gated review queue API (enforces `Authorization: Bearer $MFAPIS_ADMIN_TOKEN` when configured)
+
+### Liquid Glass Discovery PWA (`docs/`)
+- **My Wallet (`#wallet`):** Save the cards you already own locally (`localStorage`) and tap 11 Indian swipe scenarios (*Swiggy, Zomato, Amazon, Flipkart, UPI, Fuel, Flights, Forex, Rent, Utilities, Airport Lounge*) for instant best-card guidance plus verified reward-exclusion warnings.
+- **30-Second Guided Quiz (`#quiz`):** 4-step wizard outputting your Top 3 verified matches with plain-English fit reasons.
+- **Instant Natural-Language Ask:** Ask plain-English questions directly from the Discover hero with instant evidence-grounded matches.
+- **Shareable Comparisons (`#compare?ids=...`):** Deep-linkable side-by-side comparisons plus 1-click **Copy WhatsApp / Reddit Summary** buttons across Compare, Calculator, and Quiz.
+- **Transfer Partner & Lounge Spend-Trigger Matrix:** Searchable airline/hotel transfer ratios and airport lounge directory distinguishing **Priority Pass / DreamFolks / LoungeKey** networks and **Spend Trigger vs. No Spend Trigger Detected**.
+- **Installable Mobile PWA & Adaptive Dark Glass:** `docs/manifest.json`, `docs/icon.svg`, offline-capable network-first `docs/sw.js`, and Light / Obsidian Dark Liquid Glass mode toggle.
 
 ### Deployment
 - **Static Discovery App + 330 SEO Pages:** Enable **GitHub Pages** (`Settings → Pages → Branch: main / Folder: /docs`). Updated automatically every Monday by `.github/workflows/weekly.yml`.

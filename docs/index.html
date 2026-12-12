@@ -3,20 +3,58 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0071e3" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="India Cards" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <title>India Credit Cards — Discover &amp; Compare</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("india_cards_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : prefersDark ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("meta-theme-color");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#0b0d12" : "#0071e3");
+      } catch (_) {}
+    })();
+  </script>
   <style>
     :root {
+      color-scheme: light;
       --bg: #f5f6fa;
+      --body-mesh:
+        radial-gradient(ellipse 78% 58% at 10% 6%, rgba(186, 224, 255, 0.46) 0%, rgba(186, 224, 255, 0) 62%),
+        radial-gradient(ellipse 68% 54% at 88% 12%, rgba(218, 206, 255, 0.38) 0%, rgba(218, 206, 255, 0) 60%),
+        radial-gradient(ellipse 74% 58% at 54% 94%, rgba(255, 232, 214, 0.38) 0%, rgba(255, 232, 214, 0) 64%),
+        radial-gradient(ellipse 56% 46% at 84% 74%, rgba(204, 235, 255, 0.28) 0%, rgba(204, 235, 255, 0) 58%);
       --surface: rgba(255, 255, 255, 0.56);
       --surface-hover: rgba(255, 255, 255, 0.82);
       --glass-bg: rgba(255, 255, 255, 0.72);
-      --glass-bg-strong: rgba(255, 255, 255, 0.86);
-      --glass-bg-subtle: rgba(255, 255, 255, 0.54);
+      --glass-bg-strong: rgba(255, 255, 255, 0.88);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.56);
+      --glass-bg-active: rgba(255, 255, 255, 0.96);
       --glass-border: rgba(255, 255, 255, 0.75);
+      --glass-border-hover: rgba(255, 255, 255, 0.95);
       --glass-blur: saturate(180%) blur(22px);
       --glass-shadow: 0 8px 28px rgba(15, 23, 42, 0.055), 0 1px 3px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       --glass-shadow-hover: 0 16px 40px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.96);
       --glass-shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.045), 0 1px 2px rgba(15, 23, 42, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+      --nav-shadow: 0 1px 0 rgba(15, 23, 42, 0.06), 0 6px 24px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --input-bg: rgba(255, 255, 255, 0.82);
+      --input-bg-focus: rgba(255, 255, 255, 0.96);
+      --table-head-bg: rgba(248, 250, 254, 0.92);
+      --table-label-bg: rgba(248, 250, 254, 0.68);
+      --pill-active-bg: #1d1d1f;
+      --pill-active-ink: #ffffff;
+      --pill-active-shadow: 0 4px 14px rgba(29, 29, 31, 0.22);
+      --dock-bg: rgba(29, 29, 31, 0.84);
+      --dock-border: rgba(255, 255, 255, 0.16);
+      --brand-dot-bg: linear-gradient(135deg, #1d1d1f 0%, #3a3a40 100%);
       --ink: #1d1d1f;
       --ink-secondary: #56565b;
       --ink-tertiary: #6e6e73;
@@ -41,22 +79,74 @@
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
     }
 
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b0d12;
+      --body-mesh:
+        radial-gradient(ellipse 78% 58% at 10% 6%, rgba(41, 151, 255, 0.15) 0%, rgba(41, 151, 255, 0) 62%),
+        radial-gradient(ellipse 68% 54% at 88% 12%, rgba(124, 92, 255, 0.13) 0%, rgba(124, 92, 255, 0) 60%),
+        radial-gradient(ellipse 74% 58% at 54% 94%, rgba(30, 144, 180, 0.1) 0%, rgba(30, 144, 180, 0) 64%),
+        radial-gradient(ellipse 56% 46% at 84% 74%, rgba(56, 189, 248, 0.08) 0%, rgba(56, 189, 248, 0) 58%);
+      --surface: rgba(28, 30, 40, 0.62);
+      --surface-hover: rgba(38, 41, 56, 0.84);
+      --glass-bg: rgba(28, 30, 40, 0.72);
+      --glass-bg-strong: rgba(38, 41, 56, 0.88);
+      --glass-bg-subtle: rgba(22, 24, 34, 0.64);
+      --glass-bg-active: rgba(255, 255, 255, 0.14);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-border-hover: rgba(255, 255, 255, 0.24);
+      --glass-shadow: 0 10px 32px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --glass-shadow-hover: 0 18px 46px rgba(0, 0, 0, 0.56), 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      --glass-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      --nav-shadow: 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 28px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      --input-bg: rgba(18, 20, 28, 0.78);
+      --input-bg-focus: rgba(24, 27, 38, 0.96);
+      --table-head-bg: rgba(20, 22, 32, 0.94);
+      --table-label-bg: rgba(20, 22, 32, 0.76);
+      --pill-active-bg: #f5f5f7;
+      --pill-active-ink: #0b0d12;
+      --pill-active-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      --dock-bg: rgba(34, 37, 49, 0.92);
+      --dock-border: rgba(255, 255, 255, 0.2);
+      --brand-dot-bg: linear-gradient(135deg, #f5f5f7 0%, #a1a1a6 100%);
+      --ink: #f5f5f7;
+      --ink-secondary: #a1a1a6;
+      --ink-tertiary: #8e8e93;
+      --hairline: rgba(255, 255, 255, 0.1);
+      --hairline-strong: rgba(255, 255, 255, 0.18);
+      --accent: #2997ff;
+      --accent-hover: #47a6ff;
+      --accent-soft: rgba(41, 151, 255, 0.18);
+      --green: #32d74b;
+      --green-soft: rgba(50, 215, 75, 0.16);
+      --amber: #ffd60a;
+      --amber-soft: rgba(255, 214, 10, 0.16);
+      --red: #ff6961;
+      --red-soft: rgba(255, 105, 97, 0.16);
+      --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.34);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    html[data-theme="dark"] select option {
+      background-color: #161822;
+      color: #f5f5f7;
+    }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     body {
       margin: 0;
       min-height: 100vh;
       font-family: var(--font);
-      background-color: #f5f6fa;
-      background-image:
-        radial-gradient(ellipse 78% 58% at 10% 6%, rgba(186, 224, 255, 0.46) 0%, rgba(186, 224, 255, 0) 62%),
-        radial-gradient(ellipse 68% 54% at 88% 12%, rgba(218, 206, 255, 0.38) 0%, rgba(218, 206, 255, 0) 60%),
-        radial-gradient(ellipse 74% 58% at 54% 94%, rgba(255, 232, 214, 0.38) 0%, rgba(255, 232, 214, 0) 64%),
-        radial-gradient(ellipse 56% 46% at 84% 74%, rgba(204, 235, 255, 0.28) 0%, rgba(204, 235, 255, 0) 58%);
+      background-color: var(--bg);
+      background-image: var(--body-mesh);
       background-attachment: fixed;
       color: var(--ink);
       line-height: 1.47;
       font-size: 15px;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     a { color: var(--accent); text-decoration: none; }
@@ -68,11 +158,11 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: saturate(180%) blur(22px);
-      -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.75);
-      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06), 0 6px 24px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: var(--nav-shadow);
     }
     .nav-inner {
       max-width: var(--max-w);
@@ -82,7 +172,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
     .brand {
       display: flex;
@@ -93,50 +183,82 @@
       letter-spacing: -0.02em;
       color: var(--ink);
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .brand:hover { text-decoration: none; }
     .brand-dot {
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #1d1d1f 0%, #3a3a40 100%);
+      background: var(--brand-dot-bg);
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
     }
     .nav-tabs {
       display: flex;
       align-items: center;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: saturate(180%) blur(22px);
-      -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      gap: 3px;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow-sm);
       padding: 4px;
       border-radius: 999px;
       max-width: 100%;
+      min-width: 0;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
     .nav-tabs::-webkit-scrollbar { display: none; }
     .nav-tab {
-      padding: 6px 15px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 500;
       color: var(--ink-secondary);
       white-space: nowrap;
+      flex-shrink: 0;
       transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
     .nav-tab:hover { color: var(--ink); }
     .nav-tab.active {
-      background: rgba(255, 255, 255, 0.96);
+      background: var(--glass-bg-active);
       color: var(--ink);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1);
+      box-shadow: var(--glass-shadow-sm);
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
     }
     .nav-meta {
       font-size: 12px;
       color: var(--ink-tertiary);
       white-space: nowrap;
+    }
+    .theme-toggle {
+      height: 34px;
+      min-width: 38px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      line-height: 1;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+    .theme-toggle:hover {
+      background: var(--glass-bg-strong);
+      border-color: var(--glass-border-hover);
+      transform: translateY(-1px);
     }
 
     /* Container */
@@ -187,8 +309,8 @@
       height: 48px;
       padding: 0 48px 0 46px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
       box-shadow: var(--glass-shadow-sm);
@@ -198,7 +320,7 @@
       transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
     .search-input:focus {
-      background: rgba(255, 255, 255, 0.92);
+      background: var(--input-bg-focus);
       border-color: var(--accent);
       box-shadow: 0 0 0 4px var(--accent-soft), var(--glass-shadow-sm);
     }
@@ -220,7 +342,7 @@
       border: 1px solid var(--hairline-strong);
       border-radius: 6px;
       padding: 2px 6px;
-      background: rgba(255, 255, 255, 0.85);
+      background: var(--input-bg);
     }
 
     /* Filters */
@@ -243,23 +365,23 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 500;
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
       color: var(--ink-secondary);
       transition: all 0.16s ease;
     }
     .pill:hover {
-      background: rgba(255, 255, 255, 0.9);
+      background: var(--glass-bg-strong);
       color: var(--ink);
     }
     .pill.active {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
-      box-shadow: 0 4px 14px rgba(29, 29, 31, 0.22);
+      background: var(--pill-active-bg);
+      color: var(--pill-active-ink);
+      border-color: var(--pill-active-bg);
+      box-shadow: var(--pill-active-shadow);
     }
 
     .controls-row {
@@ -279,19 +401,19 @@
       height: 36px;
       padding: 0 14px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      box-shadow: var(--glass-shadow-sm);
       color: var(--ink);
       font-size: 13px;
       font-family: inherit;
       outline: none;
       transition: background 0.16s ease, border-color 0.16s ease;
     }
-    .select:hover { background: rgba(255, 255, 255, 0.88); }
-    .select:focus { border-color: var(--accent); background: rgba(255, 255, 255, 0.94); }
+    .select:hover { background: var(--glass-bg-strong); }
+    .select:focus { border-color: var(--accent); background: var(--input-bg-focus); }
     .result-count {
       font-size: 13px;
       color: var(--ink-secondary);
@@ -304,10 +426,10 @@
       gap: 22px;
     }
     .card {
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--glass-border);
       border-radius: var(--radius-md);
       padding: 22px;
       display: flex;
@@ -320,7 +442,7 @@
       transform: translateY(-3px);
       background: var(--glass-bg-strong);
       box-shadow: var(--glass-shadow-hover);
-      border-color: rgba(255, 255, 255, 0.95);
+      border-color: var(--glass-border-hover);
     }
 
     /* Minimalist Apple-card visual header */
@@ -407,12 +529,14 @@
       font-weight: 500;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid rgba(15, 23, 42, 0.06);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--hairline);
       color: var(--ink-secondary);
     }
     .tag.upi { background: var(--green-soft); border-color: transparent; color: var(--green); }
     .tag.accent { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+    .tag.amber { background: var(--amber-soft); border-color: transparent; color: var(--amber); }
+    .tag.red { background: var(--red-soft); border-color: transparent; color: var(--red); }
 
     .card-highlight {
       font-size: 13px;
@@ -455,25 +579,25 @@
       font-size: 13px;
       font-weight: 500;
       color: var(--ink-secondary);
-      background: rgba(255, 255, 255, 0.62);
-      border: 1px solid rgba(15, 23, 42, 0.12);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: var(--glass-inset);
       transition: all 0.16s ease;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
     .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.92);
+      background: var(--glass-bg-strong);
       border-color: var(--ink);
       color: var(--ink);
       text-decoration: none;
     }
     .btn-ghost.selected {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
-      box-shadow: 0 3px 10px rgba(29, 29, 31, 0.2);
+      background: var(--pill-active-bg);
+      color: var(--pill-active-ink);
+      border-color: var(--pill-active-bg);
+      box-shadow: var(--pill-active-shadow);
     }
 
     /* Pagination */
@@ -489,10 +613,10 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 60;
-      background: rgba(29, 29, 31, 0.84);
+      background: var(--dock-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid var(--dock-border);
       color: #ffffff;
       padding: 10px 14px 10px 20px;
       border-radius: 999px;
@@ -532,15 +656,15 @@
       margin: 28px 0 20px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.66);
+      background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(18px);
       -webkit-backdrop-filter: saturate(180%) blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow-sm);
       transition: background 0.16s ease, transform 0.16s ease;
     }
     .detail-back:hover {
-      background: rgba(255, 255, 255, 0.9);
+      background: var(--glass-bg-strong);
       text-decoration: none;
     }
     .detail-hero {
@@ -549,10 +673,10 @@
       gap: 36px;
       align-items: center;
       padding: 32px;
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       border-radius: var(--radius-lg);
       margin-bottom: 32px;
@@ -597,10 +721,10 @@
       margin-bottom: 36px;
     }
     .kpi-box {
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       border-radius: var(--radius-md);
       padding: 18px 20px;
@@ -615,10 +739,10 @@
       gap: 24px;
     }
     .panel {
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       border-radius: var(--radius-md);
       padding: 24px;
@@ -640,9 +764,9 @@
     }
     .clean-list li {
       padding: 10px 14px;
-      background: rgba(255, 255, 255, 0.56);
-      border: 1px solid rgba(15, 23, 42, 0.055);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--glass-inset);
       border-radius: var(--radius-sm);
       font-size: 13.5px;
       color: var(--ink);
@@ -651,10 +775,10 @@
 
     details.evidence-box {
       margin-top: 28px;
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       border-radius: var(--radius-md);
       padding: 18px 22px;
@@ -669,7 +793,7 @@
       margin-top: 14px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px;
-      background: rgba(255, 255, 255, 0.82);
+      background: var(--input-bg);
       padding: 14px;
       border-radius: var(--radius-sm);
       overflow-x: auto;
@@ -692,10 +816,10 @@
     }
     .compare-table-wrap {
       overflow-x: auto;
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       border-radius: var(--radius-lg);
     }
@@ -712,7 +836,7 @@
       font-size: 14px;
     }
     table.compare-table thead th {
-      background: rgba(248, 250, 254, 0.9);
+      background: var(--table-head-bg);
       backdrop-filter: saturate(160%) blur(16px);
       -webkit-backdrop-filter: saturate(160%) blur(16px);
       position: sticky;
@@ -723,7 +847,7 @@
       font-weight: 600;
       color: var(--ink-secondary);
       font-size: 13px;
-      background: rgba(248, 250, 254, 0.65);
+      background: var(--table-label-bg);
     }
     .best-cell {
       background: var(--green-soft);
@@ -735,7 +859,7 @@
       padding: 8px 10px;
       border-radius: 10px;
       border: 1px solid var(--hairline-strong);
-      background: rgba(255, 255, 255, 0.88);
+      background: var(--input-bg);
       font-size: 13px;
       font-weight: 600;
       color: var(--ink);
@@ -777,10 +901,10 @@
       margin-bottom: 28px;
     }
     .calc-panel {
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       border-radius: var(--radius-lg);
       padding: 24px;
@@ -835,9 +959,9 @@
       height: 40px;
       padding: 0 12px;
       border-radius: var(--radius-sm);
-      border: 1px solid rgba(15, 23, 42, 0.12);
-      background: rgba(255, 255, 255, 0.8);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--hairline-strong);
+      background: var(--input-bg);
+      box-shadow: var(--glass-inset);
       font-size: 14px;
       font-family: inherit;
       color: var(--ink);
@@ -846,7 +970,7 @@
     }
     .field-input.has-prefix { padding-left: 26px; }
     .field-input:focus {
-      background: #ffffff;
+      background: var(--input-bg-focus);
       border-color: var(--accent);
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
@@ -860,16 +984,16 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 500;
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
       color: var(--ink-secondary);
       transition: all 0.15s ease;
     }
     .preset-btn:hover {
-      background: rgba(255, 255, 255, 0.94);
+      background: var(--glass-bg-strong);
       border-color: var(--ink);
       color: var(--ink);
     }
@@ -938,10 +1062,10 @@
       gap: 18px;
     }
     .optimizer-card {
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       border-radius: var(--radius-lg);
       padding: 22px;
@@ -982,7 +1106,7 @@
       white-space: nowrap;
     }
     .optimizer-delta.neutral {
-      background: rgba(255, 255, 255, 0.65);
+      background: var(--glass-bg-subtle);
       color: var(--ink-secondary);
     }
     .optimizer-stack {
@@ -993,9 +1117,9 @@
     .optimizer-stack-item {
       padding: 10px 12px;
       border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.56);
-      border: 1px solid rgba(15, 23, 42, 0.055);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--glass-inset);
       display: flex;
       flex-direction: column;
       gap: 3px;
@@ -1020,10 +1144,10 @@
       gap: 14px;
     }
     .calc-rank-card {
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       border-radius: var(--radius-md);
       padding: 20px 22px;
@@ -1031,7 +1155,7 @@
     }
     .calc-rank-card:hover {
       background: var(--glass-bg-strong);
-      border-color: rgba(255, 255, 255, 0.95);
+      border-color: var(--glass-border-hover);
       box-shadow: var(--glass-shadow-hover);
     }
     .calc-rank-top {
@@ -1052,8 +1176,8 @@
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(15, 23, 42, 0.08);
+      background: var(--glass-bg);
+      border: 1px solid var(--hairline);
       color: var(--ink-secondary);
       font-size: 13px;
       font-weight: 700;
@@ -1063,9 +1187,9 @@
       flex-shrink: 0;
     }
     .calc-rank-num.top {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #ffffff;
+      background: var(--pill-active-bg);
+      border-color: var(--pill-active-bg);
+      color: var(--pill-active-ink);
     }
     .calc-card-title {
       font-size: 16px;
@@ -1115,7 +1239,7 @@
     }
     .pill-status.eligible { background: var(--green-soft); color: var(--green); }
     .pill-status.check { background: var(--amber-soft); color: var(--amber); }
-    .pill-status.unknown { background: rgba(255, 255, 255, 0.65); color: var(--ink-secondary); }
+    .pill-status.unknown { background: var(--glass-bg-subtle); color: var(--ink-secondary); }
     .pill-status.deval { background: var(--red-soft); color: var(--red); }
     .pill-status.term { background: var(--accent-soft); color: var(--accent); }
 
@@ -1150,7 +1274,7 @@
       font-size: 11.5px;
       font-weight: 600;
       color: var(--ink-tertiary);
-      background: rgba(255, 255, 255, 0.56);
+      background: var(--glass-bg-subtle);
     }
     .math-table td.num, .math-table th.num {
       text-align: right;
@@ -1161,7 +1285,7 @@
       font-weight: 700;
       border-top: 1px solid var(--hairline-strong);
       border-bottom: none;
-      background: rgba(255, 255, 255, 0.62);
+      background: var(--glass-bg-subtle);
     }
 
     /* Changes View */
@@ -1172,10 +1296,10 @@
       margin-top: 20px;
     }
     .change-card {
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       border-radius: var(--radius-md);
       padding: 20px 22px;
@@ -1197,8 +1321,8 @@
       gap: 10px;
       padding: 10px 14px;
       border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.56);
-      border: 1px solid rgba(15, 23, 42, 0.055);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--hairline);
       font-size: 13.5px;
     }
     .change-old {
@@ -1212,10 +1336,10 @@
     .baseline-card {
       text-align: center;
       padding: 56px 28px;
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       border-radius: var(--radius-lg);
       margin-top: 20px;
@@ -1260,10 +1384,10 @@
       padding: 6px 0 32px;
     }
     .insight-featured {
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       border-radius: var(--radius-lg);
       padding: 36px 38px;
@@ -1278,7 +1402,7 @@
       transform: translateY(-3px);
       background: var(--glass-bg-strong);
       box-shadow: var(--glass-shadow-hover);
-      border-color: rgba(255, 255, 255, 0.95);
+      border-color: var(--glass-border-hover);
     }
     .insight-meta-row {
       display: flex;
@@ -1323,9 +1447,9 @@
       gap: 6px;
       padding: 7px 13px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.64);
-      border: 1px solid rgba(15, 23, 42, 0.07);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--glass-inset);
       font-size: 12.5px;
       color: var(--ink-secondary);
     }
@@ -1349,10 +1473,10 @@
       gap: 22px;
     }
     .insight-card {
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       border-radius: var(--radius-md);
       padding: 26px 28px;
@@ -1366,7 +1490,7 @@
       transform: translateY(-3px);
       background: var(--glass-bg-strong);
       box-shadow: var(--glass-shadow-hover);
-      border-color: rgba(255, 255, 255, 0.95);
+      border-color: var(--glass-border-hover);
     }
     .insight-card h3 {
       margin: 0;
@@ -1441,10 +1565,10 @@
       margin: 24px 0;
     }
     .article-stat-card {
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       border-radius: var(--radius-md);
       padding: 16px 18px;
@@ -1470,10 +1594,10 @@
     }
 
     .article-takeaways {
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       border-radius: var(--radius-lg);
       padding: 24px 28px;
@@ -1499,10 +1623,10 @@
     }
 
     .article-body {
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       border-radius: var(--radius-lg);
       padding: 36px 40px;
@@ -1559,10 +1683,10 @@
       gap: 16px;
     }
     .article-featured-card {
-      background: rgba(255, 255, 255, 0.72);
+      background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(22px);
       -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       border-radius: var(--radius-md);
       padding: 18px 20px;
@@ -1641,11 +1765,562 @@
       gap: 12px;
     }
 
-    @media (max-width: 900px) {
+    /* =========================
+       Super-App: NL Assistant, My Wallet, Quiz, Transfer Matrix & Share
+       ========================= */
+    .hero-ask-meta {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-ask-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .ask-mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
+      color: var(--ink-secondary);
+      transition: all 0.16s ease;
+    }
+    .ask-mode-btn:hover {
+      background: var(--glass-bg-strong);
+      color: var(--ink);
+    }
+    .ask-mode-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .hero-quiz-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
+      transition: all 0.16s ease;
+    }
+    .hero-quiz-cta:hover {
+      background: var(--glass-bg-strong);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .prompt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      max-width: 680px;
+    }
+    .prompt-chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--hairline);
+      transition: all 0.16s ease;
+    }
+    .prompt-chip:hover {
+      background: var(--glass-bg-strong);
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    /* Frosted Instant Answer Panel */
+    .nl-answer-panel {
+      background: var(--glass-bg-strong);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border-hover);
+      box-shadow: var(--glass-shadow-hover);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      margin-bottom: 28px;
+    }
+    .nl-answer-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .nl-answer-title {
+      margin: 2px 0 6px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .nl-intent-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .nl-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .nl-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .nl-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .nl-card-name {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .nl-card-name:hover { color: var(--accent); }
+    .nl-reasons {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Share Action Bar & Toast */
+    .share-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 80;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--dock-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--dock-border);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* My Wallet View */
+    .wallet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .wallet-owned-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .wallet-owned-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--glass-inset);
+    }
+    .wallet-color-bar {
+      width: 6px;
+      height: 36px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .wallet-picker-results {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+    .wallet-picker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--hairline);
+      font-size: 13px;
+    }
+    .swipe-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 20px;
+    }
+    .swipe-winner {
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border-hover);
+      box-shadow: var(--glass-shadow);
+      margin-bottom: 16px;
+    }
+    .swipe-winner-banner {
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+    .swipe-evidence-quote {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--glass-bg-subtle);
+      border-left: 3px solid var(--accent);
+      font-size: 13px;
+      color: var(--ink);
+      margin: 10px 0 0;
+    }
+    .exclusion-banner {
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      background: var(--amber-soft);
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink);
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .exclusion-banner-title {
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 6px;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .wallet-rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wallet-rank-item {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .wallet-rank-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 30-Second Guided Quiz View */
+    .quiz-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      padding-top: 28px;
+    }
+    .quiz-progress-wrap {
+      margin-bottom: 22px;
+    }
+    .quiz-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+    }
+    .quiz-progress-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--hairline-strong);
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .quiz-card {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-lg);
+      padding: 34px 36px;
+    }
+    .quiz-card h2 {
+      margin: 6px 0 8px;
+      font-size: clamp(24px, 3.5vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .quiz-sub {
+      margin: 0 0 24px;
+      color: var(--ink-secondary);
+      font-size: 15px;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .quiz-option {
+      text-align: left;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: var(--glass-inset);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+    .quiz-option:hover {
+      transform: translateY(-2px);
+      background: var(--glass-bg-strong);
+      border-color: var(--accent);
+      box-shadow: var(--glass-shadow-sm);
+    }
+    .quiz-option.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .quiz-option-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .quiz-option-desc {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+    .quiz-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+      gap: 12px;
+    }
+    .quiz-results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .quiz-match-card {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .quiz-match-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .quiz-match-badge.rank-1 {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .quiz-reasons {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    /* Insights Sub-Tabs & Transfer / Lounge Matrix */
+    .subtab-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .subtab-bar {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
+    }
+    .subtab-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: all 0.16s ease;
+    }
+    .subtab-btn:hover { color: var(--ink); }
+    .subtab-btn.active {
+      background: var(--pill-active-bg);
+      color: var(--pill-active-ink);
+      box-shadow: var(--pill-active-shadow);
+    }
+    .matrix-section {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      margin-bottom: 26px;
+    }
+    .matrix-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .matrix-head h2 {
+      margin: 4px 0 4px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .matrix-head p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+    .matrix-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--hairline);
+      background: var(--glass-bg-subtle);
+      margin-top: 16px;
+    }
+    table.matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 13.5px;
+    }
+    table.matrix-table th, table.matrix-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--hairline);
+      text-align: left;
+      vertical-align: top;
+    }
+    table.matrix-table th {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-tertiary);
+      background: var(--table-head-bg);
+    }
+    table.matrix-table tbody tr:last-child td { border-bottom: none; }
+    .evidence-snippet {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      max-width: 340px;
+    }
+
+    @media (max-width: 960px) {
       .calc-controls-grid { grid-template-columns: 1fr; }
       .optimizer-grid { grid-template-columns: 1fr; }
+      .wallet-grid { grid-template-columns: 1fr; }
+      .nl-cards-grid { grid-template-columns: 1fr; }
+      .quiz-results-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 820px) {
+      .nav-inner { padding: 0 14px; gap: 8px; }
+      .brand span:last-child { display: none; }
       .detail-hero { grid-template-columns: 1fr; padding: 22px; }
       .detail-sections { grid-template-columns: 1fr; }
       .nav-meta { display: none; }
@@ -1655,6 +2330,9 @@
       .insight-featured { padding: 26px 22px; }
       .article-body { padding: 24px 20px; font-size: 16.5px; }
       .article-featured-grid { grid-template-columns: 1fr; }
+      .quiz-card { padding: 24px 20px; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .matrix-section { padding: 20px 16px; }
     }
   </style>
 </head>
@@ -1667,12 +2345,17 @@
       </a>
       <nav class="nav-tabs" aria-label="Primary">
         <button class="nav-tab active" id="tab-discover" onclick="navigate('discover')">Discover</button>
+        <button class="nav-tab" id="tab-wallet" onclick="navigate('wallet')">My Wallet <span id="tab-wallet-count"></span></button>
+        <button class="nav-tab" id="tab-quiz" onclick="navigate('quiz')">Quiz</button>
         <button class="nav-tab" id="tab-calculator" onclick="navigate('calculator')">Calculator</button>
         <button class="nav-tab" id="tab-compare" onclick="navigate('compare')">Compare <span id="tab-compare-count"></span></button>
         <button class="nav-tab" id="tab-insights" onclick="navigate('insights')">Insights</button>
         <button class="nav-tab" id="tab-changes" onclick="navigate('changes')">Changes</button>
       </nav>
-      <div class="nav-meta" id="nav-stats">Loading catalog…</div>
+      <div class="nav-right">
+        <div class="nav-meta" id="nav-stats">Loading catalog…</div>
+        <button class="theme-toggle" id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Switch to dark mode" title="Toggle light / dark liquid glass theme">🌙</button>
+      </div>
     </div>
   </header>
 
@@ -1684,6 +2367,8 @@
     <div class="dock-chips" id="dock-chips"></div>
     <button class="btn-primary" onclick="navigate('compare')">Compare</button>
   </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     const ISSUER_GRADIENTS = {
@@ -1764,13 +2449,37 @@
       compareIds: [],
       diffOnly: false,
       pageSize: 36,
+      loungeCache: new Map(),
       filters: {
         q: "",
         category: "all",
         issuer: "all",
         network: "all",
         maxFee: "all",
+        lounge: "all",
         sort: "completeness",
+      },
+      nl: {
+        askMode: false,
+        dismissedQuery: "",
+        lastResult: null,
+      },
+      wallet: {
+        cardIds: [],
+        search: "",
+        scenario: "swiggy",
+      },
+      quiz: {
+        step: 1,
+        done: false,
+        answers: {
+          goal: null,
+          spend: null,
+          income: null,
+          employment: "salaried",
+          maxFee: null,
+        },
+        lastMatches: [],
       },
       calc: {
         spends: {
@@ -1792,6 +2501,7 @@
         domesticLoungeVal: 750,
         intlLoungeVal: 1500,
         showLimit: 25,
+        lastSummary: null,
       },
       insights: {
         loaded: false,
@@ -1801,6 +2511,21 @@
         articles: [],
         synthesized: null,
         category: "all",
+        subtab: "guides",
+      },
+      transfers: {
+        loaded: false,
+        loading: false,
+        fromFile: false,
+        generatedAt: null,
+        rows: [],
+        loungesFromFile: null,
+        loungeByCardId: new Map(),
+        synthesized: null,
+        partnerQuery: "",
+        partnerChip: "all",
+        loungeQuery: "",
+        loungeFilter: "all",
       },
       changelog: {
         loaded: false,
@@ -1810,6 +2535,9 @@
         filter: "all",
       },
     };
+
+    const THEME_STORAGE_KEY = "india_cards_theme";
+    const WALLET_STORAGE_KEY = "india_cards_my_wallet";
 
     const fmtINR = (v) => {
       if (v === null || v === undefined || Number.isNaN(Number(v))) return "—";
@@ -1844,6 +2572,685 @@
     const gradientFor = (issuer) =>
       ISSUER_GRADIENTS[issuer] || "linear-gradient(135deg, #1d1d1f 0%, #434347 100%)";
 
+    /* =========================
+       Theme, PWA & Share Helpers
+       ========================= */
+    function getPreferredTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        if (saved === "dark" || saved === "light") return saved;
+      } catch (_) {}
+      try {
+        if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
+      } catch (_) {}
+      return "light";
+    }
+
+    function applyTheme(theme, persist = false) {
+      const next = theme === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      const meta = document.getElementById("meta-theme-color");
+      if (meta) meta.setAttribute("content", next === "dark" ? "#0b0d12" : "#0071e3");
+      const btn = document.getElementById("theme-toggle");
+      if (btn) {
+        btn.textContent = next === "dark" ? "☀️" : "🌙";
+        btn.setAttribute("aria-label", next === "dark" ? "Switch to light mode" : "Switch to dark mode");
+      }
+      if (persist) {
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, next);
+        } catch (_) {}
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      applyTheme(current === "dark" ? "light" : "dark", true);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("visible");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("visible"), 2000);
+    }
+
+    function flashCopied(btnEl, toastMsg) {
+      showToast(toastMsg || "Copied!");
+      if (!btnEl) return;
+      const orig = btnEl.dataset.origLabel || btnEl.textContent;
+      btnEl.dataset.origLabel = orig;
+      btnEl.textContent = "✓ Copied!";
+      setTimeout(() => {
+        if (btnEl) btnEl.textContent = orig;
+      }, 1800);
+    }
+
+    function copyTextWithFeedback(text, btnEl, toastMsg) {
+      const done = () => flashCopied(btnEl, toastMsg || "Copied!");
+      try {
+        if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+          return;
+        }
+      } catch (_) {}
+      fallbackCopy(text, done);
+    }
+
+    function fallbackCopy(text, onDone) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        if (typeof document.execCommand === "function") document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (_) {}
+      if (onDone) onDone();
+    }
+
+    function buildShareUrl(hashStr) {
+      try {
+        const base = (location.href || "").split("#")[0] || "./";
+        return `${base}${hashStr}`;
+      } catch (_) {
+        return hashStr;
+      }
+    }
+
+    function getCompareHash(ids) {
+      const clean = (ids || []).filter(Boolean).slice(0, 4);
+      return clean.length ? `#compare?ids=${clean.map((x) => encodeURIComponent(x)).join(",")}` : "#compare";
+    }
+
+    function syncCompareHash() {
+      if (state.view !== "compare") return;
+      const target = getCompareHash(state.compareIds);
+      if (location.hash === target) return;
+      try {
+        if (typeof history !== "undefined" && typeof history.replaceState === "function") {
+          history.replaceState(null, "", target);
+          return;
+        }
+      } catch (_) {}
+      location.hash = target;
+    }
+
+    /* =========================
+       Lounge Spend-Trigger Analyzer
+       ========================= */
+    const LOUNGE_TRIGGER_RX =
+      /(?:spend(?:ing)?\s+(?:of\s+)?(?:rs\.?|inr|₹)?\s*[\d,]+|minimum\s+spend|milestone[\s-]based|unlocks?\s+on\s+a\s+(?:monthly|quarterly)|preceding\s+(?:calendar\s+)?(?:quarter|month)|previous\s+(?:calendar\s+)?(?:quarter|month)|quarterly\s+spend|monthly\s+spend|spend\s+criteria|spend\s+requirement)/i;
+
+    function getLoungeInfo(card) {
+      if (!card) {
+        return {
+          hasDomestic: false,
+          hasInternational: false,
+          hasAny: false,
+          domVisits: null,
+          intlVisits: null,
+          hasSpendTrigger: false,
+          spendStatus: "check_terms",
+          spendTriggerText: "",
+          providers: [],
+          evidence: "",
+        };
+      }
+      if (state.loungeCache.has(card.card_id)) return state.loungeCache.get(card.card_id);
+
+      const fileEntry = state.transfers.loungeByCardId?.get(card.card_id);
+      if (fileEntry) {
+        const domVisits = fileEntry.domestic_lounge_visits != null ? Number(fileEntry.domestic_lounge_visits) : card.domestic_lounge_visits != null ? Number(card.domestic_lounge_visits) : null;
+        const intlVisits = fileEntry.international_lounge_visits != null ? Number(fileEntry.international_lounge_visits) : card.international_lounge_visits != null ? Number(card.international_lounge_visits) : null;
+        const evLines = Array.isArray(fileEntry.evidence) ? fileEntry.evidence.map(String).filter(Boolean) : fileEntry.evidence ? [String(fileEntry.evidence)] : [];
+        const providers = Array.isArray(fileEntry.lounge_networks) ? fileEntry.lounge_networks.map(String) : [];
+        const hasDomestic = (domVisits != null && domVisits > 0) || evLines.some((s) => /domestic\s+(?:airport\s+)?lounge/i.test(s));
+        const hasInternational =
+          (intlVisits != null && intlVisits > 0) ||
+          providers.includes("Priority Pass") ||
+          evLines.some((s) => /international\s+(?:airport\s+)?lounge|priority\s+pass|outside\s+india/i.test(s));
+        const spendStatus = String(fileEntry.lounge_spend_status || "check_terms");
+        const hasSpendTrigger = spendStatus === "spend_required";
+        let spendTriggerText = fileEntry.lounge_spend_requirement ? String(fileEntry.lounge_spend_requirement) : "";
+        if (!spendTriggerText && hasSpendTrigger) {
+          spendTriggerText = evLines.find((s) => LOUNGE_TRIGGER_RX.test(s)) || evLines[0] || "";
+        }
+        const info = {
+          hasDomestic,
+          hasInternational,
+          hasAny: true,
+          domVisits,
+          intlVisits,
+          hasSpendTrigger,
+          spendStatus,
+          spendTriggerText,
+          providers,
+          evidence: spendTriggerText || evLines[0] || "",
+        };
+        state.loungeCache.set(card.card_id, info);
+        return info;
+      }
+
+      const snippets = [];
+      if (card.lounge_spend_requirement) snippets.push(String(card.lounge_spend_requirement));
+      for (const b of card.benefits || []) {
+        const desc = String(b.benefit_description || "");
+        if (b.benefit_type === "lounge" || /lounge|priority\s+pass|dream\s*folks/i.test(desc)) {
+          snippets.push(desc);
+        }
+      }
+      for (const n of [...(card.reward_notes || []), ...(card.welcome_benefits || []), ...(card.milestone_benefits || [])]) {
+        const str = String(n || "");
+        if (/lounge|priority\s+pass|dream\s*folks/i.test(str)) snippets.push(str);
+      }
+      if (card.evidence && typeof card.evidence === "object") {
+        for (const [k, v] of Object.entries(card.evidence)) {
+          if (/lounge/i.test(k) && v) snippets.push(String(v));
+        }
+      }
+
+      const domVisits = card.domestic_lounge_visits != null ? Number(card.domestic_lounge_visits) : null;
+      const intlVisits = card.international_lounge_visits != null ? Number(card.international_lounge_visits) : null;
+      const hasDomestic = (domVisits != null && domVisits > 0) || snippets.some((s) => /domestic\s+(?:airport\s+)?lounge/i.test(s));
+      const hasInternational =
+        (intlVisits != null && intlVisits > 0) || snippets.some((s) => /international\s+(?:airport\s+)?lounge|priority\s+pass|outside\s+india/i.test(s));
+      const hasAny = hasDomestic || hasInternational || Boolean(card.lounge_spend_requirement);
+
+      const providers = [];
+      const blob = snippets.join(" | ");
+      if (/priority\s+pass/i.test(blob)) providers.push("Priority Pass");
+      if (/dream\s*folks/i.test(blob)) providers.push("DreamFolks");
+      if (/lounge\s*key/i.test(blob)) providers.push("LoungeKey");
+
+      let spendTriggerText = card.lounge_spend_requirement ? String(card.lounge_spend_requirement) : "";
+      if (!spendTriggerText) {
+        const trigMatch = snippets.find((s) => LOUNGE_TRIGGER_RX.test(s));
+        if (trigMatch) spendTriggerText = trigMatch;
+      }
+      const hasSpendTrigger = Boolean(spendTriggerText);
+      const spendStatus = hasSpendTrigger
+        ? "spend_required"
+        : domVisits != null || intlVisits != null
+        ? "no_spend_trigger_detected"
+        : "check_terms";
+      const evidence = spendTriggerText || snippets[0] || "";
+
+      const info = {
+        hasDomestic,
+        hasInternational,
+        hasAny,
+        domVisits,
+        intlVisits,
+        hasSpendTrigger,
+        spendStatus,
+        spendTriggerText,
+        providers,
+        evidence,
+      };
+      state.loungeCache.set(card.card_id, info);
+      return info;
+    }
+
+    /* =========================
+       Natural-Language Card Assistant (Deterministic)
+       ========================= */
+    const NL_EXAMPLES = [
+      "Lifetime free RuPay UPI card with lounge",
+      "Zero forex travel card",
+      "Best card for Swiggy & Amazon under ₹1,000",
+      "Airport lounge card with no spend trigger",
+    ];
+
+    function looksLikeNaturalQuery(q) {
+      const s = String(q || "").trim().toLowerCase();
+      if (!s) return false;
+      const words = s.split(/\s+/).filter(Boolean);
+      if (words.length < 2) return false;
+      const intentRx = /\b(free|ltf|zero|under|below|max|best|card|cards|with|without|no\s+spend|forex|lounge|rupay|upi|swiggy|zomato|amazon|flipkart|travel|cashback|fuel|dining|business|airport|priority\s+pass|accor|marriott|krisflyer|avios|etihad)\b/i;
+      if (words.length >= 3 && intentRx.test(s)) return true;
+      if (/\b(zero\s+forex|lifetime\s+free|best\s+card|no\s+spend)\b/i.test(s)) return true;
+      return false;
+    }
+
+    function parseNaturalQuery(rawQuery) {
+      const q = String(rawQuery || "").trim();
+      const lower = q.toLowerCase();
+      const intent = {
+        raw: q,
+        maxFee: null,
+        wantsFree: false,
+        maxForex: null,
+        wantsLowForex: false,
+        requiresUpi: false,
+        network: null,
+        issuer: null,
+        wantsLounge: false,
+        wantsIntlLounge: false,
+        noLoungeSpendTrigger: false,
+        merchants: [],
+        categories: [],
+        partner: null,
+        chips: [],
+      };
+
+      if (/\b(lifetime\s*free|ltf|zero\s*fee|no\s*(?:annual\s*)?fee|₹\s*0|free)\b/i.test(lower)) {
+        intent.maxFee = 0;
+        intent.wantsFree = true;
+        intent.chips.push("Fee: ₹0 Free");
+      } else {
+        const feeMatch = lower.match(/(?:under|below|less\s+than|max|upto|up\s+to|<=?)\s*(?:rs\.?|inr|₹)?\s*([\d,]+)\s*(k)?/i);
+        if (feeMatch) {
+          let num = Number(feeMatch[1].replace(/,/g, ""));
+          if (feeMatch[2] === "k") num *= 1000;
+          if (Number.isFinite(num) && num >= 0 && num <= 100000) {
+            intent.maxFee = num;
+            intent.chips.push(`Fee ≤ ${fmtPlainINR(num)}`);
+          }
+        }
+      }
+
+      if (/\b(zero|0%?)\s*(?:forex|foreign|markup)\b/i.test(lower)) {
+        intent.maxForex = 0;
+        intent.wantsLowForex = true;
+        intent.chips.push("0% Forex Markup");
+      } else if (/\b(low\s*forex|forex|international|abroad|overseas)\b/i.test(lower)) {
+        intent.wantsLowForex = true;
+        intent.chips.push("Low Forex (≤2%)");
+      }
+
+      if (/\b(rupay|upi)\b/i.test(lower)) {
+        intent.requiresUpi = true;
+        intent.chips.push("RuPay / UPI");
+      }
+      if (/\bvisa\b/i.test(lower)) { intent.network = "Visa"; intent.chips.push("Visa"); }
+      else if (/\bmastercard\b/i.test(lower)) { intent.network = "Mastercard"; intent.chips.push("Mastercard"); }
+      else if (/\b(amex|american\s+express)\b/i.test(lower)) { intent.network = "American Express"; intent.chips.push("Amex"); }
+      else if (/\bdiners\b/i.test(lower)) { intent.network = "Diners Club"; intent.chips.push("Diners Club"); }
+
+      const issuerAliases = [
+        ["hdfc", "HDFC Bank"],
+        ["icici", "ICICI Bank"],
+        ["sbi", "SBI Card"],
+        ["axis", "Axis Bank"],
+        ["kotak", "Kotak Mahindra Bank"],
+        ["indusind", "IndusInd Bank"],
+        ["idfc", "IDFC FIRST Bank"],
+        ["au bank", "AU Small Finance Bank"],
+        ["hsbc", "HSBC"],
+        ["rbl", "RBL Bank"],
+        ["federal", "Federal Bank"],
+        ["idbi", "IDBI Bank"],
+      ];
+      for (const [alias, full] of issuerAliases) {
+        if (new RegExp(`\\b${alias.replace(/\s+/g, "\\s+")}\\b`, "i").test(lower)) {
+          intent.issuer = full;
+          intent.chips.push(full);
+          break;
+        }
+      }
+
+      if (/\b(international\s+lounge|priority\s+pass)\b/i.test(lower)) {
+        intent.wantsLounge = true;
+        intent.wantsIntlLounge = true;
+        intent.chips.push("International Lounge");
+      } else if (/\b(lounge|lounges|airport)\b/i.test(lower)) {
+        intent.wantsLounge = true;
+        intent.chips.push("Airport Lounge");
+      }
+      if (/\b(no\s+spend\s+trigger|without\s+spend|unconditional|no\s+spend\s+req)/i.test(lower)) {
+        intent.noLoungeSpendTrigger = true;
+        intent.wantsLounge = true;
+        intent.chips.push("No Spend Trigger Detected");
+      }
+
+      const merchantDefs = [
+        ["swiggy", "Swiggy"],
+        ["zomato", "Zomato"],
+        ["amazon", "Amazon"],
+        ["flipkart", "Flipkart"],
+        ["myntra", "Myntra"],
+        ["irctc", "IRCTC"],
+        ["indigo", "IndiGo"],
+        ["airtel", "Airtel"],
+      ];
+      for (const [kw, label] of merchantDefs) {
+        if (lower.includes(kw)) {
+          intent.merchants.push(kw);
+          intent.chips.push(label);
+        }
+      }
+
+      const catDefs = [
+        ["cashback", "cashback", "Cashback"],
+        ["travel", "travel", "Travel"],
+        ["flight", "travel", "Flights"],
+        ["hotel", "travel", "Hotels"],
+        ["fuel", "fuel", "Fuel"],
+        ["petrol", "fuel", "Fuel"],
+        ["dining", "dining", "Dining"],
+        ["food", "dining", "Food"],
+        ["shopping", "shopping", "Shopping"],
+        ["online", "shopping", "Online Shopping"],
+        ["business", "business", "Business"],
+        ["utilities", "utilities", "Utilities"],
+        ["bills", "utilities", "Bills"],
+      ];
+      for (const [kw, catKey, label] of catDefs) {
+        if (new RegExp(`\\b${kw}\\b`, "i").test(lower) && !intent.categories.includes(catKey)) {
+          intent.categories.push(catKey);
+          if (!intent.chips.includes(label)) intent.chips.push(label);
+        }
+      }
+
+      for (const p of ["accor", "marriott", "krisflyer", "avios", "air india", "etihad", "emirates", "taj", "itc"]) {
+        if (lower.includes(p)) {
+          intent.partner = p;
+          intent.chips.push(`Partner: ${p.replace(/\b\w/g, (m) => m.toUpperCase())}`);
+          break;
+        }
+      }
+
+      return intent;
+    }
+
+    function runNaturalLanguageQuery(rawQuery) {
+      const intent = parseNaturalQuery(rawQuery);
+      if (!intent.chips.length) return null;
+
+      const scored = [];
+      for (const c of state.cards) {
+        let score = 0;
+        const reasons = [];
+        let hardFail = false;
+        const fee = c.annual_fee != null ? Number(c.annual_fee) : c.joining_fee != null ? Number(c.joining_fee) : null;
+        const lounge = getLoungeInfo(c);
+
+        // Fee check (strictly evidence-first: never treat null fee as ₹0)
+        if (intent.maxFee !== null) {
+          if (intent.maxFee === 0) {
+            if (c.annual_fee === 0 || (c.joining_fee === 0 && c.annual_fee == null)) {
+              score += 30;
+              reasons.push(c.annual_fee === 0 ? "Verified ₹0 annual fee" : "Verified ₹0 joining fee");
+            } else {
+              hardFail = true;
+            }
+          } else {
+            if (fee !== null && fee <= intent.maxFee) {
+              score += 22;
+              reasons.push(`Published annual fee: ${fmtINR(fee)}`);
+            } else {
+              hardFail = true;
+            }
+          }
+        }
+
+        if (intent.issuer) {
+          if (c.issuer === intent.issuer) {
+            score += 20;
+          } else {
+            hardFail = true;
+          }
+        }
+
+        if (intent.network) {
+          if ((c.card_network || []).includes(intent.network)) {
+            score += 18;
+            reasons.push(`${intent.network} network`);
+          } else {
+            hardFail = true;
+          }
+        }
+
+        if (intent.requiresUpi) {
+          if (c.upi_enabled || (c.card_network || []).includes("RuPay")) {
+            score += 28;
+            reasons.push(c.upi_enabled ? "Verified UPI-enabled credit card" : "RuPay network (UPI-compatible)");
+          } else {
+            hardFail = true;
+          }
+        }
+
+        if (intent.maxForex === 0) {
+          if (c.forex_markup_pct != null && Number(c.forex_markup_pct) === 0) {
+            score += 42;
+            reasons.push("Verified 0% foreign currency markup");
+          } else {
+            hardFail = true;
+          }
+        } else if (intent.wantsLowForex) {
+          if (c.forex_markup_pct != null && Number(c.forex_markup_pct) <= 2.0) {
+            score += 32 - Number(c.forex_markup_pct) * 6;
+            reasons.push(`Verified low forex markup: ${fmtPct(c.forex_markup_pct)}`);
+          } else if (c.forex_markup_pct != null) {
+            score -= 8;
+          }
+        }
+
+        if (intent.wantsIntlLounge) {
+          if (lounge.hasInternational) {
+            score += 28 + Math.min(10, lounge.intlVisits || 2);
+            reasons.push(
+              lounge.intlVisits ? `${lounge.intlVisits} international lounge visits` : "International airport lounge benefit verified"
+            );
+          } else {
+            hardFail = true;
+          }
+        } else if (intent.wantsLounge) {
+          if (lounge.hasAny) {
+            score += 24 + Math.min(10, (lounge.domVisits || 0) + (lounge.intlVisits || 0));
+            const lSummary = [
+              lounge.domVisits ? `${lounge.domVisits} domestic` : lounge.hasDomestic ? "Domestic" : null,
+              lounge.intlVisits ? `${lounge.intlVisits} intl` : lounge.hasInternational ? "Intl" : null,
+            ]
+              .filter(Boolean)
+              .join(" · ");
+            reasons.push(`Lounge access: ${lSummary || "Verified"}`);
+          } else {
+            hardFail = true;
+          }
+        }
+
+        if (intent.noLoungeSpendTrigger) {
+          if (!lounge.hasAny || lounge.spendStatus !== "no_spend_trigger_detected") {
+            hardFail = true;
+          } else {
+            score += 20;
+            reasons.push("No lounge spend trigger detected in official summary");
+          }
+        }
+
+        if (hardFail) continue;
+
+        // Merchant & category boosts
+        const searchBlob = [
+          c.card_name,
+          ...(c.card_category || []),
+          ...(c.rewards || []).map((r) => `${r.spend_category || ""} ${r.evidence || ""}`),
+          ...(c.merchant_offers || []).map((o) => o.description || ""),
+          ...(c.benefits || []).map((b) => b.benefit_description || ""),
+          ...(c.reward_notes || []),
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        const nameLower = String(c.card_name || "").toLowerCase();
+        const isGenericPluralPage = /\bcredit\s+cards\s*$/i.test(c.card_name || "") && !/flipkart|abc\s+nxt/i.test(c.card_name || "");
+        if (isGenericPluralPage) score -= 45;
+
+        let merchantHits = 0;
+        const onlineRule = (c.rewards || []).find((r) =>
+          /online|e-commerce|shopping/i.test(`${r.spend_category || ""} ${r.evidence || ""}`)
+        );
+        const onlineParsed = onlineRule ? parseRuleRate(onlineRule, c) : null;
+
+        for (const m of intent.merchants) {
+          const rewardHit = (c.rewards || []).find((r) => `${r.spend_category || ""} ${r.evidence || ""}`.toLowerCase().includes(m));
+          const offerHit = (c.merchant_offers || []).find((o) => String(o.description || "").toLowerCase().includes(m));
+          const nameHit = nameLower.includes(m);
+          if (nameHit) score += 20;
+          if (rewardHit) {
+            merchantHits += 1;
+            const parsed = parseRuleRate(rewardHit, c);
+            score += 34 + (parsed ? Math.min(20, parsed.pct * 180) : 0);
+            reasons.push(`${rewardHit.evidence || `${rewardHit.reward_rate} ${rewardHit.reward_unit} on ${m}`}`);
+          } else if (offerHit) {
+            merchantHits += 1;
+            score += 22;
+            reasons.push(`Partner offer: ${String(offerHit.description).slice(0, 90)}`);
+          } else if (searchBlob.includes(m)) {
+            merchantHits += 1;
+            score += nameHit ? 24 : 14;
+            reasons.push(`Verified ${m.charAt(0).toUpperCase() + m.slice(1)} card / benefit mention`);
+          } else if (onlineParsed && onlineParsed.pct >= 0.04 && ["amazon", "flipkart", "myntra", "swiggy", "zomato"].includes(m)) {
+            merchantHits += 1;
+            score += 22 + Math.min(14, onlineParsed.pct * 160);
+            reasons.push(`Online spend rule: ${onlineRule.evidence || `${onlineRule.reward_rate}%`}`);
+          }
+        }
+
+        if (intent.merchants.length && merchantHits === 0) {
+          continue;
+        }
+
+        for (const cat of intent.categories) {
+          if ((c.card_category || []).includes(cat)) {
+            score += 16;
+          }
+          if (cat === "cashback") {
+            const cbRule = (c.rewards || []).find((r) => String(r.reward_type || "").toLowerCase() === "cashback");
+            if (cbRule) {
+              score += 18;
+              reasons.push(cbRule.evidence || `${cbRule.reward_rate} ${cbRule.reward_unit} cashback`);
+            }
+          } else if (cat === "fuel" && c.fuel_surcharge_waiver_pct != null) {
+            score += 14;
+            reasons.push(`${c.fuel_surcharge_waiver_pct}% fuel surcharge waiver`);
+          } else if (cat === "travel") {
+            if (lounge.hasAny) {
+              score += 18 + Math.min(10, (lounge.domVisits || 0) + (lounge.intlVisits || 0));
+              reasons.push(
+                lounge.domVisits || lounge.intlVisits
+                  ? `Airport lounges: ${lounge.domVisits || 0} Dom${lounge.intlVisits ? ` · ${lounge.intlVisits} Intl` : ""}`
+                  : "Verified airport lounge access"
+              );
+            }
+            if (c.forex_markup_pct != null && c.forex_markup_pct <= 2) score += 10;
+          } else if (cat === "business" && /business|biz|corporate|commercial/i.test(c.card_name)) {
+            score += 22;
+            reasons.push("Dedicated business credit card");
+          }
+        }
+
+        if (intent.partner) {
+          if (searchBlob.includes(intent.partner)) {
+            score += 36;
+            reasons.push(`Verified ${intent.partner.toUpperCase()} partner evidence`);
+          } else {
+            continue;
+          }
+        }
+
+        // Tie-break with verified completeness
+        score += (c.completeness || 0) * 10 + (c.rewards?.length ? 4 : 0);
+        if (!reasons.length) {
+          const fallbackEv = c.rewards?.[0]?.evidence || c.benefits?.[0]?.benefit_description || c.welcome_benefits?.[0];
+          if (fallbackEv) reasons.push(String(fallbackEv).slice(0, 100));
+        }
+
+        scored.push({ card: c, score, reasons: [...new Set(reasons)].slice(0, 3) });
+      }
+
+      scored.sort((a, b) => b.score - a.score || (b.card.completeness || 0) - (a.card.completeness || 0));
+      return { intent, matches: scored, top3: scored.slice(0, 3) };
+    }
+
+    function toggleAskMode() {
+      state.nl.askMode = !state.nl.askMode;
+      state.nl.dismissedQuery = "";
+      render();
+      document.getElementById("search-input")?.focus();
+    }
+
+    function useExamplePrompt(promptText) {
+      state.nl.askMode = true;
+      state.nl.dismissedQuery = "";
+      state.filters.q = promptText;
+      state.pageSize = 36;
+      render();
+    }
+
+    function dismissInstantAnswer() {
+      state.nl.dismissedQuery = state.filters.q.trim();
+      render();
+    }
+
+    function renderInstantAnswerHtml(nlResult) {
+      if (!nlResult) return "";
+      const topIds = nlResult.top3.map((m) => m.card.card_id);
+      const cardsHtml = nlResult.top3.length
+        ? `
+          <div class="nl-cards-grid">
+            ${nlResult.top3
+              .map(({ card: c, reasons }, idx) => {
+                const selected = state.compareIds.includes(c.card_id);
+                return `
+                <article class="nl-card">
+                  <div class="nl-card-head">
+                    <span class="tag accent">#${idx + 1} Match</span>
+                    <span style="font-size:12px;color:var(--ink-tertiary)">${esc(c.issuer)}</span>
+                  </div>
+                  <div class="nl-card-name" onclick="navigate('detail','${esc(c.card_id)}')">${esc(c.card_name)}</div>
+                  <div style="font-size:12.5px;color:var(--ink-secondary)">
+                    Annual Fee: <strong style="color:${c.annual_fee === 0 ? "var(--green)" : "var(--ink)"}">${fmtINR(c.annual_fee)}</strong>
+                    ${c.forex_markup_pct != null ? ` · Forex: <strong>${fmtPct(c.forex_markup_pct)}</strong>` : ""}
+                  </div>
+                  <ul class="nl-reasons">
+                    ${reasons.map((r) => `<li>${esc(r)}</li>`).join("")}
+                  </ul>
+                  <div class="card-actions" style="padding-top:6px">
+                    <button class="btn-primary" style="padding:6px 12px;font-size:12px" onclick="navigate('detail','${esc(c.card_id)}')">Details</button>
+                    <button class="btn-ghost ${selected ? "selected" : ""}" style="padding:6px 10px;font-size:12px" onclick="toggleCompare('${esc(c.card_id)}')">${selected ? "✓ Comparing" : "+ Compare"}</button>
+                  </div>
+                </article>`;
+              })
+              .join("")}
+          </div>`
+        : `<p class="empty-note" style="margin-top:8px">No card in our verified catalog satisfies every strict constraint simultaneously. Try relaxing the fee ceiling or switching one criterion.</p>`;
+
+      return `
+        <section class="nl-answer-panel" id="nl-instant-answer" aria-label="Instant Answer">
+          <div class="nl-answer-head">
+            <div>
+              <div class="insight-eyebrow">✨ Instant Answer · Strictly Grounded in Official Bank Data</div>
+              <h3 class="nl-answer-title">${
+                nlResult.top3.length
+                  ? `Top ${nlResult.top3.length} verified matches (${nlResult.matches.length} total)`
+                  : "No exact verified match found"
+              }</h3>
+              <div class="nl-intent-chips">
+                ${nlResult.intent.chips.map((ch) => `<span class="tag accent">${esc(ch)}</span>`).join("")}
+              </div>
+            </div>
+            <div class="share-actions">
+              ${
+                topIds.length >= 2
+                  ? `<button class="btn-primary" style="padding:6px 13px;font-size:12.5px" onclick='compareStack(${JSON.stringify(topIds)})'>Compare Top ${topIds.length} →</button>`
+                  : ""
+              }
+              <button class="btn-ghost" style="padding:6px 11px;font-size:12.5px" onclick="dismissInstantAnswer()" aria-label="Dismiss instant answer">✕ Dismiss</button>
+            </div>
+          </div>
+          ${cardsHtml}
+        </section>`;
+    }
+
     async function loadData() {
       const candidates = ["./data/cards.json", "../data/cards.json", "../live/combined/cards.json", "../samples/replay/cards.json"];
       for (const path of candidates) {
@@ -1867,12 +3274,15 @@
           </div>`;
         return;
       }
+      state.loungeCache.clear();
       const issuers = new Set(state.cards.map((c) => c.issuer)).size;
       document.getElementById("nav-stats").textContent = `${state.cards.length} cards · ${issuers} issuers`;
       state.insights.synthesized = null;
+      state.transfers.synthesized = null;
       syncFromHash();
       render();
       loadInsights();
+      loadTransfers();
     }
 
     function loadLocalFile(ev) {
@@ -1881,7 +3291,9 @@
       const reader = new FileReader();
       reader.onload = () => {
         state.cards = JSON.parse(reader.result);
+        state.loungeCache.clear();
         state.insights.synthesized = null;
+        state.transfers.synthesized = null;
         const issuers = new Set(state.cards.map((c) => c.issuer)).size;
         document.getElementById("nav-stats").textContent = `${state.cards.length} cards · ${issuers} issuers`;
         render();
@@ -1891,20 +3303,43 @@
 
     function syncFromHash() {
       const h = location.hash || "#discover";
-      if (h.startsWith("#card/")) {
+      const qIdx = h.indexOf("?");
+      const base = qIdx >= 0 ? h.slice(0, qIdx) : h;
+      const query = qIdx >= 0 ? new URLSearchParams(h.slice(qIdx + 1)) : new URLSearchParams();
+
+      if (base.startsWith("#card/")) {
         state.view = "detail";
-        state.detailId = decodeURIComponent(h.slice(6));
-      } else if (h.startsWith("#insight/")) {
+        state.detailId = decodeURIComponent(base.slice(6));
+      } else if (base.startsWith("#insight/")) {
         state.view = "insight";
-        state.insightSlug = decodeURIComponent(h.slice(9));
-      } else if (h.startsWith("#insights")) {
+        state.insightSlug = decodeURIComponent(base.slice(9));
+      } else if (base === "#insights" || base.startsWith("#insights/")) {
         state.view = "insights";
         state.insightSlug = null;
-      } else if (h.startsWith("#compare")) {
+        const sub = query.get("tab");
+        if (sub === "matrix" || sub === "guides") state.insights.subtab = sub;
+      } else if (base === "#wallet") {
+        state.view = "wallet";
+      } else if (base === "#quiz") {
+        state.view = "quiz";
+      } else if (base === "#compare" || base.startsWith("#compare/")) {
         state.view = "compare";
-      } else if (h.startsWith("#calculator")) {
+        const idsParam = query.get("ids") || (base.startsWith("#compare/") ? base.slice(9) : "");
+        if (idsParam) {
+          const rawIds = idsParam
+            .split(",")
+            .map((x) => decodeURIComponent(x.trim()))
+            .filter(Boolean);
+          const validIds = state.cards.length
+            ? rawIds.filter((id) => state.cards.some((c) => c.card_id === id))
+            : rawIds;
+          if (validIds.length) {
+            state.compareIds = [...new Set(validIds)].slice(0, 4);
+          }
+        }
+      } else if (base === "#calculator") {
         state.view = "calculator";
-      } else if (h.startsWith("#changes")) {
+      } else if (base === "#changes") {
         state.view = "changes";
       } else {
         state.view = "discover";
@@ -1921,9 +3356,13 @@
         location.hash = `#insight/${encodeURIComponent(id)}`;
       } else if (view === "insights") {
         state.insightSlug = null;
-        location.hash = "#insights";
+        location.hash = state.insights.subtab === "matrix" ? "#insights?tab=matrix" : "#insights";
+      } else if (view === "wallet") {
+        location.hash = "#wallet";
+      } else if (view === "quiz") {
+        location.hash = "#quiz";
       } else if (view === "compare") {
-        location.hash = "#compare";
+        location.hash = getCompareHash(state.compareIds);
       } else if (view === "calculator") {
         location.hash = "#calculator";
       } else if (view === "changes") {
@@ -1931,7 +3370,11 @@
       } else {
         location.hash = "#discover";
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (typeof window.scrollTo === "function") {
+        try {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } catch (_) {}
+      }
       render();
     }
 
@@ -1942,11 +3385,12 @@
       } else if (state.compareIds.length < 4) {
         state.compareIds.push(cardId);
       } else {
-        alert("You can compare up to 4 cards side by side.");
+        showToast("You can compare up to 4 cards side by side.");
         return;
       }
+      syncCompareHash();
       renderDock();
-      if (state.view === "discover" || state.view === "detail" || state.view === "insight") {
+      if (state.view === "discover" || state.view === "detail" || state.view === "insight" || state.view === "quiz" || state.view === "wallet") {
         render();
       } else if (state.view === "calculator") {
         updateCalcResults();
@@ -1960,12 +3404,17 @@
         state.compareIds[slotIndex] = cardId;
         state.compareIds = [...new Set(state.compareIds)].slice(0, 4);
       }
+      syncCompareHash();
       render();
     }
 
     function applyFilters() {
       const f = state.filters;
       const q = f.q.trim().toLowerCase();
+      const shouldRunNL = q && (state.nl.askMode || looksLikeNaturalQuery(q));
+      const nlResult = shouldRunNL ? runNaturalLanguageQuery(f.q) : null;
+      state.nl.lastResult = nlResult;
+
       let list = state.cards.filter((c) => {
         if (f.issuer !== "all" && c.issuer !== f.issuer) return false;
         if (f.network !== "all" && !(c.card_network || []).includes(f.network)) return false;
@@ -1981,7 +3430,13 @@
           const fee = c.annual_fee ?? c.joining_fee;
           if (fee === null || fee === undefined || Number(fee) > cap) return false;
         }
-        if (q) {
+        if (f.lounge !== "all") {
+          const li = getLoungeInfo(c);
+          if (f.lounge === "domestic" && !li.hasDomestic) return false;
+          if (f.lounge === "international" && !li.hasInternational) return false;
+          if (f.lounge === "no_spend_trigger" && (!li.hasAny || li.spendStatus !== "no_spend_trigger_detected")) return false;
+        }
+        if (q && !nlResult) {
           const blob = [
             c.card_name,
             c.issuer,
@@ -1996,6 +3451,14 @@
         }
         return true;
       });
+
+      if (nlResult) {
+        const nlOrder = new Map(nlResult.matches.map((m, i) => [m.card.card_id, i]));
+        const nlFiltered = list.filter((c) => nlOrder.has(c.card_id));
+        nlFiltered.sort((a, b) => nlOrder.get(a.card_id) - nlOrder.get(b.card_id));
+        state.filtered = nlFiltered;
+        return;
+      }
 
       list.sort((a, b) => {
         if (f.sort === "fee_asc") {
@@ -2022,7 +3485,10 @@
       const dock = document.getElementById("compare-dock");
       const chips = document.getElementById("dock-chips");
       const badge = document.getElementById("tab-compare-count");
-      badge.textContent = state.compareIds.length ? `(${state.compareIds.length})` : "";
+      if (badge) badge.textContent = state.compareIds.length ? `(${state.compareIds.length})` : "";
+      const walletBadge = document.getElementById("tab-wallet-count");
+      if (walletBadge) walletBadge.textContent = state.wallet.cardIds.length ? `(${state.wallet.cardIds.length})` : "";
+      if (!dock || !chips) return;
       if (!state.compareIds.length || state.view === "compare") {
         dock.classList.remove("visible");
         return;
@@ -2052,6 +3518,10 @@
         ["business", "Business"],
       ];
       const visible = state.filtered.slice(0, state.pageSize);
+      const showInstantAnswer =
+        state.nl.lastResult &&
+        state.filters.q.trim() &&
+        state.nl.dismissedQuery !== state.filters.q.trim();
 
       const cardsHtml = visible.length
         ? visible
@@ -2127,8 +3597,25 @@
             <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
             </svg>
-            <input id="search-input" class="search-input" type="search" placeholder="Search cards, banks, lounge, cashback, RuPay…" value="${esc(state.filters.q)}" oninput="onSearch(this.value)" />
+            <input id="search-input" class="search-input" type="search"
+              placeholder="${state.nl.askMode ? "Ask in plain English: e.g. Lifetime free RuPay UPI card with lounge…" : "Search cards, banks, or ask in plain English…"}"
+              value="${esc(state.filters.q)}" oninput="onSearch(this.value)" />
             <span class="search-kbd">/</span>
+          </div>
+          <div class="hero-ask-meta">
+            <div class="hero-ask-controls">
+              <button type="button" class="ask-mode-btn ${state.nl.askMode ? "active" : ""}" onclick="toggleAskMode()">
+                ✨ Ask in plain English${state.nl.askMode ? " · On" : ""}
+              </button>
+              <a href="#quiz" class="hero-quiz-cta" onclick="event.preventDefault();navigate('quiz')">
+                30-Second Card Finder Quiz →
+              </a>
+            </div>
+            <div class="prompt-chips">
+              ${NL_EXAMPLES.map(
+                (p) => `<button type="button" class="prompt-chip" onclick='useExamplePrompt(${JSON.stringify(p)})'>“${esc(p)}”</button>`
+              ).join("")}
+            </div>
           </div>
         </section>
 
@@ -2162,6 +3649,12 @@
                 <option value="1500" ${state.filters.maxFee === "1500" ? "selected" : ""}>Up to ₹1,500</option>
                 <option value="5000" ${state.filters.maxFee === "5000" ? "selected" : ""}>Up to ₹5,000</option>
               </select>
+              <select class="select" aria-label="Lounge Access" onchange="setFilter('lounge', this.value)">
+                <option value="all" ${state.filters.lounge === "all" ? "selected" : ""}>Any Lounge</option>
+                <option value="domestic" ${state.filters.lounge === "domestic" ? "selected" : ""}>Has Domestic Lounge</option>
+                <option value="international" ${state.filters.lounge === "international" ? "selected" : ""}>Has International Lounge</option>
+                <option value="no_spend_trigger" ${state.filters.lounge === "no_spend_trigger" ? "selected" : ""}>No Spend Trigger Detected</option>
+              </select>
               <select class="select" aria-label="Sort by" onchange="setFilter('sort', this.value)">
                 <option value="completeness" ${state.filters.sort === "completeness" ? "selected" : ""}>Sort: Best Documented</option>
                 <option value="fee_asc" ${state.filters.sort === "fee_asc" ? "selected" : ""}>Sort: Lowest Fee</option>
@@ -2172,6 +3665,8 @@
             <div class="result-count">Showing ${visible.length} of ${state.filtered.length} cards</div>
           </div>
         </section>
+
+        ${showInstantAnswer ? renderInstantAnswerHtml(state.nl.lastResult) : ""}
 
         <section class="grid">${cardsHtml}</section>
 
@@ -2187,6 +3682,7 @@
       const c = state.cards.find((x) => x.card_id === state.detailId) || state.cards[0];
       if (!c) return `<div class="loader">Card not found.</div>`;
       const selected = state.compareIds.includes(c.card_id);
+      const inWallet = state.wallet.cardIds.includes(c.card_id);
       const applyUrl = c.application_links?.[0] || c.official_url || c.source_url;
       const termsUrl = c.terms?.source_url || c.terms_links?.[0];
 
@@ -2273,6 +3769,9 @@
               ${termsUrl ? `<a class="btn-ghost" href="${esc(termsUrl)}" target="_blank" rel="noopener noreferrer">Terms &amp; MITC ↗</a>` : ""}
               <button class="btn-ghost ${selected ? "selected" : ""}" onclick="toggleCompare('${esc(c.card_id)}')">
                 ${selected ? "✓ Added to Compare" : "+ Add to Compare"}
+              </button>
+              <button class="btn-ghost ${inWallet ? "selected" : ""}" onclick="toggleWalletCard('${esc(c.card_id)}')">
+                ${inWallet ? "✓ In My Wallet" : "+ My Wallet"}
               </button>
               <a class="btn-ghost" href="${esc(reportIssueUrl)}" target="_blank" rel="noopener noreferrer">Report outdated terms</a>
             </div>
@@ -2370,12 +3869,44 @@
       `;
     }
 
+    function shareCompareLink(btnEl) {
+      syncCompareHash();
+      const url = buildShareUrl(getCompareHash(state.compareIds));
+      copyTextWithFeedback(url, btnEl, "Compare link copied!");
+    }
+
+    function copyCompareSummary(btnEl) {
+      const cards = state.compareIds.map((id) => state.cards.find((c) => c.card_id === id)).filter(Boolean);
+      if (!cards.length) return;
+      const lines = [
+        "🇮🇳 *India Credit Cards — Side-by-Side Comparison*",
+        "",
+        ...cards.map((c, idx) => {
+          const topReward = c.rewards?.[0]?.evidence || c.benefits?.[0]?.benefit_description || "Check official terms";
+          const lounge = getLoungeInfo(c);
+          const loungeStr = lounge.hasAny
+            ? `${lounge.domVisits ?? (lounge.hasDomestic ? "Yes" : "—")} Dom / ${lounge.intlVisits ?? (lounge.hasInternational ? "Yes" : "—")} Intl${lounge.hasSpendTrigger ? " (spend trigger)" : ""}`
+            : "—";
+          return [
+            `${idx + 1}. *${c.card_name}* (${c.issuer})`,
+            `   • Annual Fee: ${fmtINR(c.annual_fee)}${c.annual_fee_waiver_spend ? ` (Waiver @ ${fmtPlainINR(c.annual_fee_waiver_spend)}/yr)` : ""}`,
+            `   • Forex: ${fmtPct(c.forex_markup_pct)} | Lounges: ${loungeStr}${c.upi_enabled ? " | UPI Enabled" : ""}`,
+            `   • Highlight: ${String(topReward).slice(0, 110)}`,
+          ].join("\n");
+        }),
+        "",
+        `🔗 Live Comparison: ${buildShareUrl(getCompareHash(state.compareIds))}`,
+      ];
+      copyTextWithFeedback(lines.join("\n"), btnEl, "WhatsApp / Reddit summary copied!");
+    }
+
     function renderCompare() {
       // Default to first 3 richly populated cards if user hasn't picked any yet
       if (!state.compareIds.length && state.cards.length >= 2) {
         const sorted = [...state.cards].sort((a, b) => (b.completeness || 0) - (a.completeness || 0));
         state.compareIds = sorted.slice(0, 3).map((c) => c.card_id);
       }
+      syncCompareHash();
       const selected = state.compareIds.map((id) => state.cards.find((c) => c.card_id === id)).filter(Boolean);
       const slotCount = Math.min(4, Math.max(3, selected.length + (selected.length < 4 ? 1 : 0)));
       const optionsHtml = (currentId) =>
@@ -2448,10 +3979,14 @@
             <h2>Compare credit cards.</h2>
             <div style="color:var(--ink-secondary)">Evaluate up to four cards side by side across fees, waivers, forex, lounges, rewards, and eligibility.</div>
           </div>
-          <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer">
-            <input type="checkbox" ${state.diffOnly ? "checked" : ""} onchange="state.diffOnly=this.checked;render()" />
-            Show only differences
-          </label>
+          <div class="share-actions">
+            <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;margin-right:6px">
+              <input type="checkbox" ${state.diffOnly ? "checked" : ""} onchange="state.diffOnly=this.checked;render()" />
+              Show only differences
+            </label>
+            <button type="button" class="btn-ghost" onclick="shareCompareLink(this)">🔗 Share Link</button>
+            <button type="button" class="btn-primary" onclick="copyCompareSummary(this)">📋 Copy WhatsApp / Reddit Summary</button>
+          </div>
         </section>
 
         <div class="compare-table-wrap">
@@ -2917,6 +4452,43 @@
       `;
     }
 
+    function shareCalculatorLink(btnEl) {
+      const s = state.calc.lastSummary;
+      const topIds = s?.best3?.members?.map((m) => m.card.card_id) || s?.best2?.members?.map((m) => m.card.card_id) || (s?.bestSingle ? [s.bestSingle.card.card_id] : []);
+      const url = buildShareUrl(topIds.length ? getCompareHash(topIds) : "#calculator");
+      copyTextWithFeedback(url, btnEl, "Optimizer share link copied!");
+    }
+
+    function copyCalculatorSummary(btnEl) {
+      const s = state.calc.lastSummary;
+      if (!s) return;
+      const lines = [
+        "🧮 *India Credit Card Net Annual Value — Wallet Summary*",
+        `Modeled Spend: ${fmtPlainINR(s.totalMonthly)}/mo (${fmtPlainINR(s.totalAnnual)}/yr)`,
+        "",
+      ];
+      if (s.bestSingle) {
+        lines.push(`🏆 *Best Single Card:* ${s.bestSingle.card.card_name} (${s.bestSingle.card.issuer}) → *${fmtSignedINR(s.bestSingle.netValue)}/yr*`);
+      }
+      if (s.best2) {
+        lines.push("");
+        lines.push(`💳 *Best 2-Card Wallet:* *${fmtSignedINR(s.best2.netValue)}/yr* (Net fees ${fmtPlainINR(s.best2.totalFees)})`);
+        s.best2.members.forEach((m) => {
+          lines.push(`  • ${m.card.card_name} — ${m.categories.length ? m.categories.join(", ") : "Lounges / Backup"}`);
+        });
+      }
+      if (s.best3) {
+        lines.push("");
+        lines.push(`✨ *Best 3-Card Wallet:* *${fmtSignedINR(s.best3.netValue)}/yr* (Net fees ${fmtPlainINR(s.best3.totalFees)})`);
+        s.best3.members.forEach((m) => {
+          lines.push(`  • ${m.card.card_name} — ${m.categories.length ? m.categories.join(", ") : "Lounges / Backup"}`);
+        });
+      }
+      const stackIds = s.best3?.members?.map((m) => m.card.card_id) || s.best2?.members?.map((m) => m.card.card_id) || [];
+      lines.push("", `🔗 Compare Stack: ${buildShareUrl(stackIds.length ? getCompareHash(stackIds) : "#calculator")}`);
+      copyTextWithFeedback(lines.join("\n"), btnEl, "Calculator summary copied!");
+    }
+
     function renderCalcResultsHtml() {
       const calc = state.calc;
       let evaluated = state.cards.map((c) => evaluateCardForUser(c, calc));
@@ -2931,14 +4503,21 @@
 
       const bestSingle = evaluated[0];
       const { best2, best3 } = findBestWallets(evaluated, calc);
+      state.calc.lastSummary = { totalMonthly, totalAnnual, bestSingle, best2, best3 };
 
       const optimizerHtml =
         bestSingle && (best2 || best3)
           ? `
         <section class="optimizer-section">
           <div class="optimizer-head">
-            <h3>Best 2–3 Card Wallet Optimizer</h3>
-            <span style="font-size:13px;color:var(--ink-secondary)">Assigns each spend category to the highest-earning card in the stack, net of combined annual fees.</span>
+            <div>
+              <h3>Best 2–3 Card Wallet Optimizer</h3>
+              <span style="font-size:13px;color:var(--ink-secondary)">Assigns each spend category to the highest-earning card in the stack, net of combined annual fees.</span>
+            </div>
+            <div class="share-actions">
+              <button type="button" class="btn-ghost" style="padding:6px 12px;font-size:12.5px" onclick="shareCalculatorLink(this)">🔗 Share Link</button>
+              <button type="button" class="btn-primary" style="padding:6px 13px;font-size:12.5px" onclick="copyCalculatorSummary(this)">📋 Copy WhatsApp / Reddit Summary</button>
+            </div>
           </div>
           <div class="optimizer-grid">
             ${renderOptimizerCard("Best 2-Card Wallet", best2, bestSingle.netValue)}
@@ -3854,9 +5433,512 @@
         </div>`;
     }
 
+    /* =========================
+       Transfers & Lounge Spend-Trigger Matrix
+       ========================= */
+    const KNOWN_PARTNER_PATTERNS = [
+      { partner: "Accor Live Limitless", type: "Hotel", key: "accor", rx: /\b(accor|all\s*[-–]?\s*accor)\b/i },
+      { partner: "Marriott Bonvoy", type: "Hotel", key: "marriott", rx: /\bmarriott(?:\s+bonvoy)?\b/i },
+      { partner: "Singapore Airlines KrisFlyer", type: "Airline", key: "krisflyer", rx: /\b(krisflyer|singapore\s+airlines)\b/i },
+      { partner: "Avios (BA / Qatar / Finnair)", type: "Airline", key: "avios", rx: /\b(avios|british\s+airways(?:\s+executive\s+club)?|qatar\s+airways\s+privilege)\b/i },
+      { partner: "Air India Maharaja Club", type: "Airline", key: "air india", rx: /\b(air\s+india|maharaja\s+club|flying\s+returns)\b/i },
+      { partner: "Etihad Guest", type: "Airline", key: "etihad", rx: /\betihad(?:\s+guest)?\b/i },
+      { partner: "Emirates Skywards", type: "Airline", key: "emirates", rx: /\bemirates(?:\s+skywards)?\b/i },
+      { partner: "IndiGo BluChip", type: "Airline", key: "indigo", rx: /\b(indigo|bluchip|6e\s+rewards)\b/i },
+      { partner: "Club Vistara (Merged → Air India)", type: "Airline", key: "vistara", rx: /\b(club\s+vistara|vistara)\b/i },
+      { partner: "ITC Green Points", type: "Hotel", key: "itc", rx: /\b(itc\s+hotels?|club\s+itc|itc\s+green\s+points)\b/i },
+      { partner: "Taj InnerCircle / Epicure", type: "Hotel", key: "taj", rx: /\b(taj\s+(?:hotels?|innercircle|experiences?|epicure)|hsbc\s+taj)\b/i },
+      { partner: "SpiceClub (SpiceJet)", type: "Airline", key: "spiceclub", rx: /\b(spiceclub|spicejet)\b/i },
+      { partner: "Miles & More (Lufthansa)", type: "Airline", key: "miles & more", rx: /\b(miles\s*(?:&|and)?\s*more|lufthansa)\b/i },
+      { partner: "Hilton Honors", type: "Hotel", key: "hilton", rx: /\bhilton(?:\s+honors)?\b/i },
+      { partner: "IHG One Rewards", type: "Hotel", key: "ihg", rx: /\bihg(?:\s+one\s+rewards)?\b/i },
+      { partner: "Air France / KLM Flying Blue", type: "Airline", key: "flying blue", rx: /\bflying\s+blue\b/i },
+      { partner: "Turkish Miles&Smiles", type: "Airline", key: "turkish", rx: /\bmiles\s*&\s*smiles\b/i },
+      { partner: "JAL / ANA Mileage", type: "Airline", key: "jal", rx: /\b(japan\s+airlines|jal\s+mileage|ana\s+mileage\s+club)\b/i },
+    ];
+
+    const QUICK_PARTNER_CHIPS = [
+      ["all", "All Partners"],
+      ["accor", "Accor"],
+      ["marriott", "Marriott"],
+      ["krisflyer", "KrisFlyer"],
+      ["avios", "Avios"],
+      ["air india", "Air India"],
+      ["etihad", "Etihad"],
+      ["intermiles", "InterMiles"],
+      ["emirates", "Emirates"],
+      ["itc", "ITC / Taj"],
+    ];
+
+    function extractRatioFromText(text) {
+      const m = String(text || "").match(/\b(\d{1,3}\s*:\s*\d{1,3})\b/);
+      if (m) return m[1].replace(/\s+/g, "");
+      const m2 = String(text || "").match(/\b(\d+(?:,\d+)*\s+(?:points?|pts?)\s*(?:=|to)\s*\d+\s*(?:miles?|avios|points?))/i);
+      if (m2) return m2[1];
+      return "";
+    }
+
+    function normalizeTransferPayload(data) {
+      const rows = [];
+      const seen = new Set();
+      let loungesFromFile = null;
+      let generatedAt = null;
+
+      const fmtPartnerType = (rawType, partnerName) => {
+        const t = String(rawType || "").toLowerCase();
+        if (t === "hotel" || /hotel|marriott|accor|itc|taj|hilton|ihg|hyatt/i.test(partnerName)) return "Hotel";
+        if (t === "loyalty" || /neupass/i.test(partnerName)) return "Loyalty";
+        return "Airline";
+      };
+
+      const pushRow = (r) => {
+        if (!r || typeof r !== "object") return;
+        const partner = String(r.partner || r.partner_name || r.program || r.airline_or_hotel || "").trim();
+        const cardId = String(r.card_id || r.id || "").trim();
+        const cardMatch = cardId ? state.cards.find((c) => c.card_id === cardId) : null;
+        const cardName = String(r.card_name || cardMatch?.card_name || "").trim();
+        if (!partner || !cardName) return;
+        const dedupeKey = `${partner.toLowerCase()}::${cardId || cardName.toLowerCase()}`;
+        if (seen.has(dedupeKey)) return;
+        seen.add(dedupeKey);
+        const evRaw = Array.isArray(r.evidence) ? r.evidence[0] : r.evidence || r.note || r.snippet || "";
+        rows.push({
+          partner,
+          partnerType: fmtPartnerType(r.partner_type || r.type || r.category, partner),
+          card_id: cardId || cardMatch?.card_id || "",
+          card_name: cardName,
+          issuer: String(r.issuer || cardMatch?.issuer || ""),
+          ratio: String(r.ratio || r.transfer_ratio || r.conversion_ratio || ""),
+          evidence: String(evRaw || ""),
+          source_url: String(r.source_url || r.official_url || cardMatch?.official_url || cardMatch?.source_url || ""),
+        });
+      };
+
+      if (Array.isArray(data)) {
+        data.forEach(pushRow);
+      } else if (data && typeof data === "object") {
+        generatedAt = data.generated_at || data.updated_at || null;
+        if (Array.isArray(data.lounges)) loungesFromFile = data.lounges;
+        else if (Array.isArray(data.lounge_directory)) loungesFromFile = data.lounge_directory;
+
+        if (Array.isArray(data.cards_with_transfers)) {
+          for (const c of data.cards_with_transfers) {
+            for (const p of c.transfer_partners || c.partners || []) {
+              if (typeof p === "string") {
+                pushRow({ ...c, partner: p });
+              } else {
+                pushRow({
+                  card_id: c.card_id,
+                  card_name: c.card_name,
+                  issuer: c.issuer,
+                  official_url: c.official_url,
+                  ...p,
+                });
+              }
+            }
+          }
+        }
+        if (!rows.length && Array.isArray(data.partner_summary)) {
+          for (const p of data.partner_summary) {
+            for (const pc of p.cards || []) {
+              pushRow({
+                ...pc,
+                partner: p.partner_name || p.partner || p.name,
+                partner_type: p.category || p.type || p.partner_type,
+              });
+            }
+          }
+        }
+        const flatList = data.transfers || data.items || data.rows || data.entries || null;
+        if (!rows.length && Array.isArray(flatList)) {
+          flatList.forEach(pushRow);
+        } else if (!rows.length && Array.isArray(data.partners)) {
+          for (const p of data.partners) {
+            if (Array.isArray(p.cards)) {
+              for (const pc of p.cards) {
+                pushRow({
+                  ...pc,
+                  partner: p.partner || p.partner_name || p.name,
+                  partner_type: p.type || p.partner_type || p.category,
+                });
+              }
+            } else {
+              pushRow(p);
+            }
+          }
+        } else if (!rows.length && Array.isArray(data.cards)) {
+          for (const c of data.cards) {
+            for (const p of c.partners || c.transfer_partners || []) {
+              if (typeof p === "string") {
+                pushRow({ ...c, partner: p });
+              } else {
+                pushRow({ ...c, ...p });
+              }
+            }
+          }
+        }
+      }
+      rows.sort((a, b) => a.partner.localeCompare(b.partner) || a.card_name.localeCompare(b.card_name));
+      return { rows, loungesFromFile, generatedAt };
+    }
+
+    function synthesizeTransfersFromCards(cards) {
+      const rows = [];
+      const seen = new Set();
+      for (const c of cards || []) {
+        const snippets = [
+          ...(c.reward_notes || []),
+          ...(c.welcome_benefits || []),
+          ...(c.milestone_benefits || []),
+          ...(c.benefits || []).map((b) => b.benefit_description || ""),
+          ...(c.rewards || []).map((r) => r.evidence || ""),
+          ...(c.merchant_offers || []).map((o) => o.description || ""),
+          c.card_name || "",
+        ]
+          .map((s) => String(s || "").trim())
+          .filter(Boolean);
+
+        for (const p of KNOWN_PARTNER_PATTERNS) {
+          const hit = snippets.find((s) => p.rx.test(s));
+          if (!hit) continue;
+          const dedupeKey = `${p.partner}::${c.card_id}`;
+          if (seen.has(dedupeKey)) continue;
+          seen.add(dedupeKey);
+          const ratio = extractRatioFromText(hit);
+          rows.push({
+            partner: p.partner,
+            partnerType: p.type,
+            card_id: c.card_id,
+            card_name: c.card_name,
+            issuer: c.issuer,
+            ratio: ratio || "Verified partner (see MITC)",
+            evidence: hit.slice(0, 170),
+            source_url: c.official_url || c.source_url || "",
+          });
+        }
+      }
+      rows.sort((a, b) => a.partner.localeCompare(b.partner) || a.card_name.localeCompare(b.card_name));
+      return rows;
+    }
+
+    function getActiveTransferRows() {
+      if (state.transfers.fromFile && state.transfers.rows.length) {
+        return state.transfers.rows;
+      }
+      if (!state.transfers.synthesized && state.cards.length) {
+        state.transfers.synthesized = synthesizeTransfersFromCards(state.cards);
+      }
+      return state.transfers.synthesized || [];
+    }
+
+    async function loadTransfers() {
+      if (state.transfers.loaded || state.transfers.loading) return;
+      state.transfers.loading = true;
+      const candidates = ["./data/transfers.json", "../docs/data/transfers.json", "../data/transfers.json"];
+      for (const path of candidates) {
+        try {
+          const res = await fetch(path, { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            const parsed = normalizeTransferPayload(data);
+            if (parsed.rows.length || (parsed.loungesFromFile && parsed.loungesFromFile.length)) {
+              state.transfers.rows = parsed.rows;
+              state.transfers.loungesFromFile = parsed.loungesFromFile;
+              state.transfers.loungeByCardId = new Map();
+              if (Array.isArray(parsed.loungesFromFile)) {
+                for (const item of parsed.loungesFromFile) {
+                  if (item && item.card_id) state.transfers.loungeByCardId.set(item.card_id, item);
+                }
+                state.loungeCache.clear();
+              }
+              state.transfers.generatedAt = parsed.generatedAt;
+              state.transfers.fromFile = parsed.rows.length > 0;
+              break;
+            }
+          }
+        } catch (_) {}
+      }
+      state.transfers.loaded = true;
+      state.transfers.loading = false;
+      if ((state.view === "insights" && state.insights.subtab === "matrix") || (state.view === "discover" && state.filters.lounge !== "all")) {
+        render();
+      }
+    }
+
+    function setInsightsSubtab(sub) {
+      state.insights.subtab = sub === "matrix" ? "matrix" : "guides";
+      const targetHash = state.insights.subtab === "matrix" ? "#insights?tab=matrix" : "#insights";
+      try {
+        if (typeof history !== "undefined" && typeof history.replaceState === "function") {
+          history.replaceState(null, "", targetHash);
+        }
+      } catch (_) {}
+      render();
+    }
+
+    function setTransferPartnerChip(key) {
+      state.transfers.partnerChip = key;
+      updateTransferMatrixBody();
+      const row = document.getElementById("transfer-chip-row");
+      if (row) {
+        row.querySelectorAll("button").forEach((b) => {
+          b.classList.toggle("active", b.dataset.chip === key);
+        });
+      }
+    }
+
+    function onTransferSearch(val) {
+      state.transfers.partnerQuery = val;
+      updateTransferMatrixBody();
+    }
+
+    function setLoungeDirFilter(val) {
+      state.transfers.loungeFilter = val;
+      updateLoungeDirectoryBody();
+      const row = document.getElementById("lounge-filter-row");
+      if (row) {
+        row.querySelectorAll("button").forEach((b) => {
+          b.classList.toggle("active", b.dataset.lfilter === val);
+        });
+      }
+    }
+
+    function onLoungeDirSearch(val) {
+      state.transfers.loungeQuery = val;
+      updateLoungeDirectoryBody();
+    }
+
+    function renderTransferMatrixRowsHtml() {
+      const all = getActiveTransferRows();
+      const q = state.transfers.partnerQuery.trim().toLowerCase();
+      const chip = state.transfers.partnerChip;
+      const filtered = all.filter((r) => {
+        const blob = `${r.partner} ${r.partnerType} ${r.card_name} ${r.issuer} ${r.ratio} ${r.evidence}`.toLowerCase();
+        if (chip !== "all") {
+          if (chip === "itc") {
+            if (!/\b(itc|taj)\b/i.test(blob)) return false;
+          } else if (!blob.includes(chip)) {
+            return false;
+          }
+        }
+        if (q && !blob.includes(q)) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        return `<tr><td colspan="4" style="text-align:center;color:var(--ink-tertiary);padding:28px">No verified transfer partner records match “${esc(state.transfers.partnerQuery || chip)}” in the current official catalog snapshot.</td></tr>`;
+      }
+      return filtered
+        .slice(0, 120)
+        .map(
+          (r) => `
+        <tr>
+          <td>
+            <div style="font-weight:600;color:var(--ink)">${esc(r.partner)}</div>
+            <span class="tag ${r.partnerType === "Hotel" ? "accent" : "upi"}" style="margin-top:4px;display:inline-block">${esc(r.partnerType)}</span>
+          </td>
+          <td>
+            ${
+              r.card_id
+                ? `<a href="#card/${encodeURIComponent(r.card_id)}" onclick="event.preventDefault();navigate('detail','${esc(r.card_id)}')" style="font-weight:600;color:var(--ink)">${esc(r.card_name)}</a>`
+                : `<strong>${esc(r.card_name)}</strong>`
+            }
+            <div style="font-size:12px;color:var(--ink-secondary)">${esc(r.issuer)}</div>
+          </td>
+          <td><strong>${esc(r.ratio || "See MITC")}</strong></td>
+          <td>
+            <div class="evidence-snippet">${esc(r.evidence || "Verified on official product page.")}</div>
+          </td>
+        </tr>`
+        )
+        .join("");
+    }
+
+    function updateTransferMatrixBody() {
+      const el = document.getElementById("transfer-matrix-body");
+      if (el) el.innerHTML = renderTransferMatrixRowsHtml();
+    }
+
+    function renderLoungeDirectoryRowsHtml() {
+      const q = state.transfers.loungeQuery.trim().toLowerCase();
+      const lf = state.transfers.loungeFilter;
+
+      const loungeCards = state.cards
+        .map((c) => ({ card: c, info: getLoungeInfo(c) }))
+        .filter(({ info }) => info.hasAny)
+        .filter(({ card, info }) => {
+          if (lf === "no_trigger" && info.spendStatus !== "no_spend_trigger_detected") return false;
+          if (lf === "has_trigger" && info.spendStatus !== "spend_required") return false;
+          if (lf === "priority_pass" && !info.providers.includes("Priority Pass")) return false;
+          if (lf === "dreamfolks" && !info.providers.includes("DreamFolks")) return false;
+          if (lf === "international" && !info.hasInternational) return false;
+          if (q) {
+            const blob = `${card.card_name} ${card.issuer} ${info.providers.join(" ")} ${info.spendTriggerText} ${info.evidence}`.toLowerCase();
+            if (!blob.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort(
+          (a, b) =>
+            (b.info.domVisits || 0) + (b.info.intlVisits || 0) - ((a.info.domVisits || 0) + (a.info.intlVisits || 0)) ||
+            (b.card.completeness || 0) - (a.card.completeness || 0)
+        );
+
+      if (!loungeCards.length) {
+        return `<tr><td colspan="5" style="text-align:center;color:var(--ink-tertiary);padding:28px">No verified lounge cards match this filter.</td></tr>`;
+      }
+
+      return loungeCards
+        .slice(0, 140)
+        .map(({ card: c, info }) => {
+          const providerBadges = info.providers.length
+            ? info.providers.map((p) => `<span class="tag accent">${esc(p)}</span>`).join(" ")
+            : `<span style="color:var(--ink-tertiary);font-size:12px">—</span>`;
+          const statusBadge =
+            info.spendStatus === "spend_required"
+              ? `<span class="tag amber">Spend Trigger</span>`
+              : info.spendStatus === "no_spend_trigger_detected"
+              ? `<span class="tag upi">No Spend Trigger Detected</span>`
+              : `<span class="tag">Check Terms</span>`;
+          const detailLine = info.spendTriggerText || (info.spendStatus === "check_terms" ? info.evidence : "");
+          return `
+          <tr>
+            <td>
+              <a href="#card/${encodeURIComponent(c.card_id)}" onclick="event.preventDefault();navigate('detail','${esc(c.card_id)}')" style="font-weight:600;color:var(--ink)">${esc(c.card_name)}</a>
+              <div style="font-size:12px;color:var(--ink-secondary)">${esc(c.issuer)} · Fee: ${fmtINR(c.annual_fee)}</div>
+            </td>
+            <td><strong>${info.domVisits != null ? `${info.domVisits} visits` : info.hasDomestic ? "Included" : "—"}</strong></td>
+            <td><strong>${info.intlVisits != null ? `${info.intlVisits} visits` : info.hasInternational ? "Included" : "—"}</strong></td>
+            <td>${providerBadges}</td>
+            <td>
+              ${statusBadge}
+              ${detailLine ? `<div class="evidence-snippet" style="margin-top:5px">${esc(detailLine.slice(0, 150))}</div>` : ""}
+            </td>
+          </tr>`;
+        })
+        .join("");
+    }
+
+    function updateLoungeDirectoryBody() {
+      const el = document.getElementById("lounge-directory-body");
+      if (el) el.innerHTML = renderLoungeDirectoryRowsHtml();
+    }
+
+    function renderTransferAndLoungeMatrix() {
+      if (!state.transfers.loaded && !state.transfers.loading) {
+        loadTransfers();
+      }
+      const transferRows = getActiveTransferRows();
+      const loungeList = state.cards.map((c) => getLoungeInfo(c)).filter((i) => i.hasAny);
+      const noTrigCount = loungeList.filter((i) => i.spendStatus === "no_spend_trigger_detected").length;
+      const trigCount = loungeList.filter((i) => i.spendStatus === "spend_required").length;
+      const ppCount = loungeList.filter((i) => i.providers.includes("Priority Pass")).length;
+      const dfCount = loungeList.filter((i) => i.providers.includes("DreamFolks")).length;
+
+      return `
+        <section class="matrix-section" id="transfer-partners-matrix">
+          <div class="matrix-head">
+            <div>
+              <div class="insight-eyebrow">Points &amp; Miles · ${state.transfers.fromFile ? "Loaded from transfers.json" : "Live Catalog Synthesis"}</div>
+              <h2>Airline &amp; Hotel Transfer Partners Matrix</h2>
+              <p>Search ${transferRows.length} verified airline &amp; hotel partner mentions across Indian credit cards—grounded strictly in official terms.</p>
+            </div>
+            <div style="min-width:260px;flex:0 1 320px">
+              <input id="transfer-search-input" class="field-input" type="search"
+                placeholder="Search Accor, Marriott, KrisFlyer, Avios, Air India, Etihad…"
+                value="${esc(state.transfers.partnerQuery)}"
+                oninput="onTransferSearch(this.value)" />
+            </div>
+          </div>
+
+          <div class="pill-row" id="transfer-chip-row" style="justify-content:flex-start">
+            ${QUICK_PARTNER_CHIPS.map(
+              ([k, lbl]) =>
+                `<button type="button" class="pill ${state.transfers.partnerChip === k ? "active" : ""}" data-chip="${esc(k)}" onclick="setTransferPartnerChip('${esc(k)}')">${esc(lbl)}</button>`
+            ).join("")}
+          </div>
+
+          <div class="matrix-table-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th>Partner Program</th>
+                  <th>Credit Card</th>
+                  <th>Ratio / Program</th>
+                  <th>Official Evidence</th>
+                </tr>
+              </thead>
+              <tbody id="transfer-matrix-body">${renderTransferMatrixRowsHtml()}</tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="matrix-section" id="lounge-spend-directory">
+          <div class="matrix-head">
+            <div>
+              <div class="insight-eyebrow">Airport Lounge Intelligence</div>
+              <h2>Airport Lounge &amp; Spend-Requirement Directory</h2>
+              <p>${loungeList.length} verified lounge cards · ${noTrigCount} with no spend trigger detected · ${trigCount} with explicit spend triggers · ${ppCount} Priority Pass${dfCount ? ` · ${dfCount} DreamFolks` : ""}.</p>
+            </div>
+            <div style="min-width:260px;flex:0 1 320px">
+              <input id="lounge-search-input" class="field-input" type="search"
+                placeholder="Filter by card, bank, or Priority Pass…"
+                value="${esc(state.transfers.loungeQuery)}"
+                oninput="onLoungeDirSearch(this.value)" />
+            </div>
+          </div>
+
+          <div class="pill-row" id="lounge-filter-row" style="justify-content:flex-start">
+            <button type="button" class="pill ${state.transfers.loungeFilter === "all" ? "active" : ""}" data-lfilter="all" onclick="setLoungeDirFilter('all')">All Lounge Cards (${loungeList.length})</button>
+            <button type="button" class="pill ${state.transfers.loungeFilter === "no_trigger" ? "active" : ""}" data-lfilter="no_trigger" onclick="setLoungeDirFilter('no_trigger')">No Spend Trigger Detected (${noTrigCount})</button>
+            <button type="button" class="pill ${state.transfers.loungeFilter === "has_trigger" ? "active" : ""}" data-lfilter="has_trigger" onclick="setLoungeDirFilter('has_trigger')">Has Spend Trigger (${trigCount})</button>
+            <button type="button" class="pill ${state.transfers.loungeFilter === "priority_pass" ? "active" : ""}" data-lfilter="priority_pass" onclick="setLoungeDirFilter('priority_pass')">Priority Pass (${ppCount})</button>
+            <button type="button" class="pill ${state.transfers.loungeFilter === "dreamfolks" ? "active" : ""}" data-lfilter="dreamfolks" onclick="setLoungeDirFilter('dreamfolks')">DreamFolks (${dfCount})</button>
+            <button type="button" class="pill ${state.transfers.loungeFilter === "international" ? "active" : ""}" data-lfilter="international" onclick="setLoungeDirFilter('international')">International Lounges</button>
+          </div>
+
+          <div class="matrix-table-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th>Credit Card</th>
+                  <th>Domestic</th>
+                  <th>International</th>
+                  <th>Access Network</th>
+                  <th>Spend Requirement Status</th>
+                </tr>
+              </thead>
+              <tbody id="lounge-directory-body">${renderLoungeDirectoryRowsHtml()}</tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
     function renderInsightsIndex() {
       if (!state.insights.loaded && !state.insights.loading) {
         loadInsights();
+      }
+      const subtab = state.insights.subtab || "guides";
+
+      const subtabSwitcher = `
+        <div class="subtab-wrap">
+          <div class="subtab-bar" role="tablist" aria-label="Insights views">
+            <button type="button" role="tab" aria-selected="${subtab === "guides"}" class="subtab-btn ${subtab === "guides" ? "active" : ""}" onclick="setInsightsSubtab('guides')">Guides &amp; Data Studies</button>
+            <button type="button" role="tab" aria-selected="${subtab === "matrix"}" class="subtab-btn ${subtab === "matrix" ? "active" : ""}" onclick="setInsightsSubtab('matrix')">Transfer &amp; Lounge Matrix</button>
+          </div>
+        </div>`;
+
+      if (subtab === "matrix") {
+        return `
+          <section class="insights-hero">
+            <div class="hero-eyebrow">Verified Research &amp; Matrices</div>
+            <h1>Insights &amp; Card Guides</h1>
+            <p>Explore airline &amp; hotel transfer partners alongside airport lounge spend triggers verified from official Indian bank terms.</p>
+          </section>
+          ${subtabSwitcher}
+          ${renderTransferAndLoungeMatrix()}
+        `;
       }
 
       const allArticles = getActiveInsightArticles();
@@ -3922,6 +6004,8 @@
           <h1>Insights &amp; Card Guides</h1>
           <p>Clear, verified analysis from official Indian bank data.</p>
         </section>
+
+        ${subtabSwitcher}
 
         <section class="insights-filter-bar">
           <div class="pill-row">
@@ -4090,14 +6174,865 @@
       `;
     }
 
+    /* =========================
+       My Wallet — Which Card Should I Swipe Right Now?
+       ========================= */
+    const SWIPE_SCENARIOS = [
+      { key: "swiggy", label: "Swiggy", exactKws: ["swiggy"], catKws: ["dining", "food", "online", "delivery"], excludeKws: [] },
+      { key: "zomato", label: "Zomato", exactKws: ["zomato"], catKws: ["dining", "food", "restaurant", "online"], excludeKws: [] },
+      { key: "amazon", label: "Amazon", exactKws: ["amazon"], catKws: ["online", "shopping", "e-commerce", "ecommerce"], excludeKws: [] },
+      { key: "flipkart", label: "Flipkart", exactKws: ["flipkart"], catKws: ["online", "shopping", "e-commerce", "ecommerce"], excludeKws: [] },
+      { key: "upi", label: "UPI", exactKws: ["upi", "rupay"], catKws: ["scan", "qr", "merchant"], excludeKws: ["wallet"], requiresUpi: true },
+      { key: "fuel", label: "Fuel", exactKws: ["fuel", "petrol", "diesel", "hpcl", "bpcl", "iocl", "indianoil"], catKws: ["fuel"], excludeKws: ["fuel"], isFuel: true },
+      { key: "travel", label: "Flights / Travel", exactKws: ["flight", "airline", "hotel", "indigo", "air india", "makemytrip", "irctc", "smartbuy"], catKws: ["travel", "flight", "hotel"], excludeKws: [] },
+      { key: "forex", label: "International / Forex", exactKws: ["forex", "international", "foreign", "overseas"], catKws: ["international", "travel"], excludeKws: [], isForex: true },
+      { key: "rent", label: "Rent", exactKws: ["rent", "rental"], catKws: ["rent"], excludeKws: ["rent"], isRent: true },
+      { key: "utilities", label: "Utilities", exactKws: ["utilit", "electricity", "broadband", "telecom", "recharge", "bbps", "bill"], catKws: ["utilit", "bill"], excludeKws: ["utilit", "utility", "utilities", "telecom"] },
+      { key: "lounge", label: "Airport Lounge", exactKws: ["lounge", "priority pass", "dreamfolks"], catKws: ["lounge"], excludeKws: [], isLounge: true },
+    ];
+
+    function loadWalletFromStorage() {
+      try {
+        const raw = localStorage.getItem(WALLET_STORAGE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) {
+            state.wallet.cardIds = [...new Set(arr.map(String))];
+          }
+        }
+      } catch (_) {}
+    }
+
+    function saveWalletToStorage() {
+      try {
+        localStorage.setItem(WALLET_STORAGE_KEY, JSON.stringify(state.wallet.cardIds));
+      } catch (_) {}
+    }
+
+    function toggleWalletCard(cardId) {
+      const idx = state.wallet.cardIds.indexOf(cardId);
+      if (idx >= 0) {
+        state.wallet.cardIds.splice(idx, 1);
+      } else {
+        state.wallet.cardIds.push(cardId);
+      }
+      saveWalletToStorage();
+      renderDock();
+      if (state.view === "wallet" || state.view === "detail" || state.view === "quiz") {
+        render();
+      }
+    }
+
+    function clearWallet() {
+      state.wallet.cardIds = [];
+      saveWalletToStorage();
+      render();
+    }
+
+    function loadSampleWallet() {
+      const picks = [];
+      const addIfFound = (pred) => {
+        const hit = state.cards.find((c) => !picks.includes(c.card_id) && pred(c));
+        if (hit) picks.push(hit.card_id);
+      };
+      // 1. Everyday Cashback / Swiggy / Online star
+      addIfFound((c) => /swiggy hdfc/i.test(c.card_name));
+      if (picks.length < 1) addIfFound((c) => /cashback sbi|axis bank ace/i.test(c.card_name));
+      // 2. RuPay UPI + Lounge card
+      addIfFound((c) => /tata neu infinity/i.test(c.card_name));
+      if (picks.length < 2) addIfFound((c) => c.upi_enabled && (c.domestic_lounge_visits || 0) > 0);
+      // 3. Zero / Low Forex Travel or Amazon LTF card
+      addIfFound((c) => /scapia/i.test(c.card_name));
+      if (picks.length < 3) addIfFound((c) => c.forex_markup_pct != null && Number(c.forex_markup_pct) === 0);
+      if (picks.length < 3) addIfFound((c) => /amazon pay icici/i.test(c.card_name));
+      while (picks.length < 3 && picks.length < state.cards.length) {
+        const next = state.cards.find((c) => !picks.includes(c.card_id));
+        if (!next) break;
+        picks.push(next.card_id);
+      }
+      state.wallet.cardIds = picks;
+      saveWalletToStorage();
+      showToast("Sample 3-Card Wallet loaded!");
+      render();
+    }
+
+    function setWalletScenario(key) {
+      state.wallet.scenario = key;
+      render();
+    }
+
+    function onWalletSearch(val) {
+      state.wallet.search = val;
+      const box = document.getElementById("wallet-picker-results");
+      if (box) box.innerHTML = renderWalletPickerResultsHtml();
+    }
+
+    function renderWalletPickerResultsHtml() {
+      const q = state.wallet.search.trim().toLowerCase();
+      if (!q) {
+        return `<div style="font-size:12.5px;color:var(--ink-tertiary);padding:6px 2px">Type a bank or card name above to add cards you already own (stored 100% locally in your browser).</div>`;
+      }
+      const matches = state.cards
+        .filter((c) => `${c.card_name} ${c.issuer} ${(c.card_network || []).join(" ")}`.toLowerCase().includes(q))
+        .slice(0, 8);
+      if (!matches.length) {
+        return `<div style="font-size:12.5px;color:var(--ink-tertiary);padding:6px 2px">No cards match “${esc(state.wallet.search)}”.</div>`;
+      }
+      return matches
+        .map((c) => {
+          const owned = state.wallet.cardIds.includes(c.card_id);
+          return `
+          <div class="wallet-picker-row">
+            <div>
+              <strong style="color:var(--ink)">${esc(c.card_name)}</strong>
+              <div style="font-size:11.5px;color:var(--ink-secondary)">${esc(c.issuer)} · Fee: ${fmtINR(c.annual_fee)}</div>
+            </div>
+            <button type="button" class="btn-ghost ${owned ? "selected" : ""}" style="padding:5px 11px;font-size:12px" onclick="toggleWalletCard('${esc(c.card_id)}')">
+              ${owned ? "✓ Owned" : "+ Add"}
+            </button>
+          </div>`;
+        })
+        .join("");
+    }
+
+    function evaluateWalletForSwipe(ownedCards, scenarioKey) {
+      const sc = SWIPE_SCENARIOS.find((s) => s.key === scenarioKey) || SWIPE_SCENARIOS[0];
+      const warnings = [];
+      const ranked = [];
+
+      for (const c of ownedCards) {
+        const excls = (c.reward_exclusions || []).map((e) => String(e).toLowerCase());
+        const matchedExcl = sc.excludeKws.length
+          ? excls.filter((e) => sc.excludeKws.some((k) => e.includes(k)))
+          : excls.filter((e) => sc.exactKws.some((k) => e.includes(k)));
+        const isExcluded = matchedExcl.length > 0;
+        const isUpiEligible = Boolean(c.upi_enabled || (c.card_network || []).includes("RuPay"));
+
+        if (isExcluded) {
+          warnings.push({
+            card: c,
+            reason: `Lists “${matchedExcl.join(", ")}” in official reward exclusions — standard reward points/cashback do not apply.`,
+          });
+        }
+        if (sc.requiresUpi && !isUpiEligible) {
+          warnings.push({
+            card: c,
+            reason: "Not a verified RuPay / UPI-enabled card — cannot be linked for UPI QR merchant payments.",
+          });
+        }
+
+        let score = 0;
+        let headline = "No specific rule published";
+        let evidence = "";
+        let usable = true;
+
+        if (sc.requiresUpi && !isUpiEligible) {
+          usable = false;
+          score = -1000;
+          headline = "Not UPI-compatible";
+          evidence = `Published network: ${(c.card_network || []).join(", ") || "Not marked UPI-enabled"}.`;
+        } else if (sc.isForex) {
+          if (c.forex_markup_pct != null) {
+            const fx = Number(c.forex_markup_pct);
+            score = 100 - fx * 20;
+            headline = `${fmtPct(fx)} Forex Markup`;
+            evidence =
+              (c.evidence && (c.evidence.forex_markup_pct || c.evidence.forex)) ||
+              `Official published foreign currency markup: ${fmtPct(fx)}.`;
+          } else {
+            score = 10;
+            headline = "Forex markup not published";
+            evidence = "Verify MITC before international spends — unpublished markup is typically ~3.5%.";
+          }
+          // Bonus for explicit international reward rule
+          const intlRule = (c.rewards || []).find((r) => /international|forex|foreign|overseas/i.test(`${r.spend_category || ""} ${r.evidence || ""}`));
+          if (intlRule) {
+            const parsed = parseRuleRate(intlRule, c);
+            if (parsed) {
+              score += parsed.pct * 200;
+              headline += ` · ${(parsed.pct * 100).toFixed(1)}% reward`;
+              evidence = intlRule.evidence || evidence;
+            }
+          }
+        } else if (sc.isLounge) {
+          const li = getLoungeInfo(c);
+          if (li.hasAny) {
+            score = 40 + (li.domVisits || 0) * 3 + (li.intlVisits || 0) * 5 + (li.hasSpendTrigger ? -8 : 12);
+            const parts = [];
+            if (li.domVisits != null) parts.push(`${li.domVisits} Domestic`);
+            else if (li.hasDomestic) parts.push("Domestic Lounge");
+            if (li.intlVisits != null) parts.push(`${li.intlVisits} International`);
+            else if (li.hasInternational) parts.push("International Lounge");
+            headline = parts.join(" · ") || "Lounge Access Verified";
+            if (li.providers.length) headline += ` (${li.providers.join(", ")})`;
+            evidence = li.spendTriggerText
+              ? `Spend trigger noted: ${li.spendTriggerText}`
+              : li.evidence || "Verified complimentary airport lounge benefit (no spend trigger detected in summary).";
+          } else {
+            usable = false;
+            score = -50;
+            headline = "No lounge access published";
+            evidence = "No complimentary domestic or international airport lounge visits extracted for this card.";
+          }
+        } else {
+          // Structured reward evaluation
+          let bestExact = null;
+          let bestCat = null;
+          let bestBase = null;
+          for (const r of c.rewards || []) {
+            const parsed = parseRuleRate(r, c);
+            if (!parsed) continue;
+            const hay = `${r.spend_category || ""} ${r.evidence || ""}`.toLowerCase();
+            if (sc.exactKws.some((kw) => hay.includes(kw))) {
+              if (!bestExact || parsed.pct > bestExact.parsed.pct) bestExact = { r, parsed };
+            } else if (sc.catKws.some((kw) => hay.includes(kw))) {
+              if (!bestCat || parsed.pct > bestCat.parsed.pct) bestCat = { r, parsed };
+            } else if (isGeneralRule(r)) {
+              if (!bestBase || parsed.pct > bestBase.parsed.pct) bestBase = { r, parsed };
+            }
+          }
+
+          const offerHit = (c.merchant_offers || []).find((o) => {
+            const d = String(o.description || "").toLowerCase();
+            return sc.exactKws.some((kw) => d.includes(kw)) || sc.catKws.some((kw) => d.includes(kw));
+          });
+          const benefitHit = (c.benefits || []).find((b) => {
+            const d = String(b.benefit_description || "").toLowerCase();
+            return sc.exactKws.some((kw) => d.includes(kw));
+          });
+
+          if (bestExact) {
+            score += 50 + bestExact.parsed.pct * 500;
+            headline = `${(bestExact.parsed.pct * 100).toFixed(2).replace(/\.00$/, "")}% effective return (Exact ${sc.label} rule)`;
+            evidence = bestExact.r.evidence || `${bestExact.r.reward_rate} ${bestExact.r.reward_unit} on ${bestExact.r.spend_category || sc.label}`;
+          } else if (bestCat && !isExcluded) {
+            score += 30 + bestCat.parsed.pct * 450;
+            headline = `${(bestCat.parsed.pct * 100).toFixed(2).replace(/\.00$/, "")}% effective return (Category rule)`;
+            evidence = bestCat.r.evidence || `${bestCat.r.reward_rate} ${bestCat.r.reward_unit} on ${bestCat.r.spend_category || "category"}`;
+          } else if (offerHit) {
+            score += 28;
+            headline = `Active ${sc.label} partner offer`;
+            evidence = offerHit.description;
+          } else if (benefitHit && !isExcluded) {
+            score += 22;
+            headline = `Verified ${sc.label} card benefit`;
+            evidence = benefitHit.benefit_description;
+          } else if (bestBase && !isExcluded) {
+            score += 12 + bestBase.parsed.pct * 300;
+            headline = `${(bestBase.parsed.pct * 100).toFixed(2).replace(/\.00$/, "")}% base reward rate`;
+            evidence = bestBase.r.evidence || `${bestBase.r.reward_rate} ${bestBase.r.reward_unit} on base retail spend`;
+          }
+
+          // Fuel surcharge waiver adds real savings even when rewards are excluded
+          if (sc.isFuel && c.fuel_surcharge_waiver_pct != null && Number(c.fuel_surcharge_waiver_pct) > 0) {
+            const waiverScore = Number(c.fuel_surcharge_waiver_pct) * 18;
+            score += waiverScore;
+            const waiverStr = `${c.fuel_surcharge_waiver_pct}% fuel surcharge waiver${c.fuel_surcharge_waiver_cap ? ` (cap ${fmtPlainINR(c.fuel_surcharge_waiver_cap)}/mo)` : ""}`;
+            if (isExcluded && !bestExact) {
+              headline = `${waiverStr} (rewards excluded)`;
+              evidence = evidence || `Official surcharge waiver: ${waiverStr}. Note: fuel rewards are excluded by card terms.`;
+            } else if (!evidence) {
+              headline = waiverStr;
+              evidence = `Verified official fuel surcharge waiver: ${waiverStr}.`;
+            } else {
+              headline += ` + ${c.fuel_surcharge_waiver_pct}% surcharge waiver`;
+            }
+          }
+
+          if (sc.isRent && !isExcluded && !bestExact) {
+            headline = headline === "No specific rule published" ? "No rent exclusion published — verify MITC" : `${headline} (verify rent MITC)`;
+            evidence = evidence || "Rent payments are frequently excluded or charged convenience fees by issuers; confirm MITC before paying.";
+          }
+
+          if (isExcluded && !bestExact) {
+            score -= 40;
+            if (!sc.isFuel || c.fuel_surcharge_waiver_pct == null) {
+              headline = `Excluded from rewards (${matchedExcl.join(", ")})`;
+              evidence = `Official reward exclusions include: ${(c.reward_exclusions || []).join(", ")}.`;
+            }
+          }
+          if (sc.requiresUpi && isUpiEligible && score <= 0) {
+            score = 15;
+            headline = "Verified UPI-compatible (base terms)";
+            evidence = c.upi_enabled ? "Explicitly marked UPI-enabled on official product page." : "RuPay network card eligible for UPI merchant QR linking.";
+          }
+        }
+
+        ranked.push({ card: c, score, headline, evidence, isExcluded, usable });
+      }
+
+      ranked.sort((a, b) => b.score - a.score || (b.card.completeness || 0) - (a.card.completeness || 0));
+      const winner = ranked.find((r) => r.usable && (!r.isExcluded || r.score > 0)) || ranked[0] || null;
+      return { scenario: sc, winner, ranked, warnings };
+    }
+
+    function renderWallet() {
+      const ownedCards = state.wallet.cardIds
+        .map((id) => state.cards.find((c) => c.card_id === id))
+        .filter(Boolean);
+
+      const swipeEval = ownedCards.length ? evaluateWalletForSwipe(ownedCards, state.wallet.scenario) : null;
+
+      const ownedHtml = ownedCards.length
+        ? `
+          <div class="wallet-owned-list">
+            ${ownedCards
+              .map(
+                (c) => `
+              <div class="wallet-owned-item">
+                <div style="display:flex;align-items:center;gap:12px;min-width:0">
+                  <span class="wallet-color-bar" style="background:${gradientFor(c.issuer)}"></span>
+                  <div style="min-width:0">
+                    <a href="#card/${encodeURIComponent(c.card_id)}" onclick="event.preventDefault();navigate('detail','${esc(c.card_id)}')" style="font-weight:600;color:var(--ink);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.card_name)}</a>
+                    <div style="font-size:12px;color:var(--ink-secondary)">${esc(c.issuer)} · ${fmtINR(c.annual_fee)}${c.upi_enabled ? " · UPI" : ""}</div>
+                  </div>
+                </div>
+                <button type="button" class="btn-ghost" style="padding:5px 10px;font-size:12px;flex-shrink:0" aria-label="Remove ${esc(c.card_name)}" onclick="toggleWalletCard('${esc(c.card_id)}')">Remove</button>
+              </div>`
+              )
+              .join("")}
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+            ${
+              ownedCards.length >= 2
+                ? `<button type="button" class="btn-ghost" style="padding:6px 12px;font-size:12px" onclick='compareStack(${JSON.stringify(ownedCards.slice(0, 4).map((c) => c.card_id))})'>Compare My Wallet →</button>`
+                : ""
+            }
+            <button type="button" class="btn-ghost" style="padding:6px 12px;font-size:12px" onclick="clearWallet()">Clear Wallet</button>
+          </div>`
+        : `
+          <div style="text-align:center;padding:24px 12px">
+            <p class="empty-note" style="margin-bottom:14px">Your private wallet is empty. Add cards you own below or load a real sample stack in one click.</p>
+            <button type="button" class="btn-primary" onclick="loadSampleWallet()">✨ Try Sample 3-Card Wallet</button>
+          </div>`;
+
+      const rightPanelHtml = !ownedCards.length
+        ? `
+          <div class="baseline-card" style="margin-top:0">
+            <h3>Add your cards to see which one to swipe.</h3>
+            <p>We’ll rank your exact owned cards for Swiggy, Zomato, Amazon, Flipkart, UPI, Fuel, Travel, Forex, Rent, Utilities, and Airport Lounges—complete with official exclusion warnings.</p>
+            <div style="margin-top:20px">
+              <button type="button" class="btn-primary" onclick="loadSampleWallet()">✨ Try Sample 3-Card Wallet</button>
+            </div>
+          </div>`
+        : `
+          ${
+            swipeEval.winner
+              ? `
+            <div class="swipe-winner" id="wallet-best-swipe">
+              <div class="insight-eyebrow" style="margin-bottom:8px">Best Card to Swipe for ${esc(swipeEval.scenario.label)}</div>
+              <div class="swipe-winner-banner" style="background:${gradientFor(swipeEval.winner.card.issuer)}" onclick="navigate('detail','${esc(swipeEval.winner.card.card_id)}')">
+                <div>
+                  <div style="font-size:11px;opacity:.85;text-transform:uppercase;letter-spacing:.06em">${esc(swipeEval.winner.card.issuer)}</div>
+                  <div style="font-size:19px;font-weight:700;letter-spacing:-0.02em;margin-top:2px">${esc(swipeEval.winner.card.card_name)}</div>
+                </div>
+                <span style="font-size:12px;font-weight:600;background:rgba(255,255,255,0.2);padding:5px 10px;border-radius:999px;white-space:nowrap">View Card →</span>
+              </div>
+              <div style="font-size:16px;font-weight:600;color:var(--ink)">${esc(swipeEval.winner.headline)}</div>
+              ${swipeEval.winner.evidence ? `<div class="swipe-evidence-quote"><strong>Verified Source Evidence:</strong> ${esc(swipeEval.winner.evidence)}</div>` : ""}
+            </div>`
+              : ""
+          }
+
+          ${
+            swipeEval.warnings.length
+              ? `
+            <div class="exclusion-banner" id="wallet-exclusion-warnings" role="alert">
+              <div class="exclusion-banner-title">⚠ Exclusion &amp; Compatibility Warnings (${swipeEval.warnings.length})</div>
+              <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px">
+                ${swipeEval.warnings.map((w) => `<li><strong>${esc(w.card.card_name)}:</strong> ${esc(w.reason)}</li>`).join("")}
+              </ul>
+            </div>`
+              : ""
+          }
+
+          <div style="font-size:13px;font-weight:600;color:var(--ink-secondary);margin-bottom:10px">All ${ownedCards.length} Cards in Your Wallet — Ranked for ${esc(swipeEval.scenario.label)}</div>
+          <div class="wallet-rank-list">
+            ${swipeEval.ranked
+              .map(
+                (item, idx) => `
+              <div class="wallet-rank-item">
+                <div class="wallet-rank-top">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                    <span class="tag ${idx === 0 && item.usable ? "upi" : ""}">#${idx + 1}</span>
+                    <a href="#card/${encodeURIComponent(item.card.card_id)}" onclick="event.preventDefault();navigate('detail','${esc(item.card.card_id)}')" style="font-weight:600;color:var(--ink)">${esc(item.card.card_name)}</a>
+                    <span style="font-size:12px;color:var(--ink-tertiary)">${esc(item.card.issuer)}</span>
+                  </div>
+                  <span class="tag ${item.isExcluded || !item.usable ? "amber" : "accent"}">${esc(item.headline)}</span>
+                </div>
+                ${item.evidence ? `<div style="font-size:12.5px;color:var(--ink-secondary)">${esc(item.evidence)}</div>` : ""}
+              </div>`
+              )
+              .join("")}
+          </div>`;
+
+      return `
+        <section class="section-head">
+          <div>
+            <div class="hero-eyebrow" style="text-align:left">100% Private · Saved Only on Your Device</div>
+            <h2>My Wallet — Which Card Should I Swipe?</h2>
+            <p>Add the credit cards you already hold and tap where you’re paying right now for instant, evidence-backed swipe advice and exclusion alerts.</p>
+          </div>
+          <div>
+            <button type="button" class="btn-ghost" onclick="loadSampleWallet()">✨ Try Sample 3-Card Wallet</button>
+          </div>
+        </section>
+
+        <section class="wallet-grid">
+          <div class="calc-panel">
+            <div class="calc-panel-header">
+              <h3 class="calc-panel-title">Cards You Own (${ownedCards.length})</h3>
+              <span class="calc-panel-sub">localStorage only</span>
+            </div>
+            <input id="wallet-search-input" class="field-input" type="search"
+              placeholder="Search to add your cards (e.g. Swiggy HDFC, Tata Neu, Scapia)…"
+              value="${esc(state.wallet.search)}"
+              oninput="onWalletSearch(this.value)" />
+            <div class="wallet-picker-results" id="wallet-picker-results">${renderWalletPickerResultsHtml()}</div>
+            ${ownedHtml}
+          </div>
+
+          <div class="calc-panel">
+            <div class="calc-panel-header">
+              <h3 class="calc-panel-title">Which Card Should I Swipe Right Now?</h3>
+              <span class="calc-panel-sub">Tap a merchant or spend category</span>
+            </div>
+            <div class="swipe-chips-row">
+              ${SWIPE_SCENARIOS.map(
+                (sc) =>
+                  `<button type="button" class="pill ${state.wallet.scenario === sc.key ? "active" : ""}" onclick="setWalletScenario('${esc(sc.key)}')">${esc(sc.label)}</button>`
+              ).join("")}
+            </div>
+            ${rightPanelHtml}
+          </div>
+        </section>
+      `;
+    }
+
+    /* =========================
+       30-Second Guided Card Finder Quiz
+       ========================= */
+    const QUIZ_GOALS = [
+      { key: "cashback", title: "Cashback & Online", desc: "Direct statement cashback on Amazon, Flipkart, Swiggy & everyday online spend" },
+      { key: "travel", title: "Travel & Lounges", desc: "Airport lounges, airline/hotel partners, flights & travel milestones" },
+      { key: "upi", title: "RuPay UPI Everyday", desc: "Scan & pay at local merchant QR codes via GPay, PhonePe, Paytm or BHIM" },
+      { key: "ltf", title: "Lifetime Free", desc: "Verified ₹0 joining & annual renewal fee with zero break-even pressure" },
+      { key: "forex", title: "Low / Zero Forex", desc: "Save 1.5%–3.5% on international trips, hotels & foreign currency subscriptions" },
+      { key: "business", title: "Business", desc: "GST, tax, vendor & corporate travel spends for proprietors and founders" },
+    ];
+
+    const QUIZ_SPENDS = [
+      { key: "low", title: "Under ₹15,000 / mo", desc: "Light starter spend · ₹1.2L/yr modeled", monthly: 10000 },
+      { key: "mid", title: "₹15,000 – ₹50,000 / mo", desc: "Everyday household & online spend · ₹3.8L/yr modeled", monthly: 32000 },
+      { key: "high", title: "₹50,000 – ₹1.5L / mo", desc: "High spend · easily unlocks fee waivers & milestones", monthly: 90000 },
+      { key: "ultra", title: "₹1.5L+ / mo", desc: "Premium / affluent spend · ₹24L+/yr modeled", monthly: 200000 },
+    ];
+
+    const QUIZ_INCOMES = [
+      { key: "25000", title: "Under ₹35k / mo", desc: "Entry-level & secured-friendly cards", amount: 25000 },
+      { key: "65000", title: "₹35k – ₹1L / mo", desc: "Core cashback, UPI & mid-tier travel cards", amount: 65000 },
+      { key: "175000", title: "₹1L – ₹3L / mo", desc: "Super-premium & high-lounge tier cards", amount: 175000 },
+      { key: "350000", title: "₹3L+ / mo", desc: "Metal, invite-adjacent & flagship travel cards", amount: 350000 },
+    ];
+
+    const QUIZ_FEES = [
+      { key: "0", title: "Strictly ₹0 Free", desc: "Only verified ₹0 annual-fee cards" },
+      { key: "1500", title: "Up to ₹1,500", desc: "High-value cashback & everyday cards" },
+      { key: "5000", title: "Up to ₹5,000", desc: "Mid-to-premium travel & lounge cards" },
+      { key: "any", title: "Any / Premium", desc: "Best verified value regardless of annual fee" },
+    ];
+
+    function selectQuizOption(field, value, autoAdvance = true) {
+      state.quiz.answers[field] = value;
+      if (autoAdvance) {
+        if (state.quiz.step < 4) {
+          state.quiz.step += 1;
+        } else {
+          state.quiz.done = true;
+        }
+      }
+      render();
+    }
+
+    function quizPrevStep() {
+      if (state.quiz.done) {
+        state.quiz.done = false;
+        state.quiz.step = 4;
+      } else if (state.quiz.step > 1) {
+        state.quiz.step -= 1;
+      }
+      render();
+    }
+
+    function quizNextStep() {
+      if (state.quiz.step < 4) {
+        state.quiz.step += 1;
+      } else {
+        state.quiz.done = true;
+      }
+      render();
+    }
+
+    function retakeQuiz() {
+      state.quiz = {
+        step: 1,
+        done: false,
+        answers: { goal: null, spend: null, income: null, employment: "salaried", maxFee: null },
+        lastMatches: [],
+      };
+      render();
+    }
+
+    function scoreQuizMatches(cards, answers) {
+      const goal = answers.goal || "cashback";
+      const spendObj = QUIZ_SPENDS.find((s) => s.key === answers.spend) || QUIZ_SPENDS[1];
+      const annualSpend = spendObj.monthly * 12;
+      const incomeObj = QUIZ_INCOMES.find((i) => i.key === answers.income) || QUIZ_INCOMES[1];
+      const emp = answers.employment || "salaried";
+      const feePref = answers.maxFee || "any";
+      const maxFeeNum = feePref === "any" ? Infinity : Number(feePref);
+
+      const scored = [];
+      for (const c of cards || []) {
+        const fee = c.annual_fee != null ? Number(c.annual_fee) : c.joining_fee != null ? Number(c.joining_fee) : null;
+        const lounge = getLoungeInfo(c);
+        const elig = checkEligibility(c, { monthlyIncome: incomeObj.amount, employmentType: emp, age: 30 });
+        const reasons = [];
+        let score = 0;
+
+        // Fee discipline (strictly evidence-first)
+        if (feePref === "0" || goal === "ltf") {
+          if (c.annual_fee === 0) {
+            score += 36;
+            reasons.push("Verified ₹0 annual renewal fee");
+          } else if (c.joining_fee === 0 && c.annual_fee == null) {
+            score += 20;
+            reasons.push("Verified ₹0 joining fee");
+          } else {
+            continue;
+          }
+        } else if (Number.isFinite(maxFeeNum)) {
+          if (fee !== null && fee <= maxFeeNum) {
+            score += 16;
+            reasons.push(fee === 0 ? "Verified ₹0 annual fee" : `Annual fee ${fmtINR(fee)} fits your budget`);
+          } else if (fee !== null && c.annual_fee_waiver_spend != null && annualSpend >= Number(c.annual_fee_waiver_spend) && fee <= maxFeeNum * 1.5) {
+            score += 6;
+            reasons.push(`Fee ${fmtINR(fee)} waived at ${fmtPlainINR(c.annual_fee_waiver_spend)}/yr (within your spend)`);
+          } else {
+            continue;
+          }
+        } else if (fee !== null) {
+          reasons.push(fee === 0 ? "Verified ₹0 annual fee" : `Published annual fee: ${fmtINR(fee)}`);
+        }
+
+        // Goal scoring
+        if (goal === "upi") {
+          if (!c.upi_enabled && !(c.card_network || []).includes("RuPay")) continue;
+          score += 42;
+          reasons.push(c.upi_enabled ? "Explicitly UPI-enabled for merchant QR payments" : "RuPay network (UPI-linkable)");
+        } else if (goal === "forex") {
+          if (c.forex_markup_pct == null || Number(c.forex_markup_pct) > 2.0) continue;
+          score += 48 - Number(c.forex_markup_pct) * 14;
+          reasons.push(`Verified ${fmtPct(c.forex_markup_pct)} forex markup (vs ~3.5% standard)`);
+        } else if (goal === "business") {
+          const isBiz = (c.card_category || []).includes("business") || /\b(business|biz|corporate|commercial)\b/i.test(c.card_name);
+          if (!isBiz) continue;
+          score += 42;
+          reasons.push("Purpose-built business credit card");
+        } else if (goal === "cashback") {
+          const cbRules = (c.rewards || []).filter((r) => String(r.reward_type || "").toLowerCase() === "cashback");
+          const isCbCat = (c.card_category || []).includes("cashback") || (c.card_category || []).includes("shopping");
+          if (cbRules.length) {
+            const topPct = Math.max(...cbRules.map((r) => parseRuleRate(r, c)?.pct || 0));
+            score += 36 + Math.min(24, topPct * 250);
+            const bestRule = cbRules.sort((a, b) => (parseRuleRate(b, c)?.pct || 0) - (parseRuleRate(a, c)?.pct || 0))[0];
+            reasons.push(bestRule.evidence || `${bestRule.reward_rate} ${bestRule.reward_unit} cashback`);
+          } else if (isCbCat) {
+            score += 20;
+            reasons.push("Verified cashback / online shopping card");
+          } else {
+            score -= 10;
+          }
+        } else if (goal === "travel") {
+          if (lounge.hasAny) {
+            score += 28 + Math.min(18, (lounge.domVisits || 0) + (lounge.intlVisits || 0) * 2);
+            reasons.push(
+              `Airport lounges: ${lounge.domVisits != null ? `${lounge.domVisits} Dom` : lounge.hasDomestic ? "Domestic" : "—"}${lounge.intlVisits != null ? ` · ${lounge.intlVisits} Intl` : lounge.hasInternational ? " · Intl" : ""}${!lounge.hasSpendTrigger ? " (no spend trigger detected)" : ""}`
+            );
+          }
+          if (c.forex_markup_pct != null && Number(c.forex_markup_pct) <= 2.0) {
+            score += 18;
+            reasons.push(`Low forex markup: ${fmtPct(c.forex_markup_pct)}`);
+          }
+          if ((c.card_category || []).includes("travel")) score += 16;
+          if (!lounge.hasAny && !(c.card_category || []).includes("travel")) score -= 12;
+        } else if (goal === "ltf") {
+          if ((c.rewards || []).length) {
+            score += 18;
+            const r0 = c.rewards[0];
+            reasons.push(r0.evidence || `${r0.reward_rate} ${r0.reward_unit}`);
+          }
+          if (lounge.hasAny) {
+            score += 14;
+            reasons.push("Includes complimentary airport lounge access");
+          }
+          if (c.upi_enabled) {
+            score += 10;
+            reasons.push("Supports UPI on Credit Card");
+          }
+        }
+
+        // Spend waiver alignment
+        if (c.annual_fee_waiver_spend != null && Number(c.annual_fee_waiver_spend) > 0 && fee && fee > 0) {
+          if (annualSpend >= Number(c.annual_fee_waiver_spend)) {
+            score += 14;
+            reasons.push(`Your modeled spend clears the ${fmtPlainINR(c.annual_fee_waiver_spend)}/yr fee waiver`);
+          } else {
+            score -= 4;
+          }
+        }
+
+        // Eligibility check
+        if (elig.status === "eligible") {
+          score += 16;
+          reasons.push(`Meets published ${emp} income eligibility`);
+        } else if (elig.status === "check") {
+          score -= 22;
+        }
+
+        // Add verified highlight if needed
+        if (reasons.length < 3) {
+          const extra = c.rewards?.[0]?.evidence || c.welcome_benefits?.[0] || c.benefits?.[0]?.benefit_description;
+          if (extra && !reasons.includes(extra)) reasons.push(String(extra).slice(0, 110));
+        }
+
+        score += (c.completeness || 0) * 12;
+        scored.push({ card: c, score, elig, reasons: [...new Set(reasons)].slice(0, 4) });
+      }
+
+      scored.sort((a, b) => b.score - a.score || (b.card.completeness || 0) - (a.card.completeness || 0));
+
+      // Prefer 3 diverse issuers for top 3 where available
+      const picked = [];
+      const seenIssuers = new Set();
+      for (const item of scored) {
+        if (picked.length >= 3) break;
+        if (seenIssuers.has(item.card.issuer)) continue;
+        picked.push(item);
+        seenIssuers.add(item.card.issuer);
+      }
+      for (const item of scored) {
+        if (picked.length >= 3) break;
+        if (picked.some((p) => p.card.card_id === item.card.card_id)) continue;
+        picked.push(item);
+      }
+      return picked;
+    }
+
+    function shareQuizLink(btnEl) {
+      const ids = (state.quiz.lastMatches || []).map((m) => m.card.card_id);
+      const url = buildShareUrl(ids.length ? getCompareHash(ids) : "#quiz");
+      copyTextWithFeedback(url, btnEl, "Quiz results link copied!");
+    }
+
+    function copyQuizSummary(btnEl) {
+      const matches = state.quiz.lastMatches || [];
+      if (!matches.length) return;
+      const g = QUIZ_GOALS.find((x) => x.key === state.quiz.answers.goal)?.title || "Credit Card";
+      const sp = QUIZ_SPENDS.find((x) => x.key === state.quiz.answers.spend)?.title || "";
+      const fe = QUIZ_FEES.find((x) => x.key === state.quiz.answers.maxFee)?.title || "";
+      const lines = [
+        "🎯 *My 30-Second India Credit Card Finder Results*",
+        `Profile: ${g}${sp ? ` | Spend: ${sp}` : ""}${fe ? ` | Fee: ${fe}` : ""}`,
+        "",
+        ...matches.map(
+          (m, i) =>
+            `${i + 1}. *${m.card.card_name}* (${m.card.issuer}) — Fee: ${fmtINR(m.card.annual_fee)}\n   • ${m.reasons.slice(0, 2).join("\n   • ")}`
+        ),
+        "",
+        `🔗 Compare These ${matches.length}: ${buildShareUrl(getCompareHash(matches.map((m) => m.card.card_id)))}`,
+      ];
+      copyTextWithFeedback(lines.join("\n"), btnEl, "Quiz summary copied!");
+    }
+
+    function renderQuiz() {
+      const q = state.quiz;
+      if (q.done) {
+        const matches = scoreQuizMatches(state.cards, q.answers);
+        state.quiz.lastMatches = matches;
+        const ids = matches.map((m) => m.card.card_id);
+        const goalLabel = QUIZ_GOALS.find((x) => x.key === q.answers.goal)?.title || "All-Round";
+        const spendLabel = QUIZ_SPENDS.find((x) => x.key === q.answers.spend)?.title || "Everyday";
+        const feeLabel = QUIZ_FEES.find((x) => x.key === q.answers.maxFee)?.title || "Any";
+
+        return `
+          <section class="section-head">
+            <div>
+              <div class="hero-eyebrow" style="text-align:left">Verified Personalized Shortlist</div>
+              <h2>Your Top ${matches.length || 3} Card Matches.</h2>
+              <p>Matched for <strong>${esc(goalLabel)}</strong> · Spend <strong>${esc(spendLabel)}</strong> · Fee <strong>${esc(feeLabel)}</strong> (${esc(q.answers.employment)}).</p>
+            </div>
+            <div class="share-actions">
+              ${ids.length >= 2 ? `<button type="button" class="btn-primary" onclick='compareStack(${JSON.stringify(ids)})'>Compare These ${ids.length} →</button>` : ""}
+              <button type="button" class="btn-ghost" onclick="shareQuizLink(this)">🔗 Share Link</button>
+              <button type="button" class="btn-ghost" onclick="copyQuizSummary(this)">📋 Copy WhatsApp / Reddit Summary</button>
+              <button type="button" class="btn-ghost" onclick="retakeQuiz()">↺ Retake Quiz</button>
+            </div>
+          </section>
+
+          ${
+            matches.length
+              ? `
+            <section class="quiz-results-grid">
+              ${matches
+                .map(({ card: c, reasons }, idx) => {
+                  const badgeTxt = idx === 0 ? "#1 Best Match" : idx === 1 ? "#2 Runner-Up" : "#3 Strong Alternative";
+                  const inWallet = state.wallet.cardIds.includes(c.card_id);
+                  return `
+                  <article class="quiz-match-card">
+                    <span class="quiz-match-badge ${idx === 0 ? "rank-1" : ""}">${badgeTxt}</span>
+                    <div class="card-visual" style="background:${gradientFor(c.issuer)}" onclick="navigate('detail','${esc(c.card_id)}')">
+                      <div class="card-visual-top">
+                        <span>${esc(c.issuer)}</span>
+                        <span class="card-visual-chip"></span>
+                      </div>
+                      <div class="card-visual-name">${esc(c.card_name)}</div>
+                    </div>
+                    <div class="card-metrics">
+                      <div>
+                        <div class="metric-label">Annual Fee</div>
+                        <div class="metric-value ${c.annual_fee === 0 ? "free" : ""}">${fmtINR(c.annual_fee)}</div>
+                      </div>
+                      <div>
+                        <div class="metric-label">Forex</div>
+                        <div class="metric-value">${fmtPct(c.forex_markup_pct)}</div>
+                      </div>
+                      <div>
+                        <div class="metric-label">Lounges</div>
+                        <div class="metric-value">${c.domestic_lounge_visits ?? "—"} / ${c.international_lounge_visits ?? "—"}</div>
+                      </div>
+                    </div>
+                    <div>
+                      <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin-bottom:6px">Why this fits you</div>
+                      <ul class="quiz-reasons">
+                        ${reasons.map((r) => `<li>${esc(r)}</li>`).join("")}
+                      </ul>
+                    </div>
+                    <div class="card-actions">
+                      <button type="button" class="btn-primary" onclick="navigate('detail','${esc(c.card_id)}')">View Details</button>
+                      <button type="button" class="btn-ghost ${inWallet ? "selected" : ""}" onclick="toggleWalletCard('${esc(c.card_id)}')">${inWallet ? "✓ In Wallet" : "+ My Wallet"}</button>
+                    </div>
+                  </article>`;
+                })
+                .join("")}
+            </section>`
+              : `<div class="baseline-card"><h3>No cards met every strict combination.</h3><p>Try broadening your annual fee preference or switching your primary goal.</p><div style="margin-top:18px"><button type="button" class="btn-primary" onclick="retakeQuiz()">Retake Quiz</button></div></div>`
+          }
+        `;
+      }
+
+      const step = q.step;
+      const pct = Math.round((step / 4) * 100);
+      let stepHtml = "";
+
+      if (step === 1) {
+        stepHtml = `
+          <div class="insight-eyebrow">Question 1 of 4</div>
+          <h2>What is your primary goal?</h2>
+          <p class="quiz-sub">Pick what matters most—we’ll rank verified Indian cards strictly by official bank terms.</p>
+          <div class="quiz-options-grid">
+            ${QUIZ_GOALS.map(
+              (o) => `
+              <button type="button" class="quiz-option ${q.answers.goal === o.key ? "selected" : ""}" onclick="selectQuizOption('goal','${o.key}',true)">
+                <span class="quiz-option-title">${esc(o.title)}</span>
+                <span class="quiz-option-desc">${esc(o.desc)}</span>
+              </button>`
+            ).join("")}
+          </div>`;
+      } else if (step === 2) {
+        stepHtml = `
+          <div class="insight-eyebrow">Question 2 of 4</div>
+          <h2>What’s your typical monthly card spend?</h2>
+          <p class="quiz-sub">Helps us check whether your organic annual spend clears renewal fee waivers.</p>
+          <div class="quiz-options-grid">
+            ${QUIZ_SPENDS.map(
+              (o) => `
+              <button type="button" class="quiz-option ${q.answers.spend === o.key ? "selected" : ""}" onclick="selectQuizOption('spend','${o.key}',true)">
+                <span class="quiz-option-title">${esc(o.title)}</span>
+                <span class="quiz-option-desc">${esc(o.desc)}</span>
+              </button>`
+            ).join("")}
+          </div>`;
+      } else if (step === 3) {
+        stepHtml = `
+          <div class="insight-eyebrow">Question 3 of 4</div>
+          <h2>Monthly income &amp; employment type?</h2>
+          <p class="quiz-sub">100% local CIBIL-safe pre-check against published issuer income criteria.</p>
+          <div class="pill-row" style="justify-content:flex-start;margin-bottom:16px">
+            <button type="button" class="pill ${q.answers.employment === "salaried" ? "active" : ""}" onclick="selectQuizOption('employment','salaried',false)">Salaried</button>
+            <button type="button" class="pill ${q.answers.employment === "self-employed" ? "active" : ""}" onclick="selectQuizOption('employment','self-employed',false)">Self-Employed</button>
+          </div>
+          <div class="quiz-options-grid">
+            ${QUIZ_INCOMES.map(
+              (o) => `
+              <button type="button" class="quiz-option ${q.answers.income === o.key ? "selected" : ""}" onclick="selectQuizOption('income','${o.key}',true)">
+                <span class="quiz-option-title">${esc(o.title)}</span>
+                <span class="quiz-option-desc">${esc(o.desc)}</span>
+              </button>`
+            ).join("")}
+          </div>`;
+      } else {
+        stepHtml = `
+          <div class="insight-eyebrow">Question 4 of 4</div>
+          <h2>What’s your annual fee preference?</h2>
+          <p class="quiz-sub">We never guess unpublished fees as ₹0—only verified published fees qualify.</p>
+          <div class="quiz-options-grid">
+            ${QUIZ_FEES.map(
+              (o) => `
+              <button type="button" class="quiz-option ${q.answers.maxFee === o.key ? "selected" : ""}" onclick="selectQuizOption('maxFee','${o.key}',true)">
+                <span class="quiz-option-title">${esc(o.title)}</span>
+                <span class="quiz-option-desc">${esc(o.desc)}</span>
+              </button>`
+            ).join("")}
+          </div>`;
+      }
+
+      return `
+        <section class="quiz-shell">
+          <div class="quiz-progress-wrap">
+            <div class="quiz-progress-meta">
+              <span>Step ${step} of 4</span>
+              <span>30-Second Card Finder</span>
+            </div>
+            <div class="quiz-progress-track">
+              <div class="quiz-progress-fill" style="width:${pct}%"></div>
+            </div>
+          </div>
+
+          <div class="quiz-card">
+            ${stepHtml}
+            <div class="quiz-nav-row">
+              ${step > 1 ? `<button type="button" class="btn-ghost" onclick="quizPrevStep()">← Back</button>` : `<span></span>`}
+              <button type="button" class="btn-primary" onclick="quizNextStep()">${step === 4 ? "See My Top 3 Matches →" : "Skip / Next →"}</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
     function onSearch(val) {
       state.filters.q = val;
+      if (state.nl.dismissedQuery && state.nl.dismissedQuery !== val.trim()) {
+        state.nl.dismissedQuery = "";
+      }
       state.pageSize = 36;
       render();
       const input = document.getElementById("search-input");
       if (input) {
         input.focus();
-        input.setSelectionRange(val.length, val.length);
+        if (typeof input.setSelectionRange === "function") {
+          input.setSelectionRange(val.length, val.length);
+        }
       }
     }
 
@@ -4113,14 +7048,20 @@
     }
 
     function render() {
-      document.getElementById("tab-discover").classList.toggle("active", state.view === "discover" || state.view === "detail");
-      document.getElementById("tab-calculator").classList.toggle("active", state.view === "calculator");
-      document.getElementById("tab-compare").classList.toggle("active", state.view === "compare");
-      document.getElementById("tab-insights").classList.toggle("active", state.view === "insights" || state.view === "insight");
-      document.getElementById("tab-changes").classList.toggle("active", state.view === "changes");
+      document.getElementById("tab-discover")?.classList.toggle("active", state.view === "discover" || state.view === "detail");
+      document.getElementById("tab-wallet")?.classList.toggle("active", state.view === "wallet");
+      document.getElementById("tab-quiz")?.classList.toggle("active", state.view === "quiz");
+      document.getElementById("tab-calculator")?.classList.toggle("active", state.view === "calculator");
+      document.getElementById("tab-compare")?.classList.toggle("active", state.view === "compare");
+      document.getElementById("tab-insights")?.classList.toggle("active", state.view === "insights" || state.view === "insight");
+      document.getElementById("tab-changes")?.classList.toggle("active", state.view === "changes");
       const app = document.getElementById("app");
       if (state.view === "detail") {
         app.innerHTML = renderDetail();
+      } else if (state.view === "wallet") {
+        app.innerHTML = renderWallet();
+      } else if (state.view === "quiz") {
+        app.innerHTML = renderQuiz();
       } else if (state.view === "compare") {
         app.innerHTML = renderCompare();
       } else if (state.view === "calculator") {
@@ -4149,6 +7090,12 @@
       }
     });
 
+    if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    applyTheme(getPreferredTheme(), false);
+    loadWalletFromStorage();
     loadData();
   </script>
 </body>

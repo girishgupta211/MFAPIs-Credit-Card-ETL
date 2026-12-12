@@ -1,0 +1,18 @@
+{
+  "name": "India Credit Cards — Verified Discovery",
+  "short_name": "IndiaCards",
+  "description": "Evidence-first Indian credit card discovery, Net ₹ calculator, wallet optimizer, and devaluation tracker.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6fa",
+  "theme_color": "#0071e3",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

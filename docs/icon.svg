@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="IndiaCards App Icon">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0e17"/>
+      <stop offset="46%" stop-color="#101b36"/>
+      <stop offset="82%" stop-color="#163a7c"/>
+      <stop offset="100%" stop-color="#0071e3"/>
+    </linearGradient>
+
+    <radialGradient id="bg-glow" cx="74%" cy="76%" r="58%">
+      <stop offset="0%" stop-color="#2e8bff" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#1d4ed8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0b0e17" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="bg-top-sheen" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="card-metal" x1="10%" y1="0%" x2="92%" y2="100%">
+      <stop offset="0%" stop-color="#f7f9fd"/>
+      <stop offset="32%" stop-color="#dce4f0"/>
+      <stop offset="68%" stop-color="#b4c2d8"/>
+      <stop offset="100%" stop-color="#899cb9"/>
+    </linearGradient>
+
+    <linearGradient id="card-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="50%" stop-color="#dce6f5" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#6484b8" stop-opacity="0.55"/>
+    </linearGradient>
+
+    <linearGradient id="glass-sweep" x1="15%" y1="0%" x2="75%" y2="88%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.58"/>
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="card-bottom-tint" x1="50%" y1="60%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0071e3" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0071e3" stop-opacity="0.22"/>
+    </linearGradient>
+
+    <linearGradient id="chip-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8e7b5"/>
+      <stop offset="48%" stop-color="#d8b563"/>
+      <stop offset="100%" stop-color="#ae8430"/>
+    </linearGradient>
+
+    <linearGradient id="chip-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff6d6" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#7c5c1c" stop-opacity="0.65"/>
+    </linearGradient>
+
+    <clipPath id="icon-clip">
+      <rect x="0" y="0" width="512" height="512" rx="112"/>
+    </clipPath>
+
+    <clipPath id="card-clip">
+      <rect x="92" y="152" width="328" height="208" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <!-- Rounded square obsidian-to-royal-blue icon base -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#bg-grad)"/>
+
+  <g clip-path="url(#icon-clip)">
+    <rect x="0" y="0" width="512" height="512" fill="url(#bg-glow)"/>
+    <ellipse cx="256" cy="12" rx="280" ry="150" fill="url(#bg-top-sheen)"/>
+    <rect x="3" y="3" width="506" height="506" rx="109" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+  </g>
+
+  <!-- Soft ambient card depth shadow -->
+  <rect x="96" y="168" width="320" height="204" rx="24" fill="#040814" fill-opacity="0.28"/>
+  <rect x="94" y="160" width="324" height="206" rx="24" fill="#050a18" fill-opacity="0.34"/>
+
+  <!-- Minimalist metallic credit card silhouette -->
+  <g id="credit-card">
+    <rect x="92" y="152" width="328" height="208" rx="24" fill="url(#card-metal)"/>
+
+    <!-- Clipped glass highlights and subtle blue reflection -->
+    <g clip-path="url(#card-clip)">
+      <rect x="92" y="152" width="328" height="208" fill="url(#card-bottom-tint)"/>
+      <path d="M 92 152 L 352 152 L 228 360 L 92 360 Z" fill="url(#glass-sweep)"/>
+      <path d="M 304 152 L 332 152 L 208 360 L 180 360 Z" fill="#ffffff" fill-opacity="0.16"/>
+      <line x1="112" y1="153.5" x2="400" y2="153.5" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.5"/>
+    </g>
+
+    <!-- Crisp metallic rim highlight -->
+    <rect x="92.75" y="152.75" width="326.5" height="206.5" rx="23.25" fill="none" stroke="url(#card-border)" stroke-width="1.5"/>
+
+    <!-- EMV chip detail -->
+    <g id="emv-chip">
+      <rect x="126" y="214" width="54" height="42" rx="8" fill="url(#chip-gold)" stroke="url(#chip-stroke)" stroke-width="1.5"/>
+      <rect x="128" y="216" width="50" height="10" rx="4" fill="#ffffff" fill-opacity="0.22"/>
+      <rect x="145" y="224" width="16" height="22" rx="3" fill="none" stroke="#6e4f12" stroke-opacity="0.45" stroke-width="1.5"/>
+      <path d="M 126 228 H 145 M 126 242 H 145 M 161 228 H 180 M 161 242 H 180 M 153 214 V 224 M 153 246 V 256" fill="none" stroke="#6e4f12" stroke-opacity="0.45" stroke-width="1.5"/>
+    </g>
+
+    <!-- Minimalist contactless arcs -->
+    <g id="contactless" fill="none" stroke="#1e3152" stroke-opacity="0.42" stroke-width="3" stroke-linecap="round">
+      <path d="M 358 227 A 11 11 0 0 1 358 243"/>
+      <path d="M 366 221 A 19 19 0 0 1 366 249"/>
+      <path d="M 374 215 A 27 27 0 0 1 374 255"/>
+    </g>
+
+    <!-- Subtle embossed card details -->
+    <g id="card-details">
+      <rect x="126" y="294" width="42" height="8" rx="4" fill="#172540" fill-opacity="0.26"/>
+      <rect x="180" y="294" width="42" height="8" rx="4" fill="#172540" fill-opacity="0.26"/>
+      <rect x="234" y="294" width="42" height="8" rx="4" fill="#172540" fill-opacity="0.26"/>
+      <rect x="288" y="294" width="42" height="8" rx="4" fill="#172540" fill-opacity="0.26"/>
+      <rect x="126" y="318" width="94" height="6" rx="3" fill="#172540" fill-opacity="0.20"/>
+      <circle cx="356" cy="316" r="13" fill="#0f234d" fill-opacity="0.34"/>
+      <circle cx="372" cy="316" r="13" fill="#0071e3" fill-opacity="0.52"/>
+    </g>
+  </g>
+</svg>

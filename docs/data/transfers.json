@@ -1,0 +1,3345 @@
+{
+  "generated_at": "2026-12-12T09:08:26.511452+00:00",
+  "total_cards": 306,
+  "partner_summary": [
+    {
+      "partner_id": "intermiles",
+      "partner_name": "InterMiles",
+      "category": "airline",
+      "card_count": 6,
+      "cards_with_explicit_ratio": 1,
+      "ratios_observed": [
+        "1:1"
+      ],
+      "issuers": [
+        "HDFC Bank",
+        "IndusInd Bank"
+      ],
+      "cards": [
+        {
+          "card_id": "c4ecc1b7-0f36-5727-b712-e1cf3a2366b9",
+          "issuer": "HDFC Bank",
+          "card_name": "Hog Diners Club Credit Card",
+          "joining_fee": 10000.0,
+          "annual_fee": 10000.0,
+          "ratio": "1:1",
+          "evidence": [
+            "Redeem Rewards Point for AirMiles across InterMiles, Singapore Airlines (KrisFlyer Miles), Club Vistara , (1 Reward Point = Upto 1 Airmile). Please complete Frequent flyer registration before attempting Airmiles redemption in NetBanking."
+          ],
+          "official_url": "https://www.hdfc.bank.in/credit-cards/hog-diners-club-credit-card"
+        },
+        {
+          "card_id": "a3be33ed-2965-505f-a1c7-48afade44c37",
+          "issuer": "HDFC Bank",
+          "card_name": "Intermiles Platinum Credit Card",
+          "joining_fee": null,
+          "annual_fee": null,
+          "ratio": null,
+          "evidence": [
+            "Up to 20% discount on dining bills paid via Dineout Pay via InterMiles."
+          ],
+          "official_url": "https://www.hdfc.bank.in/credit-cards/intermiles-platinum-credit-card"
+        },
+        {
+          "card_id": "236e50ac-0d97-582f-a89e-6dd5173a049c",
+          "issuer": "IndusInd Bank",
+          "card_name": "InterMiles Odyssey Amex Credit Card (Discontinued)",
+          "joining_fee": null,
+          "annual_fee": null,
+          "ratio": null,
+          "evidence": [
+            "15,000 Intermiles welcome bonus"
+          ],
+          "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/intermiles-odyssey-amex-credit-card.html"
+        },
+        {
+          "card_id": "3eea39cb-e531-50b7-867c-618c531ed2a2",
+          "issuer": "IndusInd Bank",
+          "card_name": "InterMiles Odyssey Visa Credit Card (Discontinued)",
+          "joining_fee": null,
+          "annual_fee": null,
+          "ratio": null,
+          "evidence": [
+            "15,000 InterMiles welcome bonus"
+          ],
+          "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/intermiles-odyssey-visa-credit-card.html"
+        },
+        {
+          "card_id": "3a8e2adf-321d-5396-86f8-fd932b2d5e43",
+          "issuer": "IndusInd Bank",
+          "card_name": "InterMiles Voyage Amex Credit Card (Discontinued)",
+          "joining_fee": null,
+          "annual_fee": null,
+          "ratio": null,
+          "evidence": [
+            "2,000 InterMiles welcome bonus"
+          ],
+          "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/intermiles-voyage-amex-credit-card.html"
+        },
+        {
+          "card_id": "3522adfc-3480-5bff-ae34-df928054e69d",
+          "issuer": "IndusInd Bank",
+          "card_name": "Intermiles Voyage Visa Credit Card (Discontinued)",
+          "joining_fee": null,
+          "annual_fee": null,
+          "ratio": null,
+          "evidence": [
+            "2,000 InterMiles welcome bonus"
+          ],
+          "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/intermiles-voyage-visa-credit-card.html"
+        }
+      ]
+    },
+    {
+      "partner_id": "singapore_airlines_krisflyer",
+      "partner_name": "Singapore Airlines KrisFlyer",
+      "category": "airline",
+      "card_count": 5,
+      "cards_with_explicit_ratio": 4,
+      "ratios_observed": [
+        "1:0.5",
+        "1:1",
+        "2:1",
+        "4:1"
+      ],
+      "issuers": [
+        "HDFC Bank",
+        "IndusInd Bank"
+      ],
+      "cards": [
+        {
+          "card_id": "7849b75a-f95c-5eba-b0ed-b5b7146976ac",
+          "issuer": "HDFC Bank",
+          "card_name": "Diners Club Premium Credit Card",
+          "joining_fee": null,
+          "annual_fee": null,
+          "ratio": "1:0.5",
+          "evidence": [
+            "Convert reward points to miles on Jet Airways, Air India and Singapore Airlines (1 reward point = 0.50 air mile)"
+          ],
+          "official_url": "https://www.hdfc.bank.in/credit-cards/diners-club-premium-credit-card"
+        },
+        {
+          "card_id": "c4ecc1b7-0f36-5727-b712-e1cf3a2366b9",
+          "issuer": "HDFC Bank",
+          "card_name": "Hog Diners Club Credit Card",
+          "joining_fee": 10000.0,
+          "annual_fee": 10000.0,
+          "ratio": "1:1",
+          "evidence": [
+            "Redeem Rewards Point for AirMiles across InterMiles, Singapore Airlines (KrisFlyer Miles), Club Vistara , (1 Reward Point = Upto 1 Airmile). Please complete Frequent flyer registration before attempting Airmiles redemption in NetBanking."
+          ],
+          "official_url": "https://www.hdfc.bank.in/credit-cards/hog-diners-club-credit-card"
+        },
+        {
+          "card_id": "2f575f0e-2420-55a0-9ccb-f7db66d8a8ca",
+          "issuer": "IndusInd Bank",
+          "card_name": "Pioneer Heritage Credit Card",
+          "joining_fee": null,
+          "annual_fee": null,
+          "ratio": "2:1",
+          "evidence": [
+            "Convert your Reward Points to Krisflyer miles with Singapore Airline in the ratio of 2 Reward Points = 1 Krisflyer mile"
+          ],
+          "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/pioneer-heritage-credit-card.html"
+        },
+        {
+          "card_id": "c1269bb6-931e-5a93-9a04-6db2ee008297",
+          "issuer": "IndusInd Bank",
+          "card_name": "Tiger Credit Card",
+          "joining_fee": null,
+          "annual_fee": null,
+          "ratio": "4:1",
+          "evidence": [
+            "4 Reward Points = 1 Krisflyer Mile"
+          ],
+          "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/tiger-credit-card.html"
+        },
+        {
+          "card_id": "c3c5e348-037a-590b-975e-125b87a32963",
+          "issuer": "HDFC Bank",
+          "card_name": "Superia Credit Card",
+          "joining_fee": null,
+          "annual_fee": null,
+          "ratio": null,
+          "evidence": [
+            "Redeem Reward Points for AirMiles with 20+ international airlines via KrisFlyer by Singapore Airlines."
+          ],
+          "official_url": "https://www.hdfc.bank.in/credit-cards/superia-credit-card"
+        }
+      ]
+    },
+    {
+      "partner_id": "air_india_maharaja_club",
+      "partner_name": "Air India Maharaja Club",
+      "category": "airline",
+      "card_count": 2,
+      "cards_with_explicit_ratio": 1,
+      "ratios_observed": [
+        "1:0.5"
+      ],
+      "issuers": [
+        "HDFC Bank",
+        "IDFC FIRST Bank"
+      ],
+      "cards": [
+        {
+          "card_id": "7849b75a-f95c-5eba-b0ed-b5b7146976ac",
+          "issuer": "HDFC Bank",
+          "card_name": "Diners Club Premium Credit Card",
+          "joining_fee": null,
+          "annual_fee": null,
+          "ratio": "1:0.5",
+          "evidence": [
+            "Convert reward points to miles on Jet Airways, Air India and Singapore Airlines (1 reward point = 0.50 air mile)"
+          ],
+          "official_url": "https://www.hdfc.bank.in/credit-cards/diners-club-premium-credit-card"
+        },
+        {
+          "card_id": "04af0014-9506-5803-ae46-ef0772367a52",
+          "issuer": "IDFC FIRST Bank",
+          "card_name": "Vistara Credit Card",
+          "joining_fee": null,
+          "annual_fee": null,
+          "ratio": null,
+          "evidence": [
+            "• Earn up to 6 Maharaja Points* on all spends including Utility bill payments, Insurance, Fuel, Rent & Wallet Load",
+            "10 Maharaja Points: On dining spends on your birthday",
+            "1 Maharaja Point: On every Fuel, Insurance, Utility, Rent, Wallet Load, Railways, FASTag​ spend (industry practice: 0 Maharaja Points)",
+            "1 Maharaja point on every transaction done on Fuel, Utility, Insurance, Wallet Load and Rent."
+          ],
+          "official_url": "https://www.idfcfirst.bank.in/credit-card/vistara-credit-card"
+        }
+      ]
+    },
+    {
+      "partner_id": "itc_green_points",
+      "partner_name": "ITC Green Points",
+      "category": "hotel",
+      "card_count": 2,
+      "cards_with_explicit_ratio": 0,
+      "ratios_observed": [],
+      "issuers": [
+        "IndusInd Bank"
+      ],
+      "cards": [
+        {
+          "card_id": "4f9f84c2-c7a3-58ba-923e-a7541ede08da",
+          "issuer": "IndusInd Bank",
+          "card_name": "Indus Solitaire Credit Card",
+          "joining_fee": 30000.0,
+          "annual_fee": 10000.0,
+          "ratio": null,
+          "evidence": [
+            "Earn 50% extra Green Points on dining spends** at select restaurants at ITC Hotels on Fridays (not applicable at Bukhara - ITC Maurya, Peshawari - ITC Rajputana and Jharokha - ITC Rajputana)",
+            "Receive 50% bonus Green Points during your and your Spouse's birthday week on your dining spends (37.5% earnings) or stay (7.5% earnings) at all participating ITC Hotels and Sheraton New Delhi."
+          ],
+          "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/solitaire-credit-card.html"
+        },
+        {
+          "card_id": "2f575f0e-2420-55a0-9ccb-f7db66d8a8ca",
+          "issuer": "IndusInd Bank",
+          "card_name": "Pioneer Heritage Credit Card",
+          "joining_fee": null,
+          "annual_fee": null,
+          "ratio": null,
+          "evidence": [
+            "Earn 50% extra Green Points on dining spends** at select restaurants at ITC Hotels on Fridays (not applicable at Bukhara - ITC Maurya, Peshawari - ITC Rajputana and Jharokha - ITC Rajputana)",
+            "Receive 50% bonus Green Points during your and your Spouse's birthday week on your dining spends (37.5% earnings) or stay (7.5% earnings) at all participating ITC Hotels and Sheraton New Delhi."
+          ],
+          "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/pioneer-heritage-credit-card.html"
+        }
+      ]
+    },
+    {
+      "partner_id": "neupass",
+      "partner_name": "NeuPass",
+      "category": "loyalty",
+      "card_count": 2,
+      "cards_with_explicit_ratio": 0,
+      "ratios_observed": [],
+      "issuers": [
+        "HDFC Bank"
+      ],
+      "cards": [
+        {
+          "card_id": "8418e602-c2ac-54ec-ad6d-e06d8d13e67c",
+          "issuer": "HDFC Bank",
+          "card_name": "Tata Neu Infinity HDFC Bank Credit Card",
+          "joining_fee": 1499.0,
+          "annual_fee": 1499.0,
+          "ratio": null,
+          "evidence": [
+            "For eligible customers, option to claim the Welcome Benefit will be available inside Tata Neu App for 180 days from statement date of the eligible transaction. The validity of the NeuCoins given against Welcome Benefit will be 365 days from the claim date.",
+            "3- Tata NeuCoins earned during special promotions or as Welcome Benefit will continue to follow the terms, and the expiry communicated at the time of issuance."
+          ],
+          "official_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card"
+        },
+        {
+          "card_id": "316f579f-a7c5-5d7d-8d7d-960e9b193046",
+          "issuer": "HDFC Bank",
+          "card_name": "Tata Neu Plus HDFC Bank Credit Card",
+          "joining_fee": 499.0,
+          "annual_fee": 499.0,
+          "ratio": null,
+          "evidence": [
+            "Note: For eligible customers, option to claim the Welcome Benefit will be available inside Tata Neu App for 180 days from statement date of the eligible transaction. The validity of the NeuCoins given against Welcome Benefit will be 365 days from the claim date.",
+            "3- Tata NeuCoins earned during special promotions or as Welcome Benefit will continue to follow the terms, and the expiry communicated at the time of issuance."
+          ],
+          "official_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card"
+        }
+      ]
+    },
+    {
+      "partner_id": "club_vistara",
+      "partner_name": "Club Vistara (CV Points)",
+      "category": "airline",
+      "card_count": 1,
+      "cards_with_explicit_ratio": 1,
+      "ratios_observed": [
+        "1:1"
+      ],
+      "issuers": [
+        "HDFC Bank"
+      ],
+      "cards": [
+        {
+          "card_id": "c4ecc1b7-0f36-5727-b712-e1cf3a2366b9",
+          "issuer": "HDFC Bank",
+          "card_name": "Hog Diners Club Credit Card",
+          "joining_fee": 10000.0,
+          "annual_fee": 10000.0,
+          "ratio": "1:1",
+          "evidence": [
+            "Redeem Rewards Point for AirMiles across InterMiles, Singapore Airlines (KrisFlyer Miles), Club Vistara , (1 Reward Point = Upto 1 Airmile). Please complete Frequent flyer registration before attempting Airmiles redemption in NetBanking."
+          ],
+          "official_url": "https://www.hdfc.bank.in/credit-cards/hog-diners-club-credit-card"
+        }
+      ]
+    },
+    {
+      "partner_id": "avios",
+      "partner_name": "Avios (British Airways / Qatar Airways / Finnair)",
+      "category": "airline",
+      "card_count": 1,
+      "cards_with_explicit_ratio": 0,
+      "ratios_observed": [],
+      "issuers": [
+        "IndusInd Bank"
+      ],
+      "cards": [
+        {
+          "card_id": "54f0a756-3b49-58b1-8df5-b31a78162102",
+          "issuer": "IndusInd Bank",
+          "card_name": "Avios Visa Infinite Credit Card",
+          "joining_fee": null,
+          "annual_fee": null,
+          "ratio": null,
+          "evidence": [
+            "Welcome Bonus Avios would be credited after 15 days of receipt of joining fees."
+          ],
+          "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/avios-visa-infinite-credit-card.html"
+        }
+      ]
+    },
+    {
+      "partner_id": "emirates_skywards",
+      "partner_name": "Emirates Skywards",
+      "category": "airline",
+      "card_count": 1,
+      "cards_with_explicit_ratio": 0,
+      "ratios_observed": [],
+      "issuers": [
+        "ICICI Bank"
+      ],
+      "cards": [
+        {
+          "card_id": "339a7372-3cb5-56ce-801f-029ddbb1476a",
+          "issuer": "ICICI Bank",
+          "card_name": "Emirates Sapphiro Credit Card",
+          "joining_fee": 5000.0,
+          "annual_fee": 5000.0,
+          "ratio": null,
+          "evidence": [
+            "Earn up to 2 Skywards Miles per ₹100 spent on most categories, including dining, travel, and entertainment."
+          ],
+          "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emirates-skywards/emirates-sapphiro"
+        }
+      ]
+    },
+    {
+      "partner_id": "marriott_bonvoy",
+      "partner_name": "Marriott Bonvoy",
+      "category": "hotel",
+      "card_count": 1,
+      "cards_with_explicit_ratio": 0,
+      "ratios_observed": [],
+      "issuers": [
+        "HDFC Bank"
+      ],
+      "cards": [
+        {
+          "card_id": "5c8d2ca9-59c6-5859-94cc-d84c15133753",
+          "issuer": "HDFC Bank",
+          "card_name": "Marriott Bonvoy HDFC Bank Credit Card",
+          "joining_fee": 3000.0,
+          "annual_fee": 3000.0,
+          "ratio": null,
+          "evidence": [
+            "With the Marriott Bonvoy Credit Card, You can earn accelerated reward points on Marriott hotels, get Marriott Bonvoy Silver elite status and upto 4 Free Night awards in a year​",
+            "Earn 4 Marriott Bonvoy Points per Rs. 150 spent on Travel, Dining & Entertainment"
+          ],
+          "official_url": "https://www.hdfc.bank.in/credit-cards/marriott-bonvoy-credit-card"
+        }
+      ]
+    }
+  ],
+  "cards_with_transfers": [
+    {
+      "card_id": "c4ecc1b7-0f36-5727-b712-e1cf3a2366b9",
+      "issuer": "HDFC Bank",
+      "card_name": "Hog Diners Club Credit Card",
+      "joining_fee": 10000.0,
+      "annual_fee": 10000.0,
+      "official_url": "https://www.hdfc.bank.in/credit-cards/hog-diners-club-credit-card",
+      "transfer_partners": [
+        {
+          "partner_id": "club_vistara",
+          "partner_name": "Club Vistara (CV Points)",
+          "category": "airline",
+          "ratio": "1:1",
+          "evidence": "Redeem Rewards Point for AirMiles across InterMiles, Singapore Airlines (KrisFlyer Miles), Club Vistara , (1 Reward Point = Upto 1 Airmile). Please complete Frequent flyer registration before attempting Airmiles redemption in NetBanking.",
+          "evidence_lines": [
+            "Redeem Rewards Point for AirMiles across InterMiles, Singapore Airlines (KrisFlyer Miles), Club Vistara , (1 Reward Point = Upto 1 Airmile). Please complete Frequent flyer registration before attempting Airmiles redemption in NetBanking."
+          ],
+          "source_fields": [
+            "reward_notes"
+          ]
+        },
+        {
+          "partner_id": "intermiles",
+          "partner_name": "InterMiles",
+          "category": "airline",
+          "ratio": "1:1",
+          "evidence": "Redeem Rewards Point for AirMiles across InterMiles, Singapore Airlines (KrisFlyer Miles), Club Vistara , (1 Reward Point = Upto 1 Airmile). Please complete Frequent flyer registration before attempting Airmiles redemption in NetBanking.",
+          "evidence_lines": [
+            "Redeem Rewards Point for AirMiles across InterMiles, Singapore Airlines (KrisFlyer Miles), Club Vistara , (1 Reward Point = Upto 1 Airmile). Please complete Frequent flyer registration before attempting Airmiles redemption in NetBanking."
+          ],
+          "source_fields": [
+            "reward_notes"
+          ]
+        },
+        {
+          "partner_id": "singapore_airlines_krisflyer",
+          "partner_name": "Singapore Airlines KrisFlyer",
+          "category": "airline",
+          "ratio": "1:1",
+          "evidence": "Redeem Rewards Point for AirMiles across InterMiles, Singapore Airlines (KrisFlyer Miles), Club Vistara , (1 Reward Point = Upto 1 Airmile). Please complete Frequent flyer registration before attempting Airmiles redemption in NetBanking.",
+          "evidence_lines": [
+            "Redeem Rewards Point for AirMiles across InterMiles, Singapore Airlines (KrisFlyer Miles), Club Vistara , (1 Reward Point = Upto 1 Airmile). Please complete Frequent flyer registration before attempting Airmiles redemption in NetBanking."
+          ],
+          "source_fields": [
+            "reward_notes"
+          ]
+        }
+      ],
+      "evidence": [
+        "Redeem Rewards Point for AirMiles across InterMiles, Singapore Airlines (KrisFlyer Miles), Club Vistara , (1 Reward Point = Upto 1 Airmile). Please complete Frequent flyer registration before attempting Airmiles redemption in NetBanking."
+      ]
+    },
+    {
+      "card_id": "7849b75a-f95c-5eba-b0ed-b5b7146976ac",
+      "issuer": "HDFC Bank",
+      "card_name": "Diners Club Premium Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "official_url": "https://www.hdfc.bank.in/credit-cards/diners-club-premium-credit-card",
+      "transfer_partners": [
+        {
+          "partner_id": "air_india_maharaja_club",
+          "partner_name": "Air India Maharaja Club",
+          "category": "airline",
+          "ratio": "1:0.5",
+          "evidence": "Convert reward points to miles on Jet Airways, Air India and Singapore Airlines (1 reward point = 0.50 air mile)",
+          "evidence_lines": [
+            "Convert reward points to miles on Jet Airways, Air India and Singapore Airlines (1 reward point = 0.50 air mile)"
+          ],
+          "source_fields": [
+            "reward_notes"
+          ]
+        },
+        {
+          "partner_id": "singapore_airlines_krisflyer",
+          "partner_name": "Singapore Airlines KrisFlyer",
+          "category": "airline",
+          "ratio": "1:0.5",
+          "evidence": "Convert reward points to miles on Jet Airways, Air India and Singapore Airlines (1 reward point = 0.50 air mile)",
+          "evidence_lines": [
+            "Convert reward points to miles on Jet Airways, Air India and Singapore Airlines (1 reward point = 0.50 air mile)"
+          ],
+          "source_fields": [
+            "reward_notes"
+          ]
+        }
+      ],
+      "evidence": [
+        "Convert reward points to miles on Jet Airways, Air India and Singapore Airlines (1 reward point = 0.50 air mile)"
+      ]
+    },
+    {
+      "card_id": "2f575f0e-2420-55a0-9ccb-f7db66d8a8ca",
+      "issuer": "IndusInd Bank",
+      "card_name": "Pioneer Heritage Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/pioneer-heritage-credit-card.html",
+      "transfer_partners": [
+        {
+          "partner_id": "singapore_airlines_krisflyer",
+          "partner_name": "Singapore Airlines KrisFlyer",
+          "category": "airline",
+          "ratio": "2:1",
+          "evidence": "Convert your Reward Points to Krisflyer miles with Singapore Airline in the ratio of 2 Reward Points = 1 Krisflyer mile",
+          "evidence_lines": [
+            "Convert your Reward Points to Krisflyer miles with Singapore Airline in the ratio of 2 Reward Points = 1 Krisflyer mile"
+          ],
+          "source_fields": [
+            "reward_notes"
+          ]
+        },
+        {
+          "partner_id": "itc_green_points",
+          "partner_name": "ITC Green Points",
+          "category": "hotel",
+          "ratio": null,
+          "evidence": "Earn 50% extra Green Points on dining spends** at select restaurants at ITC Hotels on Fridays (not applicable at Bukhara - ITC Maurya, Peshawari - ITC Rajputana and Jharokha - ITC Rajputana)",
+          "evidence_lines": [
+            "Earn 50% extra Green Points on dining spends** at select restaurants at ITC Hotels on Fridays (not applicable at Bukhara - ITC Maurya, Peshawari - ITC Rajputana and Jharokha - ITC Rajputana)",
+            "Receive 50% bonus Green Points during your and your Spouse's birthday week on your dining spends (37.5% earnings) or stay (7.5% earnings) at all participating ITC Hotels and Sheraton New Delhi."
+          ],
+          "source_fields": [
+            "benefits.dining"
+          ]
+        }
+      ],
+      "evidence": [
+        "Convert your Reward Points to Krisflyer miles with Singapore Airline in the ratio of 2 Reward Points = 1 Krisflyer mile",
+        "Earn 50% extra Green Points on dining spends** at select restaurants at ITC Hotels on Fridays (not applicable at Bukhara - ITC Maurya, Peshawari - ITC Rajputana and Jharokha - ITC Rajputana)",
+        "Receive 50% bonus Green Points during your and your Spouse's birthday week on your dining spends (37.5% earnings) or stay (7.5% earnings) at all participating ITC Hotels and Sheraton New Delhi."
+      ]
+    },
+    {
+      "card_id": "c1269bb6-931e-5a93-9a04-6db2ee008297",
+      "issuer": "IndusInd Bank",
+      "card_name": "Tiger Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/tiger-credit-card.html",
+      "transfer_partners": [
+        {
+          "partner_id": "singapore_airlines_krisflyer",
+          "partner_name": "Singapore Airlines KrisFlyer",
+          "category": "airline",
+          "ratio": "4:1",
+          "evidence": "4 Reward Points = 1 Krisflyer Mile",
+          "evidence_lines": [
+            "4 Reward Points = 1 Krisflyer Mile"
+          ],
+          "source_fields": [
+            "reward_notes"
+          ]
+        }
+      ],
+      "evidence": [
+        "4 Reward Points = 1 Krisflyer Mile"
+      ]
+    },
+    {
+      "card_id": "a3be33ed-2965-505f-a1c7-48afade44c37",
+      "issuer": "HDFC Bank",
+      "card_name": "Intermiles Platinum Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "official_url": "https://www.hdfc.bank.in/credit-cards/intermiles-platinum-credit-card",
+      "transfer_partners": [
+        {
+          "partner_id": "intermiles",
+          "partner_name": "InterMiles",
+          "category": "airline",
+          "ratio": null,
+          "evidence": "Up to 20% discount on dining bills paid via Dineout Pay via InterMiles.",
+          "evidence_lines": [
+            "Up to 20% discount on dining bills paid via Dineout Pay via InterMiles."
+          ],
+          "source_fields": [
+            "benefits.dining"
+          ]
+        }
+      ],
+      "evidence": [
+        "Up to 20% discount on dining bills paid via Dineout Pay via InterMiles."
+      ]
+    },
+    {
+      "card_id": "5c8d2ca9-59c6-5859-94cc-d84c15133753",
+      "issuer": "HDFC Bank",
+      "card_name": "Marriott Bonvoy HDFC Bank Credit Card",
+      "joining_fee": 3000.0,
+      "annual_fee": 3000.0,
+      "official_url": "https://www.hdfc.bank.in/credit-cards/marriott-bonvoy-credit-card",
+      "transfer_partners": [
+        {
+          "partner_id": "marriott_bonvoy",
+          "partner_name": "Marriott Bonvoy",
+          "category": "hotel",
+          "ratio": null,
+          "evidence": "With the Marriott Bonvoy Credit Card, You can earn accelerated reward points on Marriott hotels, get Marriott Bonvoy Silver elite status and upto 4 Free Night awards in a year​",
+          "evidence_lines": [
+            "With the Marriott Bonvoy Credit Card, You can earn accelerated reward points on Marriott hotels, get Marriott Bonvoy Silver elite status and upto 4 Free Night awards in a year​",
+            "Earn 4 Marriott Bonvoy Points per Rs. 150 spent on Travel, Dining & Entertainment"
+          ],
+          "source_fields": [
+            "reward_notes",
+            "benefits.dining"
+          ]
+        }
+      ],
+      "evidence": [
+        "With the Marriott Bonvoy Credit Card, You can earn accelerated reward points on Marriott hotels, get Marriott Bonvoy Silver elite status and upto 4 Free Night awards in a year​",
+        "Earn 4 Marriott Bonvoy Points per Rs. 150 spent on Travel, Dining & Entertainment"
+      ]
+    },
+    {
+      "card_id": "c3c5e348-037a-590b-975e-125b87a32963",
+      "issuer": "HDFC Bank",
+      "card_name": "Superia Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "official_url": "https://www.hdfc.bank.in/credit-cards/superia-credit-card",
+      "transfer_partners": [
+        {
+          "partner_id": "singapore_airlines_krisflyer",
+          "partner_name": "Singapore Airlines KrisFlyer",
+          "category": "airline",
+          "ratio": null,
+          "evidence": "Redeem Reward Points for AirMiles with 20+ international airlines via KrisFlyer by Singapore Airlines.",
+          "evidence_lines": [
+            "Redeem Reward Points for AirMiles with 20+ international airlines via KrisFlyer by Singapore Airlines."
+          ],
+          "source_fields": [
+            "reward_notes"
+          ]
+        }
+      ],
+      "evidence": [
+        "Redeem Reward Points for AirMiles with 20+ international airlines via KrisFlyer by Singapore Airlines."
+      ]
+    },
+    {
+      "card_id": "8418e602-c2ac-54ec-ad6d-e06d8d13e67c",
+      "issuer": "HDFC Bank",
+      "card_name": "Tata Neu Infinity HDFC Bank Credit Card",
+      "joining_fee": 1499.0,
+      "annual_fee": 1499.0,
+      "official_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+      "transfer_partners": [
+        {
+          "partner_id": "neupass",
+          "partner_name": "NeuPass",
+          "category": "loyalty",
+          "ratio": null,
+          "evidence": "For eligible customers, option to claim the Welcome Benefit will be available inside Tata Neu App for 180 days from statement date of the eligible transaction. The validity of the NeuCoins given against Welcome Benefit will be 365 days from the claim date.",
+          "evidence_lines": [
+            "For eligible customers, option to claim the Welcome Benefit will be available inside Tata Neu App for 180 days from statement date of the eligible transaction. The validity of the NeuCoins given against Welcome Benefit will be 365 days from the claim date.",
+            "3- Tata NeuCoins earned during special promotions or as Welcome Benefit will continue to follow the terms, and the expiry communicated at the time of issuance."
+          ],
+          "source_fields": [
+            "welcome_benefits"
+          ]
+        }
+      ],
+      "evidence": [
+        "For eligible customers, option to claim the Welcome Benefit will be available inside Tata Neu App for 180 days from statement date of the eligible transaction. The validity of the NeuCoins given against Welcome Benefit will be 365 days from the claim date.",
+        "3- Tata NeuCoins earned during special promotions or as Welcome Benefit will continue to follow the terms, and the expiry communicated at the time of issuance."
+      ]
+    },
+    {
+      "card_id": "316f579f-a7c5-5d7d-8d7d-960e9b193046",
+      "issuer": "HDFC Bank",
+      "card_name": "Tata Neu Plus HDFC Bank Credit Card",
+      "joining_fee": 499.0,
+      "annual_fee": 499.0,
+      "official_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card",
+      "transfer_partners": [
+        {
+          "partner_id": "neupass",
+          "partner_name": "NeuPass",
+          "category": "loyalty",
+          "ratio": null,
+          "evidence": "Note: For eligible customers, option to claim the Welcome Benefit will be available inside Tata Neu App for 180 days from statement date of the eligible transaction. The validity of the NeuCoins given against Welcome Benefit will be 365 days from the claim date.",
+          "evidence_lines": [
+            "Note: For eligible customers, option to claim the Welcome Benefit will be available inside Tata Neu App for 180 days from statement date of the eligible transaction. The validity of the NeuCoins given against Welcome Benefit will be 365 days from the claim date.",
+            "3- Tata NeuCoins earned during special promotions or as Welcome Benefit will continue to follow the terms, and the expiry communicated at the time of issuance."
+          ],
+          "source_fields": [
+            "welcome_benefits"
+          ]
+        }
+      ],
+      "evidence": [
+        "Note: For eligible customers, option to claim the Welcome Benefit will be available inside Tata Neu App for 180 days from statement date of the eligible transaction. The validity of the NeuCoins given against Welcome Benefit will be 365 days from the claim date.",
+        "3- Tata NeuCoins earned during special promotions or as Welcome Benefit will continue to follow the terms, and the expiry communicated at the time of issuance."
+      ]
+    },
+    {
+      "card_id": "339a7372-3cb5-56ce-801f-029ddbb1476a",
+      "issuer": "ICICI Bank",
+      "card_name": "Emirates Sapphiro Credit Card",
+      "joining_fee": 5000.0,
+      "annual_fee": 5000.0,
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emirates-skywards/emirates-sapphiro",
+      "transfer_partners": [
+        {
+          "partner_id": "emirates_skywards",
+          "partner_name": "Emirates Skywards",
+          "category": "airline",
+          "ratio": null,
+          "evidence": "Earn up to 2 Skywards Miles per ₹100 spent on most categories, including dining, travel, and entertainment.",
+          "evidence_lines": [
+            "Earn up to 2 Skywards Miles per ₹100 spent on most categories, including dining, travel, and entertainment."
+          ],
+          "source_fields": [
+            "benefits.dining"
+          ]
+        }
+      ],
+      "evidence": [
+        "Earn up to 2 Skywards Miles per ₹100 spent on most categories, including dining, travel, and entertainment."
+      ]
+    },
+    {
+      "card_id": "04af0014-9506-5803-ae46-ef0772367a52",
+      "issuer": "IDFC FIRST Bank",
+      "card_name": "Vistara Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "official_url": "https://www.idfcfirst.bank.in/credit-card/vistara-credit-card",
+      "transfer_partners": [
+        {
+          "partner_id": "air_india_maharaja_club",
+          "partner_name": "Air India Maharaja Club",
+          "category": "airline",
+          "ratio": null,
+          "evidence": "• Earn up to 6 Maharaja Points* on all spends including Utility bill payments, Insurance, Fuel, Rent & Wallet Load",
+          "evidence_lines": [
+            "• Earn up to 6 Maharaja Points* on all spends including Utility bill payments, Insurance, Fuel, Rent & Wallet Load",
+            "10 Maharaja Points: On dining spends on your birthday",
+            "1 Maharaja Point: On every Fuel, Insurance, Utility, Rent, Wallet Load, Railways, FASTag​ spend (industry practice: 0 Maharaja Points)",
+            "1 Maharaja point on every transaction done on Fuel, Utility, Insurance, Wallet Load and Rent."
+          ],
+          "source_fields": [
+            "benefits.fuel",
+            "benefits.dining"
+          ]
+        }
+      ],
+      "evidence": [
+        "• Earn up to 6 Maharaja Points* on all spends including Utility bill payments, Insurance, Fuel, Rent & Wallet Load",
+        "10 Maharaja Points: On dining spends on your birthday",
+        "1 Maharaja Point: On every Fuel, Insurance, Utility, Rent, Wallet Load, Railways, FASTag​ spend (industry practice: 0 Maharaja Points)",
+        "1 Maharaja point on every transaction done on Fuel, Utility, Insurance, Wallet Load and Rent."
+      ]
+    },
+    {
+      "card_id": "54f0a756-3b49-58b1-8df5-b31a78162102",
+      "issuer": "IndusInd Bank",
+      "card_name": "Avios Visa Infinite Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/avios-visa-infinite-credit-card.html",
+      "transfer_partners": [
+        {
+          "partner_id": "avios",
+          "partner_name": "Avios (British Airways / Qatar Airways / Finnair)",
+          "category": "airline",
+          "ratio": null,
+          "evidence": "Welcome Bonus Avios would be credited after 15 days of receipt of joining fees.",
+          "evidence_lines": [
+            "Welcome Bonus Avios would be credited after 15 days of receipt of joining fees."
+          ],
+          "source_fields": [
+            "welcome_benefits"
+          ]
+        }
+      ],
+      "evidence": [
+        "Welcome Bonus Avios would be credited after 15 days of receipt of joining fees."
+      ]
+    },
+    {
+      "card_id": "4f9f84c2-c7a3-58ba-923e-a7541ede08da",
+      "issuer": "IndusInd Bank",
+      "card_name": "Indus Solitaire Credit Card",
+      "joining_fee": 30000.0,
+      "annual_fee": 10000.0,
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/solitaire-credit-card.html",
+      "transfer_partners": [
+        {
+          "partner_id": "itc_green_points",
+          "partner_name": "ITC Green Points",
+          "category": "hotel",
+          "ratio": null,
+          "evidence": "Earn 50% extra Green Points on dining spends** at select restaurants at ITC Hotels on Fridays (not applicable at Bukhara - ITC Maurya, Peshawari - ITC Rajputana and Jharokha - ITC Rajputana)",
+          "evidence_lines": [
+            "Earn 50% extra Green Points on dining spends** at select restaurants at ITC Hotels on Fridays (not applicable at Bukhara - ITC Maurya, Peshawari - ITC Rajputana and Jharokha - ITC Rajputana)",
+            "Receive 50% bonus Green Points during your and your Spouse's birthday week on your dining spends (37.5% earnings) or stay (7.5% earnings) at all participating ITC Hotels and Sheraton New Delhi."
+          ],
+          "source_fields": [
+            "benefits.dining"
+          ]
+        }
+      ],
+      "evidence": [
+        "Earn 50% extra Green Points on dining spends** at select restaurants at ITC Hotels on Fridays (not applicable at Bukhara - ITC Maurya, Peshawari - ITC Rajputana and Jharokha - ITC Rajputana)",
+        "Receive 50% bonus Green Points during your and your Spouse's birthday week on your dining spends (37.5% earnings) or stay (7.5% earnings) at all participating ITC Hotels and Sheraton New Delhi."
+      ]
+    },
+    {
+      "card_id": "236e50ac-0d97-582f-a89e-6dd5173a049c",
+      "issuer": "IndusInd Bank",
+      "card_name": "InterMiles Odyssey Amex Credit Card (Discontinued)",
+      "joining_fee": null,
+      "annual_fee": null,
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/intermiles-odyssey-amex-credit-card.html",
+      "transfer_partners": [
+        {
+          "partner_id": "intermiles",
+          "partner_name": "InterMiles",
+          "category": "airline",
+          "ratio": null,
+          "evidence": "15,000 Intermiles welcome bonus",
+          "evidence_lines": [
+            "15,000 Intermiles welcome bonus"
+          ],
+          "source_fields": [
+            "welcome_benefits"
+          ]
+        }
+      ],
+      "evidence": [
+        "15,000 Intermiles welcome bonus"
+      ]
+    },
+    {
+      "card_id": "3eea39cb-e531-50b7-867c-618c531ed2a2",
+      "issuer": "IndusInd Bank",
+      "card_name": "InterMiles Odyssey Visa Credit Card (Discontinued)",
+      "joining_fee": null,
+      "annual_fee": null,
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/intermiles-odyssey-visa-credit-card.html",
+      "transfer_partners": [
+        {
+          "partner_id": "intermiles",
+          "partner_name": "InterMiles",
+          "category": "airline",
+          "ratio": null,
+          "evidence": "15,000 InterMiles welcome bonus",
+          "evidence_lines": [
+            "15,000 InterMiles welcome bonus"
+          ],
+          "source_fields": [
+            "welcome_benefits"
+          ]
+        }
+      ],
+      "evidence": [
+        "15,000 InterMiles welcome bonus"
+      ]
+    },
+    {
+      "card_id": "3a8e2adf-321d-5396-86f8-fd932b2d5e43",
+      "issuer": "IndusInd Bank",
+      "card_name": "InterMiles Voyage Amex Credit Card (Discontinued)",
+      "joining_fee": null,
+      "annual_fee": null,
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/intermiles-voyage-amex-credit-card.html",
+      "transfer_partners": [
+        {
+          "partner_id": "intermiles",
+          "partner_name": "InterMiles",
+          "category": "airline",
+          "ratio": null,
+          "evidence": "2,000 InterMiles welcome bonus",
+          "evidence_lines": [
+            "2,000 InterMiles welcome bonus"
+          ],
+          "source_fields": [
+            "welcome_benefits"
+          ]
+        }
+      ],
+      "evidence": [
+        "2,000 InterMiles welcome bonus"
+      ]
+    },
+    {
+      "card_id": "3522adfc-3480-5bff-ae34-df928054e69d",
+      "issuer": "IndusInd Bank",
+      "card_name": "Intermiles Voyage Visa Credit Card (Discontinued)",
+      "joining_fee": null,
+      "annual_fee": null,
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/intermiles-voyage-visa-credit-card.html",
+      "transfer_partners": [
+        {
+          "partner_id": "intermiles",
+          "partner_name": "InterMiles",
+          "category": "airline",
+          "ratio": null,
+          "evidence": "2,000 InterMiles welcome bonus",
+          "evidence_lines": [
+            "2,000 InterMiles welcome bonus"
+          ],
+          "source_fields": [
+            "welcome_benefits"
+          ]
+        }
+      ],
+      "evidence": [
+        "2,000 InterMiles welcome bonus"
+      ]
+    }
+  ],
+  "lounge_directory": [
+    {
+      "card_id": "8c6eb485-ccc6-51b9-aef2-5f3ba51f5564",
+      "issuer": "AU Small Finance Bank",
+      "card_name": "Zenith+ Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": 16,
+      "international_lounge_visits": 16,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Unwind in comfort with 16 complimentary domestic lounge accesses annually (4 per quarter) with your AU Zenith",
+        ": Relax and rejuvenate with 16 complimentary international airport lounge access annually (4 per quarter) using your Priority Pass. For eligible list of International Airport lounges,"
+      ],
+      "official_url": "https://www.au.bank.in/premium-banking/credit-cards/zenith-plus-credit-card"
+    },
+    {
+      "card_id": "3c0985fb-f0ca-56ac-ba23-0b8f33c34438",
+      "issuer": "HDFC Bank",
+      "card_name": "Sap Concur Black Corporate Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": 5,
+      "international_lounge_visits": 15,
+      "lounge_networks": [
+        "LoungeKey"
+      ],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "quarterly and 15 international lounge visits annually through the Lounge Key program.",
+        "5 domestic lounge access per quarter.",
+        "15 international lounge access per calendar year through the Lounge Key program."
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/sap-concur-black-corporate-credit-card"
+    },
+    {
+      "card_id": "5acb57cc-3c9b-53d1-9a24-29714d0c7309",
+      "issuer": "ICICI Bank",
+      "card_name": "Adani ICICI Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": 16,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "The benefits offered with the Adani One ICICI Bank Platinum Credit Card include joining benefits worth ₹3,000, Adani managed airport benefits (premium car parking, premium domestic lounge), valet services and porter services.",
+        "There are multiple benefits available with the Adani One ICICI Bank Signature Credit Card like flight and hotel vouchers worth ₹5,000 and ₹2,000, 16 domestic lounge access per year, Pranaam services, premium lounge upgrades, porter services, reward points for spending in the Adani Ecosystem and many more."
+      ],
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card"
+    },
+    {
+      "card_id": "e5ded720-6deb-577b-9559-1cdc453b45b1",
+      "issuer": "Axis Bank",
+      "card_name": "Samsung Axis Bank Infinite Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": 8,
+      "international_lounge_visits": 6,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Enjoy 8 complimentary lounge visits per calendar year at select domestic airports with your Samsung Axis Bank Infinite credit card. For details",
+        "Get complimentary Priority Pass membership (worth 99$) with 6 complimentary International lounge visits in a year.",
+        "Enjoy 8 complimentary lounge visits per calendar year at select domestic airports with your Samsung Axis Bank Infinite credit card. For details on list of Airports & associated T&Cs",
+        "Complimentary Airport Lounge Access (8 domestic airport lounge access per annum) | | | ₹8,000"
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/samsung-axis-bank-infinite-credit-card"
+    },
+    {
+      "card_id": "8cfc16d1-1064-5b0e-b6e0-d2a585594bbf",
+      "issuer": "Axis Bank",
+      "card_name": "Select Credit Card",
+      "joining_fee": 3000.0,
+      "annual_fee": 3000.0,
+      "domestic_lounge_visits": 2,
+      "international_lounge_visits": 12,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Enjoy 2 complimentary domestic lounge visits per quarter on spending ₹50,000 in the last 3 months.",
+        "Effective 1 October 2026, spends on Insurance, Utilities & Telecom, Gold/Jewellery, Education, Government Services, Rent, Fuel, Wallets, and Gift Cards will be excluded from the spend threshold calculation for unlocking 6 additional lounge visits and priority pass renewal.",
+        "Get up to 12 complimentary international airport lounge access",
+        "Get up to 12 complimentary international airport lounge access through Priority Pass membership."
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-select-credit-card"
+    },
+    {
+      "card_id": "790f2eaa-abbb-57a3-827b-682d272949c2",
+      "issuer": "Axis Bank",
+      "card_name": "Axis Bank Atlas Credit Card",
+      "joining_fee": 5000.0,
+      "annual_fee": 5000.0,
+      "domestic_lounge_visits": 8,
+      "international_lounge_visits": 4,
+      "lounge_networks": [],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "4 International lounge visits | - | - | 8,100",
+        "8 Domestic lounge visits | - | - | 6,400",
+        "6 International lounge visits | - | - | 12,150",
+        "12 Domestic lounge visits | - | - | 9,600",
+        "12 International lounge visits | - | - | 24,300",
+        "18 Domestic lounge visits | - | - | 14,400"
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card"
+    },
+    {
+      "card_id": "bd011c88-9441-533c-b130-7e7d0b09d05a",
+      "issuer": "Kotak Mahindra Bank",
+      "card_name": "White Credit Card",
+      "joining_fee": 3000.0,
+      "annual_fee": 3000.0,
+      "domestic_lounge_visits": 8,
+      "international_lounge_visits": 4,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "4 complimentary lounge access annually, powered by Priority Pass",
+        "International Lounge Access Powered by Priority Pass | Priority Pass Membership worth USD 99 and 4 free visits, annually | Click Here | Present your Credit Card",
+        "Domestic Lounge Access | 2 complimentary visits every quarter* | Click Here | Present your Credit Card",
+        "to know changes in the lounge program w.e.f 1st April,2026",
+        "Priority Pass + 4 International airport lounge complimentary visits | ₹19,890",
+        "8 Domestic Airport lounge complimentary visits (2 per quarter) | ₹16,000"
+      ],
+      "official_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-credit-card.html"
+    },
+    {
+      "card_id": "6336e965-1dac-5d45-a9aa-509b36715217",
+      "issuer": "HDFC Bank",
+      "card_name": "Regalia Gold Credit Card",
+      "joining_fee": 2500.0,
+      "annual_fee": 2500.0,
+      "domestic_lounge_visits": 12,
+      "international_lounge_visits": null,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "3 Lounge visits within India per calendar quarter on spends of ₹60,000 or more in the preceding calendar quarter using the HDFC Bank Regalia Gold Credit Card. Track your lounge benefit eligibility on",
+        "12 Complimentary domestic lounge visits within India",
+        "6 Complimentary domestic lounge visits outside India",
+        "6 Complimentary Lounge Access per calendar year outside India using Priority Pass"
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card"
+    },
+    {
+      "card_id": "b7b33c97-0e2f-5bf4-85da-1aba6b5a5162",
+      "issuer": "Axis Bank",
+      "card_name": "Axis Bank Horizon Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": 8,
+      "international_lounge_visits": 2,
+      "lounge_networks": [],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "2 International airport lounge access per calendar quarter",
+        "8 Complimentary domestic airport lounge visits per calendar quarter (VISA) and 6 complimentary visits per calendar quarter (Mastercard)",
+        "Domestic Lounge Access ** | - | 19,200",
+        "International Lounge Access *** | - | 16,200"
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card"
+    },
+    {
+      "card_id": "c947ccc9-3e39-592e-8080-c5a26b64cff5",
+      "issuer": "HDFC Bank",
+      "card_name": "6e Rewards XL IndiGo Credit Card",
+      "joining_fee": 1.0,
+      "annual_fee": 1.0,
+      "domestic_lounge_visits": 8,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "8 complimentary domestic airport lounge accesses per year (2 per quarter)",
+        "Does the 6E Rewards card have lounge access?",
+        "As of now, the 6E Rewards-IndiGo HDFC Bank Credit Card doesn't offer complimentary domestic airport lounge access. However, the card provides an array of other benefits, including exclusive dining privileges, discounted convenience fees on IndiGo tickets, and exciting Mastercard offers across travel, dining, shopping, and more."
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/6e-rewards-xl-indigo-credit-card"
+    },
+    {
+      "card_id": "c8af6558-4679-5426-a658-8533f0722eba",
+      "issuer": "HDFC Bank",
+      "card_name": "Lifestyle Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": 8,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "8 Complimentary Domestic Lounge Access.",
+        "12 Complimentary Lounge Access At 1000+ Airports."
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/lifestyle-credit-card"
+    },
+    {
+      "card_id": "9dabbb2e-b37e-541b-9f7b-90c14c0d7b4f",
+      "issuer": "AU Small Finance Bank",
+      "card_name": "Laksya Credit Card",
+      "joining_fee": 1000.0,
+      "annual_fee": 1000.0,
+      "domestic_lounge_visits": 8,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Yes. Cardholders get 8 complimentary domestic lounge visits per year, subject to spends criteria being met. Cardholders will be eligible for 2 complimentary domestic airport Lounge access each quarter on spending ₹50,000 in previous quarter.",
+        "Enjoy 8 complimentary Domestic Airport Lounge Access for a relaxed travel experience",
+        "Enjoy 8 Domestic Lounge visits per calendar year (max 2 per quarter)."
+      ],
+      "official_url": "https://www.au.bank.in/personal-banking/credit-cards/laksya-credit-card"
+    },
+    {
+      "card_id": "c254254d-0f5d-5104-99d9-592950df2925",
+      "issuer": "Axis Bank",
+      "card_name": "Miles More Credit Card",
+      "joining_fee": 3500.0,
+      "annual_fee": 3500.0,
+      "domestic_lounge_visits": 8,
+      "international_lounge_visits": null,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "There are 8 complimentary domestic lounge visits applicable per quarter for Miles & More Axis Bank World Select Credit Card and 4 complimentary domestic lounge visits applicable per quarter for Miles & More Axis Bank World Credit Card, subject to meeting the spends criteria. For more details,",
+        "Miles & More Axis Bank World Select Card 4 Priority Pass lounge visits p.a - Priority Pass will be issued automatically on activation of the Credit Card. | Miles & More Axis Bank World Card 2 Priority Pass lounge visits p.a - Priority Pass will be issued automatically on activation of the Credit Card."
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/miles-more-credit-card"
+    },
+    {
+      "card_id": "71014ccf-f258-5795-9190-bef88dd53e6d",
+      "issuer": "Axis Bank",
+      "card_name": "Spicejet Axis Bank Voyage Black Credit Card",
+      "joining_fee": 2000.0,
+      "annual_fee": null,
+      "domestic_lounge_visits": 8,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Experience 8 complimentary domestic lounge vists every year subject to minimum spends of ₹50,000 in the previous quarter.",
+        "Experience 8 complimentary domestic lounge vists every year subject to minimum spends of ₹50,000 in the previous quarter.For details on the list of Airports & associated T&Cs",
+        "8 Domestic Airport Lounge Access",
+        "Domestic Airport lounge access 6 | - | - | 8,000"
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/spicejet-axis-bank-voyage-black-credit-card"
+    },
+    {
+      "card_id": "43821888-991a-5b23-aeca-f2b7f229d123",
+      "issuer": "HDFC Bank",
+      "card_name": "BizPower Credit Card",
+      "joining_fee": 2500.0,
+      "annual_fee": 2500.0,
+      "domestic_lounge_visits": 2,
+      "international_lounge_visits": 6,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Get 2 domestic lounge access on spends of Rs. 75,000 in the previous calendar quarter.",
+        "2 Domestic Airport Lounge visits + 1 Zero Domestic Flight Cancellation Voucher(powered by MMT) per calendar quarter on spends of ₹75,000 in the previous quarter",
+        "6 International lounge access via Priority pass per year.",
+        "Get 16 domestic + 6 international lounge access.",
+        "Eligible cardholders enjoy 2 complimentary domestic lounge visits from 5th of each calendar quarter",
+        "6 International lounge access via Priority Pass*/ Year",
+        "For RuPay Card, Priority Pass is not required to access complimentary 6 international lounge access. Cardholders can access international lounge using their RuPay Card.​"
+      ],
+      "official_url": "https://www.hdfc.bank.in/business-credit-cards/biz-power-credit-card"
+    },
+    {
+      "card_id": "bea15cd0-da45-5d07-9781-9b285639a7bd",
+      "issuer": "HDFC Bank",
+      "card_name": "Business Regalia Credit Card",
+      "joining_fee": 2500.0,
+      "annual_fee": 2500.0,
+      "domestic_lounge_visits": 2,
+      "international_lounge_visits": 6,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Get 2 Complimentary Domestic Lounge Accesses per quarter on spend of ₹1 Lakh in the previous quarter.",
+        "Get 2 Complimentary Domestic Lounge Access per quarter (Jan-Mar | Apr-Jun | Jul-Sep | Oct-Dec) after spending ₹1 Lakh in the previous quarter.",
+        "From 5th Jan'2026, the spends based complimentary domestic lounge shall be available through lounge voucher sent to the eligible customers. Swiping your card at the lounge will no longer be accepted for spends based complimentary domestic lounge visit",
+        "Eligible cardholders enjoy 2 complimentary domestic lounge visits from the 5th of each calendar quarter as per revision below.",
+        "Using Priority Pass, you and your add on member can together avail up to 6 Complimentary Lounge Access per calendar year, outside India.",
+        "For Diners Club Card, Priority Pass is not required to access complementary 6 international lounge access. Cardholders can access international lounge using Diners Club Card.",
+        "Yes, the Business Regalia Credit Card offers complimentary airport lounge access within India and internationally. It includes 12 complimentary visits within India and 6 outside India. This benefit is provided through the Priority Pass membership associated with the card."
+      ],
+      "official_url": "https://www.hdfc.bank.in/business-credit-cards/business-regalia-credit-card"
+    },
+    {
+      "card_id": "9d8019e2-5820-564e-b0c0-0328989037a9",
+      "issuer": "HDFC Bank",
+      "card_name": "PhonePe HDFC Bank Ultimo Credit Card",
+      "joining_fee": 999.0,
+      "annual_fee": 999.0,
+      "domestic_lounge_visits": 8,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "8 complimentary annual domestic lounge access, 2 per quarter (Conditional - Spend Rs 75,000 in a quarter to be eligibile for the lounge access).",
+        "Enjoy 8 complimentary domestic airport lounge visits every year (2 per quarter)"
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-ultimo-credit-card"
+    },
+    {
+      "card_id": "2cbba9f9-a883-5b23-922b-d0715d3372e7",
+      "issuer": "HDFC Bank",
+      "card_name": "Regalia Credit Card",
+      "joining_fee": 2500.0,
+      "annual_fee": 2500.0,
+      "domestic_lounge_visits": 2,
+      "international_lounge_visits": 6,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Complimentary Airport Lounge Access: Up to 2 complimentary lounge access vouchers every quarter for Self and Addon member based on spends of minimum ₹ 1 lakh per calendar quarter.",
+        "Up to 2 complimentary domestic lounge access vouchers every quarter on Smartbuy, for Primary and Addon subject to quarterly spends of Rs 1 lakh.",
+        "Priority Pass: You can apply for a priority pass for Self and Add-on member after using your Regalia credit card for minimum 4 times and avail up to 6 Complimentary Lounge Access per year, outside India.",
+        "HDFC Bank Regalia Credit Card cardholders can use a priority pass to access up to 6 complimentary international lounges for themselves and their add-ons."
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/regalia-credit-card"
+    },
+    {
+      "card_id": "4f9f84c2-c7a3-58ba-923e-a7541ede08da",
+      "issuer": "IndusInd Bank",
+      "card_name": "Indus Solitaire Credit Card",
+      "joining_fee": 30000.0,
+      "annual_fee": 10000.0,
+      "domestic_lounge_visits": 4,
+      "international_lounge_visits": 4,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Effective 1st April, 2026 spends criteria tracking will be initiated to unlock complimentary domestic lounge access from July, 2026 quarter onwards.",
+        "Enjoy 4 complimentary International lounge visits per quarter and 4 complimentary Domestic lounge visits per quarter."
+      ],
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/solitaire-credit-card.html"
+    },
+    {
+      "card_id": "ff44aa2f-b521-5a01-9aa9-b9e3e58d9c4e",
+      "issuer": "Kotak Mahindra Bank",
+      "card_name": "Air+ Credit Card",
+      "joining_fee": 3000.0,
+      "annual_fee": 3000.0,
+      "domestic_lounge_visits": 4,
+      "international_lounge_visits": 2,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "2 Complimentary International lounge access annually (Primary Cardholders)",
+        "International Lounge Access (Powered by Priority Pass) | Complimentary 2 International lounge access for primary cardholders | Click Here | Present your Credit Card/Digital QR code available on the Priority Pass app",
+        "4 Complimentary Domestic lounge access annually (Primary Cardholders)",
+        "Domestic Lounge Access | Complimentary 4 domestic lounge access for primary cardholders | Click Here | Present your Credit Card at the lounge",
+        "Domestic lounge access will capped at 2 Lounges per calendar quarter",
+        "Visit validation charges of ₹2 will be charged at the lounge",
+        "4 Free Domestic Lounges (2 per Qtr.) | - | - | - | 8,000",
+        "Priority Pass + 2 Free International Lounges | - | - | - | 14,595"
+      ],
+      "official_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-credit-card.html"
+    },
+    {
+      "card_id": "e7ce1638-239f-5c8e-9cd6-ded37a99addd",
+      "issuer": "ICICI Bank",
+      "card_name": "Adani One Signature Credit Card",
+      "joining_fee": 5000.0,
+      "annual_fee": 5000.0,
+      "domestic_lounge_visits": 4,
+      "international_lounge_visits": 2,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Get 4 Domestic Airport Lounge access for primary cardholders on eligible spends of ₹75,000 or more in the preceding spends quarter. For lounge list,",
+        "To enjoy domestic airport lounge access, you must spend ₹75,000 or more on your Adani One Signature Credit Card in a spends quarter. This entitles you to avail the 4 lounge accesses benefit in the following calendar quarter. The benefit is exclusively applicable to the primary Cardholder.",
+        "Enjoy 16 Premium Lounge upgrades",
+        "Get 2 complimentary International airport lounge access for the Primary Cardholders. For lounge list,"
+      ],
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card/signature-credit-card"
+    },
+    {
+      "card_id": "48dbc056-2a48-5677-8995-80e0611e121d",
+      "issuer": "ICICI Bank",
+      "card_name": "Sapphiro",
+      "joining_fee": 6500.0,
+      "annual_fee": 3500.0,
+      "domestic_lounge_visits": 4,
+      "international_lounge_visits": 2,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Get 4 Domestic Airport Lounge access for primary cardholders on eligible spends of ₹75,000 or more in the preceding spends quarter. For lounge list,",
+        "To enjoy domestic airport lounge access, you must spend ₹75,000 or more on your Sapphiro Credit Card in a calendar quarter. This entitles you to avail the lounge access benefit in the following calendar quarter. The benefit is exclusively applicable to the primary Cardholder.",
+        "Get 2 complimentary International airport lounge access for the Primary Cardholders. For lounge list,",
+        "Enjoy 2 complimentary international airport lounge access visits with ICICI Bank Sapphiro Credit Card. Complimentary benefits are applicable only for the primary cardholder.",
+        "For customers with dual Credit Card variants (Mastercard & Amex | Visa & RuPay) the entitlement includes 2 domestic lounge visits per quarter for each variant."
+      ],
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/sapphiro-card"
+    },
+    {
+      "card_id": "8000d319-36ec-5baa-91aa-fc9584966203",
+      "issuer": "IDFC FIRST Bank",
+      "card_name": "Ashva Credit Card",
+      "joining_fee": 2999.0,
+      "annual_fee": 2999.0,
+      "domestic_lounge_visits": 4,
+      "international_lounge_visits": 2,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Disclaimer: Effective 20th February 2025, spend ₹20,000 within the current calendar month to access railway lounge benefits in the following month.",
+        "The lounge benefit can be availed in the next calendar month by spending ₹20,000 or more in the current calendar month.",
+        "Get 4 complimentary railway lounge visits per quarter. T&C Apply",
+        "The Ashva Credit Card comes loaded with benefits like discounts on 300+ brands, movie tickets, complimentary airport lounge access, etc. The full list of benefits is mentioned above.",
+        "2. Complimentary access to airport lounges including 4 domestic lounge visits and 2 international lounge visits per quarter."
+      ],
+      "official_url": "https://www.idfcfirst.bank.in/credit-card/metal-credit-card/ashva"
+    },
+    {
+      "card_id": "c868b937-a8f9-5a4c-b69f-3ecb7f4272d5",
+      "issuer": "IDFC FIRST Bank",
+      "card_name": "Lounge Access Credit Cards",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": 1,
+      "international_lounge_visits": 4,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Enjoy 1 complimentary domestic airport lounge visit in India every quarter, on a minimum spend of ₹20,000 in previous month.",
+        "Enjoy 1 complimentary domestic airport lounge access per quarter, on a minimum spend of ₹20,000 in the current calendar month.",
+        "You must spend ₹20,000 in the previous month to avail lounge access benefits",
+        "Get 4 complimentary international airport lounge visits per quarter.",
+        "Get 2 complimentary international airport lounge visits per quarter.",
+        "Get 2 complimentary visits to global airport lounge visits per quarter.",
+        "Enjoy 2 complimentary domestic airport lounge accesses per quarter.",
+        "Get 2 complimentary international airport lounge accesses per quarter.",
+        "Avail 4 complimentary railway lounge visits per quarter."
+      ],
+      "official_url": "https://www.idfcfirst.bank.in/credit-card/lounge-access-cards"
+    },
+    {
+      "card_id": "0bc66d26-90e2-5385-803f-eeaed4773196",
+      "issuer": "AU Small Finance Bank",
+      "card_name": "Ananta Credit Card",
+      "joining_fee": 2000.0,
+      "annual_fee": 2000.0,
+      "domestic_lounge_visits": 4,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Yes. Cardholders get 4 complimentary domestic lounge visits per quarter when they book flight tickets of ₹5,000 or more via AU Rewardz.",
+        "4 complimentary Domestic Airport Lounge Visits per calendar quarter on Flight bookings through AU Rewardz"
+      ],
+      "official_url": "https://www.au.bank.in/personal-banking/credit-cards/ananta-credit-card"
+    },
+    {
+      "card_id": "ddf74a94-0188-56fc-a907-37b15176ba20",
+      "issuer": "Axis Bank",
+      "card_name": "Fibe Axis Bank Credit Card",
+      "joining_fee": 0.0,
+      "annual_fee": 0.0,
+      "domestic_lounge_visits": 4,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Enjoy 4 complimentary domestic lounge visit to select airport lounges per calendar year."
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/fibe-axis-bank-credit-card"
+    },
+    {
+      "card_id": "015b0e19-1bc3-5fbe-857d-a1c1ca8cfa35",
+      "issuer": "Axis Bank",
+      "card_name": "Samsung Axis Bank Signature Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": 4,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Enjoy 4 complimentary lounge visits per calendar year at select domestic airports with your Samsung Axis Bank Signature credit card.",
+        "Enjoy 4 complimentary lounge visits per calendar year at select domestic airports with your Samsung Axis Bank Signature credit card. For details on list of Airports & associated T&Cs",
+        "Complimentary Airport Lounge Access (4 domestic airport lounge access per annum) | | | 4,000"
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/samsung-axis-bank-signature-credit-card"
+    },
+    {
+      "card_id": "587efe33-36de-5421-943b-40128891973a",
+      "issuer": "HDFC Bank",
+      "card_name": "RuPay Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": 4,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "4 Complimentary Domestic Airport Lounge Access"
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/rupay-credit-card"
+    },
+    {
+      "card_id": "222e7f32-44fd-5efd-8dcd-0744c2224fb7",
+      "issuer": "HSBC",
+      "card_name": "TravelOne Credit Card",
+      "joining_fee": 4999.0,
+      "annual_fee": 4999.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": 4,
+      "lounge_networks": [],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Get 6 local and 4 international airport lounge visits every year[@lounge-list-travelone]."
+      ],
+      "official_url": "https://www.hsbc.bank.in/credit-cards/products/travelone/"
+    },
+    {
+      "card_id": "314f2b0a-ed43-545e-8821-0bcc79cb6221",
+      "issuer": "HSBC",
+      "card_name": "Visa Cashback Credit Card",
+      "joining_fee": 0,
+      "annual_fee": 0,
+      "domestic_lounge_visits": 4,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "4 complimentary domestic lounge visits per year (1 per quarter)",
+        "Relax before you fly with 4 complimentary domestic airport lounge visit per year – you can access 1 lounge visit every 3 months."
+      ],
+      "official_url": "https://www.hsbc.bank.in/credit-cards/products/visa-cashback/"
+    },
+    {
+      "card_id": "f941eeee-84cf-5d3b-b83b-8b80a4c72f91",
+      "issuer": "ICICI Bank",
+      "card_name": "RuPay Credit Card",
+      "joining_fee": 500.0,
+      "annual_fee": 500.0,
+      "domestic_lounge_visits": 4,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Get 4 Domestic airport lounge access."
+      ],
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-rupay-card"
+    },
+    {
+      "card_id": "9a08c890-ef8a-59d8-b26f-dca4fab754fa",
+      "issuer": "IDFC FIRST Bank",
+      "card_name": "Lifestyle Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": 2,
+      "international_lounge_visits": 2,
+      "lounge_networks": [],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Enjoy 4 complimentary railway lounge visits across India every quarter.",
+        "Enjoy 2 complimentary domestic airport lounge accesses per quarter.",
+        "Get 2 complimentary international airport lounge accesses per quarter.",
+        "Avail 4 complimentary railway lounge visits per quarter."
+      ],
+      "official_url": "https://www.idfcfirst.bank.in/credit-card/lifestyle-credit-card"
+    },
+    {
+      "card_id": "1fa15d6a-14a3-5352-b575-835b7ff1669c",
+      "issuer": "IDFC FIRST Bank",
+      "card_name": "Premium Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": 2,
+      "international_lounge_visits": 2,
+      "lounge_networks": [],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Enjoy 1 complimentary visit to domestic airport lounge and 1 complimentary visit to global airport lounge every quarter.",
+        "Enjoy 2 complimentary domestic airport lounge accesses and 2 complimentary international airport lounge accesses every quarter."
+      ],
+      "official_url": "https://www.idfcfirst.bank.in/credit-card/premium-credit-card"
+    },
+    {
+      "card_id": "c1269bb6-931e-5a93-9a04-6db2ee008297",
+      "issuer": "IndusInd Bank",
+      "card_name": "Tiger Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": 2,
+      "international_lounge_visits": 2,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "2 Complimentary Domestic Lounge Access in a quarter via Credit Card and 2 International Lounge Access in a year via Priority Pass",
+        "Domestic Lounge Access Complimentary 8 lounge access per year at $14 per visit | 9,184",
+        "International Lounge Access Complimentary 2 lounge access per year at $27 per visit | 4,428"
+      ],
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/tiger-credit-card.html"
+    },
+    {
+      "card_id": "e3fdeece-3ec3-5fc2-9207-e5ca8a65e83f",
+      "issuer": "Axis Bank",
+      "card_name": "IndiGo Axis Bank Premium Credit Card",
+      "joining_fee": 5000.0,
+      "annual_fee": 5000.0,
+      "domestic_lounge_visits": 2,
+      "international_lounge_visits": 2,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Enjoy 2 complimentary domestic airport lounge visits per quarter (applicable on spends of ₹50,000 in the preceding 3 months).",
+        "Get a complimentary priority pass membership along with your credit card and enjoy 2 complimentary international lounge visits using your credit card at Priority Pass Lounge."
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/indigo-axis-bank-premium-credit-card"
+    },
+    {
+      "card_id": "a8fbd70c-de5d-5094-9629-6bf583a45ec5",
+      "issuer": "Axis Bank",
+      "card_name": "Spicejet Axis Bank Voyage Credit Card",
+      "joining_fee": 750.0,
+      "annual_fee": null,
+      "domestic_lounge_visits": 4,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Experience 4 complimentary domestic lounge vists every year subject to minimum spends of ₹ 50,000 in the previous quarter.",
+        "Experience 4 complimentary domestic lounge vists every year subject to minimum spends of ₹ 50,000 in the previous quarter.For details on the list of Airports & associated T&Cs",
+        "Domestic Airport lounge access 6 | - | - | 4000"
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/spicejet-axis-bank-voyage-credit-card"
+    },
+    {
+      "card_id": "339a7372-3cb5-56ce-801f-029ddbb1476a",
+      "issuer": "ICICI Bank",
+      "card_name": "Emirates Sapphiro Credit Card",
+      "joining_fee": 5000.0,
+      "annual_fee": 5000.0,
+      "domestic_lounge_visits": 2,
+      "international_lounge_visits": 2,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Get 2 Domestic Airport Lounge access for primary cardholders on eligible spends of ₹75,000 or more in the preceding spends quarter. For lounge list,",
+        "To enjoy domestic airport lounge access, you must spend ₹75,000 or more on your Emirates Sapphiro ICICI Bank Credit Card in a spends quarter. This entitles you to avail the 2 lounge access benefit in the following calendar quarter. The benefit is exclusively applicable to the primary Cardholder.",
+        "Get 2 complimentary International airport lounge access for the Primary Cardholders. For lounge list,"
+      ],
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emirates-skywards/emirates-sapphiro"
+    },
+    {
+      "card_id": "2457a97a-ed5e-58c6-8173-4f6f812ad136",
+      "issuer": "Kotak Mahindra Bank",
+      "card_name": "Kotak Air Credit Card",
+      "joining_fee": 999.0,
+      "annual_fee": 999.0,
+      "domestic_lounge_visits": 4,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Subject to customer spending ₹60,000 or more in previous calendar quarter, he/she will be able to enjoy complimentary lounge access in next quarter.",
+        "Domestic Lounge Access | 4 Complimentary lounge access subject to customer making quarterly spends of ₹60,000 or more | Click Here | Present your Credit Card at the lounge",
+        "Enjoy 4 complimentary domestic lounge access, annually",
+        "4 complimentary domestic lounge access annually (Primary Cardholders)",
+        "Domestic lounge access will be capped at 2 Lounges per calendar quarter",
+        "Visit validation charges of ₹2 will be charged at the lounge",
+        "4 free domestic lounges (2 per Qtr.) | - | - | - | 8,000"
+      ],
+      "official_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-credit-card.html"
+    },
+    {
+      "card_id": "3723456e-23f7-5241-9c7f-8934f3a761b8",
+      "issuer": "IDFC FIRST Bank",
+      "card_name": "Zero Forex Markup Credit Cards",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": 1,
+      "international_lounge_visits": 2,
+      "lounge_networks": [],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "1 complimentary domestic airport lounge access every quarter",
+        "1 complimentary domestic & international airport lounge access every quarter",
+        "1 Domestic airport lounge access per quarter",
+        "Airport lounge access: 4 domestic & 2 international per quarter​",
+        "Airport lounge access: 4 domestic & 4 international per quarter​",
+        "Up to 2 complimentary Airport Lounge access per quarter",
+        "2 Complimentary airport lounge access/quarter",
+        "4 domestic airport lounge access (including 1 guest) and 2 international airport lounge access per quarter",
+        "4 domestic airport lounge access (including 1 guest) and 4 international airport lounge access per quarter",
+        "1 Complimentary domestic & international airport lounge every quarter* & free trip cancellation cover"
+      ],
+      "official_url": "https://www.idfcfirst.bank.in/credit-card/forex-cards"
+    },
+    {
+      "card_id": "387a02a0-7a4f-5250-8729-e24e3506ba40",
+      "issuer": "ICICI Bank",
+      "card_name": "MakeMyTrip ICICI Bank Credit Card",
+      "joining_fee": 999.0,
+      "annual_fee": 999.0,
+      "domestic_lounge_visits": 2,
+      "international_lounge_visits": 1,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Get 2 Domestic Airport Lounge access for primary cardholders on eligible spends of ₹75,000 or more in the preceding spends quarter. For lounge list,",
+        "To enjoy domestic airport lounge access, you must spend ₹75,000 or more on your MakeMyTrip ICICI Bank Credit Card in a Spends quarter. This entitles you to avail the 2 lounge access benefit in the following calendar quarter. The benefit is exclusively applicable to the primary Cardholder.",
+        "Get 1 complimentary International airport lounge access for the Primary Cardholders. For lounge list,"
+      ],
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/makemytrip/makemytrip-icici-bank-credit-card"
+    },
+    {
+      "card_id": "04af0014-9506-5803-ae46-ef0772367a52",
+      "issuer": "IDFC FIRST Bank",
+      "card_name": "Vistara Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": 2,
+      "international_lounge_visits": 1,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "• 1 complimentary visit to Global airport lounge per quarter on monthly spends of Rs.20,000 w.e.f 1st May 2024 (",
+        "Yes. You are entitled to 2 complimentary domestic airport lounge visits and 1 complimentary international airport lounge visit per quarter on monthly spends of Rs.20,000. This will become applicable w.e.f 1",
+        "Do I need to spend ₹20,000 every month to activate my lounge benefits?",
+        "You can activate your complimentary lounge visits in the next month by spending a minimum of ₹20,000 in the current calendar month."
+      ],
+      "official_url": "https://www.idfcfirst.bank.in/credit-card/vistara-credit-card"
+    },
+    {
+      "card_id": "4a1b087b-8e16-5421-8e24-037455d6c917",
+      "issuer": "AU Small Finance Bank",
+      "card_name": "AU CA Metal Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": 2,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Unwind during your travel with 2 Complimentary Domestic Airport Lounge Access per quarter.",
+        "Enjoy up to 2 complimentary domestic lounge visits per calendar quarter within India using your AU Credit Card. Lounge access is available only if your card remains purchase‑active during the quarter. View the list of eligible domestic lounges"
+      ],
+      "official_url": "https://www.au.bank.in/personal-banking/credit-cards/ca-credit-card"
+    },
+    {
+      "card_id": "c8df23ac-76c3-52d7-a3f1-75edaee2bfcc",
+      "issuer": "AU Small Finance Bank",
+      "card_name": "AU CS Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": 2,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Unwind during your travel with 2 Complimentary Domestic Airport Lounge Access per quarter.",
+        "Enjoy up to 2 complimentary domestic lounge visits per calendar quarter within India using your AU Credit Card. Lounge access is available only if your card remains purchase‑active during the quarter. View the list of eligible domestic lounges"
+      ],
+      "official_url": "https://www.au.bank.in/personal-banking/credit-cards/au-cs-credit-card"
+    },
+    {
+      "card_id": "54f0a756-3b49-58b1-8df5-b31a78162102",
+      "issuer": "IndusInd Bank",
+      "card_name": "Avios Visa Infinite Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": 2,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "With the IndusInd Bank Avios Visa Infinite Credit Card, get access to a complimentary Priority Pass membership that gives you access to international lounges across the world. Enjoy 2 international lounge visits per calendar quarter with Priority Pass.",
+        "Usage charges of upto USD 35 for visits by Primary Cardholder to any lounge outside India shall not be waived off for more than 2 lounge visits in each calendar quarter.",
+        "Usage charges of upto USD 35 for visits of Primary Cardholders to any Priority Pass lounge within India shall not be waived off.",
+        "Usage charges of upto USD 35 for visits of guests of Cardholders to any lounge within or outside India shall not be waived off."
+      ],
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/avios-visa-infinite-credit-card.html"
+    },
+    {
+      "card_id": "c64f1b70-f0f0-5713-b8bc-50b09349cc17",
+      "issuer": "Kotak Mahindra Bank",
+      "card_name": "Indigo Kotak Premium Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": 2,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Enjoy Domestic lounge access, 8 per year (2 every quarter)",
+        "2 domestic lounge visits per calendar quarter",
+        "Complimentary access to 2 Domestic lounges per calendar Quarter"
+      ],
+      "official_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/indigo-xl-credit-card.html"
+    },
+    {
+      "card_id": "cdf46ce3-6593-5bf9-bb6f-a23972c848e9",
+      "issuer": "Kotak Mahindra Bank",
+      "card_name": "Solitaire Business Credit Card",
+      "joining_fee": 0.0,
+      "annual_fee": null,
+      "domestic_lounge_visits": 1,
+      "international_lounge_visits": 1,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Bring luxury to your travels with 1 domestic lounge access per quarter and 1 international lounge access per year",
+        "International Lounge Access Powered by Priority Pass | 1 complimentary international lounge visit per year | Click Here | Present your Kotak Solitaire Business Credit Card / digital QR code via Priority Pass App",
+        "Domestic Lounge Access | 1 complimentary domestic lounge visit per quarter | Click Here | Present your Kotak Solitaire Business Credit Card at the lounge",
+        "Visit validation charge of ₹ 2 will be applicable at the lounge.",
+        "Domestic Lounge | | | 2,500",
+        "International Lounge | | | 3,500"
+      ],
+      "official_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/solitaire-business-credit-card.html"
+    },
+    {
+      "card_id": "bd1c7db1-e5aa-542d-91a2-bcd29b2a3ed6",
+      "issuer": "Kotak Mahindra Bank",
+      "card_name": "Solitaire Credit Card",
+      "joining_fee": 0.0,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": 2,
+      "lounge_networks": [],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Guest Access | 4 complimentary lounge visits per primary cardholder, limited to 2 domestic and 2 international every year | Same as above | Guest access needs to be added in the same transaction when access for primary cardholder is availed",
+        "Visit validation charges of ₹2 would be charged at the lounge.",
+        "Domestic Lounge for Self and Add-On | | | 30,600",
+        "International Lounge for Self and Add-On | | | 27,000",
+        "Lounge for Guest | | | 9,400",
+        "19. How many lounge visits do I get?",
+        "Primary & Add-on cardholders will get Unlimited Domestic & International Lounge Access. Additionally, Primary card holder also gets lounge access for their guest limited to 2 Domestic & 2 International lounges in a year.",
+        "20. How to access a lounge?"
+      ],
+      "official_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card.html"
+    },
+    {
+      "card_id": "760c7571-c6b0-5869-ad45-9b1821c71dc9",
+      "issuer": "AU Small Finance Bank",
+      "card_name": "Abc Pro Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": 2,
+      "international_lounge_visits": null,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Enjoy 2 Complimentary Domestic Airport Lounge access per quarter. Access to domestic airport lounges will be based on a minimum spend of Rs.20,000 in a calendar quarter For details,",
+        "You must present your Priority Pass card, which is issued upon request by you along with your ABC Pro Credit Card, at the lounge to gain access. Please note that charges of $27 + taxes are applicable in the following scenarios:",
+        "Enjoy 1 complimentary lounge access per calendar year, using Priority Pass at all participating lounges. For eligible list of Priority Pass lounges,"
+      ],
+      "official_url": "https://www.au.bank.in/personal-banking/credit-cards/abc-pro-credit-card"
+    },
+    {
+      "card_id": "902ec696-503a-5b40-a7bf-3f1d4fa1b23f",
+      "issuer": "American Express",
+      "card_name": "Platinum Travel Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": 2,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Effective 1 October 2026, enjoy 2 complimentary domestic lounge visits per calendar quarter upon reaching eligible spends in the preceding quarter (₹70,000 in Q3'26 for Q4'26 visits; ₹1 Lakh per quarter from Q4'26 onwards for Q1'27 visits)"
+      ],
+      "official_url": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/"
+    },
+    {
+      "card_id": "8418e602-c2ac-54ec-ad6d-e06d8d13e67c",
+      "issuer": "HDFC Bank",
+      "card_name": "Tata Neu Infinity HDFC Bank Credit Card",
+      "joining_fee": 1499.0,
+      "annual_fee": 1499.0,
+      "domestic_lounge_visits": 2,
+      "international_lounge_visits": null,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "2 Complimentary Domestic Lounge Voucher per calendar quarter (up to 8 per calendar year) can be availed on spends of Rs 50,000 or more in a calendar quarter.",
+        "W.e.f 10-Jun-2025, Domestic Lounge Access benefit will be Milestone based and can be availed as a Lounge Voucher on spends of Rs 50,000 or more in a calendar quarter. Please note, you can access 2 Complimentary Domestic Lounge Vouchers per calendar quarter (up to 8 per calendar year).",
+        "4 Complimentary Lounge Access per calendar year (1 per Quarter), outside India.",
+        "and login using your Bank registered mobile number and claim your lounge voucher within 120 days of qualification. Once you have claimed the voucher, you can use the voucher in the eligible lounge list within 180 days of issuance of the voucher, for more details",
+        "Using Priority Pass, you and your add on member can together avail up to 4 Complimentary Lounge Access per calendar year (1 per Quarter), outside India.",
+        "4 Complimentary Lounge Access per calendar year (1 per Quarter), outside India. Customers will be charged a transaction fee of $3.25 on their Credit card towards complimentary lounge access, same shall be reversed. Visit exceeding the complimentary quota will be allowed at the discretion of lounge and will also be chargeable by the lounge."
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card"
+    },
+    {
+      "card_id": "130171cc-fdeb-5f51-9311-f1964bccd4a4",
+      "issuer": "ICICI Bank",
+      "card_name": "Adani One Platinum Credit Card",
+      "joining_fee": 750.0,
+      "annual_fee": 750.0,
+      "domestic_lounge_visits": 2,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Get 2 Domestic Airport Lounge access for primary cardholders on eligible spends of ₹75,000 or more in the preceding spends quarter. For lounge list.",
+        "To enjoy domestic airport lounge access, you must spend ₹75,000 or more on your Adani One Platinum Credit Card in a Spends quarter. This entitles you to avail the 2 lounge access benefit in the following calendar quarter. The benefit is exclusively applicable to the primary Cardholder.",
+        "Enjoy 8 premium lounge upgrades annually",
+        "Enjoy 8 domestic lounge access, 4 porter services and 2 premium car parking services per year at Adani managed airports, for utmost convenience during travel."
+      ],
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card/platinum-card"
+    },
+    {
+      "card_id": "58439f2a-6634-53cc-8261-840b381b2047",
+      "issuer": "ICICI Bank",
+      "card_name": "Rubyx",
+      "joining_fee": 3000.0,
+      "annual_fee": 2000.0,
+      "domestic_lounge_visits": 2,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Get 2 Domestic Airport Lounge access for primary cardholders on eligible spends of ₹75,000 or more in the preceding spends quarter. For lounge list,",
+        "To enjoy domestic airport lounge access, you must spend ₹75,000 or more on your Rubyx Credit Card in a preceding spend quarter. This entitles you to avail the lounge access benefit in the following calendar quarter. The benefit is exclusively applicable to the primary Cardholder.",
+        "Get 8 Complimentary Railway Lounge access. For lounge list,",
+        "For the customers with dual Credit Card variants(Mastercard & Amex | Visa & RuPay) , the entitlement includes 1 domestic lounge visits per quarter for each variant.",
+        "Enjoy complimentary access to railway lounge with your ICICI Bank Rubyx Credit Card. Get 2 complimentary access to the selected railway lounges in India every quarter. Simply present your ICICI Bank Rubyx Credit Card to enjoy the lounge benefits"
+      ],
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/rubyx-credit-card"
+    },
+    {
+      "card_id": "7cb369b0-7e67-5037-8198-a7c6d43f54f8",
+      "issuer": "HSBC",
+      "card_name": "Live+ Card",
+      "joining_fee": 999.0,
+      "annual_fee": 999.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": 1,
+      "lounge_networks": [],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Enjoy 2 domestic and 1 international complimentary airport lounge visits[@airport-lounge-live-plus], and lower forex mark up of 1.99% on international transactions.",
+        "Enjoy 2 complimentary domestic and 1 international airport lounge visits each year, plus a complimentary 1GB Global eSIM and 20% off for top-ups.[@airport-lounge-live-plus]"
+      ],
+      "official_url": "https://www.hsbc.bank.in/credit-cards/products/live-plus/"
+    },
+    {
+      "card_id": "34014ac9-d537-58ef-a32d-86f522e00389",
+      "issuer": "ICICI Bank",
+      "card_name": "International Airport Lounge Access Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": 1,
+      "lounge_networks": [],
+      "lounge_spend_status": "no_spend_trigger_detected",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Get 1 international airport lounge access per year.",
+        "Enjoy 2 complimentary international lounge access per year",
+        "Enjoy 1 complimentary International airport lounge access per year"
+      ],
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/international-airport-lounge-access"
+    },
+    {
+      "card_id": "88de5667-dc74-579b-a0e2-fa29a18e9d5e",
+      "issuer": "Axis Bank",
+      "card_name": "IndiGo Axis Bank Credit Card",
+      "joining_fee": 799.0,
+      "annual_fee": 799.0,
+      "domestic_lounge_visits": 1,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Enjoy 1 complimentary domestic airport lounge access per quarter (applicable on spends of ₹50,000 in the preceding 3 months)."
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/indigo-axis-bank-credit-card"
+    },
+    {
+      "card_id": "316f579f-a7c5-5d7d-8d7d-960e9b193046",
+      "issuer": "HDFC Bank",
+      "card_name": "Tata Neu Plus HDFC Bank Credit Card",
+      "joining_fee": 499.0,
+      "annual_fee": 499.0,
+      "domestic_lounge_visits": 1,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Domestic Lounge Access benefit is Milestone based and can be availed as a Lounge Voucher on spends of Rs 50,000 or more in a calendar quarter. Please note, you can access 1 Complimentary Domestic Lounge Voucher per calendar quarter (up to 4 per calendar year).",
+        "W.e.f 10-Jun-2025, Domestic Lounge Access benefit will be Milestone based and can be availed as a Lounge Voucher on spends of Rs 50,000 or more in a calendar quarter. Please note, you can access 1 Complimentary Domestic Lounge Vouchers per calendar quarter (up to 4 per calendar year).",
+        "and login using your Bank registered mobile number to claim your lounge voucher within 120 days of qualification.Once you have claimed the voucher, you can use the voucher in the eligible lounge list within 180 days of issuance of the voucher, for more details"
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card"
+    },
+    {
+      "card_id": "e4a33859-c5bc-564e-9c86-29733fae2b76",
+      "issuer": "ICICI Bank",
+      "card_name": "Attractive MakeMyTrip Benefits MakeMyTrip Platinum Credit Card",
+      "joining_fee": 500.0,
+      "annual_fee": 0.0,
+      "domestic_lounge_visits": 1,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Get 1 Domestic Airport Lounge access for primary cardholders on eligible spends of ₹75,000 or more in the preceding spends quarter. For lounge list,",
+        "To enjoy domestic airport lounge access, you must spend ₹75,000 or more on your MakeMyTrip Platinum Credit Card in a calendar quarter. This entitles you to avail the lounge access benefit in the following calendar quarter.",
+        "Get 4 complimentary railway lounge access. For lounge list,",
+        "Enjoy 1 complimentary railway lounge access in a quarter to participating lounges in India"
+      ],
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/makemytrip/platinum-credit-card"
+    },
+    {
+      "card_id": "64ecf99f-02e4-5ebd-8f75-d0bc47db42e7",
+      "issuer": "ICICI Bank",
+      "card_name": "Coral",
+      "joining_fee": 500.0,
+      "annual_fee": 500.0,
+      "domestic_lounge_visits": 1,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Get 1 Domestic Airport Lounge access for primary cardholders on eligible spends of ₹75,000 or more in the preceding spends quarter. For lounge list",
+        "To enjoy domestic airport lounge access, you must spend ₹75,000 or more on your Coral Credit Card in a calendar quarter. This entitles you to avail the lounge access benefit in the following calendar quarter. The benefit is exclusively applicable to the primary Cardholder.",
+        "Get 4 complimentary railway lounge access. For lounge list,"
+      ],
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card"
+    },
+    {
+      "card_id": "f1b58990-eccf-50f5-bbd6-04ab5dc1b50b",
+      "issuer": "ICICI Bank",
+      "card_name": "Cricket Enthusiasts Chennai Super Kings Credit Card",
+      "joining_fee": 500.0,
+      "annual_fee": 500.0,
+      "domestic_lounge_visits": 1,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Get 1 Domestic Airport Lounge access for primary cardholders on eligible spends of ₹75,000 or more in the preceding spends quarter. For lounge list,",
+        "To enjoy domestic lounge access, you must spend ₹75,000 or more on your Chennai Super Kings ICICI Bank Credit Card in a calendar quarter. This entitles you to avail the lounge access benefit in the following calendar quarter. The benefit is exclusively applicable to the primary Cardholder."
+      ],
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/csk-card"
+    },
+    {
+      "card_id": "8ee9bf92-fce2-5713-8890-d461e737f5c5",
+      "issuer": "ICICI Bank",
+      "card_name": "Custom Design Credit Card Expression Credit Card",
+      "joining_fee": 499.0,
+      "annual_fee": 499.0,
+      "domestic_lounge_visits": 1,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Get 1 Domestic Airport Lounge access for primary cardholders on eligible spends of ₹75,000 or more in the preceding spends quarter. For lounge list,",
+        "To enjoy domestic lounge access, you must spend ₹ 75,000 or more on Expressions Credit Card in a calendar quarter. This entitles you to avail the lounge access benefit in the following calendar quarter. The benefit is exclusively applicable to the primary Cardholder."
+      ],
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/expressions-card"
+    },
+    {
+      "card_id": "4275ba62-41e2-5246-b163-0bed63d2f1b7",
+      "issuer": "ICICI Bank",
+      "card_name": "Defence Personnel Parakram Credit Card",
+      "joining_fee": 0.0,
+      "annual_fee": 0.0,
+      "domestic_lounge_visits": 1,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Get 1 Domestic Airport Lounge access for primary cardholders on eligible spends of ₹75,000 or more in the preceding spends quarter. For lounge list,",
+        "To enjoy domestic lounge access, you must spend ₹ 75,000 or more on your Parakram Credit Card in a calendar quarter. This entitles you to avail the lounge access benefit in the following calendar quarter. The benefit is exclusively applicable to the primary Cardholder.",
+        "The Parakram Credit Card comes with 1 airport lounge access per quarter."
+      ],
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/parakram-cards/parakram"
+    },
+    {
+      "card_id": "10da02a6-5bf2-5872-8028-89a3b6c1e8ef",
+      "issuer": "ICICI Bank",
+      "card_name": "Emirates Rubyx Credit Card",
+      "joining_fee": 1000.0,
+      "annual_fee": 1000.0,
+      "domestic_lounge_visits": 1,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Get 1 Domestic Airport Lounge access for primary cardholders on eligible spends of ₹75,000 or more in the preceding spends quarter. For lounge list,",
+        "No, the Emirates Rubyx Credit Card offers 1 domestic lounge visit per quarter on the eligible spends of ₹75,000 in the preceding spends quarter."
+      ],
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emirates-skywards/emirates-rubyx"
+    },
+    {
+      "card_id": "9fc12226-7d12-50b9-826c-3c94ee2d750a",
+      "issuer": "IDFC FIRST Bank",
+      "card_name": "Business Multiplier Credit Card",
+      "joining_fee": 1000.0,
+      "annual_fee": 1000.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": 1,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Yes, the Business Multiplier Credit Card offers domestic (once a quarter) and international (once a quarter) airport lounge access on spending ₹20,000 or more in the previous calendar month. There is also a Cancellation for Any Reason (CFAR) insurance coverage of up to ₹25,000, which covers cancellation charges incurred on flight and hotel bookings. You can make up to two cancellation claims in a year.",
+        "1 domestic and 1 international lounge"
+      ],
+      "official_url": "https://www.idfcfirst.bank.in/credit-card/business-multiplier-credit-card"
+    },
+    {
+      "card_id": "f04c2cc6-de42-5833-b1bd-53a04202697f",
+      "issuer": "Axis Bank",
+      "card_name": "Axis Bank Vistara Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "2 Complimentary lounge access at select airport within India subject to spends criteria.",
+        "2 Complimentary lounge access at select airport within India subject to spends criteria. Please"
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-vistara-credit-card"
+    },
+    {
+      "card_id": "403cfecf-38ad-585a-9453-383ac8e871f4",
+      "issuer": "Axis Bank",
+      "card_name": "Axis Bank Vistara Infinite Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "2 Complimentary lounge access at select airport within India subject to spends criteria.",
+        "2 Complimentary lounge access at select airport within India subject to spends criteria. Please"
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-vistara-infinite-credit-card"
+    },
+    {
+      "card_id": "44b4fd53-3414-5594-aed7-1985abe6b63b",
+      "issuer": "Axis Bank",
+      "card_name": "Axis Bank Vistara Signature Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "2 Complimentary lounge access at select airport within India subject to spends criteria.",
+        "2 Complimentary lounge access at select airport within India subject to spends criteria. Please"
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-vistara-signature-credit-card"
+    },
+    {
+      "card_id": "d44b6bc8-015e-5eb3-bcf7-b86db2846316",
+      "issuer": "Axis Bank",
+      "card_name": "Scapia Axis Bank Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Enjoy unlimited domestic lounge access across 100+ airports in India. Unlocks on a monthly spend of ₹20,000."
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/scapia-axis-bank-credit-card"
+    },
+    {
+      "card_id": "2e0a71a7-5a30-5086-a58f-54826d790554",
+      "issuer": "HDFC Bank",
+      "card_name": "Diners Club Black Credit Card",
+      "joining_fee": 10000.0,
+      "annual_fee": 10000.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "The Diners Club Black Credit Card offers exclusive benefits like 'Buy 1 Get 1 Free' on entertainment through BookMyShow, 5X reward points on popular dining platforms like Swiggy and Zomato, and quarterly vouchers for milestone benefits/spends. The card provides two complimentary airport lounge accesses every quarter and additional features like Smart EMI and contactless payments.",
+        "Unlimited lounge access to 1,300+ lounges in India and abroad for primary and add-on card members."
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-credit-card"
+    },
+    {
+      "card_id": "cd6219d9-31a3-5adc-854a-3aa00f72aa87",
+      "issuer": "HDFC Bank",
+      "card_name": "Regalia Activ Credit Card",
+      "joining_fee": 2500.0,
+      "annual_fee": 2500.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Lounge access within India – 2 lounge access per calendar quarter on meeting spends criteria of ₹1 lakh in a calendar quarter.",
+        "Up to 12 complimentary airport lounge access within India and 6 outside India.",
+        "Using Priority Pass, you and your add-on member can together avail up to 6 Complimentary Lounge Access per calendar year, outside India.",
+        "If you use your Priority Pass for lounge access within India, you will be charged at US $27 + GST per visit",
+        "Lounge access outside India – 6 complimentary lounge access in a calendar year using priority pass.",
+        "Using Priority Pass, Customer along with add on member can together avail up to 6 Complimentary Lounge Access per calendar year, outside India."
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/regalia-activ-credit-card"
+    },
+    {
+      "card_id": "2e59a91f-7de3-5fc2-889f-2c50b94c9beb",
+      "issuer": "ICICI Bank",
+      "card_name": "Experience Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Note: We have updated the eligibility criteria for our domestic lounge access to enhance your travel experience. To avail this benefit, you must spend a minimum of ₹75,000 or more on your eligible Credit Card within a calendar quarter. The eligible spend entitles you to access lounge benefits in the subsequent calendar quarter.",
+        "Spend Based Lounge Access (Quarterly Spend of ₹75,000)",
+        "Every journey now feels exceptional with a premium Domestic Airport Lounge Programme that provides access to an exclusive network of 80+ exquisite domestic airport lounges across India. Step into an environment designed for comfort, where you can relax, rejuvenate and enhance your travel experience.",
+        "Get access to a global network of 1,900+ international airport lounges across 146 countries with your Priority Pass Membership Card. Designed for comfort and convenience, these lounges provide premium seating, curated dining options and an elegant space to unwind before your flight.",
+        "The applicable charges for additional international lounge access will be billed to the Credit Card within 60 days from the month of usage and will appear in the subsequent statement.",
+        "You can opt for ICICI Bank Sapphiro Credit Card. It provides complimentary international and domestic airport lounge access, welcome vouchers from Uber & EaseMyTrip, air accident insurance cover up to ₹ 3 crore and more."
+      ],
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/experience"
+    },
+    {
+      "card_id": "3252fb3e-4cf4-5cc6-8e26-cc1f888f9eff",
+      "issuer": "ICICI Bank",
+      "card_name": "Upcoming Changes Features And Charges Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "1 | Spend ₹75,000 between 26 September 2024 and 25 December 2024 | Get complimentary lounge access between 01 January 2025 and 31 March 2025",
+        "2 | Spend ₹75,000 between 26 December 2024 and 25 March 2025 | Get complimentary lounge access between 01 April 2025 and 30 June 2025",
+        "3 | Spend ₹75,000 between 26 March 2025 and 25 June 2025 | Get complimentary lounge access between 01 July 2025 and 30 September 2025",
+        "4 | Spend ₹75,000 between 26 June 2025 and 25 September 2025 | Get complimentary lounge access between 01 October 2025 and 31 December 2025",
+        "Starting Jan 01, 2025, you can enjoy One complimentary airport lounge access by spending ₹75,000 in the preceding calendar quarter. Spends made in the preceding calendar quarter will unlock access for the subsequent calendar quarter. To be eligible for complimentary lounge access in April-May-June, 2024 quarter, you need to spend a minimum of ₹75,000 in the January-February-March, 2024 quarter and similarly for following quarters."
+      ],
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/upcoming-changes-features-and-charges"
+    },
+    {
+      "card_id": "1d3477a9-f0f7-5f88-bffa-662f52d37ff0",
+      "issuer": "IDFC FIRST Bank",
+      "card_name": "Gaj: Credit Card",
+      "joining_fee": 12500.0,
+      "annual_fee": 12500.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": "Spend ₹20,000 within the current calendar month to access railway lounge benefits in the following month.",
+      "evidence": [
+        "Spend ₹20,000 within the current calendar month to access railway lounge benefits in the following month.",
+        "The lounge benefit can be availed in the next calendar month by spending ₹20,000 or more in the current calendar month.",
+        "The Gaj: Credit Card comes loaded with benefits like discounts on 300+ brands, zero forex markup, complimentary airport lounge access, etc. The full list of benefits is mentioned above.",
+        "Travellers can enjoy 4 complimentary visits to domestic airport lounges per quarter, including 1 guest visit. For international trips, the card offers 4 complimentary lounge visits per quarter, providing comfort and luxury between flights.",
+        "Additionally, this metal card includes premium travel perks like complimentary domestic and international lounge visits, trip cancellation cover of up to ₹50,000, and travel insurance, which are typically not available with forex cards. The Gaj: Credit Card is a seamless, cost-effective, and rewarding choice for global travellers.",
+        "The Gaj: Credit Card comes loaded with benefits like discounts on 300+ brands, movie tickets, complimentary airport lounge access, etc. The full list of benefits is mentioned above."
+      ],
+      "official_url": "https://www.idfcfirst.bank.in/credit-card/metal-credit-card/gaj"
+    },
+    {
+      "card_id": "404d6f0c-b60e-5c9b-a973-d1a03247ad12",
+      "issuer": "IDFC FIRST Bank",
+      "card_name": "Mayura Credit Card",
+      "joining_fee": 5999.0,
+      "annual_fee": 5999.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Disclaimer: Effective 20th February 2025, spend ₹20,000 within the current calendar month to access railway lounge benefits in the following month.",
+        "The lounge benefit can be availed in the next calendar month by spending ₹20,000 or more in the current calendar month.",
+        "Get Mayura Metal Card: 0 Forex, Lounge Access & 60x Rewards | IDFC FIRST Bank",
+        "Get 4 complimentary railway lounge visits per quarter across India. T&C Apply",
+        "The Mayura Credit Card comes loaded with benefits like discounts on 300+ brands, movie tickets, complimentary airport lounge access, etc. The full list of benefits is mentioned above.",
+        "•Travellers can enjoy 4 complimentary visits to domestic airport lounges per quarter, including 1 guest visit to domestic lounges. For international trips, the card offers 4 complimentary lounge visits per quarter, providing comfort and luxury between flights.",
+        "Additionally, this metal card includes premium travel perks like complimentary domestic and international lounge visits, trip cancellation cover of up to ₹50,000, and travel insurance, which are typically not available with forex cards. The Mayura Credit Card is a seamless, cost-effective, and rewarding choice for global travellers."
+      ],
+      "official_url": "https://www.idfcfirst.bank.in/credit-card/metal-credit-card/mayura"
+    },
+    {
+      "card_id": "2024a006-5c83-5abc-a9a0-71346d10480c",
+      "issuer": "IndusInd Bank",
+      "card_name": "Celesta Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Effective 1st April, 2026 spends criteria tracking will be initiated to unlock complimentary domestic lounge access from July, 2026 quarter onwards."
+      ],
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/celesta-credit-card.html"
+    },
+    {
+      "card_id": "2bbb4e81-4192-5b26-a578-3150906429f6",
+      "issuer": "IndusInd Bank",
+      "card_name": "Crest Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Effective 1st April, 2026 spends criteria tracking will be initiated to unlock complimentary domestic lounge access from July, 2026 quarter onwards."
+      ],
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/crest-credit-card.html"
+    },
+    {
+      "card_id": "0b68de89-2d7d-5ee0-976d-2203fccca1d1",
+      "issuer": "IndusInd Bank",
+      "card_name": "Indulge Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Effective 1st April, 2026 spends criteria tracking will be initiated to unlock complimentary domestic lounge access from July, 2026 quarter onwards."
+      ],
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/indulge-credit-card.html"
+    },
+    {
+      "card_id": "2d8ddffa-2378-5e8a-b16f-c44b0df8fb5a",
+      "issuer": "IndusInd Bank",
+      "card_name": "Pinnacle Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "spends criteria tracking will be initiated to unlock complimentary domestic lounge access from July, 2026 quarter onwards.,",
+        "Effective 1st April, 2026 spends criteria tracking will be initiated to unlock complimentary domestic lounge access from July, 2026 quarter onwards."
+      ],
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/pinnacle-world-credit-card.html"
+    },
+    {
+      "card_id": "a293f9ad-6730-588c-91fd-f2f8b8bbc500",
+      "issuer": "IndusInd Bank",
+      "card_name": "Pioneer Legacy Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "spend_required",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Effective 1st April, 2026 spends criteria tracking will be initiated to unlock complimentary domestic lounge access from July, 2026 quarter onwards.",
+        "Complimentary Domestic lounge access for Primary cardholder (1 complimentary visits per quarter) | ₹ 7,500",
+        "Complimentary International lounge access for Primary cardholder (2 complimentary visits per quarter) | ₹ 14,500"
+      ],
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/pioneer-legacy-credit-card.html"
+    },
+    {
+      "card_id": "61407350-c644-5db0-95a5-c54f327549b6",
+      "issuer": "AU Small Finance Bank",
+      "card_name": "Abc Biz Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Enjoy 2 Complimentary Railway Lounge access per quarter"
+      ],
+      "official_url": "https://www.au.bank.in/personal-banking/credit-cards/abc-biz-credit-card"
+    },
+    {
+      "card_id": "9c6f3df2-789e-5d3a-ab24-7b8558506663",
+      "issuer": "AU Small Finance Bank",
+      "card_name": "Abc Nxt And Abc Flex Credit Cards",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Enjoy 2 Railway Lounge Accesses per quarter"
+      ],
+      "official_url": "https://www.au.bank.in/personal-banking/credit-cards/abc-nxt-and-abc-flex-credit-cards"
+    },
+    {
+      "card_id": "3be0b70a-a349-50b6-a239-53011709fd99",
+      "issuer": "AU Small Finance Bank",
+      "card_name": "Traverse Credit card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Unwind during your travel with 2 Complimentary Domestic and International Airport Lounge Access per quarter."
+      ],
+      "official_url": "https://www.au.bank.in/premium-banking/credit-cards/traverse-credit-card"
+    },
+    {
+      "card_id": "511d69b0-5a62-58b6-9c18-3912a51d3fd2",
+      "issuer": "Axis Bank",
+      "card_name": "Axis Bank Ace Credit Card",
+      "joining_fee": 499.0,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "ACE Credit Card: 5% Cashback on Bills, Lounge Access & Dining Offers | Axis Bank",
+        "Enjoy 4 complimentary lounge visits per calendar year at select domestic airports with your ACE credit card. For list of airports and detailed terms and conditions,",
+        "Lounge visits (4 per year) | - | - | 4,000"
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card"
+    },
+    {
+      "card_id": "aa1d37d4-3593-5ff3-9e09-0da44c6a6a08",
+      "issuer": "Axis Bank",
+      "card_name": "Axis Bank Magnus Credit Card",
+      "joining_fee": null,
+      "annual_fee": 12500.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Avail unlimited complimentary international lounge visits and 4 additional guest visits per card anniversary year with the priority pass card"
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card"
+    },
+    {
+      "card_id": "ff10073d-c534-5dff-836a-acc5abfd86b2",
+      "issuer": "Axis Bank",
+      "card_name": "Axis Bank My Zone Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Domestic Airport Lounge Access 4 | | 2,000"
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-my-zone-credit-card"
+    },
+    {
+      "card_id": "85348405-9855-5cd3-a1b3-682d3412c5e4",
+      "issuer": "Axis Bank",
+      "card_name": "Axis Bank Rewards Credit Card",
+      "joining_fee": 1000.0,
+      "annual_fee": 1000.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Enjoy 2 complimentary lounge access per quarter at select domestic airports with your",
+        "Based on assumption that customer visits lounge 2 times a quarter. Cost of lounge is assumed at ₹1,500",
+        "When you make purchases with a Rewards Credit Card, you can earn rewards which shall help you save money and gain other benefits. Earn welcome benefit, milestone, membership benefits and complimentary lounge access with Axis Bank's"
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/rewards-credit-card"
+    },
+    {
+      "card_id": "4e4404ed-3329-5ca7-9c8e-abfd2f7fea28",
+      "issuer": "Axis Bank",
+      "card_name": "Indianoil Premium Credit Card",
+      "joining_fee": 1000.0,
+      "annual_fee": 1000.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Enjoy 2 complimentary lounge access per quarter at select domestic airports with your IndianOil Axis Bank Premium Credit Card",
+        "Based on assumption that customer visits lounge 2 times a quarter. Cost of lounge is assumed at ₹1,500"
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/indianoil-premium-credit-card"
+    },
+    {
+      "card_id": "7c53a81a-34f9-5686-a413-3e47c70cbe23",
+      "issuer": "Axis Bank",
+      "card_name": "Lic Axis Bank RUPAY Credit Card",
+      "joining_fee": 0.0,
+      "annual_fee": 0.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Enjoy 8 complimentary lounge visits per calendar year at select domestic airports with your LIC Axis Bank Signature Credit Card."
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/lic-axis-bank-rupay-credit-card"
+    },
+    {
+      "card_id": "03233759-d081-5b27-b44a-e1e0509a54fa",
+      "issuer": "Axis Bank",
+      "card_name": "Lic Axis Bank Signature Credit Card",
+      "joining_fee": 0.0,
+      "annual_fee": 0.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Enjoy 8 complimentary lounge visits per calendar year at select domestic airports with your LIC Axis Bank Signature Credit Card."
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/lic-axis-bank-signature-credit-card"
+    },
+    {
+      "card_id": "372d430d-1262-5c69-8e5d-3e0cd8a1983f",
+      "issuer": "Axis Bank",
+      "card_name": "My Wings Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Complimentary airport lounge access* | - | 4,000 |"
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/my-wings-credit-card"
+    },
+    {
+      "card_id": "f831218c-bba0-53cc-b5f5-c2522f339bcc",
+      "issuer": "Axis Bank",
+      "card_name": "Privilege Easy Credit Card",
+      "joining_fee": 1500.0,
+      "annual_fee": 1500.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "This is based on the assumption that the customer visits the lounge once every quarter. The cost for a lounge visit is assumed at ₹1500"
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/privilege-easy-credit-card"
+    },
+    {
+      "card_id": "750403e1-5f7e-5f90-bdfe-d738f948d448",
+      "issuer": "Axis Bank",
+      "card_name": "RUPAY Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Enjoy complimentary airport lounge access* (4 times per year)"
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/rupay-credit-card"
+    },
+    {
+      "card_id": "b04362e6-23a6-5e74-bc89-1575fd3ef9b0",
+      "issuer": "Axis Bank",
+      "card_name": "Signature Credit Card With Lifestyle Benefits",
+      "joining_fee": 5000.0,
+      "annual_fee": 3000.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "The Signature Credit Card you can get 15% discount on dining as benefits of Signature Credit Card. Complimentary access to airport lounges with the Signature Credit Card.",
+        "This is based on the assumption that the customer visits the lounge once every 6 months. The cost for a lounge visit is assumed at ₹ 800"
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/signature-credit-card-with-lifestyle-benefits"
+    },
+    {
+      "card_id": "9423fb06-8a13-527c-93d8-e972fa11e384",
+      "issuer": "Axis Bank",
+      "card_name": "Titanium Smart Traveler Credit Card",
+      "joining_fee": 250.0,
+      "annual_fee": 100.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "With effect from May 1, 2013, Complimentary MasterCard Airport Lounge Access programme will not be applicable for Titanium Credit Cards."
+      ],
+      "official_url": "https://www.axis.bank.in/cards/credit-card/titanium-smart-traveler-credit-card"
+    },
+    {
+      "card_id": "5489c9db-5241-5d65-9914-83ccc0c87c48",
+      "issuer": "HDFC Bank",
+      "card_name": "6e Rewards IndiGo Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Does the 6E Rewards card have lounge access?",
+        "As of now, the 6E Rewards-IndiGo HDFC Bank Credit Card doesn't offer complimentary domestic airport lounge access. However, the card provides an array of other benefits, including exclusive dining privileges, discounted convenience fees on IndiGo tickets, and exciting Mastercard offers across travel, dining, shopping, and more."
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/6e-rewards-indigo-credit-card"
+    },
+    {
+      "card_id": "b212aca1-2c35-5b6f-b23d-a14582a6440a",
+      "issuer": "HDFC Bank",
+      "card_name": "Add On Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "5. Lounge access entitlements will be shared between primary and add-on"
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/add-on-card"
+    },
+    {
+      "card_id": "f2a89282-bb24-55a5-a669-bed2ac25938b",
+      "issuer": "HDFC Bank",
+      "card_name": "BizBlack Metal Edition Credit Card",
+      "joining_fee": 10000.0,
+      "annual_fee": 10000.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "“Active Cardholder” defined as Card holder who have done min. 1 online/In-store transaction in last month. Active Cardholder will get unlimited lounge access for current month.",
+        "Active Cardholders can enjoy Unlimited lounge access from 5th of the current month.",
+        "Unlimited airport lounge access to 1,000+ lounges globally for primary and add-on cardholders (only for active cards)."
+      ],
+      "official_url": "https://www.hdfc.bank.in/business-credit-cards/biz-black-credit-card"
+    },
+    {
+      "card_id": "4bc81a18-4349-56a0-a4fe-35fba0c9855c",
+      "issuer": "HDFC Bank",
+      "card_name": "Diners Club Black Metal Edition Credit Card",
+      "joining_fee": 10000.0,
+      "annual_fee": 10000.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Unlimited lounge access to 1,300+ lounges in India and abroad for primary and add-on card members.",
+        "Unlimited Airport lounge access to 1300+ Lounges in India and worldwide for primary and add-on card members"
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card"
+    },
+    {
+      "card_id": "b468ffa5-5a3b-5bb2-aa61-c276b9a87c36",
+      "issuer": "HDFC Bank",
+      "card_name": "Diners Club Miles Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "6 complimentary lounge access annually and access to concierge services."
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/diners-club-miles-credit-card"
+    },
+    {
+      "card_id": "edf13d74-2c59-58fc-8300-f80b8ba434c0",
+      "issuer": "HDFC Bank",
+      "card_name": "Diners Club Rewardz Credit Card",
+      "joining_fee": 1000.0,
+      "annual_fee": 1000.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "The Diners Club Rewardz Card provides unlimited airport lounge access to ​​1,000 plus lounges in India for both primary and add-on card members*."
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/diners-club-rewardz-credit-card"
+    },
+    {
+      "card_id": "a18faa9b-2d6b-5aea-ab3b-c7b07ce8b3f1",
+      "issuer": "HDFC Bank",
+      "card_name": "Doctors Regalia Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Use Priority Pass to avail up to 6 Complimentary Lounge Access per calendar year, outside India.",
+        "Using Priority Pass, you and your add on member can together avail up to 6 Complimentary Lounge Access per calendar year, outside India.",
+        "Yes, the Doctor's Regalia Credit Card provides lounge access privileges. You can enjoy unlimited airport lounge access to 1000 plus lounges in India for both primary and add-on card members."
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/doctors-regalia-credit-card"
+    },
+    {
+      "card_id": "b77ad0c8-75bb-5fc9-8aa5-8828f1bd3b22",
+      "issuer": "HDFC Bank",
+      "card_name": "Doctors Superia Credit Card",
+      "joining_fee": 1000.0,
+      "annual_fee": 1000.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Yes, the Doctor's Superia Card provides unlimited airport lounge access to 1,000 plus lounges in India for both primary and add-on card members."
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/doctors-superia-credit-card"
+    },
+    {
+      "card_id": "06aa02c6-cabf-5657-8379-66ca0a2dc646",
+      "issuer": "HDFC Bank",
+      "card_name": "Harley Davidson Diners Club Credit Card",
+      "joining_fee": 2500.0,
+      "annual_fee": 2500.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "2 Complimentary Airport lounge access every calendar quarter worldwide",
+        "2 Complimentary Airport lounge access worldwide for primary and add-on card members."
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/harley-davidson-diners-club-credit-card"
+    },
+    {
+      "card_id": "c4ecc1b7-0f36-5727-b712-e1cf3a2366b9",
+      "issuer": "HDFC Bank",
+      "card_name": "Hog Diners Club Credit Card",
+      "joining_fee": 10000.0,
+      "annual_fee": 10000.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Unlimited Airport lounge access to 1000+ Lounges in India and worldwide for primary and add-on card members"
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/hog-diners-club-credit-card"
+    },
+    {
+      "card_id": "18223726-54de-59ec-b734-0f7890fd994e",
+      "issuer": "HDFC Bank",
+      "card_name": "Intermiles Diners Club Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Unlimited airport lounge access to 1,000+ lounges in India via Exclusive Lounge Program."
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/intermiles-diners-club-credit-card"
+    },
+    {
+      "card_id": "a3be33ed-2965-505f-a1c7-48afade44c37",
+      "issuer": "HDFC Bank",
+      "card_name": "Intermiles Platinum Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "8 complimentary visits per year, 2 per quarter through the VISA Lounge Program,",
+        "8 complimentary visits per year, 2 per quarter through the MasterCard Lounge Program.",
+        "enables you to access select domestic airport lounges in India up to 8 times a year, or twice per quarter. Enjoy a luxurious airport experience with complimentary lounge access."
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/intermiles-platinum-credit-card"
+    },
+    {
+      "card_id": "09b60964-6170-569b-9637-3d4549553630",
+      "issuer": "HDFC Bank",
+      "card_name": "Intermiles Signature Credit Card",
+      "joining_fee": 2500.0,
+      "annual_fee": 2500.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Lounge visits within India using a Priority Pass are charged at US $27 + GST as applicable per person per visit.",
+        "Lounge Visits outside India exceeding the complimentary visits charged at US $27 + GST as applicable per person per visit."
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/intermiles-signature-credit-card"
+    },
+    {
+      "card_id": "d7d01760-1598-5829-94e7-c13bc3eb46f2",
+      "issuer": "HDFC Bank",
+      "card_name": "International Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "12 Complimentary Lounge Access"
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/international-credit-card"
+    },
+    {
+      "card_id": "ab4dc92d-439a-5499-b946-7e426bee1372",
+      "issuer": "HDFC Bank",
+      "card_name": "Regalia First Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "HDFC Bank Regalia First Credit Card used to offer complimentary airport lounges access as a part of its travel benefits. However, from December 1, 2023, the lounge benefit has been discontinued."
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/regalia-first-credit-card"
+    },
+    {
+      "card_id": "fc5a502f-42e1-5ecc-a64a-613b8860b3e0",
+      "issuer": "HDFC Bank",
+      "card_name": "Visa Signature Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Save up to ₹8,300 yearly on lounge access (Priority Pass, $99 value)."
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/visa-signature-credit-card"
+    },
+    {
+      "card_id": "edbf0385-1714-53ee-b93f-32ca62fee053",
+      "issuer": "HDFC Bank",
+      "card_name": "World Mastercard Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Save up to ₹8,300 yearly on lounge access (Priority Pass, $99 value)."
+      ],
+      "official_url": "https://www.hdfc.bank.in/credit-cards/world-mastercard-credit-card"
+    },
+    {
+      "card_id": "95d76a01-57e7-513e-a8b2-7e52c97ceb2c",
+      "issuer": "HSBC",
+      "card_name": "HSBC Premier Credit Card",
+      "joining_fee": 12000.0,
+      "annual_fee": 20000.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Get lounge access at over 1,400 airports, international travel insurance and worldwide assistance.",
+        "Enjoy unlimited domestic and international airport lounge access for cardholders, plus 8 international guest visits[@lounge-list]"
+      ],
+      "official_url": "https://www.hsbc.bank.in/credit-cards/products/premier/"
+    },
+    {
+      "card_id": "82ab0ee7-4fef-5e81-ba50-fae5dd7d9ac7",
+      "issuer": "HSBC",
+      "card_name": "HSBC Taj Credit Card",
+      "joining_fee": 110000.0,
+      "annual_fee": 110000.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Enjoy exclusive access to The Chambers Lounge, available up to 12 times a year for you and a guest",
+        "Visit the Taj Club Lounge up to 12 times a year"
+      ],
+      "official_url": "https://www.hsbc.bank.in/credit-cards/products/taj/"
+    },
+    {
+      "card_id": "7f4ce23c-daf9-5162-b0a1-aa468343e712",
+      "issuer": "HSBC",
+      "card_name": "RuPay Cashback Card",
+      "joining_fee": 499.0,
+      "annual_fee": 499.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "10 airport lounge visits",
+        "Get up to 2 complimentary local visits per quarter and 2 international visits per year[@rupay-cashback-lounge-list]."
+      ],
+      "official_url": "https://www.hsbc.bank.in/credit-cards/products/rupay-cashback-credit-card/"
+    },
+    {
+      "card_id": "ec8fddad-623b-5740-a9f9-afe41e92c4af",
+      "issuer": "HSBC",
+      "card_name": "Smart Value Credit Card",
+      "joining_fee": 0,
+      "annual_fee": 0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Airport lounge/Air-Dine terms and conditions (PDF, 191KB)",
+        "Airport lounge/Air-Dine terms and conditions (PDF, 191KB) Download"
+      ],
+      "official_url": "https://www.hsbc.bank.in/credit-cards/products/smart-value/"
+    },
+    {
+      "card_id": "e3272732-5828-5e6d-992d-4ad29626c92d",
+      "issuer": "ICICI Bank",
+      "card_name": "Documents Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "9. Lounge Access"
+      ],
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/documents"
+    },
+    {
+      "card_id": "a9e7c09a-e820-58aa-92fe-1aee6dfdf708",
+      "issuer": "ICICI Bank",
+      "card_name": "Emeralde Credit Card",
+      "joining_fee": 12000.0,
+      "annual_fee": 12000.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "The Emeralde Credit Card is an ideal Card for people who enjoy a luxurious lifestyle. You get unlimited international and domestic lounge access for the primary Cardholder, a shopping voucher from TATA CLiQ worth ₹5,000 (only American Express Cardholders) and ICICI Bank reward points."
+      ],
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-credit-card"
+    },
+    {
+      "card_id": "81b63b93-976e-55c3-b2df-1a48759b0c9a",
+      "issuer": "ICICI Bank",
+      "card_name": "MakeMyTrip Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "The MakeMyTrip ICICI Bank Platinum Credit Card offers a range of travel benefits, including a myCash benefit worth ₹500. Cardholders receive a holiday voucher worth ₹3,000 and complimentary domestic airport and railway lounge access. The nominal joining fee for this Card is ₹500 and you can avail benefits worth up to ₹20,000 (T&Cs apply).",
+        "The MakeMyTrip ICICI Bank Credit Card stands out with its unlimited myCash rewards that never expire and the ability to earn up to 6% myCash on MakeMyTrip bookings and 1% myCash on other retail purchases. It also provides complimentary lounge access at both domestic and international airports. The Card includes benefits like discounted movie tickets, a minimal joining fee of ₹999, and a one-year MMTBLACK Gold Membership, among other perks."
+      ],
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/makemytrip"
+    },
+    {
+      "card_id": "f24c9fb0-e599-54b2-952a-1b57cbe73055",
+      "issuer": "ICICI Bank",
+      "card_name": "Parakram Cards",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "The Credit Card has 2 variants - ICICI Bank Parakram Credit Card and ICICI Bank Parakram Select Credit Card. They offer exclusive benefits like complimentary Domestic lounge access, Personal and Air Accident Insurance and a fuel surcharge waiver. Reward Points accumulated can be used for groceries, department stores and Canteen Stores Department (CSD) purchases."
+      ],
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/parakram-cards"
+    },
+    {
+      "card_id": "df5636f3-9e78-5bfa-84ba-33ee23060029",
+      "issuer": "ICICI Bank",
+      "card_name": "Pre Approved Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "A Pre-Approved ICICI Bank Credit Card offers a range of lifestyle, travel and security benefits. You can enjoy attractive discounts on shopping, dining and movies, along with complimentary access to airport lounges and fuel surcharge waivers. The card also allows you to earn ICICI Bank reward points, access 24/7 concierge services, etc. Additionally, the card’s advanced chip technology ensures enhanced security, protecting you against fraud and unauthorised transactions."
+      ],
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/pre-approved-credit-card"
+    },
+    {
+      "card_id": "a17a5995-4b12-5afc-8fec-1219f28613c5",
+      "issuer": "IDFC FIRST Bank",
+      "card_name": "Reward Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Enjoy 4 complimentary railway lounge visits across India every quarter"
+      ],
+      "official_url": "https://www.idfcfirst.bank.in/credit-card/reward-credit-card"
+    },
+    {
+      "card_id": "70d2e621-ba87-56ea-8b61-13faf343410a",
+      "issuer": "IndusInd Bank",
+      "card_name": "Club Vistara Explorer Credit Card (Discontinued)",
+      "joining_fee": 40000.0,
+      "annual_fee": 10000.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Priority Pass membership is complimentary for all Club Vistara IndusInd Bank Explorer Credit Cardholders. Usage charges of USD 27 for visits by Primary Cardholder to any lounge outside India shall not be waived off for more than 4 Lounge visits in each calendar quarter.",
+        "Usage charges of upto USD 35 for visits of Primary Cardholders to any lounge within India shall not be waived off.",
+        "Usage charges of upto USD 35 for visits of guests of Cardholders to any lounge within or outside India shall not be waived off.",
+        "In addition to VIP access at 600+ airport lounges around the world as part of the Priority Pass Programme, you also enjoy special waivers on lounge usage charges outside India with Travel Plus.",
+        "Travel Plus | Yes | Maximum of 8 lounge usage/year of value $27 | Rs 5,000 per annum wef 15th Oct 2013 | Rs 12,960 approximately"
+      ],
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/club-vistara-indusInd-bank-explorer-credit-card.html"
+    },
+    {
+      "card_id": "8bfb2811-0fef-554f-8b8d-2882f792e8f8",
+      "issuer": "IndusInd Bank",
+      "card_name": "Iconia Amex Credit Card (Discontinued)",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "You already have access to over 600 VIP airport lounges around the world as part of the Priority Pass Program. With the Travel Plus Program, you also enjoy special waivers on lounge usage charges outside India.",
+        "Travel Plus | Yes | Maximum of 8 lounge usage/yr of value USD 27 | Rs 5000 per annum w.e.f. 15th Oct 2013 | Rs 12,960 approximately"
+      ],
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/iconia-amex-credit-card.html"
+    },
+    {
+      "card_id": "367dea6f-3ce2-5402-bd5c-ac632fa102b7",
+      "issuer": "IndusInd Bank",
+      "card_name": "Iconia Visa Credit Card (Discontinued)",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "The Travel Plus programme is offered at an annual fee of Rs 5,000 where lounge usage charges of $27 are waived for a maximum of 8 international travels per year."
+      ],
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/iconia-visa-credit-card.html"
+    },
+    {
+      "card_id": "236e50ac-0d97-582f-a89e-6dd5173a049c",
+      "issuer": "IndusInd Bank",
+      "card_name": "InterMiles Odyssey Amex Credit Card (Discontinued)",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Travel Plus | Yes | Maximum of 8 lounge usage/yr of value $27 | Rs 5000 per annum w.e.f. 15th Oct 2013 | Rs 12,960 (approx)",
+        "13 | Mumbai | Oasis lounge | Domestic",
+        "14 | Pune | Bird Lounge | Domestic",
+        "Complimentary lounge access | 8,000"
+      ],
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/intermiles-odyssey-amex-credit-card.html"
+    },
+    {
+      "card_id": "3eea39cb-e531-50b7-867c-618c531ed2a2",
+      "issuer": "IndusInd Bank",
+      "card_name": "InterMiles Odyssey Visa Credit Card (Discontinued)",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Travel Plus | Yes | Maximum of 8 lounge usage/yr of value $27 | Rs 5000 per annum w.e.f. 15th Oct 2013 | Rs 12,960 (approx)",
+        "Complimentary lounge access | 8,000"
+      ],
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/intermiles-odyssey-visa-credit-card.html"
+    },
+    {
+      "card_id": "3a8e2adf-321d-5396-86f8-fd932b2d5e43",
+      "issuer": "IndusInd Bank",
+      "card_name": "InterMiles Voyage Amex Credit Card (Discontinued)",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "You already have access to over 600 VIP airport lounges around the world as part of the Priority Pass program. With the Travel Plus program, you can also enjoy special waivers on lounge usage charges outside India. Now isn’t that something exciting!",
+        "Travel Plus | Yes | Maximum of 8 lounge usage/yr of value $27 | Rs 5000 per annum w.e.f. 15th Oct 2013 | Approx. Rs 12,960",
+        "12 | Pune | Bird Lounge | Domestic",
+        "Complimentary lounge access | 8,000"
+      ],
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/intermiles-voyage-amex-credit-card.html"
+    },
+    {
+      "card_id": "3522adfc-3480-5bff-ae34-df928054e69d",
+      "issuer": "IndusInd Bank",
+      "card_name": "Intermiles Voyage Visa Credit Card (Discontinued)",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [
+        "Priority Pass"
+      ],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "You already have access to over 600 VIP airport lounges around the world as part of the Priority Pass program. With the Travel Plus program, you can also enjoy special waivers on lounge usage charges outside India. Now isn’t that something exciting!",
+        "Travel Plus | Yes | Maximum of 8 lounge usage/yr of value $27 | Rs 5000 per annum w.e.f. 15th Oct 2013 | Approx. Rs 12,960"
+      ],
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/intermiles-voyage-visa-credit-card.html"
+    },
+    {
+      "card_id": "3ed31b86-bf7a-5c17-a4f4-ef54abae35dd",
+      "issuer": "IndusInd Bank",
+      "card_name": "Legend Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "March 2025, Lounge Access feature will be discontinued."
+      ],
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/legend-credit-card.html"
+    },
+    {
+      "card_id": "ac635b42-406d-588c-ab74-ddee6a357d21",
+      "issuer": "IndusInd Bank",
+      "card_name": "Pioneer Private",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Unlimited Domestic & International Airport Lounge Access for both you and your loved ones, the primary and add-on cardholders. Also, live it up at international destinations with 12 Guest Visits at international airport lounges.",
+        "Unlimited international and domestic airport lounge access for primary and add-on cardholders along with complimentary 12 guest visits at airport lounge outside India"
+      ],
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/pioneer-private.html"
+    },
+    {
+      "card_id": "3c2fd868-92bb-57e0-826b-66fa8bae6e58",
+      "issuer": "IndusInd Bank",
+      "card_name": "Poonawalla Fincorp IndusInd Bank eLITE RuPay Credit Card (Discontinued)",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "RuPay Exclusive Lounge Access at DEL T3 Terminal"
+      ],
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/poonawalla-platinum-rupay-credit-card.html"
+    },
+    {
+      "card_id": "2835a045-d03f-5014-9255-44038fefb9fc",
+      "issuer": "IndusInd Bank",
+      "card_name": "Signature Visa Credit Card (Discontinued)",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "For the busy traveller, we have an exclusive travel assist program – Travel Plus. Along with access to 600+ VIP lounges across the world, you can enjoy special waivers on lounge charges outside India.",
+        "Travel Plus | Yes | Maximum of 8 lounge usage/yr of value $27 | ₹ 5,000 per annum w.e.f. 15 th Oct 2013 | Approx. ₹ 12,960",
+        "On every primary card, you can get up to 2 complimentary lounge visits per quarter."
+      ],
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/signature-visa-credit-card.html"
+    },
+    {
+      "card_id": "2ed485a1-0678-5106-a805-7d5f92f2d044",
+      "issuer": "Kotak Mahindra Bank",
+      "card_name": "Corporate Credit Card",
+      "joining_fee": 0.0,
+      "annual_fee": 0.0,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Domestic Lounge Access | 2 complimentary visits every quarter | Click Here | Present your Credit Card"
+      ],
+      "official_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/corporate-credit-card.html"
+    },
+    {
+      "card_id": "a7989599-078a-5544-a566-3232bbb2954e",
+      "issuer": "Kotak Mahindra Bank",
+      "card_name": "Corporate Gold Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Get 8 annual complimentary domestic Airport Lounge visits"
+      ],
+      "official_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/corporate-gold-card.html"
+    },
+    {
+      "card_id": "812b9eaf-c828-5544-b947-fa3b8d589ccc",
+      "issuer": "Kotak Mahindra Bank",
+      "card_name": "NRI Royal Signature Credit Card",
+      "joining_fee": null,
+      "annual_fee": null,
+      "domestic_lounge_visits": null,
+      "international_lounge_visits": null,
+      "lounge_networks": [],
+      "lounge_spend_status": "check_terms",
+      "lounge_spend_requirement": null,
+      "evidence": [
+        "Airport Lounge Access : Get 2 complimentary visits every quarter to select lounges in India. Enjoy benefits such as gourmet meal, comfortable seating, widescreen TVs, newspaper and magazines, free Wi-Fi."
+      ],
+      "official_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/nri-royale-signature-card.html"
+    }
+  ]
+}

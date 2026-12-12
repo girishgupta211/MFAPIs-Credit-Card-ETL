@@ -1,6 +1,7 @@
 import argparse
 from datetime import datetime, timezone
 import heapq
+import hmac
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from itertools import combinations
 import json
@@ -14,15 +15,19 @@ from urllib.parse import parse_qs, unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CARDS_PATH = ROOT / "data" / "cards.json"
 DEFAULT_CHANGELOG_PATH = ROOT / "docs" / "data" / "changelog.json"
+DEFAULT_TRANSFERS_PATH = ROOT / "docs" / "data" / "transfers.json"
+FALLBACK_TRANSFERS_PATH = ROOT / "data" / "transfers.json"
+REVIEW_UI_PATH = Path(__file__).resolve().parent / "review_ui.html"
 DEFAULT_CACHE_SECONDS = 300.0
 MAX_STACK_CANDIDATES = 24
+MAX_REQUEST_BODY_BYTES = 1_048_576
 
 _ENV_LOCK = threading.Lock()
 
 CORS_HEADERS = {
     "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Methods": "GET, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
 }
 
 SPEND_CATEGORIES = ("online", "upi", "dining", "travel", "fuel", "utilities", "forex")
@@ -899,6 +904,257 @@ def _optimize_wallet_stacks(scored_pairs, monthly_spends, max_cards=3, top=5):
     }
 
 
+TRANSFER_PARTNER_PATTERNS = (
+    ("Air India Maharaja Club", "airline", re.compile(r"\b(?:air\s*india|maharaja\s*(?:club|points?))\b", re.IGNORECASE)),
+    ("Singapore Airlines KrisFlyer", "airline", re.compile(r"\b(?:krisflyer|singapore\s*airlines?)\b", re.IGNORECASE)),
+    ("IndiGo BluChip", "airline", re.compile(r"\b(?:indigo|bluchip|6e\s*rewards?)\b", re.IGNORECASE)),
+    ("Emirates Skywards", "airline", re.compile(r"\b(?:emirates(?:\s*skywards)?|skywards)\b", re.IGNORECASE)),
+    ("Etihad Guest", "airline", re.compile(r"\betihad(?:\s*guest)?\b", re.IGNORECASE)),
+    ("Avios (British Airways / Qatar)", "airline", re.compile(r"\b(?:avios|british\s*airways|qatar\s*airways|privilege\s*club)\b", re.IGNORECASE)),
+    ("Club Vistara", "airline", re.compile(r"\b(?:club\s*vistara|cv\s*points?)\b", re.IGNORECASE)),
+    ("SpiceJet SpiceClub", "airline", re.compile(r"\b(?:spicejet|spiceclub)\b", re.IGNORECASE)),
+    ("Flying Blue", "airline", re.compile(r"\b(?:flying\s*blue|air\s*france|klm)\b", re.IGNORECASE)),
+    ("Turkish Miles&Smiles", "airline", re.compile(r"\b(?:turkish\s*airlines?|miles\s*&\s*smiles)\b", re.IGNORECASE)),
+    ("United MileagePlus", "airline", re.compile(r"\b(?:united\s*airlines?|mileageplus)\b", re.IGNORECASE)),
+    ("Air Canada Aeroplan", "airline", re.compile(r"\b(?:air\s*canada|aeroplan)\b", re.IGNORECASE)),
+    ("Cathay Asia Miles", "airline", re.compile(r"\b(?:cathay|asia\s*miles)\b", re.IGNORECASE)),
+    ("JAL Mileage Bank", "airline", re.compile(r"\b(?:japan\s*airlines?|jal\s*mileage)\b", re.IGNORECASE)),
+    ("InterMiles", "loyalty", re.compile(r"\bintermiles\b", re.IGNORECASE)),
+    ("Marriott Bonvoy", "hotel", re.compile(r"\b(?:marriott(?:\s*bonvoy)?|bonvoy)\b", re.IGNORECASE)),
+    ("Accor Live Limitless (ALL)", "hotel", re.compile(r"\b(?:accor(?:\s*live\s*limitless)?)\b", re.IGNORECASE)),
+    ("Taj InnerCircle / NeuPass", "hotel", re.compile(r"\b(?:taj\s*(?:innercircle|hotels?|experiences?)|hsbc\s*taj)\b", re.IGNORECASE)),
+    ("ITC Green Points", "hotel", re.compile(r"\b(?:itc\s*(?:hotels?|green\s*points?|club\s*itc))\b", re.IGNORECASE)),
+    ("Hilton Honors", "hotel", re.compile(r"\bhilton(?:\s*honors)?\b", re.IGNORECASE)),
+    ("IHG One Rewards", "hotel", re.compile(r"\bihg(?:\s*one\s*rewards?)?\b", re.IGNORECASE)),
+)
+
+TRANSFER_RATIO_RE = re.compile(
+    r"\b(\d+(?:\.\d+)?)\s*:\s*(\d+(?:\.\d+)?)\b|"
+    r"\b(\d+(?:\.\d+)?)\s*(?:reward\s*)?(?:points?|miles?)\s*(?:=|equals?|to)\s*(\d+(?:\.\d+)?)\s*(?:partner\s*)?(?:points?|miles?|avios|krisflyer|maharaja)\b",
+    re.IGNORECASE,
+)
+
+
+def _extract_verified_ratio(text):
+    match = TRANSFER_RATIO_RE.search(str(text or ""))
+    if not match:
+        return None
+    if match.group(1) and match.group(2):
+        return f"{match.group(1)}:{match.group(2)}"
+    if match.group(3) and match.group(4):
+        return f"{match.group(3)}:{match.group(4)}"
+    return None
+
+
+def _compute_transfers_from_cards(cards):
+    """Compute a verified airline/hotel transfer-partner catalog dynamically from loaded cards."""
+    try:
+        from pipeline.transfer_partners import build_transfer_and_lounge_data
+
+        res = build_transfer_and_lounge_data(cards)
+        if isinstance(res, dict):
+            return res
+    except Exception:
+        pass
+
+    partner_map = {}
+    cards_out = []
+
+    for card in cards:
+        matched_partners = {}
+
+        # 1) Prefer explicit structured transfer_partners on the card if present
+        for entry in card.get("transfer_partners") or []:
+            if isinstance(entry, dict) and entry.get("partner"):
+                pname = str(entry["partner"]).strip()
+                ptype = str(entry.get("partner_type") or entry.get("type") or "loyalty")
+                ratio = entry.get("ratio")
+                ev = [str(x) for x in _as_list(entry.get("evidence")) if x]
+                matched_partners[pname] = {
+                    "partner": pname,
+                    "partner_type": ptype,
+                    "ratio": ratio,
+                    "evidence": ev,
+                }
+
+        # 2) Extract verified text mentions from card disclosures (never guessing ratios)
+        snippets = []
+        if card.get("card_name"):
+            snippets.append(str(card["card_name"]))
+        for key in ("reward_notes", "welcome_benefits", "milestone_benefits"):
+            for item in card.get(key) or []:
+                snippets.append(str(item))
+        for b in card.get("benefits") or []:
+            if isinstance(b, dict) and b.get("benefit_description"):
+                snippets.append(str(b["benefit_description"]))
+        for r in card.get("rewards") or []:
+            if isinstance(r, dict):
+                txt = " ".join(x for x in (r.get("spend_category"), r.get("evidence")) if x)
+                if txt:
+                    snippets.append(txt)
+        for m in card.get("merchant_offers") or []:
+            if isinstance(m, dict) and m.get("description"):
+                snippets.append(str(m["description"]))
+
+        for pname, ptype, pattern in TRANSFER_PARTNER_PATTERNS:
+            ev_lines = []
+            ratio = None
+            for line in snippets:
+                if pattern.search(line):
+                    clean_line = " ".join(line.split())
+                    if len(clean_line) > 220:
+                        clean_line = clean_line[:217].rstrip() + "..."
+                    if clean_line not in ev_lines and len(ev_lines) < 3:
+                        ev_lines.append(clean_line)
+                    if ratio is None:
+                        ratio = _extract_verified_ratio(clean_line)
+            if ev_lines:
+                existing = matched_partners.get(pname)
+                if existing is None:
+                    matched_partners[pname] = {
+                        "partner": pname,
+                        "partner_type": ptype,
+                        "ratio": ratio,
+                        "evidence": ev_lines,
+                    }
+                else:
+                    if existing.get("ratio") is None and ratio is not None:
+                        existing["ratio"] = ratio
+                    for line in ev_lines:
+                        if line not in existing["evidence"] and len(existing["evidence"]) < 3:
+                            existing["evidence"].append(line)
+
+        if not matched_partners:
+            continue
+
+        partner_list = sorted(matched_partners.values(), key=lambda x: x["partner"])
+        cards_out.append(
+            {
+                "card_id": card.get("card_id"),
+                "issuer": card.get("issuer"),
+                "card_name": card.get("card_name"),
+                "annual_fee": card.get("annual_fee"),
+                "reward_point_value_inr": card.get("reward_point_value_inr"),
+                "official_url": card.get("official_url"),
+                "partners": partner_list,
+            }
+        )
+
+        for pinfo in partner_list:
+            pname = pinfo["partner"]
+            bucket = partner_map.setdefault(
+                pname,
+                {
+                    "partner": pname,
+                    "partner_type": pinfo["partner_type"],
+                    "cards": [],
+                },
+            )
+            bucket["cards"].append(
+                {
+                    "card_id": card.get("card_id"),
+                    "issuer": card.get("issuer"),
+                    "card_name": card.get("card_name"),
+                    "annual_fee": card.get("annual_fee"),
+                    "ratio": pinfo["ratio"],
+                    "evidence": pinfo["evidence"],
+                    "official_url": card.get("official_url"),
+                }
+            )
+
+    partners_out = []
+    for pname in sorted(partner_map):
+        entry = partner_map[pname]
+        entry["card_count"] = len(entry["cards"])
+        partners_out.append(entry)
+
+    return {
+        "generated_at": _utc_now(),
+        "source": "computed",
+        "total_cards_evaluated": len(cards),
+        "cards_with_partners": len(cards_out),
+        "total_partners": len(partners_out),
+        "partners": partners_out,
+        "cards": cards_out,
+    }
+
+
+def _serialize_ts(val):
+    if val is None:
+        return None
+    if isinstance(val, datetime):
+        return val.isoformat()
+    return str(val)
+
+
+def _compute_review_diff(current_payload, candidate_payload):
+    from pipeline.catalog import CRITICAL_FIELDS
+
+    cur = current_payload or {}
+    cand = candidate_payload or {}
+    tracked = list(CRITICAL_FIELDS) + [
+        "domestic_lounge_visits",
+        "international_lounge_visits",
+        "upi_enabled",
+        "card_network",
+        "card_category",
+        "lounge_spend_requirement",
+    ]
+    critical_set = set(CRITICAL_FIELDS)
+    diff = []
+    for field in tracked:
+        cur_val = cur.get(field)
+        cand_val = cand.get(field)
+        if cur_val != cand_val:
+            diff.append(
+                {
+                    "field": field,
+                    "current": cur_val,
+                    "candidate": cand_val,
+                    "critical": field in critical_set,
+                }
+            )
+    return diff
+
+
+def _normalize_review_overrides(raw_overrides):
+    from pipeline.catalog import AGE_FIELDS, NUMERIC_FIELDS, parse_cli_overrides
+
+    if raw_overrides is None or raw_overrides == {} or raw_overrides == []:
+        return None
+    if isinstance(raw_overrides, list):
+        return parse_cli_overrides(raw_overrides)
+    if not isinstance(raw_overrides, dict):
+        raise ValueError("overrides must be a JSON object or list of FIELD=VALUE strings")
+
+    parsed = {}
+    for key, val in raw_overrides.items():
+        k = str(key).strip()
+        if not k:
+            raise ValueError("override field name cannot be empty")
+        if val is None:
+            parsed[k] = None
+        elif isinstance(val, str):
+            raw_val = val.strip()
+            if raw_val.lower() in {"null", "none"}:
+                parsed[k] = None
+            elif k in NUMERIC_FIELDS:
+                parsed[k] = float(raw_val.replace(",", ""))
+            elif k in AGE_FIELDS:
+                parsed[k] = int(raw_val)
+            elif k in {"fee_options", "eligibility_rules", "rewards"}:
+                parsed[k] = json.loads(raw_val)
+            else:
+                parsed[k] = raw_val
+        elif k in NUMERIC_FIELDS:
+            parsed[k] = float(val)
+        elif k in AGE_FIELDS:
+            parsed[k] = int(val)
+        else:
+            parsed[k] = val
+    return parsed or None
+
+
 class CatalogAPI:
     def __init__(
         self,
@@ -908,6 +1164,8 @@ class CatalogAPI:
         database_url=None,
         sqlite_path=None,
         cache_seconds=None,
+        transfers_path=None,
+        admin_token=None,
     ):
         explicit_json = cards_path is not None or changelog_path is not None
         use_db_env = _parse_bool(os.environ.get("MFAPIS_API_USE_DB") or "0")
@@ -927,6 +1185,23 @@ class CatalogAPI:
         self._sqlite_path = str(sqlite_path) if sqlite_path is not None else None
         self._database_url = str(database_url).strip() if database_url else None
         self._owned_memory_store = None
+        self._explicit_json = explicit_json
+
+        if admin_token is not None:
+            self._admin_token = str(admin_token).strip() or None
+        else:
+            self._admin_token = (os.environ.get("MFAPIS_ADMIN_TOKEN") or "").strip() or None
+
+        env_transfers = (os.environ.get("MFAPIS_TRANSFERS_PATH") or "").strip() or None
+        if transfers_path is not None:
+            self.transfers_path = Path(transfers_path)
+            self._explicit_transfers_path = True
+        elif env_transfers is not None:
+            self.transfers_path = Path(env_transfers)
+            self._explicit_transfers_path = True
+        else:
+            self.transfers_path = None
+            self._explicit_transfers_path = False
 
         if (
             self._store is None
@@ -1059,48 +1334,89 @@ class CatalogAPI:
                 self._reload()
             return self.cards, self.cards_by_id, self.changelog, self.cached_at
 
-    def handle_request(self, method, path, query_string=""):
+    def _authorize_admin(self, req_headers):
+        if not self._admin_token:
+            return True
+        auth_val = None
+        if isinstance(req_headers, dict):
+            for key, val in req_headers.items():
+                if str(key).lower() == "authorization":
+                    auth_val = str(val or "").strip()
+                    break
+        if not auth_val:
+            return False
+        parts = auth_val.split(None, 1)
+        if len(parts) != 2 or parts[0].lower() != "bearer":
+            return False
+        return hmac.compare_digest(parts[1].strip(), self._admin_token)
+
+    def handle_request(self, method, path, query_string="", headers=None, body=None):
         method = method.upper()
-        headers = dict(CORS_HEADERS)
-        headers["Content-Type"] = "application/json; charset=utf-8"
+        resp_headers = dict(CORS_HEADERS)
+        resp_headers["Content-Type"] = "application/json; charset=utf-8"
 
         if method == "OPTIONS":
-            return 204, headers, None
-        if method != "GET":
-            return 405, headers, {"error": "method not allowed"}
+            return 204, resp_headers, None
 
         parsed = urlsplit(path)
         clean_path = parsed.path.rstrip("/") or "/"
         qs = query_string if query_string else parsed.query
         params = parse_qs(qs, keep_blank_values=False)
 
+        if method == "POST":
+            if clean_path != "/api/v1/admin/review":
+                return 405, resp_headers, {"error": "method not allowed"}
+            if not self._authorize_admin(headers):
+                resp_headers["WWW-Authenticate"] = "Bearer"
+                return 401, resp_headers, {"error": "unauthorized"}
+            try:
+                return self._handle_admin_review(resp_headers, body)
+            except ValueError as exc:
+                return 400, resp_headers, {"error": str(exc)}
+
+        if method != "GET":
+            return 405, resp_headers, {"error": "method not allowed"}
+
         try:
+            if clean_path == "/admin/review":
+                return self._handle_review_ui(resp_headers)
+            if clean_path == "/api/v1/admin/review-queue":
+                if not self._authorize_admin(headers):
+                    resp_headers["WWW-Authenticate"] = "Bearer"
+                    return 401, resp_headers, {"error": "unauthorized"}
+                return 200, resp_headers, self._handle_admin_review_queue()
             if clean_path == "/api/v1/health":
                 cards, _cards_by_id, changelog, cached_at = self._get_snapshot()
-                return 200, headers, self._handle_health(cards, changelog, cached_at)
+                return 200, resp_headers, self._handle_health(cards, changelog, cached_at)
             if clean_path == "/api/v1/cards":
                 cards, _cards_by_id, _changelog, _cached_at = self._get_snapshot()
-                return 200, headers, self._handle_cards(params, cards)
+                return 200, resp_headers, self._handle_cards(params, cards)
             if clean_path.startswith("/api/v1/cards/"):
                 card_id = unquote(clean_path[len("/api/v1/cards/") :])
                 _cards, cards_by_id, _changelog, _cached_at = self._get_snapshot()
-                return self._handle_card_detail(card_id, headers, cards_by_id)
+                return self._handle_card_detail(card_id, resp_headers, cards_by_id)
             if clean_path == "/api/v1/compare":
                 _cards, cards_by_id, _changelog, _cached_at = self._get_snapshot()
-                return self._handle_compare(params, headers, cards_by_id)
+                return self._handle_compare(params, resp_headers, cards_by_id)
             if clean_path == "/api/v1/changelog":
                 cards, _cards_by_id, changelog, _cached_at = self._get_snapshot()
-                return 200, headers, self._handle_changelog(params, cards, changelog)
+                return 200, resp_headers, self._handle_changelog(params, cards, changelog)
             if clean_path == "/api/v1/recommend":
                 cards, _cards_by_id, _changelog, _cached_at = self._get_snapshot()
-                return 200, headers, self._handle_recommend(params, cards)
+                return 200, resp_headers, self._handle_recommend(params, cards)
             if clean_path == "/api/v1/stacks":
                 cards, _cards_by_id, _changelog, _cached_at = self._get_snapshot()
-                return 200, headers, self._handle_stacks(params, cards)
+                return 200, resp_headers, self._handle_stacks(params, cards)
+            if clean_path == "/api/v1/ask":
+                cards, _cards_by_id, _changelog, _cached_at = self._get_snapshot()
+                return self._handle_ask(params, resp_headers, cards)
+            if clean_path == "/api/v1/transfers":
+                cards, _cards_by_id, _changelog, _cached_at = self._get_snapshot()
+                return 200, resp_headers, self._handle_transfers(cards)
         except ValueError as exc:
-            return 400, headers, {"error": str(exc)}
+            return 400, resp_headers, {"error": str(exc)}
 
-        return 404, headers, {"error": "not found"}
+        return 404, resp_headers, {"error": "not found"}
 
     def _first(self, params, key):
         vals = params.get(key)
@@ -1310,6 +1626,169 @@ class CatalogAPI:
             **result,
         }
 
+    def _handle_ask(self, params, resp_headers, cards):
+        from pipeline.assistant import answer_card_query
+
+        q = self._first(params, "q")
+        if not q or not q.strip():
+            return 400, resp_headers, {"error": "missing required query parameter: q"}
+        top = _parse_int(self._first(params, "top") or 5, "top", minimum=1, maximum=50)
+        return 200, resp_headers, answer_card_query(q.strip(), cards, top=top)
+
+    def _resolve_transfers_path(self):
+        if self._explicit_transfers_path:
+            return self.transfers_path
+        if self.backend == "json" and self._explicit_json and self.cards_path is not None:
+            sibling = self.cards_path.parent / "transfers.json"
+            if sibling.exists():
+                return sibling
+            if self.cards_path.resolve() != DEFAULT_CARDS_PATH.resolve():
+                return None
+        if DEFAULT_TRANSFERS_PATH.exists():
+            return DEFAULT_TRANSFERS_PATH
+        if FALLBACK_TRANSFERS_PATH.exists():
+            return FALLBACK_TRANSFERS_PATH
+        return None
+
+    def _handle_transfers(self, cards):
+        path = self._resolve_transfers_path()
+        if path is not None and path.exists():
+            return json.loads(path.read_text(encoding="utf-8"))
+        return _compute_transfers_from_cards(cards)
+
+    def _handle_review_ui(self, resp_headers):
+        if not REVIEW_UI_PATH.exists():
+            return 404, resp_headers, {"error": "review UI template not found"}
+        html_headers = dict(CORS_HEADERS)
+        html_headers["Content-Type"] = "text/html; charset=utf-8"
+        return 200, html_headers, REVIEW_UI_PATH.read_text(encoding="utf-8")
+
+    def _handle_admin_review_queue(self):
+        if self.backend != "database":
+            return {
+                "backend": "json",
+                "items": [],
+                "note": "Configure MFAPIS_API_USE_DB=1 with DATABASE_URL to review live queue",
+            }
+
+        from pipeline.catalog import unpack
+
+        store, should_close = self._open_store()
+        try:
+            rows = store.sql(
+                "SELECT "
+                "h.observation_id, h.entity_id, "
+                "COALESCE(i.name, h.issuer) AS issuer, "
+                "COALESCE(c.card_name, h.card_name) AS card_name, "
+                "h.base_version, h.source_url, h.source_type, "
+                "h.extracted_at AS first_seen_at, h.last_seen_at, "
+                "h.content_hash, h.candidate_hash, h.archive_path, "
+                "h.issues, c.payload AS current_payload, "
+                "h.candidate AS candidate_payload, h.run_id "
+                "FROM mf_history h "
+                "LEFT JOIN mf_cards c ON c.card_id = h.entity_id "
+                "LEFT JOIN mf_issuers i ON i.issuer_id = c.issuer_id "
+                "WHERE h.verification_status = 'flagged' "
+                "ORDER BY h.last_seen_at DESC"
+            ).fetchall()
+        finally:
+            if should_close:
+                store.db.close()
+
+        items = []
+        for row in rows:
+            current_payload = unpack(row[13]) if row[13] is not None else None
+            candidate_payload = unpack(row[14]) if row[14] is not None else {}
+            issues = unpack(row[12]) if row[12] is not None else []
+            items.append(
+                {
+                    "observation_id": str(row[0]),
+                    "card_id": str(row[1]),
+                    "issuer": row[2],
+                    "card_name": row[3],
+                    "base_version": int(row[4]),
+                    "source_url": row[5],
+                    "source_type": row[6],
+                    "first_seen_at": _serialize_ts(row[7]),
+                    "last_seen_at": _serialize_ts(row[8]),
+                    "content_hash": row[9],
+                    "candidate_hash": row[10],
+                    "archive_path": row[11],
+                    "issues": list(issues) if isinstance(issues, list) else [],
+                    "current_payload": current_payload,
+                    "candidate_payload": candidate_payload,
+                    "run_id": str(row[15]) if row[15] is not None else None,
+                    "diff": _compute_review_diff(current_payload, candidate_payload),
+                }
+            )
+
+        return {
+            "backend": "database",
+            "count": len(items),
+            "items": items,
+        }
+
+    def _handle_admin_review(self, resp_headers, raw_body):
+        if self.backend != "database":
+            return (
+                400,
+                resp_headers,
+                {"error": "Configure MFAPIS_API_USE_DB=1 with DATABASE_URL to review live queue"},
+            )
+
+        if isinstance(raw_body, dict):
+            payload = raw_body
+        elif isinstance(raw_body, bytes):
+            if not raw_body.strip():
+                return 400, resp_headers, {"error": "empty JSON request body"}
+            try:
+                payload = json.loads(raw_body.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                return 400, resp_headers, {"error": f"invalid JSON request body: {exc}"}
+        elif isinstance(raw_body, str):
+            if not raw_body.strip():
+                return 400, resp_headers, {"error": "empty JSON request body"}
+            try:
+                payload = json.loads(raw_body)
+            except json.JSONDecodeError as exc:
+                return 400, resp_headers, {"error": f"invalid JSON request body: {exc}"}
+        else:
+            return 400, resp_headers, {"error": "missing JSON request body"}
+
+        if not isinstance(payload, dict):
+            return 400, resp_headers, {"error": "JSON request body must be an object"}
+
+        observation_id = str(payload.get("observation_id") or "").strip()
+        if not observation_id:
+            return 400, resp_headers, {"error": "missing required field: observation_id"}
+
+        decision = str(payload.get("decision") or "").strip().lower()
+        if decision not in {"approve", "reject"}:
+            return 400, resp_headers, {"error": "decision must be 'approve' or 'reject'"}
+
+        overrides = _normalize_review_overrides(payload.get("overrides"))
+        reviewer = str(payload.get("reviewer") or "").strip() or "admin-ui"
+
+        from pipeline.catalog import review
+
+        store, should_close = self._open_store()
+        try:
+            review(store, observation_id, decision, overrides=overrides, reviewer=reviewer)
+        except ValueError as exc:
+            msg = str(exc)
+            status = 404 if "expected a pending flagged observation" in msg else 400
+            return status, resp_headers, {"error": msg}
+        finally:
+            if should_close:
+                store.db.close()
+
+        self.refresh(force=True)
+        return 200, resp_headers, {
+            "status": "ok",
+            "observation_id": observation_id,
+            "decision": decision,
+        }
+
 
 def create_app(
     cards_path=None,
@@ -1318,6 +1797,8 @@ def create_app(
     database_url=None,
     sqlite_path=None,
     cache_seconds=None,
+    transfers_path=None,
+    admin_token=None,
 ):
     return CatalogAPI(
         cards_path=cards_path,
@@ -1326,11 +1807,13 @@ def create_app(
         database_url=database_url,
         sqlite_path=sqlite_path,
         cache_seconds=cache_seconds,
+        transfers_path=transfers_path,
+        admin_token=admin_token,
     )
 
 
-def handle_request(app, method, path, query_string=""):
-    return app.handle_request(method, path, query_string=query_string)
+def handle_request(app, method, path, query_string="", headers=None, body=None):
+    return app.handle_request(method, path, query_string=query_string, headers=headers, body=body)
 
 
 def make_server(
@@ -1342,6 +1825,8 @@ def make_server(
     database_url=None,
     sqlite_path=None,
     cache_seconds=None,
+    transfers_path=None,
+    admin_token=None,
 ):
     app = create_app(
         cards_path=cards_path,
@@ -1350,18 +1835,60 @@ def make_server(
         database_url=database_url,
         sqlite_path=sqlite_path,
         cache_seconds=cache_seconds,
+        transfers_path=transfers_path,
+        admin_token=admin_token,
     )
 
     class RequestHandler(BaseHTTPRequestHandler):
         def _dispatch(self):
-            status, headers, body = app.handle_request(self.command, self.path)
+            req_headers = {key: val for key, val in self.headers.items()}
+            raw_body = None
+            content_length_hdr = self.headers.get("Content-Length")
+            if content_length_hdr:
+                try:
+                    length = int(content_length_hdr)
+                except ValueError:
+                    length = -1
+                if length < 0:
+                    self._write_response(
+                        400,
+                        dict(CORS_HEADERS, **{"Content-Type": "application/json; charset=utf-8"}),
+                        {"error": "invalid Content-Length header"},
+                    )
+                    return
+                if length > MAX_REQUEST_BODY_BYTES:
+                    self._write_response(
+                        413,
+                        dict(CORS_HEADERS, **{"Content-Type": "application/json; charset=utf-8"}),
+                        {"error": "request body too large"},
+                    )
+                    return
+                if length > 0:
+                    raw_body = self.rfile.read(length)
+
+            status, headers, body = app.handle_request(
+                self.command,
+                self.path,
+                headers=req_headers,
+                body=raw_body,
+            )
+            self._write_response(status, headers, body)
+
+        def _write_response(self, status, headers, body):
             self.send_response(status)
             for key, value in headers.items():
                 self.send_header(key, value)
             if body is None:
                 self.end_headers()
                 return
-            payload = json.dumps(body, default=str, ensure_ascii=False).encode("utf-8")
+            if isinstance(body, bytes):
+                payload = body
+            elif isinstance(body, str) and not str(headers.get("Content-Type", "")).startswith(
+                "application/json"
+            ):
+                payload = body.encode("utf-8")
+            else:
+                payload = json.dumps(body, default=str, ensure_ascii=False).encode("utf-8")
             self.send_header("Content-Length", str(len(payload)))
             self.end_headers()
             self.wfile.write(payload)
@@ -1388,14 +1915,16 @@ def make_server(
 
 
 def cli(argv=None):
-    parser = argparse.ArgumentParser(description="Run the MFAPIs read-only REST JSON API server.")
+    parser = argparse.ArgumentParser(description="Run the MFAPIs REST JSON API and admin review server.")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--cards", type=Path, default=None, help="Path to cards.json")
     parser.add_argument("--changelog", type=Path, default=None, help="Path to changelog.json")
+    parser.add_argument("--transfers", type=Path, default=None, help="Path to transfers.json")
     parser.add_argument("--sqlite", type=Path, default=None, help="Path to SQLite catalog database")
     parser.add_argument("--database-url", default=None, help="Database URL (PostgreSQL or sqlite:///)")
     parser.add_argument("--cache-seconds", type=float, default=None, help="Catalog cache TTL in seconds")
+    parser.add_argument("--admin-token", default=None, help="Optional Bearer token for /api/v1/admin/* endpoints")
     args = parser.parse_args(argv)
 
     server = make_server(
@@ -1406,6 +1935,8 @@ def cli(argv=None):
         database_url=args.database_url,
         sqlite_path=args.sqlite,
         cache_seconds=args.cache_seconds,
+        transfers_path=args.transfers,
+        admin_token=args.admin_token,
     )
     print(f"Serving MFAPIs catalog API on http://{args.host}:{args.port}", flush=True)
     try:

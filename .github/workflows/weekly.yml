@@ -100,6 +100,9 @@ jobs:
       - name: Generate data-backed editorial insights
         if: ${{ inputs.review_observation == '' }}
         run: python -m pipeline.insights --input data/cards.json --changelog docs/data/changelog.json --output docs/data/insights.json
+      - name: Generate transfer partner and lounge directory
+        if: ${{ inputs.review_observation == '' }}
+        run: python -m pipeline.transfer_partners --input data/cards.json --output docs/data/transfers.json
       - name: Regenerate static SEO site
         if: ${{ inputs.review_observation == '' }}
         run: python -m pipeline.seo_generator --input data/cards.json --output docs --base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
