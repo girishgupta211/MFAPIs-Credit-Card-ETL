@@ -2,7 +2,7 @@
 
 An **evidence-first, auditable ETL pipeline, PostgreSQL catalog, REST API, and Apple Liquid Glass discovery platform** for Indian credit cards. Every extracted financial value keeps its exact official source line, source URL, and SHA-256 archived raw HTML/PDF digest. Missing values remain `null` (never guessed as `0`).
 
-> **Live Catalog Snapshot:** **435** verified Indian credit cards across **18** active live issuers (**526** clean mapped product URLs), **51+** official RBI MITC/KFS PDFs parsed live, **202** airport lounge cards & **9** verified loyalty transfer partners (`docs/data/transfers.json`), **54.52** avg / **57.0** median Decision-Readiness Score (`docs/data/telemetry.json`, **0** anomalies), **6** auto-generated editorial insights, **459** programmatic SEO URLs, an installable Light/Dark Liquid Glass PWA with **Global Spotlight Search (`⌘K`)**, a **10x Concurrent ETL Engine + Scheduler + Auto-Heal System**, and **250** automated tests.
+> **Live Catalog Snapshot:** **435** verified Indian credit cards across **18** active live issuers (**526** clean mapped product URLs), **51+** official RBI MITC/KFS PDFs parsed live, **202** airport lounge cards & **9** verified loyalty transfer partners (`docs/data/transfers.json`), **54.52** avg / **57.0** median Decision-Readiness Score (`docs/data/telemetry.json`, **0** anomalies), **6** auto-generated editorial insights, **459** programmatic SEO URLs, an installable VisionOS Liquid Glass PWA with **Global Spotlight Search (`⌘K`)**, **Data Trust Hub (`#trust`)**, **Interactive OpenAPI `/docs`**, **Embeddable Card Widget (`docs/embed.js`)**, a **10x Concurrent ETL Engine + Scheduler + Auto-Heal System**, and **257** automated tests.
 
 ---
 
@@ -259,7 +259,7 @@ python main.py
 | **Preview Liquid Glass PWA locally** | `python3 -m http.server 8000 -d docs` |
 | **Run 10x concurrent ETL (ETag/304 cache + DLQ + resume)** | `python -m pipeline.engine --workers 6 --max-per-host 2` *(add `--resume`, `--replay-dlq`, or `--dlq-status`)* |
 | **Compute catalog Decision-Readiness & anomaly telemetry** | `python -m pipeline.quality_engine --input data/cards.json --output docs/data/telemetry.json` |
-| **Run full test suite (250 tests)** | `python -m unittest discover -s tests -v` *(set `TEST_POSTGRES=1` for PostgreSQL 16)* |
+| **Run full test suite (257 tests)** | `python -m unittest discover -s tests -v` *(set `TEST_POSTGRES=1` for PostgreSQL 16)* |
 
 ### ETL Scheduler & Auto-Heal System (`pipeline/scheduler.py`, `pipeline/auto_heal.py`, `config/schedule.json`)
 - **Declarative IST Cron DAG (`config/schedule.json`):** Schedules `url_discovery` (Sun 01:00 IST), `live_catalog_etl` (Mon 02:15 IST, auto-cascading `derived_artifacts`), `derived_artifacts` (Mon 03:45 IST), and `health_auto_heal` (every 6 hours) using a zero-dependency 5-field cron engine (`CronSchedule`) with single-fire protection and exclusive PID lockfiles (`LockManager`).
@@ -267,6 +267,7 @@ python main.py
 - **Evidence-First URL & Artifact Self-Healing:** Automatically resolves RBI `.bank.in` domain migrations, same-domain URL moves (strict HTTPS + same-issuer similarity `≥ 0.72`), and official MITC/KFS PDF fallbacks; cleans dead-PID stale lockfiles (`heal_stale_lock`); enforces a catastrophic-drop non-regression guard (`min_retention_ratio = 0.70`) so a broken scrape never overwrites `data/cards.json`; and atomically repairs missing/corrupt `docs/data/*.json` artifacts from verified `data/cards.json`.
 
 ### REST API & Admin Review Endpoints (`api/server.py`)
+- `GET /docs` & `GET /openapi.json` — Offline-ready **Apple Liquid Glass Interactive API Explorer** + full **OpenAPI 3.1.0** specification covering all 14 endpoints
 - `GET /api/v1/health` — Backend (`json` / `database`), cache timestamp, card count
 - `GET /api/v1/etl/status` — Live ETL scheduler jobs, next run times, recent run history, freshness SLA, circuit breakers, and read-only artifact health audit (with automatic secret sanitization)
 - `GET /api/v1/etl/metrics` — Live Decision-Readiness scorecard (`0–100`, `A+`–`D`), per-issuer fill rates, anomaly audit, top extraction gaps, DLQ count, and HTTP cache telemetry
@@ -283,7 +284,8 @@ python main.py
 - `POST /api/v1/admin/auto-heal` — Auth-gated on-demand artifact & health auto-heal trigger (`{ "dry_run": false, "stale_days": 14 }`) with instant API cache refresh
 
 ### Liquid Glass Discovery PWA (`docs/`)
-- **Global Spotlight Search (`⌘K` / `/`):** Always-accessible navbar Search button opening a frosted overlay that searches all 306 credit cards, plain-English Instant Answers, airline/hotel transfer partners, Priority Pass/DreamFolks lounge networks, editorial insights, recent card changes, and quick-jump tools simultaneously.
+- **Data Trust & Live Telemetry Hub (`#trust`):** Independence pledge (*zero paid rankings*), live 18-bank Decision-Readiness scorecard from `docs/data/telemetry.json`, grade distribution bar, and 1-click embeddable widget generator (`docs/embed.js` + `docs/og-card.svg`).
+- **Global Spotlight Search (`⌘K` / `/`):** Always-accessible navbar Search button opening a frosted overlay that searches all 435 credit cards, plain-English Instant Answers, airline/hotel transfer partners, Priority Pass/DreamFolks lounge networks, editorial insights, recent card changes, Data Trust telemetry, and quick-jump tools simultaneously.
 - **My Wallet (`#wallet`):** Save the cards you already own locally (`localStorage`) and tap 11 Indian swipe scenarios (*Swiggy, Zomato, Amazon, Flipkart, UPI, Fuel, Flights, Forex, Rent, Utilities, Airport Lounge*) for instant best-card guidance plus verified reward-exclusion warnings.
 - **30-Second Guided Quiz (`#quiz`):** 4-step wizard outputting your Top 3 verified matches with plain-English fit reasons.
 - **Instant Natural-Language Ask:** Ask plain-English questions directly from the Discover hero with instant evidence-grounded matches.

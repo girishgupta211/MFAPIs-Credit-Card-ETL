@@ -1,0 +1,288 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="India Credit Cards — Evidence-First Open Financial Data">
+  <defs>
+    <!-- Deep obsidian-to-sapphire backdrop -->
+    <linearGradient id="og-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050812"/>
+      <stop offset="38%" stop-color="#0a1328"/>
+      <stop offset="76%" stop-color="#0f2552"/>
+      <stop offset="100%" stop-color="#0c3c82"/>
+    </linearGradient>
+
+    <!-- Soft ambient glowing glass orbs -->
+    <radialGradient id="orb-sapphire" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2997ff" stop-opacity="0.46"/>
+      <stop offset="48%" stop-color="#1d64d8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#050812" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="orb-indigo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7c63f5" stop-opacity="0.38"/>
+      <stop offset="52%" stop-color="#4f46e5" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#050812" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="orb-cyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#0284c7" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#050812" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="card-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38a0ff" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#2563eb" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0a1328" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Frosted translucent glass panel -->
+    <linearGradient id="glass-panel-fill" x1="6%" y1="0%" x2="94%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="42%" stop-color="#dbeafe" stop-opacity="0.065"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.035"/>
+    </linearGradient>
+
+    <linearGradient id="glass-panel-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.48"/>
+      <stop offset="45%" stop-color="#bfd9ff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#5cb3ff" stop-opacity="0.34"/>
+    </linearGradient>
+
+    <linearGradient id="specular-rim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="52%" stop-color="#e0f2fe" stop-opacity="0.88"/>
+      <stop offset="84%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="panel-sheen" x1="0%" y1="0%" x2="72%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Glass pill fills -->
+    <linearGradient id="pill-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#bfdbfe" stop-opacity="0.06"/>
+    </linearGradient>
+
+    <linearGradient id="pill-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.2"/>
+    </linearGradient>
+
+    <!-- Headline typography gradient -->
+    <linearGradient id="title-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="56%" stop-color="#ebf3ff"/>
+      <stop offset="100%" stop-color="#8fd0ff"/>
+    </linearGradient>
+
+    <!-- Brand dot gradient -->
+    <linearGradient id="brand-dot-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38a0ff"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+
+    <!-- Secondary dark titanium card -->
+    <linearGradient id="back-card-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e2b4d" stop-opacity="0.88"/>
+      <stop offset="55%" stop-color="#111a33" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#090e1c" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <!-- Luxury metallic floating credit card -->
+    <linearGradient id="card-metal" x1="8%" y1="0%" x2="94%" y2="100%">
+      <stop offset="0%" stop-color="#f9fbff"/>
+      <stop offset="30%" stop-color="#dde6f2"/>
+      <stop offset="66%" stop-color="#b1c1d8"/>
+      <stop offset="100%" stop-color="#8398b8"/>
+    </linearGradient>
+
+    <linearGradient id="card-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="50%" stop-color="#dce7f7" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#6087c4" stop-opacity="0.65"/>
+    </linearGradient>
+
+    <linearGradient id="card-glass-sweep" x1="12%" y1="0%" x2="78%" y2="90%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.62"/>
+      <stop offset="46%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="card-sapphire-tint" x1="48%" y1="55%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0071e3" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0071e3" stop-opacity="0.26"/>
+    </linearGradient>
+
+    <!-- Brushed-gold EMV chip -->
+    <linearGradient id="chip-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf0c4"/>
+      <stop offset="38%" stop-color="#e3c16e"/>
+      <stop offset="72%" stop-color="#c99f45"/>
+      <stop offset="100%" stop-color="#9e7422"/>
+    </linearGradient>
+
+    <linearGradient id="chip-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff8dc" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#6b4d12" stop-opacity="0.72"/>
+    </linearGradient>
+
+    <clipPath id="glass-panel-clip">
+      <rect x="56" y="48" width="1088" height="534" rx="36"/>
+    </clipPath>
+
+    <clipPath id="front-card-clip">
+      <rect x="720" y="186" width="372" height="234" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <!-- Deep obsidian-to-sapphire backdrop -->
+  <rect x="0" y="0" width="1200" height="630" fill="url(#og-bg)"/>
+
+  <!-- Ambient glowing glass orbs -->
+  <circle cx="170" cy="88" r="340" fill="url(#orb-sapphire)"/>
+  <circle cx="1045" cy="96" r="320" fill="url(#orb-indigo)"/>
+  <circle cx="940" cy="548" r="350" fill="url(#orb-cyan)"/>
+  <circle cx="290" cy="560" r="240" fill="url(#orb-indigo)" opacity="0.45"/>
+
+  <!-- Subtle architectural precision grid -->
+  <g stroke="#ffffff" stroke-opacity="0.035" stroke-width="1">
+    <line x1="0" y1="126" x2="1200" y2="126"/>
+    <line x1="0" y1="252" x2="1200" y2="252"/>
+    <line x1="0" y1="378" x2="1200" y2="378"/>
+    <line x1="0" y1="504" x2="1200" y2="504"/>
+    <line x1="200" y1="0" x2="200" y2="630"/>
+    <line x1="400" y1="0" x2="400" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="800" y1="0" x2="800" y2="630"/>
+    <line x1="1000" y1="0" x2="1000" y2="630"/>
+  </g>
+
+  <!-- Floating translucent glass ambient rings -->
+  <circle cx="94" cy="552" r="56" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+  <circle cx="1118" cy="84" r="44" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1"/>
+
+  <!-- Soft outer shadow for main frosted glass container -->
+  <rect x="60" y="62" width="1080" height="530" rx="36" fill="#02050d" fill-opacity="0.46"/>
+  <rect x="58" y="54" width="1084" height="532" rx="36" fill="#030816" fill-opacity="0.34"/>
+
+  <!-- Main frosted translucent rounded glass container -->
+  <rect x="56" y="48" width="1088" height="534" rx="36" fill="url(#glass-panel-fill)"/>
+
+  <!-- Inner glass reflections and specular top rim -->
+  <g clip-path="url(#glass-panel-clip)">
+    <path d="M 56 48 L 690 48 L 430 582 L 56 582 Z" fill="url(#panel-sheen)"/>
+    <circle cx="910" cy="316" r="230" fill="url(#card-halo)"/>
+    <line x1="94" y1="49.5" x2="1106" y2="49.5" stroke="url(#specular-rim)" stroke-width="2"/>
+  </g>
+
+  <!-- Main glass border -->
+  <rect x="56.75" y="48.75" width="1086.5" height="532.5" rx="35.25" fill="none" stroke="url(#glass-panel-border)" stroke-width="1.5"/>
+
+  <!-- Left column brand typography -->
+  <g id="brand-copy" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <!-- Eyebrow glass pill -->
+    <rect x="108" y="100" width="336" height="36" rx="18" fill="url(#pill-fill)" stroke="url(#pill-stroke)" stroke-width="1"/>
+    <circle cx="130" cy="118" r="5.5" fill="url(#brand-dot-grad)"/>
+    <text x="146" y="122.5" font-size="12" font-weight="600" letter-spacing="1.4" fill="#d5e8ff">EVIDENCE-FIRST · OPEN FINANCIAL DATA</text>
+
+    <!-- Main brand title -->
+    <text x="108" y="218" font-size="62" font-weight="700" letter-spacing="-1.6" fill="url(#title-grad)">India Credit Cards</text>
+
+    <!-- Evidence-first subtitle -->
+    <text x="108" y="274" font-size="24" font-weight="400" fill="#c6d5ec"><tspan x="108" dy="0">Every term verified directly from official </tspan><tspan x="108" dy="35">Indian bank pages &amp; RBI MITC PDFs.</tspan></text>
+
+    <!-- Primary glass stat pill -->
+    <rect x="108" y="362" width="536" height="50" rx="25" fill="url(#pill-fill)" stroke="url(#pill-stroke)" stroke-width="1.2"/>
+    <line x1="136" y1="363" x2="616" y2="363" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="132" y="393" font-size="17" font-weight="600" letter-spacing="-0.1" fill="#f5f9ff">435 Verified Cards · 18 Banks · Zero Paid Rankings</text>
+
+    <!-- Secondary subtle provenance pills -->
+    <g font-size="13" font-weight="500" fill="#bfd4f2">
+      <rect x="108" y="432" width="166" height="34" rx="17" fill="#ffffff" fill-opacity="0.065" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+      <text x="128" y="453.5">RBI MITC &amp; KFS PDFs</text>
+
+      <rect x="286" y="432" width="150" height="34" rx="17" fill="#ffffff" fill-opacity="0.065" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+      <text x="307" y="453.5">OpenAPI 3.1 API</text>
+
+      <rect x="448" y="432" width="168" height="34" rx="17" fill="#ffffff" fill-opacity="0.065" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+      <text x="468" y="453.5">Exact Line Evidence</text>
+    </g>
+
+    <!-- Footer provenance signature -->
+    <text x="108" y="534" font-size="14" font-weight="500" letter-spacing="0.2" fill="#88a3cc">MFAPIs · Verified Indian Credit Card Catalog &amp; Devaluation Tracker</text>
+  </g>
+
+  <!-- Right column floating luxury metallic credit card graphic -->
+  <g id="floating-card-visual">
+    <!-- Secondary angled dark titanium card behind for layered depth -->
+    <g transform="rotate(8 925 322)">
+      <rect x="748" y="218" width="356" height="222" rx="22" fill="url(#back-card-fill)" stroke="#93c5fd" stroke-opacity="0.28" stroke-width="1.2"/>
+      <line x1="774" y1="219.5" x2="1078" y2="219.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1"/>
+      <rect x="780" y="378" width="110" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.12"/>
+      <rect x="780" y="396" width="70" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.08"/>
+    </g>
+
+    <!-- Primary floating luxury metallic credit card -->
+    <g transform="rotate(-6 906 303)">
+      <!-- Ambient depth shadows -->
+      <rect x="728" y="206" width="364" height="230" rx="24" fill="#030712" fill-opacity="0.46"/>
+      <rect x="724" y="196" width="368" height="232" rx="24" fill="#050b1a" fill-opacity="0.34"/>
+
+      <!-- Brushed metallic silver-platinum card base -->
+      <rect x="720" y="186" width="372" height="234" rx="24" fill="url(#card-metal)"/>
+
+      <!-- Clipped glass reflections and specular sweep -->
+      <g clip-path="url(#front-card-clip)">
+        <rect x="720" y="186" width="372" height="234" fill="url(#card-sapphire-tint)"/>
+        <path d="M 720 186 L 1016 186 L 874 420 L 720 420 Z" fill="url(#card-glass-sweep)"/>
+        <path d="M 962 186 L 994 186 L 852 420 L 820 420 Z" fill="#ffffff" fill-opacity="0.2"/>
+        <line x1="744" y1="187.5" x2="1068" y2="187.5" stroke="#ffffff" stroke-opacity="0.92" stroke-width="1.6"/>
+      </g>
+
+      <!-- Crisp metallic rim highlight -->
+      <rect x="720.75" y="186.75" width="370.5" height="232.5" rx="23.25" fill="none" stroke="url(#card-border)" stroke-width="1.5"/>
+
+      <!-- Card top micro-header -->
+      <text x="754" y="220" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.2" fill="#172847" fill-opacity="0.72">INDIA CARDS</text>
+      <rect x="978" y="205" width="84" height="22" rx="11" fill="#0f2552" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.52" stroke-width="1"/>
+      <text x="992" y="220" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" font-size="10" font-weight="700" letter-spacing="1.2" fill="#0f2552">VERIFIED</text>
+
+      <!-- Brushed-gold EMV chip -->
+      <g id="emv-chip">
+        <rect x="754" y="252" width="62" height="48" rx="9" fill="url(#chip-gold)" stroke="url(#chip-stroke)" stroke-width="1.5"/>
+        <rect x="756.5" y="254.5" width="57" height="12" rx="4.5" fill="#ffffff" fill-opacity="0.28"/>
+        <rect x="775" y="263" width="20" height="26" rx="3.5" fill="none" stroke="#6a4b10" stroke-opacity="0.48" stroke-width="1.5"/>
+        <path d="M 754 268 H 775 M 754 284 H 775 M 795 268 H 816 M 795 284 H 816 M 785 252 V 263 M 785 289 V 300" fill="none" stroke="#6a4b10" stroke-opacity="0.48" stroke-width="1.5"/>
+      </g>
+
+      <!-- Contactless wave arcs -->
+      <g fill="none" stroke="#182b4d" stroke-opacity="0.44" stroke-width="3" stroke-linecap="round">
+        <path d="M 1030 267 A 12 12 0 0 1 1030 285"/>
+        <path d="M 1039 260 A 21 21 0 0 1 1039 292"/>
+        <path d="M 1048 253 A 30 30 0 0 1 1048 299"/>
+      </g>
+
+      <!-- Subtle embossed card number segments & network mark -->
+      <g>
+        <rect x="754" y="340" width="48" height="9" rx="4.5" fill="#162540" fill-opacity="0.28"/>
+        <rect x="816" y="340" width="48" height="9" rx="4.5" fill="#162540" fill-opacity="0.28"/>
+        <rect x="878" y="340" width="48" height="9" rx="4.5" fill="#162540" fill-opacity="0.28"/>
+        <rect x="940" y="340" width="48" height="9" rx="4.5" fill="#162540" fill-opacity="0.28"/>
+        <rect x="754" y="368" width="114" height="7" rx="3.5" fill="#162540" fill-opacity="0.2"/>
+        <circle cx="1028" cy="368" r="15" fill="#0f234d" fill-opacity="0.36"/>
+        <circle cx="1046" cy="368" r="15" fill="#0071e3" fill-opacity="0.58"/>
+      </g>
+    </g>
+
+    <!-- Floating frosted provenance badge -->
+    <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif">
+      <rect x="706" y="454" width="232" height="44" rx="22" fill="#0d1730" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.32" stroke-width="1.2"/>
+      <line x1="730" y1="455" x2="914" y2="455" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+      <circle cx="732" cy="476" r="6" fill="#32d74b"/>
+      <text x="748" y="481" font-size="13.5" font-weight="600" fill="#f3f8ff">Source-Line Provenance</text>
+    </g>
+  </g>
+</svg>

@@ -1222,6 +1222,1354 @@ def _parse_optional_json_object(raw_body):
     return parsed
 
 
+def _openapi_param(name, location, schema, description, required=False, example=None):
+    param = {
+        "name": name,
+        "in": location,
+        "required": required,
+        "description": description,
+        "schema": schema,
+    }
+    if example is not None:
+        param["example"] = example
+    return param
+
+
+def _openapi_json_response(description, schema=None):
+    content_schema = schema if schema is not None else {"type": "object"}
+    return {
+        "description": description,
+        "content": {
+            "application/json": {
+                "schema": content_schema,
+            }
+        },
+    }
+
+
+def _openapi_spend_profile_params():
+    return [
+        _openapi_param(
+            "online",
+            "query",
+            {"type": "number", "minimum": 0, "default": 0},
+            "Monthly online shopping spend in INR (e.g. Amazon, Flipkart, e-commerce).",
+            example=25000,
+        ),
+        _openapi_param(
+            "upi",
+            "query",
+            {"type": "number", "minimum": 0, "default": 0},
+            "Monthly RuPay UPI scan-and-pay spend in INR.",
+            example=15000,
+        ),
+        _openapi_param(
+            "dining",
+            "query",
+            {"type": "number", "minimum": 0, "default": 0},
+            "Monthly dining, food delivery, and grocery spend in INR.",
+            example=10000,
+        ),
+        _openapi_param(
+            "travel",
+            "query",
+            {"type": "number", "minimum": 0, "default": 0},
+            "Monthly flights, hotels, and travel spend in INR.",
+            example=10000,
+        ),
+        _openapi_param(
+            "fuel",
+            "query",
+            {"type": "number", "minimum": 0, "default": 0},
+            "Monthly fuel spend in INR.",
+            example=5000,
+        ),
+        _openapi_param(
+            "utilities",
+            "query",
+            {"type": "number", "minimum": 0, "default": 0},
+            "Monthly utility and telecom bill spend in INR.",
+            example=4000,
+        ),
+        _openapi_param(
+            "forex",
+            "query",
+            {"type": "number", "minimum": 0, "default": 0},
+            "Monthly international/foreign-currency spend in INR.",
+            example=0,
+        ),
+        _openapi_param(
+            "monthly_income",
+            "query",
+            {"type": "number", "minimum": 0},
+            "Optional applicant monthly income in INR for eligibility filtering.",
+            example=150000,
+        ),
+        _openapi_param(
+            "employment_type",
+            "query",
+            {"type": "string", "enum": ["salaried", "self-employed"]},
+            "Optional applicant employment type for eligibility filtering.",
+        ),
+        _openapi_param(
+            "age",
+            "query",
+            {"type": "integer", "minimum": 1, "maximum": 120},
+            "Optional applicant age in years for eligibility filtering.",
+        ),
+    ]
+
+
+def build_openapi_spec():
+    """Return the OpenAPI 3.1.0 specification for the India Credit Cards API."""
+    err_ref = {"$ref": "#/components/schemas/ErrorResponse"}
+    card_ref = {"$ref": "#/components/schemas/Card"}
+    bearer_sec = [{"BearerAuth": []}]
+
+    return {
+        "openapi": "3.1.0",
+        "info": {
+            "title": "India Credit Cards — Evidence-First Financial Data API",
+            "version": "1.0.0",
+            "summary": "Verified Indian credit card terms, net-value calculators, wallet stack optimizer, and ETL governance.",
+            "description": (
+                "Evidence-first financial data API verified directly from official Indian bank product pages "
+                "and RBI-mandated MITC/KFS PDF disclosures. Unknown financial values are returned explicitly "
+                "as null rather than guessed as zero, and every extracted term preserves exact source-line "
+                "provenance in payload.evidence."
+            ),
+            "license": {
+                "name": "MIT",
+            },
+        },
+        "servers": [
+            {
+                "url": "/",
+                "description": "Current India Credit Cards API server",
+            }
+        ],
+        "tags": [
+            {
+                "name": "Discovery & Search",
+                "description": "Search, filter, inspect, and compare verified Indian credit cards, transfer partners, and term changelogs.",
+            },
+            {
+                "name": "Calculators & Assistant",
+                "description": "Net annual value recommendations, 2-card/3-card wallet stack optimization, and zero-hallucination natural-language card search.",
+            },
+            {
+                "name": "ETL Observability",
+                "description": "Live service health, scheduler and auto-heal status, and catalog quality telemetry.",
+            },
+            {
+                "name": "Admin Governance",
+                "description": "Human-in-the-loop review queue decisions and on-demand catalog auto-heal controls.",
+            },
+        ],
+        "components": {
+            "securitySchemes": {
+                "BearerAuth": {
+                    "type": "http",
+                    "scheme": "bearer",
+                    "description": (
+                        "Bearer authentication token configured via MFAPIS_ADMIN_TOKEN or --admin-token. "
+                        "Enforced on /api/v1/admin/* endpoints whenever configured."
+                    ),
+                }
+            },
+            "schemas": {
+                "ErrorResponse": {
+                    "type": "object",
+                    "required": ["error"],
+                    "properties": {
+                        "error": {"type": "string", "description": "Human-readable error reason."},
+                    },
+                },
+                "Card": {
+                    "type": "object",
+                    "required": ["card_id", "issuer", "card_name"],
+                    "properties": {
+                        "card_id": {"type": "string", "description": "Stable deterministic card identifier."},
+                        "issuer": {"type": "string", "description": "Issuing Indian bank or card institution."},
+                        "card_name": {"type": "string", "description": "Official credit card product name."},
+                        "official_url": {"type": ["string", "null"], "format": "uri"},
+                        "source_url": {"type": ["string", "null"], "format": "uri"},
+                        "joining_fee": {"type": ["number", "null"], "description": "Joining fee in INR (null if undisclosed)."},
+                        "annual_fee": {"type": ["number", "null"], "description": "Annual renewal fee in INR (null if undisclosed)."},
+                        "annual_fee_waiver_spend": {"type": ["number", "null"], "description": "Annual spend threshold in INR to waive renewal fee."},
+                        "forex_markup_pct": {"type": ["number", "null"], "description": "Foreign currency markup percentage (null if undisclosed)."},
+                        "domestic_lounge_visits": {"type": ["integer", "null"]},
+                        "international_lounge_visits": {"type": ["integer", "null"]},
+                        "upi_enabled": {"type": ["boolean", "null"]},
+                        "card_network": {"type": "array", "items": {"type": "string"}},
+                        "card_category": {"type": "array", "items": {"type": "string"}},
+                        "completeness": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+                        "rewards": {"type": "array", "items": {"type": "object"}},
+                        "benefits": {"type": "array", "items": {"type": "object"}},
+                        "eligibility_rules": {"type": "array", "items": {"type": "object"}},
+                        "evidence": {
+                            "type": "object",
+                            "description": "Exact source-line text snippets backing each extracted field.",
+                            "additionalProperties": {"type": "array", "items": {"type": "string"}},
+                        },
+                        "field_sources": {
+                            "type": "object",
+                            "description": "Source URL provenance per extracted field (HTML page or RBI MITC/KFS PDF).",
+                            "additionalProperties": {"type": "string"},
+                        },
+                    },
+                },
+                "ReviewDecisionRequest": {
+                    "type": "object",
+                    "required": ["observation_id", "decision"],
+                    "properties": {
+                        "observation_id": {"type": "string", "description": "Flagged mf_history observation ID."},
+                        "decision": {"type": "string", "enum": ["approve", "reject"]},
+                        "overrides": {
+                            "type": ["object", "array", "null"],
+                            "description": "Optional field overrides applied on approval (object map or FIELD=VALUE list).",
+                        },
+                        "reviewer": {"type": "string", "default": "admin-ui"},
+                    },
+                },
+                "AutoHealRequest": {
+                    "type": "object",
+                    "properties": {
+                        "dry_run": {
+                            "type": "boolean",
+                            "default": False,
+                            "description": "If true, inspect and report repairs without mutating catalog files.",
+                        },
+                        "stale_days": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 3650,
+                            "default": 14,
+                            "description": "Threshold in days before a card record is flagged as stale.",
+                        },
+                    },
+                },
+            },
+        },
+        "paths": {
+            "/api/v1/health": {
+                "get": {
+                    "tags": ["ETL Observability"],
+                    "operationId": "getHealth",
+                    "summary": "Service health & catalog snapshot status",
+                    "description": "Returns backend mode (json or database), cache TTL, cached timestamp, and active card/changelog counts.",
+                    "responses": {
+                        "200": _openapi_json_response(
+                            "Healthy service status",
+                            {
+                                "type": "object",
+                                "properties": {
+                                    "status": {"type": "string", "example": "ok"},
+                                    "backend": {"type": "string", "enum": ["json", "database"]},
+                                    "cached_at": {"type": ["string", "null"], "format": "date-time"},
+                                    "cache_seconds": {"type": "number"},
+                                    "cards_count": {"type": "integer"},
+                                    "changelog_events": {"type": "integer"},
+                                    "changelog_generated_at": {"type": ["string", "null"]},
+                                },
+                            },
+                        )
+                    },
+                }
+            },
+            "/api/v1/cards": {
+                "get": {
+                    "tags": ["Discovery & Search"],
+                    "operationId": "listCards",
+                    "summary": "Search and filter verified Indian credit cards",
+                    "description": "Filter the catalog by issuer, category, payment network, RuPay UPI support, maximum annual fee, minimum lounge visits, or full-text query with pagination.",
+                    "parameters": [
+                        _openapi_param("issuer", "query", {"type": "string"}, "Case-insensitive issuer substring filter (e.g. HDFC, SBI, Axis)."),
+                        _openapi_param("category", "query", {"type": "string"}, "Card category filter (e.g. travel, cashback, dining, fuel, shopping)."),
+                        _openapi_param("network", "query", {"type": "string"}, "Card network substring filter (e.g. RuPay, Visa, Mastercard, American Express)."),
+                        _openapi_param("upi", "query", {"type": "boolean"}, "Filter strictly by upi_enabled boolean flag."),
+                        _openapi_param("max_fee", "query", {"type": "number", "minimum": 0}, "Maximum known annual fee in INR (cards with unknown null annual_fee are excluded)."),
+                        _openapi_param("min_lounge", "query", {"type": "integer", "minimum": 0}, "Minimum combined domestic + international lounge visits per year."),
+                        _openapi_param("q", "query", {"type": "string"}, "Full-text search across card name, issuer, categories, networks, and benefits."),
+                        _openapi_param("limit", "query", {"type": "integer", "minimum": 1, "maximum": 500, "default": 50}, "Maximum cards to return.", example=5),
+                        _openapi_param("offset", "query", {"type": "integer", "minimum": 0, "default": 0}, "Pagination offset.", example=0),
+                    ],
+                    "responses": {
+                        "200": _openapi_json_response(
+                            "Paginated matching cards",
+                            {
+                                "type": "object",
+                                "properties": {
+                                    "total": {"type": "integer"},
+                                    "limit": {"type": "integer"},
+                                    "offset": {"type": "integer"},
+                                    "items": {"type": "array", "items": card_ref},
+                                },
+                            },
+                        ),
+                        "400": _openapi_json_response("Invalid query parameter", err_ref),
+                    },
+                }
+            },
+            "/api/v1/cards/{card_id}": {
+                "get": {
+                    "tags": ["Discovery & Search"],
+                    "operationId": "getCardDetail",
+                    "summary": "Get full verified record for a single card",
+                    "description": "Returns the complete evidence-backed card payload including fees, rewards, eligibility, RBI MITC/KFS links, and field-level source provenance.",
+                    "parameters": [
+                        _openapi_param("card_id", "path", {"type": "string"}, "Unique card_id UUID.", required=True),
+                    ],
+                    "responses": {
+                        "200": _openapi_json_response("Verified card record", card_ref),
+                        "404": _openapi_json_response("Card not found", err_ref),
+                    },
+                }
+            },
+            "/api/v1/compare": {
+                "get": {
+                    "tags": ["Discovery & Search"],
+                    "operationId": "compareCards",
+                    "summary": "Compare multiple credit cards side-by-side",
+                    "description": "Fetches full evidence-backed card records for a comma-separated list of card IDs and reports any missing IDs explicitly.",
+                    "parameters": [
+                        _openapi_param("ids", "query", {"type": "string"}, "Comma-separated list of card_id values to compare.", required=True),
+                    ],
+                    "responses": {
+                        "200": _openapi_json_response(
+                            "Side-by-side comparison payload",
+                            {
+                                "type": "object",
+                                "properties": {
+                                    "count": {"type": "integer"},
+                                    "cards": {"type": "array", "items": card_ref},
+                                    "missing_ids": {"type": "array", "items": {"type": "string"}},
+                                },
+                            },
+                        ),
+                        "400": _openapi_json_response("Missing required ids parameter", err_ref),
+                    },
+                }
+            },
+            "/api/v1/recommend": {
+                "get": {
+                    "tags": ["Calculators & Assistant"],
+                    "operationId": "recommendCards",
+                    "summary": "Compute Net Annual Value card recommendations",
+                    "description": "Ranks eligible credit cards by estimated Net Annual Value (gross category rewards + fuel surcharge waivers - effective annual fee - forex markup cost) with explicit assumptions for undisclosed fields.",
+                    "parameters": _openapi_spend_profile_params()
+                    + [
+                        _openapi_param("top", "query", {"type": "integer", "minimum": 1, "maximum": 50, "default": 10}, "Number of top recommendations to return.", example=5),
+                    ],
+                    "responses": {
+                        "200": _openapi_json_response("Ranked card recommendations with reward breakdowns and assumptions"),
+                        "400": _openapi_json_response("Invalid numeric or profile parameter", err_ref),
+                    },
+                }
+            },
+            "/api/v1/stacks": {
+                "get": {
+                    "tags": ["Calculators & Assistant"],
+                    "operationId": "optimizeWalletStacks",
+                    "summary": "Optimize 2-card and 3-card wallet stacks",
+                    "description": "Evaluates combinations of top single-card contenders and per-category specialists to maximize combined Net Annual Value across your monthly spend mix, accounting for per-card annual fee waiver thresholds.",
+                    "parameters": _openapi_spend_profile_params()
+                    + [
+                        _openapi_param("max_cards", "query", {"type": "integer", "enum": [2, 3], "default": 3}, "Maximum cards in a wallet stack (2 or 3).", example=3),
+                        _openapi_param("top", "query", {"type": "integer", "minimum": 1, "maximum": 20, "default": 5}, "Number of top stacks to return.", example=3),
+                    ],
+                    "responses": {
+                        "200": _openapi_json_response("Optimal 2-card and 3-card wallet stacks with per-category card routing"),
+                        "400": _openapi_json_response("Invalid parameter", err_ref),
+                    },
+                }
+            },
+            "/api/v1/ask": {
+                "get": {
+                    "tags": ["Calculators & Assistant"],
+                    "operationId": "askAssistant",
+                    "summary": "Zero-hallucination natural-language card assistant",
+                    "description": "Parses plain-English Indian credit card queries (income, goals, spend mix, merchants, issuers, or card-vs-card comparisons) and answers strictly from verified catalog disclosures.",
+                    "parameters": [
+                        _openapi_param(
+                            "q",
+                            "query",
+                            {"type": "string"},
+                            "Natural-language question (e.g. 'Best lifetime free RuPay UPI card with lounge access').",
+                            required=True,
+                            example="Best lifetime free RuPay UPI card with lounge access",
+                        ),
+                        _openapi_param("top", "query", {"type": "integer", "minimum": 1, "maximum": 50, "default": 5}, "Maximum matching cards to return.", example=5),
+                    ],
+                    "responses": {
+                        "200": _openapi_json_response("Parsed intent, verified matching cards, and evidence-backed explanation"),
+                        "400": _openapi_json_response("Missing or invalid query parameter", err_ref),
+                    },
+                }
+            },
+            "/api/v1/transfers": {
+                "get": {
+                    "tags": ["Discovery & Search"],
+                    "operationId": "getTransferPartners",
+                    "summary": "Airline & hotel loyalty transfer partner catalog",
+                    "description": "Returns verified airline and hotel loyalty transfer partners (e.g., Air India Maharaja Club, KrisFlyer, Marriott Bonvoy, Accor) with verified ratios and source evidence snippets.",
+                    "responses": {
+                        "200": _openapi_json_response("Verified loyalty transfer partner matrix"),
+                    },
+                }
+            },
+            "/api/v1/changelog": {
+                "get": {
+                    "tags": ["Discovery & Search"],
+                    "operationId": "getChangelog",
+                    "summary": "Verified card term changes & devaluation tracker",
+                    "description": "Returns chronological card term updates classified by impact (devaluation, improvement, neutral) across fees, lounge visits, forex markup, and waivers.",
+                    "parameters": [
+                        _openapi_param("impact", "query", {"type": "string", "enum": ["devaluation", "improvement", "neutral"]}, "Filter events by impact classification."),
+                        _openapi_param("limit", "query", {"type": "integer", "minimum": 0, "maximum": 1000}, "Maximum number of changelog events to return.", example=10),
+                    ],
+                    "responses": {
+                        "200": _openapi_json_response("Card term changelog events"),
+                        "400": _openapi_json_response("Invalid limit parameter", err_ref),
+                    },
+                }
+            },
+            "/api/v1/etl/status": {
+                "get": {
+                    "tags": ["ETL Observability"],
+                    "operationId": "getEtlStatus",
+                    "summary": "ETL scheduler & auto-heal diagnostics",
+                    "description": "Returns read-only health diagnostics, catalog staleness checks, and scheduler job status with all secret values redacted.",
+                    "parameters": [
+                        _openapi_param("stale_days", "query", {"type": "integer", "minimum": 1, "maximum": 3650}, "Optional staleness threshold in days for health checks.", example=14),
+                    ],
+                    "responses": {
+                        "200": _openapi_json_response("Sanitized ETL scheduler and health check status"),
+                        "400": _openapi_json_response("Invalid stale_days parameter", err_ref),
+                    },
+                }
+            },
+            "/api/v1/etl/metrics": {
+                "get": {
+                    "tags": ["ETL Observability"],
+                    "operationId": "getEtlMetrics",
+                    "summary": "Catalog quality telemetry & anomaly audit",
+                    "description": "Returns per-issuer quality grades (A+ through D), field completeness coverage, anomaly audit samples, DLQ counts, and HTTP cache efficiency metrics.",
+                    "responses": {
+                        "200": _openapi_json_response("Catalog quality telemetry payload"),
+                    },
+                }
+            },
+            "/api/v1/admin/review-queue": {
+                "get": {
+                    "tags": ["Admin Governance"],
+                    "operationId": "getAdminReviewQueue",
+                    "summary": "List flagged card observations awaiting review",
+                    "description": "Returns pending flagged observations from mf_history with field-level current-vs-candidate diffs. Requires BearerAuth when MFAPIS_ADMIN_TOKEN is configured.",
+                    "security": bearer_sec,
+                    "responses": {
+                        "200": _openapi_json_response("Flagged observation review queue"),
+                        "401": _openapi_json_response("Missing or invalid Bearer token", err_ref),
+                    },
+                }
+            },
+            "/api/v1/admin/review": {
+                "post": {
+                    "tags": ["Admin Governance"],
+                    "operationId": "submitAdminReview",
+                    "summary": "Approve or reject a flagged observation",
+                    "description": "Applies a human-in-the-loop approve/reject decision (with optional field overrides) to a flagged database observation and refreshes the API catalog cache.",
+                    "security": bearer_sec,
+                    "requestBody": {
+                        "required": True,
+                        "content": {
+                            "application/json": {
+                                "schema": {"$ref": "#/components/schemas/ReviewDecisionRequest"},
+                                "example": {
+                                    "observation_id": "obs-uuid-here",
+                                    "decision": "approve",
+                                    "overrides": {"annual_fee": 2500},
+                                    "reviewer": "analyst",
+                                },
+                            }
+                        },
+                    },
+                    "responses": {
+                        "200": _openapi_json_response("Review decision applied"),
+                        "400": _openapi_json_response("Invalid request body or JSON backend mode", err_ref),
+                        "401": _openapi_json_response("Missing or invalid Bearer token", err_ref),
+                        "404": _openapi_json_response("Pending flagged observation not found", err_ref),
+                    },
+                }
+            },
+            "/api/v1/admin/auto-heal": {
+                "post": {
+                    "tags": ["Admin Governance"],
+                    "operationId": "triggerAdminAutoHeal",
+                    "summary": "Trigger catalog health check and auto-heal",
+                    "description": "Runs AutoHealer checks and repairs (or dry-run inspection) against data/ and docs/data/ artifacts, refreshing the live catalog snapshot unless dry_run is true.",
+                    "security": bearer_sec,
+                    "requestBody": {
+                        "required": False,
+                        "content": {
+                            "application/json": {
+                                "schema": {"$ref": "#/components/schemas/AutoHealRequest"},
+                                "example": {"dry_run": True, "stale_days": 14},
+                            }
+                        },
+                    },
+                    "responses": {
+                        "200": _openapi_json_response("Sanitized auto-heal report"),
+                        "400": _openapi_json_response("Invalid request body", err_ref),
+                        "401": _openapi_json_response("Missing or invalid Bearer token", err_ref),
+                        "503": _openapi_json_response("AutoHealer unavailable", err_ref),
+                    },
+                }
+            },
+        },
+    }
+
+
+API_DOCS_HTML = r"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>India Credit Cards — Interactive API Explorer</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mfapis_docs_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : prefersDark ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #eef2f9;
+      --body-mesh:
+        radial-gradient(ellipse 76% 56% at 10% 6%, rgba(122, 194, 255, 0.5) 0%, rgba(122, 194, 255, 0) 62%),
+        radial-gradient(ellipse 66% 52% at 88% 10%, rgba(190, 174, 255, 0.44) 0%, rgba(190, 174, 255, 0) 60%),
+        radial-gradient(ellipse 72% 54% at 54% 94%, rgba(255, 218, 190, 0.36) 0%, rgba(255, 218, 190, 0) 64%);
+      --glass-bg: rgba(255, 255, 255, 0.64);
+      --glass-bg-strong: rgba(255, 255, 255, 0.86);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.46);
+      --glass-border: rgba(255, 255, 255, 0.82);
+      --glass-blur: saturate(200%) blur(26px);
+      --glass-shadow: 0 12px 34px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      --glass-shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --ink: #16181f;
+      --ink-secondary: #4c5260;
+      --ink-tertiary: #6b7280;
+      --hairline: rgba(15, 23, 42, 0.085);
+      --hairline-strong: rgba(15, 23, 42, 0.16);
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --accent-soft: rgba(0, 113, 227, 0.12);
+      --get-ink: #0f6e34;
+      --get-bg: rgba(19, 115, 51, 0.12);
+      --get-border: rgba(19, 115, 51, 0.28);
+      --post-ink: #925200;
+      --post-bg: rgba(180, 108, 0, 0.13);
+      --post-border: rgba(180, 108, 0, 0.3);
+      --err-ink: #b92c24;
+      --err-bg: rgba(185, 44, 36, 0.12);
+      --code-bg: rgba(14, 18, 30, 0.92);
+      --code-ink: #e8eefc;
+      --code-border: rgba(255, 255, 255, 0.14);
+      --input-bg: rgba(255, 255, 255, 0.78);
+      --hero-grad: linear-gradient(135deg, #0d1424 0%, #1d2436 48%, #0066cc 100%);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 26px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #07090f;
+      --body-mesh:
+        radial-gradient(ellipse 76% 56% at 10% 6%, rgba(41, 151, 255, 0.22) 0%, rgba(41, 151, 255, 0) 62%),
+        radial-gradient(ellipse 66% 52% at 88% 10%, rgba(139, 92, 246, 0.2) 0%, rgba(139, 92, 246, 0) 60%),
+        radial-gradient(ellipse 72% 54% at 54% 94%, rgba(14, 165, 233, 0.14) 0%, rgba(14, 165, 233, 0) 64%);
+      --glass-bg: rgba(22, 26, 40, 0.68);
+      --glass-bg-strong: rgba(32, 37, 56, 0.86);
+      --glass-bg-subtle: rgba(16, 20, 32, 0.56);
+      --glass-border: rgba(255, 255, 255, 0.15);
+      --glass-shadow: 0 14px 40px rgba(0, 0, 0, 0.52), 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      --glass-shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --ink: #f5f5f7;
+      --ink-secondary: #aeb4c2;
+      --ink-tertiary: #8c93a6;
+      --hairline: rgba(255, 255, 255, 0.1);
+      --hairline-strong: rgba(255, 255, 255, 0.2);
+      --accent: #38a0ff;
+      --accent-hover: #5cb3ff;
+      --accent-soft: rgba(56, 160, 255, 0.18);
+      --get-ink: #32d74b;
+      --get-bg: rgba(50, 215, 75, 0.16);
+      --get-border: rgba(50, 215, 75, 0.34);
+      --post-ink: #ffd60a;
+      --post-bg: rgba(255, 214, 10, 0.16);
+      --post-border: rgba(255, 214, 10, 0.34);
+      --err-ink: #ff6961;
+      --err-bg: rgba(255, 105, 97, 0.16);
+      --code-bg: rgba(7, 10, 18, 0.94);
+      --code-ink: #e5edff;
+      --code-border: rgba(255, 255, 255, 0.14);
+      --input-bg: rgba(12, 15, 24, 0.78);
+      --hero-grad: linear-gradient(135deg, #ffffff 0%, #e4ecff 50%, #6ec1ff 100%);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      background-color: var(--bg);
+      background-image: var(--body-mesh);
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.5;
+      font-size: 14.5px;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
+    }
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 650;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0071e3, #5e5ce6);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      color: var(--ink-secondary);
+      box-shadow: var(--glass-shadow-sm);
+    }
+    .pill.accent { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+    .pill.ok { color: var(--get-ink); background: var(--get-bg); border-color: var(--get-border); }
+    .btn-ghost {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 550;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      color: var(--ink);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-ghost:hover { transform: translateY(-1px); text-decoration: none; }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    .hero {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--glass-shadow);
+      padding: 30px 32px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      margin: 10px 0 8px;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      background: var(--hero-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      margin: 0 0 18px;
+      max-width: 780px;
+      color: var(--ink-secondary);
+      font-size: 15px;
+    }
+    .hero-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+    }
+    .group-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .group-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      color: var(--ink);
+      box-shadow: var(--glass-shadow-sm);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .group-pill:hover { transform: translateY(-1px); text-decoration: none; color: var(--accent); }
+    .auth-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+    .auth-bar input {
+      width: 220px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--input-bg);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 12px;
+      outline: none;
+    }
+    .auth-bar input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+    .section {
+      margin-bottom: 32px;
+      scroll-margin-top: 78px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 4px 12px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+    .section-head span {
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .endpoint-card {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--glass-shadow);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .endpoint-summary {
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .endpoint-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .method-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 54px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: 1px solid transparent;
+    }
+    .method-GET { color: var(--get-ink); background: var(--get-bg); border-color: var(--get-border); }
+    .method-POST { color: var(--post-ink); background: var(--post-bg); border-color: var(--post-border); }
+    .endpoint-path {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--ink);
+      word-break: break-all;
+    }
+    .endpoint-title {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+    .lock-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--post-bg);
+      color: var(--post-ink);
+      border: 1px solid var(--post-border);
+    }
+
+    .endpoint-body {
+      padding: 16px 20px 18px;
+      display: grid;
+      gap: 14px;
+    }
+    .endpoint-desc {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+    }
+
+    .params-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .param-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .param-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .param-name {
+      font-family: var(--mono);
+      font-weight: 650;
+      color: var(--ink);
+    }
+    .param-meta {
+      font-size: 11px;
+      color: var(--ink-tertiary);
+    }
+    .param-req {
+      color: var(--err-ink);
+      font-weight: 700;
+      margin-left: 3px;
+    }
+    .param-desc {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+    }
+    .param-input {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--input-bg);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 12px;
+      outline: none;
+    }
+    .param-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 113, 227, 0.28);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.6; cursor: wait; transform: none; }
+    .btn-subtle {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink);
+    }
+    .btn-subtle:hover { border-color: var(--accent); color: var(--accent); }
+
+    .code-pane {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border: 1px solid var(--code-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+    }
+    .response-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .response-wrap.open { display: flex; }
+    .response-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      flex-wrap: wrap;
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+    .status-ok { color: var(--get-ink); background: var(--get-bg); }
+    .status-err { color: var(--err-ink); background: var(--err-bg); }
+    .response-pre {
+      max-height: 360px;
+      overflow: auto;
+    }
+    .loading-state {
+      padding: 32px;
+      text-align: center;
+      color: var(--ink-secondary);
+      background: var(--glass-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>India Credit Cards</span>
+        <span class="pill accent">API Explorer</span>
+      </div>
+      <div class="topbar-actions">
+        <span class="pill" id="spec-version">OpenAPI 3.1.0</span>
+        <span class="pill ok" id="live-cards-pill">Connecting…</span>
+        <a class="btn-ghost" href="/openapi.json" target="_blank" rel="noopener">openapi.json ↗</a>
+        <a class="btn-ghost" href="/admin/review">Review Workbench</a>
+        <button class="btn-ghost" type="button" id="theme-toggle" aria-label="Toggle theme">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill accent">Evidence-First Financial Data API</span>
+      <h1 id="api-title">India Credit Cards — Interactive API Explorer</h1>
+      <p id="api-desc">
+        Loading OpenAPI 3.1.0 specification from <code>/openapi.json</code>…
+      </p>
+      <div class="hero-controls">
+        <nav class="group-nav" id="group-nav" aria-label="Endpoint groups"></nav>
+        <label class="auth-bar">
+          <span>Bearer Token</span>
+          <input type="password" id="bearer-token" placeholder="Optional for /api/v1/admin/*" autocomplete="off" />
+        </label>
+      </div>
+    </section>
+
+    <div id="explorer-root" class="loading-state">Loading endpoints from /openapi.json…</div>
+  </main>
+
+  <script>
+    (function () {
+      const GROUP_ORDER = [
+        "Discovery & Search",
+        "Calculators & Assistant",
+        "ETL Observability",
+        "Admin Governance",
+      ];
+
+      function esc(val) {
+        return String(val == null ? "" : val)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function slugify(text) {
+        return String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      }
+
+      function copyText(text, btn) {
+        const done = () => {
+          if (!btn) return;
+          const prev = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(() => { btn.textContent = prev; }, 1200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => {});
+        }
+      }
+
+      const toggleBtn = document.getElementById("theme-toggle");
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+          const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+          const next = cur === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try { localStorage.setItem("mfapis_docs_theme", next); } catch (_) {}
+        });
+      }
+
+      const bearerInput = document.getElementById("bearer-token");
+      const sampleCardIds = [];
+
+      function resolveUrl(pathTemplate, paramInputs) {
+        let resolvedPath = pathTemplate;
+        const queryPairs = [];
+        for (const entry of paramInputs) {
+          const rawVal = entry.input.value.trim();
+          if (entry.in === "path") {
+            const val = rawVal || ("{" + entry.name + "}");
+            resolvedPath = resolvedPath.replace("{" + entry.name + "}", encodeURIComponent(val));
+          } else if (rawVal !== "") {
+            queryPairs.push(encodeURIComponent(entry.name) + "=" + encodeURIComponent(rawVal));
+          }
+        }
+        return queryPairs.length ? resolvedPath + "?" + queryPairs.join("&") : resolvedPath;
+      }
+
+      function buildCurl(method, relativeUrl, hasSecurity, bodyExample) {
+        const base = window.location.origin && window.location.origin !== "null" ? window.location.origin : "http://127.0.0.1:8000";
+        const fullUrl = base + relativeUrl;
+        const parts = ["curl"];
+        if (method !== "GET") parts.push("-X " + method);
+        if (hasSecurity) {
+          const tok = bearerInput && bearerInput.value.trim() ? bearerInput.value.trim() : "$MFAPIS_ADMIN_TOKEN";
+          parts.push('-H "Authorization: Bearer ' + tok.replace(/"/g, '\\"') + '"');
+        }
+        if (method === "POST") {
+          parts.push('-H "Content-Type: application/json"');
+          const jsonStr = JSON.stringify(bodyExample || {});
+          parts.push("-d '" + jsonStr.replace(/'/g, "'\\''") + "'");
+        }
+        parts.push('"' + fullUrl + '"');
+        return parts.join(" ");
+      }
+
+      function defaultValueForParam(pathTemplate, param) {
+        if (param.example !== undefined && param.example !== null) return String(param.example);
+        if (param.name === "card_id" && sampleCardIds.length > 0) return sampleCardIds[0];
+        if (param.name === "ids" && sampleCardIds.length > 0) return sampleCardIds.slice(0, 2).join(",");
+        if (param.schema && param.schema.default !== undefined && param.schema.default !== 0) {
+          return String(param.schema.default);
+        }
+        return "";
+      }
+
+      async function boot() {
+        const root = document.getElementById("explorer-root");
+        const nav = document.getElementById("group-nav");
+        const livePill = document.getElementById("live-cards-pill");
+
+        try {
+          const [specRes, healthRes, sampleRes] = await Promise.all([
+            fetch("/openapi.json"),
+            fetch("/api/v1/health").catch(() => null),
+            fetch("/api/v1/cards?limit=2").catch(() => null),
+          ]);
+          if (!specRes.ok) throw new Error("Failed to load /openapi.json (" + specRes.status + ")");
+          const spec = await specRes.json();
+
+          if (healthRes && healthRes.ok) {
+            const health = await healthRes.json();
+            livePill.textContent = (health.cards_count || 0) + " Verified Cards · Live";
+          } else {
+            livePill.textContent = "API Ready";
+          }
+
+          if (sampleRes && sampleRes.ok) {
+            const sampleData = await sampleRes.json();
+            for (const item of sampleData.items || []) {
+              if (item && item.card_id) sampleCardIds.push(item.card_id);
+            }
+          }
+
+          document.getElementById("api-title").textContent = (spec.info && spec.info.title) || "India Credit Cards API";
+          document.getElementById("api-desc").textContent = (spec.info && spec.info.description) || "";
+          document.getElementById("spec-version").textContent = "OpenAPI " + (spec.openapi || "3.1.0") + " · v" + ((spec.info && spec.info.version) || "1.0.0");
+
+          const tagDescriptions = {};
+          for (const t of spec.tags || []) {
+            if (t && t.name) tagDescriptions[t.name] = t.description || "";
+          }
+
+          const grouped = new Map();
+          for (const g of GROUP_ORDER) grouped.set(g, []);
+
+          for (const [pathKey, methods] of Object.entries(spec.paths || {})) {
+            for (const [methodKey, op] of Object.entries(methods || {})) {
+              const method = methodKey.toUpperCase();
+              const tag = (op.tags && op.tags[0]) || "Discovery & Search";
+              if (!grouped.has(tag)) grouped.set(tag, []);
+              grouped.get(tag).push({ path: pathKey, method, op });
+            }
+          }
+
+          nav.innerHTML = "";
+          root.className = "";
+          root.innerHTML = "";
+          const curlUpdaters = [];
+
+          for (const [groupName, endpoints] of grouped.entries()) {
+            if (!endpoints.length) continue;
+            const secId = "group-" + slugify(groupName);
+            const navLink = document.createElement("a");
+            navLink.className = "group-pill";
+            navLink.href = "#" + secId;
+            navLink.textContent = groupName + " (" + endpoints.length + ")";
+            nav.appendChild(navLink);
+
+            const section = document.createElement("section");
+            section.className = "section";
+            section.id = secId;
+            section.innerHTML =
+              '<div class="section-head"><h2>' + esc(groupName) + "</h2>" +
+              "<span>" + esc(tagDescriptions[groupName] || "") + "</span></div>";
+
+            for (const item of endpoints) {
+              const op = item.op || {};
+              const params = op.parameters || [];
+              const hasSecurity = Array.isArray(op.security) && op.security.length > 0;
+              const bodyExample =
+                op.requestBody &&
+                op.requestBody.content &&
+                op.requestBody.content["application/json"] &&
+                op.requestBody.content["application/json"].example
+                  ? op.requestBody.content["application/json"].example
+                  : null;
+
+              const card = document.createElement("article");
+              card.className = "endpoint-card";
+              card.innerHTML =
+                '<div class="endpoint-summary">' +
+                  '<div class="endpoint-left">' +
+                    '<span class="method-badge method-' + esc(item.method) + '">' + esc(item.method) + "</span>" +
+                    '<code class="endpoint-path">' + esc(item.path) + "</code>" +
+                    '<span class="endpoint-title">' + esc(op.summary || "") + "</span>" +
+                  "</div>" +
+                  (hasSecurity ? '<span class="lock-pill">BearerAuth</span>' : "") +
+                "</div>" +
+                '<div class="endpoint-body">' +
+                  '<p class="endpoint-desc">' + esc(op.description || "") + "</p>" +
+                  (params.length ? '<div class="params-grid"></div>' : "") +
+                  (bodyExample ? '<pre class="code-pane">Request Body Example:\n' + esc(JSON.stringify(bodyExample, null, 2)) + "</pre>" : "") +
+                  '<pre class="code-pane curl-preview"></pre>' +
+                  '<div class="action-row">' +
+                    '<div class="btn-row">' +
+                      (item.method === "GET"
+                        ? '<button type="button" class="btn-primary try-btn">Try It Live &rarr;</button>'
+                        : '<span class="pill">Write endpoint · execute via curl with Bearer token</span>') +
+                      '<button type="button" class="btn-subtle copy-curl-btn">Copy curl</button>' +
+                    "</div>" +
+                  "</div>" +
+                  '<div class="response-wrap">' +
+                    '<div class="response-meta">' +
+                      '<span class="status-slot"></span>' +
+                      '<button type="button" class="btn-subtle copy-json-btn">Copy JSON</button>' +
+                    "</div>" +
+                    '<pre class="code-pane response-pre"></pre>' +
+                  "</div>" +
+                "</div>";
+
+              const paramInputs = [];
+              const grid = card.querySelector(".params-grid");
+              if (grid) {
+                for (const p of params) {
+                  const box = document.createElement("label");
+                  box.className = "param-box";
+                  const pType = (p.schema && (p.schema.type || (p.schema.enum && "enum"))) || "string";
+                  box.innerHTML =
+                    '<div class="param-head">' +
+                      '<span class="param-name">' + esc(p.name) + (p.required ? '<span class="param-req">*</span>' : "") + "</span>" +
+                      '<span class="param-meta">' + esc(p.in) + " · " + esc(pType) + "</span>" +
+                    "</div>" +
+                    '<div class="param-desc">' + esc(p.description || "") + "</div>" +
+                    '<input class="param-input" type="text" placeholder="' + esc(p.required ? "Required" : "Optional") + '" />';
+                  const input = box.querySelector("input");
+                  input.value = defaultValueForParam(item.path, p);
+                  paramInputs.push({ name: p.name, in: p.in, required: !!p.required, input });
+                  grid.appendChild(box);
+                }
+              }
+
+              const curlEl = card.querySelector(".curl-preview");
+              const updateCurl = () => {
+                const relUrl = resolveUrl(item.path, paramInputs);
+                curlEl.textContent = buildCurl(item.method, relUrl, hasSecurity, bodyExample);
+              };
+              updateCurl();
+              curlUpdaters.push(updateCurl);
+              for (const entry of paramInputs) {
+                entry.input.addEventListener("input", updateCurl);
+              }
+
+              const copyCurlBtn = card.querySelector(".copy-curl-btn");
+              copyCurlBtn.addEventListener("click", () => copyText(curlEl.textContent, copyCurlBtn));
+
+              const tryBtn = card.querySelector(".try-btn");
+              const respWrap = card.querySelector(".response-wrap");
+              const statusSlot = card.querySelector(".status-slot");
+              const respPre = card.querySelector(".response-pre");
+              const copyJsonBtn = card.querySelector(".copy-json-btn");
+              copyJsonBtn.addEventListener("click", () => copyText(respPre.textContent, copyJsonBtn));
+
+              if (tryBtn) {
+                tryBtn.addEventListener("click", async () => {
+                  const relUrl = resolveUrl(item.path, paramInputs);
+                  tryBtn.disabled = true;
+                  const started = performance.now();
+                  try {
+                    const reqHeaders = {};
+                    if (hasSecurity && bearerInput && bearerInput.value.trim()) {
+                      reqHeaders["Authorization"] = "Bearer " + bearerInput.value.trim();
+                    }
+                    const res = await fetch(relUrl, { headers: reqHeaders });
+                    const elapsed = Math.round(performance.now() - started);
+                    const rawText = await res.text();
+                    let formatted = rawText;
+                    try {
+                      formatted = JSON.stringify(JSON.parse(rawText), null, 2);
+                    } catch (_) {}
+                    respWrap.classList.add("open");
+                    statusSlot.innerHTML =
+                      '<span class="status-chip ' + (res.ok ? "status-ok" : "status-err") + '">' +
+                        esc(res.status + " " + res.statusText) +
+                      "</span> <code>" + esc(relUrl) + "</code> · " + esc(elapsed) + " ms";
+                    respPre.textContent = formatted;
+                  } catch (err) {
+                    respWrap.classList.add("open");
+                    statusSlot.innerHTML = '<span class="status-chip status-err">Network Error</span>';
+                    respPre.textContent = String(err && err.message ? err.message : err);
+                  } finally {
+                    tryBtn.disabled = false;
+                  }
+                });
+              }
+
+              section.appendChild(card);
+            }
+
+            root.appendChild(section);
+          }
+
+          if (bearerInput) {
+            bearerInput.addEventListener("input", () => {
+              for (const fn of curlUpdaters) fn();
+            });
+          }
+        } catch (err) {
+          root.className = "loading-state";
+          root.textContent = "Unable to load OpenAPI explorer: " + (err && err.message ? err.message : String(err));
+        }
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>
+"""
+
+
 class CatalogAPI:
     def __init__(
         self,
@@ -1506,6 +2854,10 @@ class CatalogAPI:
             return 405, resp_headers, {"error": "method not allowed"}
 
         try:
+            if clean_path == "/openapi.json":
+                return 200, resp_headers, self._handle_openapi()
+            if clean_path == "/docs":
+                return self._handle_api_docs()
             if clean_path == "/admin/review":
                 return self._handle_review_ui(resp_headers)
             if clean_path == "/api/v1/admin/review-queue":
@@ -1789,6 +3141,14 @@ class CatalogAPI:
         if path is not None and path.exists():
             return json.loads(path.read_text(encoding="utf-8"))
         return _compute_transfers_from_cards(cards)
+
+    def _handle_openapi(self):
+        return build_openapi_spec()
+
+    def _handle_api_docs(self):
+        html_headers = dict(CORS_HEADERS)
+        html_headers["Content-Type"] = "text/html; charset=utf-8"
+        return 200, html_headers, API_DOCS_HTML
 
     def _handle_review_ui(self, resp_headers):
         if not REVIEW_UI_PATH.exists():

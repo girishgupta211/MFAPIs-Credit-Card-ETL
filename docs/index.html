@@ -3,13 +3,59 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Independent, evidence-first Indian credit card discovery, side-by-side comparison, Net ₹ value calculator, My Wallet swipe advisor, transfer partner matrix, and live devaluation tracker — verified directly from official bank pages and RBI MITC/KFS PDFs." />
   <meta name="theme-color" content="#0071e3" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="India Cards" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="India Credit Cards" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="India Credit Cards — Independent, Evidence-First Card Intelligence" />
+  <meta property="og:description" content="Radical transparency with zero paid rankings. Compare 435+ Indian credit cards across 18 banks with fees, forex markup, lounges, rewards, and exclusions verified from official bank pages &amp; RBI MITC/KFS PDFs." />
+  <meta property="og:image" content="./og-card.svg" />
+  <meta property="og:image:type" content="image/svg+xml" />
+  <meta property="og:image:alt" content="India Credit Cards — Independent Verified Indian Credit Card Platform" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="India Credit Cards — Independent, Evidence-First Card Intelligence" />
+  <meta name="twitter:description" content="Compare 435+ Indian credit cards across 18 banks. Zero paid rankings. Verified directly from official bank pages &amp; RBI MITC/KFS PDFs." />
+  <meta name="twitter:image" content="./og-card.svg" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-  <title>India Credit Cards — Discover &amp; Compare</title>
+  <title>India Credit Cards — Independent, Evidence-First Discovery &amp; Compare</title>
+  <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "India Credit Cards",
+        "alternateName": "IndiaCards",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web, iOS, Android",
+        "inLanguage": "en-IN",
+        "isAccessibleForFree": true,
+        "description": "Independent, evidence-first Indian credit card discovery, comparison, Net ₹ annual value calculator, My Wallet swipe advisor, transfer partner matrix, and live Data Trust telemetry verified from official Indian bank pages and RBI MITC/KFS PDFs.",
+        "areaServed": {
+          "@type": "Country",
+          "name": "India"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "featureList": [
+          "Official Bank & RBI MITC/KFS PDF Verification",
+          "SHA-256 Immutable Evidence Archival",
+          "Side-by-Side Card Comparison",
+          "Net ₹ Annual Value Calculator & Wallet Optimizer",
+          "My Wallet Best-Card Swipe Advisor",
+          "Airline & Hotel Transfer Partner Matrix",
+          "Live Data Trust & Catalog Quality Telemetry"
+        ]
+      }
+    ]
+  </script>
   <script>
     (function () {
       try {
@@ -203,6 +249,22 @@
       border-radius: 50%;
       background: var(--brand-dot-bg);
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+    }
+    .brand-emblem {
+      display: block;
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      box-shadow: 0 3px 10px rgba(0, 113, 227, 0.26), 0 1px 2px rgba(0, 0, 0, 0.2);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+    .brand:hover .brand-emblem {
+      transform: translateY(-1px) scale(1.04);
+      box-shadow: 0 5px 14px rgba(0, 113, 227, 0.34), 0 1px 3px rgba(0, 0, 0, 0.24);
+    }
+    html[data-theme="dark"] .brand-emblem {
+      box-shadow: 0 3px 12px rgba(56, 160, 255, 0.32), 0 1px 3px rgba(0, 0, 0, 0.52);
     }
     .nav-tabs {
       display: flex;
@@ -2983,6 +3045,554 @@
       transform: translateY(-2px) scale(1.04);
     }
 
+    /* Data Trust & Live Telemetry Hub (#trust) */
+    .trust-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+    .trust-hero {
+      text-align: center;
+      padding: 54px 0 12px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .trust-hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+      background: var(--hero-title-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .trust-hero p {
+      margin: 0 auto 20px;
+      font-size: 16.5px;
+      color: var(--ink-secondary);
+      max-width: 640px;
+      letter-spacing: -0.01em;
+    }
+    .trust-status-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .trust-status-bar strong { color: var(--ink); }
+    .trust-status-sep { opacity: 0.4; }
+    .trust-pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .trust-pillar {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--glass-shadow);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .trust-pillar:hover {
+      transform: translateY(-2px);
+      background: var(--glass-bg-strong);
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--glass-shadow-hover);
+    }
+    .trust-pillar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .trust-pillar-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background: var(--accent-soft);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--glass-inset);
+    }
+    .trust-pillar-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--hairline);
+      color: var(--ink-tertiary);
+    }
+    .trust-pillar h3 {
+      margin: 2px 0 0;
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .trust-pillar p {
+      margin: 0;
+      font-size: 13.8px;
+      line-height: 1.56;
+      color: var(--ink-secondary);
+    }
+    .trust-section {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--glass-shadow);
+      padding: 28px 30px;
+    }
+    .trust-section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .trust-section-head h2 {
+      margin: 4px 0 4px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .trust-section-head p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+    .trust-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .trust-kpi-card {
+      padding: 18px 18px 16px;
+      border-radius: var(--radius-md);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--glass-inset);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .trust-kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.055em;
+      color: var(--ink-tertiary);
+    }
+    .trust-kpi-val {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .trust-kpi-val small {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-tertiary);
+    }
+    .trust-kpi-sub {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .trust-grade-panel {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--glass-inset);
+    }
+    .trust-grade-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .trust-grade-head span {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-tertiary);
+    }
+    .trust-grade-bar {
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+      padding: 2px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+    }
+    .trust-grade-seg {
+      height: 100%;
+      border-radius: 999px;
+      min-width: 6px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .trust-grade-seg.grade-ap, .trust-grade-dot.grade-ap { background: linear-gradient(90deg, #0ea46a, #22c55e); }
+    .trust-grade-seg.grade-a, .trust-grade-dot.grade-a { background: linear-gradient(90deg, #0071e3, #38a0ff); }
+    .trust-grade-seg.grade-b, .trust-grade-dot.grade-b { background: linear-gradient(90deg, #5e5ce6, #818cf8); }
+    .trust-grade-seg.grade-c, .trust-grade-dot.grade-c { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    .trust-grade-seg.grade-d, .trust-grade-dot.grade-d { background: linear-gradient(90deg, #64748b, #94a3b8); }
+    .trust-grade-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .trust-grade-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--hairline);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-secondary);
+    }
+    .trust-grade-legend-item strong { color: var(--ink); font-weight: 700; }
+    .trust-grade-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .trust-grade-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .trust-grade-pill.grade-ap { background: var(--green-soft); color: var(--green); }
+    .trust-grade-pill.grade-a { background: var(--accent-soft); color: var(--accent); }
+    .trust-grade-pill.grade-b { background: rgba(94, 92, 230, 0.14); color: #5e5ce6; }
+    html[data-theme="dark"] .trust-grade-pill.grade-b { background: rgba(129, 140, 248, 0.2); color: #a5b4fc; }
+    .trust-grade-pill.grade-c { background: var(--amber-soft); color: var(--amber); }
+    .trust-grade-pill.grade-d { background: var(--surface); color: var(--ink-secondary); border: 1px solid var(--hairline-strong); }
+    .trust-fill-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+    }
+    .trust-fill-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      background: var(--glass-bg);
+      border: 1px solid var(--hairline);
+      font-variant-numeric: tabular-nums;
+    }
+    .trust-fill-chip strong { color: var(--ink); }
+    table.trust-issuer-table tbody tr.trust-issuer-row {
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+    table.trust-issuer-table tbody tr.trust-issuer-row:hover,
+    table.trust-issuer-table tbody tr.trust-issuer-row:focus-visible {
+      background: var(--surface-hover);
+      outline: none;
+    }
+    .trust-issuer-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .trust-issuer-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.24);
+    }
+    .trust-issuer-arrow {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--accent);
+      opacity: 0;
+      transform: translateX(-3px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    tr.trust-issuer-row:hover .trust-issuer-arrow,
+    tr.trust-issuer-row:focus-visible .trust-issuer-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .trust-num {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .trust-mini-bar-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 96px;
+      font-variant-numeric: tabular-nums;
+    }
+    .trust-mini-bar-track {
+      width: 52px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--hairline-strong);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .trust-mini-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    .trust-dev-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+    }
+    .trust-dev-card {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--glass-shadow);
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .trust-dev-card h3 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .trust-dev-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+    .trust-code-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .trust-code-block {
+      margin: 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.65;
+      overflow-x: auto;
+      white-space: pre;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    html[data-theme="dark"] .trust-code-block {
+      background: rgba(6, 8, 15, 0.85);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .trust-api-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .trust-api-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+    .trust-api-item:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+      background: var(--glass-bg-strong);
+      border-color: var(--glass-border-hover);
+    }
+    .trust-api-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .trust-api-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--ink);
+      flex-wrap: wrap;
+    }
+    .trust-api-method {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      letter-spacing: 0.03em;
+    }
+    .trust-api-path {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+    .trust-api-desc {
+      font-size: 12px;
+      color: var(--ink-tertiary);
+    }
+
+    /* Refined Apple-Minimalist Global Brand Footer */
+    .site-footer {
+      border-top: 1px solid var(--glass-border);
+      background: var(--glass-bg-subtle);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: var(--glass-inset);
+      padding: 28px 0 88px;
+      margin-top: 12px;
+    }
+    .site-footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px 24px;
+    }
+    .footer-brand-col {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 240px;
+      flex: 1 1 280px;
+    }
+    .footer-brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .footer-brand-name {
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .footer-brand-tagline {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .footer-link {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .footer-link:hover {
+      text-decoration: none;
+      background: var(--glass-bg-strong);
+      color: var(--ink);
+    }
+    .footer-disclaimer {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-tertiary);
+      line-height: 1.35;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .ambient-orbs span, .view-enter, .skeleton-block, .card-visual::after {
         animation: none !important;
@@ -2997,6 +3607,8 @@
       .nl-cards-grid { grid-template-columns: 1fr; }
       .quiz-results-grid { grid-template-columns: 1fr; }
       .global-search-kbd { display: none; }
+      .trust-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trust-dev-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 820px) {
       .nav-inner { padding: 0 14px; gap: 8px; }
@@ -3018,6 +3630,10 @@
       .quiz-card { padding: 24px 20px; }
       .quiz-options-grid { grid-template-columns: 1fr; }
       .matrix-section { padding: 20px 16px; }
+      .trust-pillars-grid { grid-template-columns: 1fr; }
+      .trust-section { padding: 20px 16px; }
+      .trust-dev-card { padding: 20px 18px; }
+      .site-footer-inner { padding: 0 16px; flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -3026,7 +3642,34 @@
   <header class="nav" id="top-nav">
     <div class="nav-inner">
       <a href="#discover" class="brand" onclick="navigate('discover')">
-        <span class="brand-dot"></span>
+        <svg class="brand-emblem" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="nav-emblem-bg" x1="0" y1="0" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0b1020"></stop>
+              <stop offset="52%" stop-color="#143272"></stop>
+              <stop offset="100%" stop-color="#0071e3"></stop>
+            </linearGradient>
+            <linearGradient id="nav-emblem-sheen" x1="2" y1="0" x2="18" y2="16" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"></stop>
+              <stop offset="55%" stop-color="#ffffff" stop-opacity="0.06"></stop>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+            </linearGradient>
+            <linearGradient id="nav-emblem-card" x1="3.5" y1="6" x2="18.5" y2="16" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"></stop>
+              <stop offset="100%" stop-color="#b7cef2" stop-opacity="0.68"></stop>
+            </linearGradient>
+            <linearGradient id="nav-emblem-chip" x1="5.5" y1="9" x2="9.4" y2="12" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fff0bc"></stop>
+              <stop offset="52%" stop-color="#e2b959"></stop>
+              <stop offset="100%" stop-color="#b68528"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="0.5" y="0.5" width="21" height="21" rx="6" fill="url(#nav-emblem-bg)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"></rect>
+          <path d="M1 6.5C1 3.46 3.46 1 6.5 1H15.5C18.54 1 21 3.46 21 6.5V9.5C15.8 11.4 6.6 11.8 1 9.8V6.5Z" fill="url(#nav-emblem-sheen)"></path>
+          <rect x="3.4" y="6.1" width="15.2" height="9.8" rx="2.2" fill="url(#nav-emblem-card)" stroke="#ffffff" stroke-opacity="0.58" stroke-width="0.6"></rect>
+          <rect x="5.4" y="9.1" width="3.7" height="2.6" rx="0.7" fill="url(#nav-emblem-chip)"></rect>
+          <rect x="13.4" y="13.1" width="3.1" height="1.15" rx="0.55" fill="#0071e3" fill-opacity="0.72"></rect>
+        </svg>
         <span>India Credit Cards</span>
       </a>
       <nav class="nav-tabs" aria-label="Primary">
@@ -3060,6 +3703,54 @@
       <div class="skeleton-card"><div class="skeleton-block" style="height:118px"></div><div class="skeleton-block" style="height:36px"></div><div class="skeleton-block" style="height:24px;width:80%"></div><div class="skeleton-block" style="height:34px;margin-top:auto"></div></div>
     </div>
   </main>
+
+  <footer class="site-footer" id="site-footer" role="contentinfo">
+    <div class="site-footer-inner">
+      <div class="footer-brand-col">
+        <svg class="brand-emblem" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="footer-emblem-bg" x1="0" y1="0" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0b1020"></stop>
+              <stop offset="52%" stop-color="#143272"></stop>
+              <stop offset="100%" stop-color="#0071e3"></stop>
+            </linearGradient>
+            <linearGradient id="footer-emblem-sheen" x1="2" y1="0" x2="18" y2="16" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"></stop>
+              <stop offset="55%" stop-color="#ffffff" stop-opacity="0.06"></stop>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+            </linearGradient>
+            <linearGradient id="footer-emblem-card" x1="3.5" y1="6" x2="18.5" y2="16" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"></stop>
+              <stop offset="100%" stop-color="#b7cef2" stop-opacity="0.68"></stop>
+            </linearGradient>
+            <linearGradient id="footer-emblem-chip" x1="5.5" y1="9" x2="9.4" y2="12" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fff0bc"></stop>
+              <stop offset="52%" stop-color="#e2b959"></stop>
+              <stop offset="100%" stop-color="#b68528"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="0.5" y="0.5" width="21" height="21" rx="6" fill="url(#footer-emblem-bg)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"></rect>
+          <path d="M1 6.5C1 3.46 3.46 1 6.5 1H15.5C18.54 1 21 3.46 21 6.5V9.5C15.8 11.4 6.6 11.8 1 9.8V6.5Z" fill="url(#footer-emblem-sheen)"></path>
+          <rect x="3.4" y="6.1" width="15.2" height="9.8" rx="2.2" fill="url(#footer-emblem-card)" stroke="#ffffff" stroke-opacity="0.58" stroke-width="0.6"></rect>
+          <rect x="5.4" y="9.1" width="3.7" height="2.6" rx="0.7" fill="url(#footer-emblem-chip)"></rect>
+          <rect x="13.4" y="13.1" width="3.1" height="1.15" rx="0.55" fill="#0071e3" fill-opacity="0.72"></rect>
+        </svg>
+        <div class="footer-brand-text">
+          <span class="footer-brand-name">India Credit Cards</span>
+          <span class="footer-brand-tagline">Independent, evidence-first credit card intelligence.</span>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#trust" class="footer-link" onclick="event.preventDefault();navigate('trust')">Data Trust &amp; Telemetry</a>
+        <a href="#insights" class="footer-link" onclick="event.preventDefault();state.insights.subtab='guides';navigate('insights')">Editorial Insights</a>
+        <a href="#changes" class="footer-link" onclick="event.preventDefault();navigate('changes')">Changes &amp; Devaluations</a>
+        <a href="#quiz" class="footer-link" onclick="event.preventDefault();navigate('quiz')">30s Finder Quiz</a>
+      </nav>
+      <div class="footer-disclaimer">
+        Verified from official bank pages &amp; RBI MITC/KFS PDFs · Not financial advice
+      </div>
+    </div>
+  </footer>
 
   <button class="back-to-top" id="back-to-top" type="button" onclick="scrollToTop()" aria-label="Back to top" title="Back to top">↑</button>
 
@@ -3263,6 +3954,14 @@
         items: [],
         generatedAt: null,
         filter: "all",
+      },
+      telemetry: {
+        loaded: false,
+        loading: false,
+        fromFile: false,
+        data: null,
+        synthesized: null,
+        embedSlug: "",
       },
       globalSearch: {
         open: false,
@@ -4015,6 +4714,7 @@
       document.getElementById("nav-stats").textContent = `${state.cards.length} cards · ${issuers} issuers`;
       state.insights.synthesized = null;
       state.transfers.synthesized = null;
+      state.telemetry.synthesized = null;
       syncFromHash();
       render();
       loadInsights();
@@ -4030,6 +4730,7 @@
         state.loungeCache.clear();
         state.insights.synthesized = null;
         state.transfers.synthesized = null;
+        state.telemetry.synthesized = null;
         const issuers = new Set(state.cards.map((c) => c.issuer)).size;
         document.getElementById("nav-stats").textContent = `${state.cards.length} cards · ${issuers} issuers`;
         render();
@@ -4077,6 +4778,8 @@
         state.view = "calculator";
       } else if (base === "#changes") {
         state.view = "changes";
+      } else if (base === "#trust" || base.startsWith("#trust/")) {
+        state.view = "trust";
       } else {
         state.view = "discover";
       }
@@ -4103,6 +4806,8 @@
         location.hash = "#calculator";
       } else if (view === "changes") {
         location.hash = "#changes";
+      } else if (view === "trust") {
+        location.hash = "#trust";
       } else {
         location.hash = "#discover";
       }
@@ -4357,8 +5062,8 @@
           <h1>Find the right credit card.<br/>Without the noise.</h1>
           <p>Compare fees, waivers, forex markup, lounge access, rewards, and eligibility—verified directly from Indian bank websites.</p>
           <div class="hero-kpi-strip" role="region" aria-label="Live catalog quick stats">
-            <span class="hero-kpi-pill"><span class="hero-kpi-dot"></span><strong>${state.cards.length}</strong> Verified Cards</span>
-            <span class="hero-kpi-pill"><strong>${issuers.length}</strong> Banks</span>
+            <button type="button" class="hero-kpi-pill clickable" onclick="navigate('trust')" title="Explore live Data Trust &amp; Telemetry Hub"><span class="hero-kpi-dot"></span><strong>${state.cards.length}</strong> Verified Cards</button>
+            <button type="button" class="hero-kpi-pill clickable" onclick="navigate('trust')" title="View per-bank coverage &amp; quality scorecard"><strong>${issuers.length}</strong> Banks</button>
             <button type="button" class="hero-kpi-pill clickable" onclick="setFilter('category','ltf')"><strong>${ltfCount}</strong> Lifetime Free</button>
             <button type="button" class="hero-kpi-pill clickable" onclick="useExamplePrompt('Zero forex travel card')"><strong>${zeroForexCount}</strong> Zero Forex</button>
             <button type="button" class="hero-kpi-pill clickable" onclick="setFilter('category','upi')"><strong>${upiCount}</strong> RuPay UPI</button>
@@ -7831,6 +8536,630 @@
       render();
     }
 
+    /* =========================
+       Data Trust & Live Telemetry Hub (#trust)
+       ========================= */
+    function isTelemetryPopulated(val) {
+      if (val === null || val === undefined) return false;
+      if (typeof val === "boolean") return true;
+      if (typeof val === "number") return Number.isFinite(val);
+      if (typeof val === "string") return val.trim().length > 0;
+      if (Array.isArray(val)) return val.some(isTelemetryPopulated);
+      if (typeof val === "object") return Object.values(val).some(isTelemetryPopulated);
+      return true;
+    }
+
+    function toTelemetryFloat(val) {
+      if (val === null || val === undefined || typeof val === "boolean") return null;
+      if (typeof val === "number") return Number.isFinite(val) ? val : null;
+      if (typeof val === "string") {
+        const cleaned = val.trim().replace(/,/g, "");
+        if (!cleaned) return null;
+        const n = Number(cleaned);
+        return Number.isFinite(n) ? n : null;
+      }
+      return null;
+    }
+
+    function telemetryScoreToGrade(score) {
+      if (score >= 85) return "A+";
+      if (score >= 72) return "A";
+      if (score >= 58) return "B";
+      if (score >= 42) return "C";
+      return "D";
+    }
+
+    function telemetryGradeClass(grade) {
+      const g = String(grade || "D").toUpperCase();
+      if (g === "A+") return "grade-ap";
+      if (g === "A") return "grade-a";
+      if (g === "B") return "grade-b";
+      if (g === "C") return "grade-c";
+      return "grade-d";
+    }
+
+    function hasStructuredRewardsClient(rewards) {
+      return Array.isArray(rewards) && rewards.some((r) => r && typeof r === "object" && !Array.isArray(r) && isTelemetryPopulated(r));
+    }
+
+    function scoreCardQualityClient(card) {
+      if (!card || typeof card !== "object") return { score: 0, grade: "D", anomalies: 0 };
+      const jf = toTelemetryFloat(card.joining_fee);
+      const af = toTelemetryFloat(card.annual_fee);
+      const ws = toTelemetryFloat(card.annual_fee_waiver_spend);
+      const ev = card.evidence && typeof card.evidence === "object" ? card.evidence : {};
+      const hasFeeEv = Object.entries(ev).some(([k, v]) => k.toLowerCase().includes("fee") && isTelemetryPopulated(v));
+
+      let fees = 0;
+      if (jf !== null) fees += 8;
+      if (af !== null) fees += 10;
+      if (ws !== null || af === 0) fees += 5;
+      if (isTelemetryPopulated(card.fee_options) || hasFeeEv) fees += 2;
+
+      const fx = toTelemetryFloat(card.forex_markup_pct);
+      const aprM = toTelemetryFloat(card.interest_rate_monthly_pct);
+      const aprA = toTelemetryFloat(card.interest_rate_annual_pct);
+      const fuelW = toTelemetryFloat(card.fuel_surcharge_waiver_pct);
+      const hasAnc = isTelemetryPopulated(card.late_payment_fee) || isTelemetryPopulated(card.cash_advance_fee) || isTelemetryPopulated(card.addon_card_fee);
+
+      let rates = 0;
+      if (fx !== null) rates += 7;
+      if (aprM !== null || aprA !== null) rates += 5;
+      if (fuelW !== null) rates += 4;
+      if (hasAnc) rates += 4;
+
+      let rewards = 0;
+      if (hasStructuredRewardsClient(card.rewards)) rewards += 10;
+      if (isTelemetryPopulated(card.reward_notes) || toTelemetryFloat(card.reward_point_value_inr) !== null) rewards += 5;
+      if (isTelemetryPopulated(card.reward_exclusions)) rewards += 5;
+
+      const domL = toTelemetryFloat(card.domestic_lounge_visits);
+      const intlL = toTelemetryFloat(card.international_lounge_visits);
+      let perks = 0;
+      if (isTelemetryPopulated(card.benefits)) perks += 6;
+      if (domL !== null || intlL !== null) perks += 5;
+      if (isTelemetryPopulated(card.welcome_benefits) || isTelemetryPopulated(card.milestone_benefits)) perks += 4;
+
+      let identity = 0;
+      if (isTelemetryPopulated(card.card_network)) identity += 4;
+      if (isTelemetryPopulated(card.card_category)) identity += 3;
+      if (
+        isTelemetryPopulated(card.eligibility_rules) ||
+        toTelemetryFloat(card.minimum_monthly_salary) !== null ||
+        toTelemetryFloat(card.minimum_annual_income) !== null ||
+        isTelemetryPopulated(card.eligibility_notes)
+      ) {
+        identity += 3;
+      }
+
+      let provenance = 0;
+      const hasOff = isTelemetryPopulated(card.official_url);
+      const hasSrc = isTelemetryPopulated(card.source_url);
+      if (hasOff && hasSrc) provenance += 3;
+      else if (hasOff) provenance += 2;
+      else if (hasSrc) provenance += 1;
+      if (isTelemetryPopulated(card.terms_links)) provenance += 4;
+      if (isTelemetryPopulated(card.application_links) || isTelemetryPopulated(card.evidence)) provenance += 3;
+
+      let anomalies = 0;
+      if ((jf !== null && (jf < 0 || jf > 250000)) || (af !== null && (af < 0 || af > 250000))) anomalies += 1;
+      if (fx !== null && (fx < 0 || fx > 10)) anomalies += 1;
+      if (aprM !== null && (aprM < 0 || aprM > 8)) anomalies += 1;
+      if (aprA !== null && (aprA < 0 || aprA > 96)) anomalies += 1;
+
+      const score = fees + rates + rewards + perks + identity + provenance;
+      return { score, grade: telemetryScoreToGrade(score), anomalies };
+    }
+
+    function synthesizeTelemetryFromCards(cards) {
+      const list = Array.isArray(cards) ? cards : [];
+      const total = list.length;
+      const gradeDist = { "A+": 0, A: 0, B: 0, C: 0, D: 0 };
+      const scores = [];
+      const issuerBuckets = new Map();
+      let anomalyTotal = 0;
+      const fillKeys = ["evidence", "annual_fee", "joining_fee", "terms_links", "forex_markup_pct", "rewards", "domestic_lounge_visits"];
+      const fillCounts = {};
+      for (const k of fillKeys) fillCounts[k] = 0;
+
+      for (const card of list) {
+        const q = scoreCardQualityClient(card);
+        scores.push(q.score);
+        gradeDist[q.grade] = (gradeDist[q.grade] || 0) + 1;
+        anomalyTotal += q.anomalies;
+
+        for (const k of fillKeys) {
+          const ok = k === "rewards" ? hasStructuredRewardsClient(card.rewards) : isTelemetryPopulated(card[k]);
+          if (ok) fillCounts[k] += 1;
+        }
+
+        const issuer = String(card.issuer || "Unknown").trim() || "Unknown";
+        if (!issuerBuckets.has(issuer)) {
+          issuerBuckets.set(issuer, {
+            issuer,
+            card_count: 0,
+            score_sum: 0,
+            fee_covered: 0,
+            forex_covered: 0,
+            lounge_covered: 0,
+            rewards_covered: 0,
+            anomaly_count: 0,
+          });
+        }
+        const b = issuerBuckets.get(issuer);
+        b.card_count += 1;
+        b.score_sum += q.score;
+        b.anomaly_count += q.anomalies;
+        if (toTelemetryFloat(card.joining_fee) !== null || toTelemetryFloat(card.annual_fee) !== null) b.fee_covered += 1;
+        if (toTelemetryFloat(card.forex_markup_pct) !== null) b.forex_covered += 1;
+        if (toTelemetryFloat(card.domestic_lounge_visits) !== null || toTelemetryFloat(card.international_lounge_visits) !== null) {
+          b.lounge_covered += 1;
+        }
+        if (hasStructuredRewardsClient(card.rewards)) b.rewards_covered += 1;
+      }
+
+      const round2 = (n) => Math.round(n * 100) / 100;
+      const pct = (num, den) => (den ? round2((num / den) * 100) : 0);
+      const sortedScores = [...scores].sort((a, b) => a - b);
+      const avgScore = total ? round2(scores.reduce((acc, v) => acc + v, 0) / total) : 0;
+      const medianScore = !total
+        ? 0
+        : total % 2 === 1
+        ? sortedScores[(total - 1) / 2]
+        : round2((sortedScores[total / 2 - 1] + sortedScores[total / 2]) / 2);
+
+      const issuerScorecard = Array.from(issuerBuckets.values())
+        .map((b) => {
+          const avg = round2(b.score_sum / b.card_count);
+          return {
+            issuer: b.issuer,
+            card_count: b.card_count,
+            avg_quality_score: avg,
+            grade: telemetryScoreToGrade(avg),
+            fee_coverage_pct: pct(b.fee_covered, b.card_count),
+            forex_coverage_pct: pct(b.forex_covered, b.card_count),
+            lounge_coverage_pct: pct(b.lounge_covered, b.card_count),
+            rewards_coverage_pct: pct(b.rewards_covered, b.card_count),
+            anomaly_count: b.anomaly_count,
+          };
+        })
+        .sort((a, b) => b.card_count - a.card_count || b.avg_quality_score - a.avg_quality_score || a.issuer.localeCompare(b.issuer));
+
+      const fieldFillRates = {};
+      for (const k of fillKeys) {
+        fieldFillRates[k] = { count: fillCounts[k], pct: pct(fillCounts[k], total) };
+      }
+
+      return {
+        generated_at: null,
+        total_cards: total,
+        total_issuers: issuerScorecard.length,
+        overall_quality: {
+          avg_score: avgScore,
+          median_score: medianScore,
+          grade_distribution: gradeDist,
+        },
+        field_fill_rates: fieldFillRates,
+        issuer_scorecard: issuerScorecard,
+        anomalies: {
+          total: anomalyTotal,
+          by_severity: { high: 0, medium: anomalyTotal, low: 0 },
+          by_code: {},
+          sample: [],
+        },
+        synthesized: true,
+      };
+    }
+
+    async function loadTelemetry() {
+      if (state.telemetry.loaded || state.telemetry.loading) return;
+      state.telemetry.loading = true;
+      const candidates = ["./data/telemetry.json", "../docs/data/telemetry.json", "../data/telemetry.json"];
+      for (const path of candidates) {
+        try {
+          const res = await fetch(path, { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && typeof data === "object" && data.overall_quality && Array.isArray(data.issuer_scorecard)) {
+              state.telemetry.data = data;
+              state.telemetry.fromFile = true;
+              break;
+            }
+          }
+        } catch (_) {}
+      }
+      state.telemetry.loaded = true;
+      state.telemetry.loading = false;
+      if (state.view === "trust") render();
+    }
+
+    function getActiveTelemetry() {
+      if (state.telemetry.fromFile && state.telemetry.data) {
+        return state.telemetry.data;
+      }
+      if (!state.telemetry.synthesized) {
+        state.telemetry.synthesized = synthesizeTelemetryFromCards(state.cards);
+      }
+      return state.telemetry.synthesized;
+    }
+
+    function slugifyCardForEmbed(card) {
+      if (!card) return "hdfc-bank-infinia-metal-edition-credit-card";
+      const issuer = String(card.issuer || "").trim();
+      const name = String(card.card_name || "").trim();
+      const combined = name.toLowerCase().startsWith(issuer.toLowerCase()) ? name : `${issuer} ${name}`;
+      return (
+        combined
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "") || String(card.card_id || "hdfc-bank-infinia-metal-edition-credit-card")
+      );
+    }
+
+    function getTrustEmbedOptions() {
+      const preferredMatchers = [
+        /infinia/i,
+        /cashback sbi/i,
+        /atlas/i,
+        /millennia/i,
+        /amazon pay icici/i,
+        /scapia/i,
+      ];
+      const picks = [];
+      const seen = new Set();
+      for (const rx of preferredMatchers) {
+        const hit = state.cards.find((c) => rx.test(c.card_name || "") && !seen.has(c.card_id));
+        if (hit) {
+          seen.add(hit.card_id);
+          picks.push({ slug: slugifyCardForEmbed(hit), label: `${hit.card_name} (${hit.issuer})` });
+        }
+      }
+      if (!picks.length && state.cards.length) {
+        for (const c of state.cards.slice(0, 6)) {
+          picks.push({ slug: slugifyCardForEmbed(c), label: `${c.card_name} (${c.issuer})` });
+        }
+      }
+      if (!picks.length) {
+        picks.push({
+          slug: "hdfc-bank-infinia-metal-edition-credit-card",
+          label: "Infinia Metal Edition Credit Card (HDFC Bank)",
+        });
+      }
+      return picks;
+    }
+
+    function getTrustEmbedSnippet(slug) {
+      const safeSlug = String(slug || "hdfc-bank-infinia-metal-edition-credit-card").trim();
+      const openTag = "<scr" + "ipt";
+      const closeTag = "</scr" + "ipt>";
+      return `<div data-mfapis-card="${safeSlug}"></div>\n${openTag} src="./embed.js" defer>${closeTag}`;
+    }
+
+    function setTrustEmbedSlug(slug) {
+      state.telemetry.embedSlug = String(slug || "");
+      if (state.view === "trust") render();
+    }
+
+    function copyTrustEmbedSnippet(btnEl) {
+      const options = getTrustEmbedOptions();
+      const activeSlug = state.telemetry.embedSlug || options[0].slug;
+      const snippet = getTrustEmbedSnippet(activeSlug);
+      copyTextWithFeedback(snippet, btnEl, "Embed snippet copied!");
+    }
+
+    function jumpToDiscoverIssuer(issuer) {
+      state.filters.q = "";
+      state.filters.category = "all";
+      state.filters.issuer = issuer || "all";
+      state.filters.network = "all";
+      state.filters.maxFee = "all";
+      state.filters.lounge = "all";
+      state.nl.askMode = false;
+      state.nl.dismissedQuery = "";
+      state.pageSize = 36;
+      navigate("discover");
+    }
+
+    function renderTrust() {
+      if (!state.telemetry.loaded && !state.telemetry.loading) {
+        loadTelemetry();
+      }
+      const tel = getActiveTelemetry();
+      const totalCards = Number(tel.total_cards ?? state.cards.length ?? 0);
+      const totalIssuers = Number(tel.total_issuers ?? (tel.issuer_scorecard || []).length ?? 0);
+      const oq = tel.overall_quality || {};
+      const avgScore = typeof oq.avg_score === "number" ? oq.avg_score : null;
+      const medianScore = typeof oq.median_score === "number" ? oq.median_score : null;
+      const avgGrade = avgScore !== null ? telemetryScoreToGrade(avgScore) : "—";
+      const anomaliesTotal = typeof tel.anomalies?.total === "number" ? tel.anomalies.total : null;
+      const gradeDist = oq.grade_distribution || {};
+      const grades = ["A+", "A", "B", "C", "D"];
+      const gradeTotal = grades.reduce((sum, g) => sum + Number(gradeDist[g] || 0), 0) || totalCards || 1;
+      const fillRates = tel.field_fill_rates || {};
+      const evidencePct = typeof fillRates.evidence?.pct === "number" ? fillRates.evidence.pct : null;
+      const issuers = Array.isArray(tel.issuer_scorecard) ? tel.issuer_scorecard : [];
+
+      const generatedDate = tel.generated_at ? String(tel.generated_at).slice(0, 10) : null;
+      const sourceLabel = state.telemetry.fromFile
+        ? `Live ETL Telemetry${generatedDate ? ` · Snapshot ${esc(generatedDate)}` : ""}`
+        : state.telemetry.loading
+        ? "Syncing telemetry.json…"
+        : `Client-Side Snapshot · Synthesized from ${totalCards} Cards`;
+
+      const embedOptions = getTrustEmbedOptions();
+      const activeEmbedSlug =
+        state.telemetry.embedSlug && embedOptions.some((o) => o.slug === state.telemetry.embedSlug)
+          ? state.telemetry.embedSlug
+          : embedOptions[0].slug;
+      const embedSnippet = getTrustEmbedSnippet(activeEmbedSlug);
+
+      const gradeSegmentsHtml = grades
+        .map((g) => {
+          const count = Number(gradeDist[g] || 0);
+          if (!count) return "";
+          const w = Math.max(1.5, (count / gradeTotal) * 100);
+          return `<div class="trust-grade-seg ${telemetryGradeClass(g)}" style="width:${w.toFixed(2)}%" title="Grade ${g}: ${count} cards (${((count / gradeTotal) * 100).toFixed(1)}%)"></div>`;
+        })
+        .join("");
+
+      const gradeLegendHtml = grades
+        .map((g) => {
+          const count = Number(gradeDist[g] || 0);
+          const share = ((count / gradeTotal) * 100).toFixed(1);
+          return `
+            <span class="trust-grade-legend-item">
+              <span class="trust-grade-dot ${telemetryGradeClass(g)}"></span>
+              <strong>${g}</strong>
+              <span>${count} cards</span>
+              <span>· ${share}%</span>
+            </span>`;
+        })
+        .join("");
+
+      const highlightFields = [
+        ["evidence", "Evidence Provenance"],
+        ["annual_fee", "Annual Fee"],
+        ["joining_fee", "Joining Fee"],
+        ["terms_links", "MITC / Terms Links"],
+        ["forex_markup_pct", "Forex Markup"],
+        ["rewards", "Structured Rewards"],
+      ];
+      const fillChipsHtml = highlightFields
+        .filter(([k]) => fillRates[k] && typeof fillRates[k].pct === "number")
+        .map(
+          ([k, label]) =>
+            `<span class="trust-fill-chip">${esc(label)} <strong>${Number(fillRates[k].pct).toFixed(1)}%</strong></span>`
+        )
+        .join("");
+
+      const fmtCovCell = (val) => {
+        if (val === null || val === undefined || Number.isNaN(Number(val))) return `<span class="trust-num">—</span>`;
+        const n = Math.max(0, Math.min(100, Number(val)));
+        return `
+          <span class="trust-mini-bar-wrap">
+            <span class="trust-mini-bar-track"><span class="trust-mini-bar-fill" style="width:${n.toFixed(0)}%"></span></span>
+            <span>${n.toFixed(1)}%</span>
+          </span>`;
+      };
+
+      const issuerRowsHtml = issuers
+        .map((row) => {
+          const issuerName = String(row.issuer || "Unknown");
+          const scoreVal = typeof row.avg_quality_score === "number" ? row.avg_quality_score : null;
+          const gradeVal = row.grade || (scoreVal !== null ? telemetryScoreToGrade(scoreVal) : "—");
+          return `
+            <tr class="trust-issuer-row" tabindex="0" role="button" aria-label="Filter Discover to ${esc(issuerName)} (${row.card_count} cards)" onclick="jumpToDiscoverIssuer('${esc(issuerName)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();jumpToDiscoverIssuer('${esc(issuerName)}');}">
+              <td>
+                <div class="trust-issuer-cell">
+                  <span class="trust-issuer-swatch" style="background:${gradientFor(issuerName)}"></span>
+                  <span>${esc(issuerName)}</span>
+                  <span class="trust-issuer-arrow" aria-hidden="true">Explore →</span>
+                </div>
+              </td>
+              <td class="trust-num"><strong>${Number(row.card_count || 0)}</strong></td>
+              <td class="trust-num">${scoreVal !== null ? `${scoreVal.toFixed(1)} <span style="color:var(--ink-tertiary)">/ 100</span>` : "—"}</td>
+              <td><span class="trust-grade-pill ${telemetryGradeClass(gradeVal)}">${esc(gradeVal)}</span></td>
+              <td>${fmtCovCell(row.fee_coverage_pct)}</td>
+              <td>${fmtCovCell(row.forex_coverage_pct)}</td>
+              <td>${fmtCovCell(row.lounge_coverage_pct)}</td>
+              <td>${fmtCovCell(row.rewards_coverage_pct)}</td>
+            </tr>`;
+        })
+        .join("");
+
+      return `
+        <div class="trust-shell view-enter">
+          <section class="trust-hero">
+            <div class="hero-eyebrow">Data Trust &amp; Live Telemetry</div>
+            <h1>Radical Transparency.<br/>Zero Paid Rankings.</h1>
+            <p>Every Indian credit card fee, waiver, forex markup, lounge quota, and reward exclusion is audited directly from official bank pages and RBI MITC/KFS documents—never sponsored placements.</p>
+            <div class="trust-status-bar" role="status">
+              <span class="hero-kpi-dot"></span>
+              <span>${sourceLabel}</span>
+              ${evidencePct !== null ? `<span class="trust-status-sep">·</span><strong>${evidencePct.toFixed(1)}% Evidence-Backed</strong>` : ""}
+              <span class="trust-status-sep">·</span>
+              <strong>0 Affiliate Influence</strong>
+            </div>
+          </section>
+
+          <section class="trust-pillars-grid" aria-label="Independence and verification pillars">
+            <article class="trust-pillar">
+              <div class="trust-pillar-top">
+                <span class="trust-pillar-icon" aria-hidden="true">🏛️</span>
+                <span class="trust-pillar-tag">Primary Sources</span>
+              </div>
+              <h3>Direct Official Bank Sources &amp; RBI MITC/KFS PDFs</h3>
+              <p>Every card record traces directly to official Indian issuer product pages, Schedule of Charges, and RBI-mandated Key Fact Statements (KFS) &amp; MITC PDFs. Zero aggregator scraping or paid top picks.</p>
+            </article>
+            <article class="trust-pillar">
+              <div class="trust-pillar-top">
+                <span class="trust-pillar-icon" aria-hidden="true">🔐</span>
+                <span class="trust-pillar-tag">Cryptographic Audit</span>
+              </div>
+              <h3>SHA-256 Immutable Evidence Archival</h3>
+              <p>Fetched HTML snapshots and bank PDFs are hashed with SHA-256 and archived with exact source lines inside each card’s <code>evidence</code> payload so every number can be independently verified.</p>
+            </article>
+            <article class="trust-pillar">
+              <div class="trust-pillar-top">
+                <span class="trust-pillar-icon" aria-hidden="true">⚖️</span>
+                <span class="trust-pillar-tag">Null-Safe Honesty</span>
+              </div>
+              <h3>Unknowns Stay “—”, Never Guessed as ₹0</h3>
+              <p>When a bank omits a fee, forex markup, or lounge rule, we store <code>null</code> and display <strong>—</strong>. We never fabricate ₹0 lifetime-free fees, 0% forex rates, or synthetic reward caps.</p>
+            </article>
+            <article class="trust-pillar">
+              <div class="trust-pillar-top">
+                <span class="trust-pillar-icon" aria-hidden="true">🛡️</span>
+                <span class="trust-pillar-tag">Continuous QA</span>
+              </div>
+              <h3>Human-Gated Critical Reviews &amp; 250 Automated Tests</h3>
+              <p>High-impact fee hikes, lounge cuts, and devaluations route through human-gated review queues backed by 250 automated ETL, MITC parser, anomaly detection, and UI regression tests.</p>
+            </article>
+          </section>
+
+          <section class="trust-section" aria-label="Live catalog telemetry scorecard">
+            <div class="trust-section-head">
+              <div>
+                <div class="hero-eyebrow" style="margin-bottom:4px">Live Catalog Health</div>
+                <h2>Decision-Readiness Scorecard</h2>
+                <p>Weighted 0–100 score across fees &amp; waivers, rates &amp; charges, structured rewards, lounges, eligibility, and official provenance.</p>
+              </div>
+              <button type="button" class="btn-secondary" onclick="navigate('changes')">View Devaluation Tracker →</button>
+            </div>
+
+            <div class="trust-kpi-grid">
+              <div class="trust-kpi-card">
+                <span class="trust-kpi-label">Avg Readiness</span>
+                <div class="trust-kpi-val">${avgScore !== null ? avgScore.toFixed(1) : "—"}<small>/ 100</small></div>
+                <div class="trust-kpi-sub"><span class="trust-grade-pill ${telemetryGradeClass(avgGrade)}">Grade ${esc(avgGrade)}</span></div>
+              </div>
+              <div class="trust-kpi-card">
+                <span class="trust-kpi-label">Median Readiness</span>
+                <div class="trust-kpi-val">${medianScore !== null ? medianScore.toFixed(1) : "—"}<small>/ 100</small></div>
+                <div class="trust-kpi-sub">Catalog midpoint score</div>
+              </div>
+              <div class="trust-kpi-card">
+                <span class="trust-kpi-label">Verified Cards</span>
+                <div class="trust-kpi-val">${totalCards}</div>
+                <div class="trust-kpi-sub">Active Indian credit cards</div>
+              </div>
+              <div class="trust-kpi-card">
+                <span class="trust-kpi-label">Indian Banks</span>
+                <div class="trust-kpi-val">${totalIssuers}</div>
+                <div class="trust-kpi-sub">Live official issuers</div>
+              </div>
+              <div class="trust-kpi-card">
+                <span class="trust-kpi-label">Financial Anomalies</span>
+                <div class="trust-kpi-val">${anomaliesTotal !== null ? anomaliesTotal : "—"}</div>
+                <div class="trust-kpi-sub">
+                  <span class="trust-grade-pill ${anomaliesTotal === 0 ? "grade-ap" : "grade-c"}">${anomaliesTotal === 0 ? "Zero Detected" : "Audit Flagged"}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="trust-grade-panel">
+              <div class="trust-grade-head">
+                <strong>Quality Grade Distribution (A+ to D)</strong>
+                <span>A+ (85+) · A (72–84) · B (58–71) · C (42–57) · D (&lt;42)</span>
+              </div>
+              <div class="trust-grade-bar" role="img" aria-label="Catalog quality grade distribution bar">
+                ${gradeSegmentsHtml}
+              </div>
+              <div class="trust-grade-legend">
+                ${gradeLegendHtml}
+              </div>
+              ${fillChipsHtml ? `<div class="trust-fill-strip">${fillChipsHtml}</div>` : ""}
+            </div>
+          </section>
+
+          <section class="trust-section" aria-label="Per-issuer coverage and quality matrix">
+            <div class="trust-section-head">
+              <div>
+                <div class="hero-eyebrow" style="margin-bottom:4px">Bank-by-Bank Transparency</div>
+                <h2>Per-Issuer Coverage &amp; Quality Matrix (${issuers.length} Banks)</h2>
+                <p>Honest field fill rates across every live Indian bank. Click any issuer row to inspect its verified cards in Discover.</p>
+              </div>
+            </div>
+            <div class="matrix-table-wrap">
+              <table class="matrix-table trust-issuer-table">
+                <thead>
+                  <tr>
+                    <th>Indian Bank / Issuer</th>
+                    <th>Cards</th>
+                    <th>Avg Quality</th>
+                    <th>Grade</th>
+                    <th>Fee Coverage</th>
+                    <th>Forex Coverage</th>
+                    <th>Lounge Coverage</th>
+                    <th>Rewards Coverage</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${issuerRowsHtml || `<tr><td colspan="8" style="text-align:center;color:var(--ink-secondary);padding:24px">No issuer telemetry available yet.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="trust-dev-grid" aria-label="Embeddable card widget and Open API preview">
+            <div class="trust-dev-card">
+              <div>
+                <div class="hero-eyebrow" style="margin-bottom:4px">For Creators &amp; Publishers</div>
+                <h3>Embeddable Live Card Widget</h3>
+              </div>
+              <p>Drop any verified Indian credit card into your blog, newsletter, or Notion docs. Auto-updates with live bank fees, forex markup, and official evidence links.</p>
+              <div class="trust-code-toolbar">
+                <select class="select" aria-label="Select verified card to embed" onchange="setTrustEmbedSlug(this.value)">
+                  ${embedOptions
+                    .map((opt) => `<option value="${esc(opt.slug)}" ${opt.slug === activeEmbedSlug ? "selected" : ""}>${esc(opt.label)}</option>`)
+                    .join("")}
+                </select>
+                <button type="button" class="btn-primary" onclick="copyTrustEmbedSnippet(this)">Copy Snippet</button>
+              </div>
+              <pre class="trust-code-block"><code>${esc(embedSnippet)}</code></pre>
+            </div>
+
+            <div class="trust-dev-card">
+              <div>
+                <div class="hero-eyebrow" style="margin-bottom:4px">For Developers &amp; Analysts</div>
+                <h3>Open API &amp; Telemetry Feeds</h3>
+              </div>
+              <p>Query verified Indian credit card data programmatically via our REST API or inspect the static telemetry feeds powering this dashboard.</p>
+              <div class="trust-api-list">
+                <a class="trust-api-item" href="/docs" target="_blank" rel="noopener noreferrer">
+                  <div class="trust-api-left">
+                    <div class="trust-api-title"><span class="trust-api-method">OPENAPI</span> <span class="trust-api-path">/docs</span></div>
+                    <div class="trust-api-desc">Interactive OpenAPI Explorer &amp; schema documentation</div>
+                  </div>
+                  <span style="color:var(--accent);font-weight:600">↗</span>
+                </a>
+                <a class="trust-api-item" href="/api/v1/etl/metrics" target="_blank" rel="noopener noreferrer">
+                  <div class="trust-api-left">
+                    <div class="trust-api-title"><span class="trust-api-method">GET</span> <span class="trust-api-path">/api/v1/etl/metrics</span></div>
+                    <div class="trust-api-desc">Live ETL quality grades, anomaly monitor &amp; operational metrics</div>
+                  </div>
+                  <span style="color:var(--accent);font-weight:600">↗</span>
+                </a>
+                <a class="trust-api-item" href="./data/telemetry.json" target="_blank" rel="noopener noreferrer">
+                  <div class="trust-api-left">
+                    <div class="trust-api-title"><span class="trust-api-method">JSON</span> <span class="trust-api-path">./data/telemetry.json</span></div>
+                    <div class="trust-api-desc">Static catalog scorecard &amp; per-bank coverage snapshot</div>
+                  </div>
+                  <span style="color:var(--accent);font-weight:600">↗</span>
+                </a>
+                <a class="trust-api-item" href="./data/cards.json" target="_blank" rel="noopener noreferrer">
+                  <div class="trust-api-left">
+                    <div class="trust-api-title"><span class="trust-api-method">JSON</span> <span class="trust-api-path">./data/cards.json</span></div>
+                    <div class="trust-api-desc">Full evidence-backed Indian credit card catalog</div>
+                  </div>
+                  <span style="color:var(--accent);font-weight:600">↗</span>
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>`;
+    }
+
     function render() {
       document.getElementById("tab-discover")?.classList.toggle("active", state.view === "discover" || state.view === "detail");
       document.getElementById("tab-wallet")?.classList.toggle("active", state.view === "wallet");
@@ -7856,6 +9185,8 @@
         app.innerHTML = renderInsightArticle();
       } else if (state.view === "changes") {
         app.innerHTML = renderChanges();
+      } else if (state.view === "trust") {
+        app.innerHTML = renderTrust();
       } else {
         app.innerHTML = renderDiscover();
       }
@@ -7934,6 +9265,14 @@
         sub: "Verified fee hikes, lounge cuts, reward cap reductions & policy updates",
         keywords: "changes devaluation updates changelog fee hike lounge cut",
         run: () => navigate("changes"),
+      },
+      {
+        id: "tool-trust",
+        icon: "🛡️",
+        title: "Data Trust & Live Telemetry",
+        sub: "Radical transparency: live quality grades, 18-bank coverage matrix, SHA-256 evidence & embed widget",
+        keywords: "trust transparency telemetry quality score grade coverage audit mitc kfs rbi sha256 api embed widget independence",
+        run: () => navigate("trust"),
       },
       {
         id: "tool-theme",
